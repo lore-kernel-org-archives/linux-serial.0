@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980510;
-	b=txTlXhVLZbqfIrmEPb3zrhvUsESJ78c205pys5U5g3V04jxOx0g8Evb2NycCbVgHfGLz
-	 SqNJ9xUfnCIy6kG1qGvS+clb9bG5/aml6AsrO8qeBNdHZ2pDNBMHc8su2bjCpqfV00kAL
-	 9OVu8gn4b69uwMqcKAKmCdfB8XGn5PGZWeOuYLsThCMYclv+2F0Ke4LGT6of57iGFf8AX
-	 0LV8FpUTpXv0BCIGNSPgw6fNDakUPH7AWvB541iA54XxILK9SB6Ae3r6PHQleD8fgUIZ6
-	 aDsqqMQCz3j/Ua8puyafTkRKtkfL2VpmpGIn2OwBxIf7Mj8zWiByw00WxMui3BUfC2A==
+	t=1795980963;
+	b=isDdtf+eJrJD4RcsARYbpFIMuo8IqWuawG43Hra8qnA+DE4UN5nuoKLfrwA4O67wlG/o
+	 +MNxn2t/9UF7HbpXnpxukUoNnPbDdH9xg/s3fSgeA2ug5gUfPheVL67plDVrDbnOsqjiI
+	 k14dJdvvf6sulw0sOsIqNpvQ84awskhoMLRi4D1rSFMvQCsXFxTkMV9SB1cbaOVM6P4Fs
+	 UOPmzYbu+t7ibdPVcBGHqI0YH3pl3Go2DlYViaBQXehrxc8BFclmROUiSAMLdMUeXN9Zm
+	 Y+Ptbww7DtTc9ydWK3zhJLsgGz8TUe3CaieQ6AOrISXL+EW9WENXDpPeFRRuYGSut+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980963;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2B2WZsTlKYVs1fKMEGT/AHDuxdpoaHfj1b+mtMSiRf0=;
-	b=PfOLHVPe4yDAuqIZoW1Diyg5abhNIXBcri9uARdmk+rn9O9t5NjRq9asGO7jUJPVFGJp
-	 SOe6LAdoBc4BJf3tKQDOZshC3RaRxbYNuu23eqmMC7fP8Srw9hg/s+uzvTtCicFdhIp7b
-	 IiZ6opFt1Is0z/rorLaWhEdL9FkqHkHW80KbcHmJ71D7VBIQiaTBOZ8NFvdry+vbYCI7y
-	 E48m8xJ7/Fu7JXB8LQcUz46YXs1M+zQV0V/vKHqEIbGY4kM4WeYxfb6XW8k8ciR5XKpyS
-	 xbb5sg66wUG4amjPLp46nHAvA+68d8KdetgYeLPI0Sda/JWVUZfVq4kJhMbca5ubHbA==
+	bh=iMUJkIeYsb5uVFhMOlniNZVnDNNEOlS7KBkdDwwxPQU=;
+	b=RKmDPddYlVjJsaRETgzQv+Ai8XosQK49DjOY892EeygZDUUrb5V11HweePaFh9GqXi7k
+	 fETaOK+qGWbirLKb99Kd3vIEYi8yOcLgmPar7t2f5DiYeVEPYh046+oAkB26qiHPLKbpW
+	 bJDCX61r8X/j4yDh7EgHjHPn5sSahqK7cMYyXdHnarcO1i4+liI81dwECJSDGWugko0Yd
+	 sF450AUqzS4hLEhjLajQwaiINCnrAaUPMhYnFpohNC3yfKZiKl7VwqtRCbNxDqh+QsdR5
+	 ShEdKWW9pF+FBIL9J2sPUb/vL+fNyWgZd3zUF2Fdzd41JEmYpNqxV5x0OFe72qnIALg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jM2YKSLH;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MttnD0Lk;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87483606A323
-	for <linux-serial@vger.kernel.org>; Sun, 29 Nov 2026 19:28:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87483606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C173606A31C
+	for <linux-serial@vger.kernel.org>; Sun, 29 Nov 2026 19:36:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C173606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jM2YKSLH
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ace304021eso94446921fa.2
-        for <linux-serial@vger.kernel.org>; Sun, 29 Nov 2026 11:28:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MttnD0Lk
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5bccecba199so9454914e87.1
+        for <linux-serial@vger.kernel.org>; Sun, 29 Nov 2026 11:36:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795980508; x=1796585308; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795980962; x=1796585762; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2B2WZsTlKYVs1fKMEGT/AHDuxdpoaHfj1b+mtMSiRf0=;
-        b=jM2YKSLHHlI1mO7aOBqI1PpuKDM4r/Dg8D6vqsQ4Bv+uVmtyEv9XzCyajeIh5p6tvh
-         cH++mpRAI3ohpGG+BB7fRE4kOGfRWbpNgHj7P85O172t3QT1RBtTCdoKkR2FU/zEObty
-         re0LUKKpNPHg9RVDD54V3O7VJ8ZXKlUxDYTtUtt8ndr9E6vRWFOTRk8E4wCEUA0hk+qA
-         W9b3Ok/vwKNahMhbFa7qj4gKNbhQ+iSL4NMNMUqvzmIgGGBMxAmPS5phjdBdX2zHqROH
-         t1pYNYerAOjC+fA3iCeq1zixoAhusGNo95sGNo+2jofIuOwOoVFFBwnEAJJ8mMQ5vwKA
-         0pcQ==
+        bh=iMUJkIeYsb5uVFhMOlniNZVnDNNEOlS7KBkdDwwxPQU=;
+        b=MttnD0LkiCwQf2YZMxO6nMqUaMKHEMCicWHM/hbnobvXlryHGy+Qo7OujIM2VtfQcH
+         GatKOLIWFS/iOwNvrFXK4WkoR3cyvZvs7Rwf2vZwTiSLVNgOY/X2XZU9ZK8tEtjX158/
+         ysGt0nS5fJ2vqRc0vmCmwiBF1F35f2mtSfB4JZ3uZrroysDNHpOZnmoFPwadnf4VX2j6
+         PUjBnvKGbqmxAWuZkv0IKWBxidCqOTiBM2hXUou7Jo8MjBNDDnDdq4l2IdADOpw1FCBt
+         DYWDkyky0xmMuKj9zcosHeKO/+vVr3QQHjZ1DB0LGQAKxB14n95jkXzezPF7bPZXl7fe
+         wSfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980508; x=1796585308;
+        d=1e100.net; s=20260707; t=1795980962; x=1796585762;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2B2WZsTlKYVs1fKMEGT/AHDuxdpoaHfj1b+mtMSiRf0=;
-        b=lE0uGrXoWcnwbR9jjU966BIQXt/ITLm5Tufz4rwYS0RZTKgF1lx/bacRQSR3lGdvAS
-         Ro63zUnPV2Goiv5LlizJOZXpQ+Yw9ci1m8YgjpiCddP3d0O8QtmCqHxncGlgMw3+/Mlh
-         KMQq0p44efAo4kFeUJkuwEqMpBk+ANEeCN8KewaAApQ1HeAcBWNBghNfxV8DUMj2sCg9
-         D3hXaxYF89c+8nXnpb39o030RqZHCEjD0FYg24frSxYDRL/sDinQdl0YuUtD9cv8fWgy
-         WoGruVTi68nIXYzEp8eO3iScwAMGGTO2CQmkv+LLjqDZzpY276k4OvLoiS/jyIdDkCDa
-         9Alg==
-X-Forwarded-Encrypted: i=1; AL+hErEPxG8ZaL9dD7fwJiiGn/Mu2wG/gLsIp7XK+eD108eiUYKC6GlpPBlJUsBWprDfrIfssA9yOt7jurfip1E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ac94lKeUE1U8n+eEiiMZ1N/xap6mNiLcL02JjJCQ2AcA/G0x0
-	Kvl2zv37Z6HuUB1sDnl1eOPI7TTNfSNpIGTyvXdARz+VG8T4O2x43OXd
-X-Gm-Gg: AZFdTZfkDzJChT7vu0opN5CqQj8xERO/OKT5A8Gl+ZaMlgF1QRd7CpeS/M+j0eVfw9i
-	O8W0tpVlgJ9lnRCatRMiyK6Ol3Fz3924NnWGec7Nn9qyN7dYmgbLzeqBZvwWvfH8uZ+G70jik79
-	4wr+XqzwOJGEGKkWXCRJajs/Vlfjqe9u21x3GIg/iEQeUYuVl+jGuKOuSDOjOA2JYL4NtJPeh4E
-	l7SFerBEInXbYvWEaMGOJOjUfwI+32K2L4beIgXdUwYP6Y8ap1hY/VAANTJCDYJaCNlskZZS7HA
-	LfuQ+rqyA2c0abMlkfpOFSaXLDNm1uKmuG20fy+LbY21JRrb7ObmP3phc253AR+TDeHYBR3GL/A
-	kBcn+s8utGSYO/8RB5BJ0KggGRB3t5ljLEHecyO8TIwaedvcssgwJFKywJGI6695RozzjmGiL40
-	RHVlxbsANdTYULC9Wco0ZmEGJFMV5mc4XnMxmjKafSWTQ8dtVPUcoTzwEg3ZVWSDsQnOB2Pukzv
-	E+ukg91hg16Qpdy6u5cmWv6FBCK+U8nqVh3dw7NQBUoL5B4TRqu9tg0h38silPlh/Kfy6MkLXBt
-	R1buijec7lEMYBlp5vekdG/EtV582g==
-X-Received: by 2002:a05:6512:61aa:b0:5c1:4dbb:9fbe with SMTP id 2adb3069b0e04-5c1bc806a4emr8600482e87.47.1795980507633;
-        Sun, 29 Nov 2026 11:28:27 -0800 (PST)
+        bh=iMUJkIeYsb5uVFhMOlniNZVnDNNEOlS7KBkdDwwxPQU=;
+        b=aA3MLwIYdqSIf3RIRZi045ESvSSgY8YI6BDelkWR0GCtUUl6JXHuWtnsWEPXqmVkwD
+         V1B+5aRzCzvbO4iTJgsuFNvkp5sFvpXN8IYy6hYuRCMurhpTd2yYaV3nd8FlbemfEplP
+         P1qJeOgi1HaJmQ3npiyfyofTVRfme3Mioj811IvRIIGUUQ9G+sJwE1oDI2RgNhJNS0nL
+         x+jsfcjCsLVo+4TiA0zXnUc2+4OYC/908Uoaa4Hk73L917jrenSxSe6VOExgFCHRBivq
+         jb1RdFnJBvQHR5ZNRsgzNH2HrTofpvUc7W4JI0dOgsW+q6K2ch3scTjut7VsIWQFrctU
+         4iUg==
+X-Forwarded-Encrypted: i=1; AL+hErGo44flXdvCl2FGc+bW2L9JdoalTDfwqVQcXX+RGA7DFsgYp08TjBs15N/sKR0AdpjZsPxV6I1LjI+6kjs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+M6ipS5CVPzI5whOWCF5hv6F7UOuKt8kmwA/Msx8Th9Q+FhbxD
+	14QuZufvaS/qzzHq53wnXsBIWaGdafXJBLSXNGKtbsYvxhBQrFFO5Kvs
+X-Gm-Gg: AZFdTZcqGpmq3ONLsB75pbjAOC67v5V4XJcf9z+zlPH5HsTyLoWOjAJaojv2ZU4914i
+	6f7voj9Rl1jVcGBZq1I64P9hsOIpBjkK1Od1Zh4NN8RrEaruK9oxdwACLGpq2fyq+H3pSEIw3Gw
+	WivfNXdHRo78+sgeZrNY5BECWaGa1hiLcW7San+S1VSLmCuDsy2+vybJ4Q0VICKNBHGutyQiC1F
+	hCSPoPColZAF0x/VtreTbtQACNyTj2ZPeuqcMe5AKw+MhZE14caQEIuRdu6ggqi69BwRC3i/GJS
+	uvOjigZ+p0HKn9/9pTv4g1qAqT09ygSgnqP6j8IyTb1iWHRjwaGtbLKiyOtLCKaNfz/3lSq2G9S
+	PLxEd7O/R0tDaRncYbNSXyPdaJtJQiAeXveY5gHorqX5J8nIIq8L9Vz7YJeSEQwnxWoDqsQa1Uv
+	FvOI1lnX2yIgtSShwmd7g2Loxmb4S7ZlYHtiRaanH27PD++mHSqvvUZeoMxmrMFmfwKxywILyqa
+	yihtwT3O5SBpjO7XjLrAyzwPugBN3Vj9vAEPto1Eu2OZKnIxnTYvsq830LoZMojLgMZvuYq+c4K
+	rVXbEyieRy9Q+JmMqfNsKQGMyCIyIg==
+X-Received: by 2002:a05:6512:1384:b0:5c1:7da5:7171 with SMTP id 2adb3069b0e04-5c1bc844a07mr10352910e87.56.1795980961531;
+        Sun, 29 Nov 2026 11:36:01 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.150])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.28.26
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.35.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:28:27 -0800 (PST)
+        Sun, 29 Nov 2026 11:36:01 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
  Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
-Subject: [PATCH] serial: 8250_omap: Abort probe on runtime resume failure
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: [PATCH] serial: samsung: Handle clock enable errors in noirq resume
 Date: Sun, 29 Nov 2026 19:25:33 +0000
-Message-ID: <179598033550.2.3869535799399729825.pattern-ext-056.4@gmail.com>
+Message-ID: <179598034086.2.8243056622030752053.pattern-ext-118.18@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -97,54 +101,62 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On AM335x, a TI sysc module clock timeout can leave the UART's
-parent suspended and cause pm_runtime_get_sync() to fail during
-probe. The driver ignores the error and reads UART_OMAP_MVER while
-the UART is still suspended, which can lead to incorrect
-revision-dependent setup.
+On Exynos5433 TM2 and TM2e, the audio UART gets its controller clock
+from the audio CMU. If the CMU is runtime-suspended and runtime PM is
+still disabled during noirq resume, preparing the clock can fail with
+-EACCES. The S3C6400 resume callback ignores the error, attempts to
+write the interrupt mask without acquiring the controller clock, and
+releases an unacquired clock reference. The clock framework warns
+when the enable or prepare count is zero.
 
-Return negative resume errors through the existing unwind, which
-balances the usage reference acquired by pm_runtime_get_sync().
-Disable runtime PM before flushing QoS work so PM callbacks cannot
-queue more work after the flush. Undo wakeup setup on probe failure.
+Return the clock error before writing the interrupt mask. If enabling
+a present baud clock fails, release the controller clock before
+returning the error. The PM core reports the error and continues
+system resume.
 
-Source review, x86-64 driver
-object builds with CONFIG_PM enabled and disabled, checkpatch, and
- git diff --check passed. No runtime or hardware reproduction was
-performed.
+The drafting input was the source
+review of the noirq clock failure. Verification included source
+inspection of the clock paths, an ARM64 Exynos driver object build
+with CONFIG_PM_SLEEP=y, checkpatch, and git diff --check. No runtime
+or hardware reproduction was performed.
 
-Fixes: 61929cf0169d ("tty: serial: Add 8250-core based omap driver")
+Fixes: a8a1781b8726 ("serial: samsung: enable clock before accessing interrupt mask resister")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/tty/serial/8250/8250_omap.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/tty/serial/samsung_tty.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index ed0b8f1253327..53f9cc29c21ee 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -1537,7 +1537,9 @@ static int omap8250_probe(struct platform_device *pdev)
- 	if (!of_get_available_child_count(pdev->dev.of_node))
- 		pm_runtime_set_autosuspend_delay(&pdev->dev, -1);
+diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
+index 7ce8f2f993e21..72018a1fbd87e 100644
+--- a/drivers/tty/serial/samsung_tty.c
++++ b/drivers/tty/serial/samsung_tty.c
+@@ -2103,14 +2103,24 @@ static int s3c24xx_serial_resume_noirq(struct device *dev)
+ 		switch (ourport->info->type) {
+ 		case TYPE_S3C6400: {
+ 			u32 uintm = 0xf;
++			int ret;
  
--	pm_runtime_get_sync(&pdev->dev);
-+	ret = pm_runtime_get_sync(&pdev->dev);
-+	if (ret < 0)
-+		goto err;
- 
- 	omap_serial_fill_features_erratas(&up, priv);
- 	up.port.handle_irq = omap8250_no_handle_irq;
-@@ -1610,9 +1612,10 @@ static int omap8250_probe(struct platform_device *pdev)
- 	dev_pm_clear_wake_irq(&pdev->dev);
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
- 	pm_runtime_put_sync(&pdev->dev);
--	flush_work(&priv->qos_work);
- 	pm_runtime_disable(&pdev->dev);
-+	flush_work(&priv->qos_work);
- 	cpu_latency_qos_remove_request(&priv->pm_qos_request);
-+	device_init_wakeup(&pdev->dev, false);
- 	return ret;
- }
- 
+ 			if (ourport->tx_enabled)
+ 				uintm &= ~S3C64XX_UINTM_TXD_MSK;
+ 			if (ourport->rx_enabled)
+ 				uintm &= ~S3C64XX_UINTM_RXD_MSK;
+-			clk_prepare_enable(ourport->clk);
+-			if (!IS_ERR(ourport->baudclk))
+-				clk_prepare_enable(ourport->baudclk);
++
++			ret = clk_prepare_enable(ourport->clk);
++			if (ret)
++				return ret;
++			if (!IS_ERR(ourport->baudclk)) {
++				ret = clk_prepare_enable(ourport->baudclk);
++				if (ret) {
++					clk_disable_unprepare(ourport->clk);
++					return ret;
++				}
++			}
++
+ 			wr_regl(port, S3C64XX_UINTM, uintm);
+ 			if (!IS_ERR(ourport->baudclk))
+ 				clk_disable_unprepare(ourport->baudclk);
 -- 
 2.34.1
