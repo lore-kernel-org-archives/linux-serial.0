@@ -1,49 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056263;
-	b=IfMmQOVxp8TH9Ghr4C+biTRQEmUJk0pt/mBK1MhHFf8zjGAb18VBVGz2+uf7sI/Io95Y
-	 EzoQnKruN09bi3JI3H42z5yNhAgArvyeKo3L6fANy7DQvS2czoT1D+hzOaEo/OmrykC5D
-	 8qpOKJyK/8eKlHc08wbOqQU4/o910ErPfJVzWXK245wveDaYoqpYQHwbOMlj1TiZUpMgt
-	 mVcfVXMW+1D0ERJwXirP0N+QRTb0a+6D3R/d9ozpz5ACzkAOlaqAENtpW6zD0kxfX9aIw
-	 WnA5ZBn6Bg56m1c8wo5qmlBwQVmwfGm4zmDeXmsWr8mT9O+5FLdz1vcnlGPTPMQp+qw==
+	t=1796059688;
+	b=ZMYrq6NVThLevmQ1W5oeoUfFczgNMTODi91dKiPlgH1j9UxKa7ECaZkqg2QlnnFoUtmy
+	 6lA+NEOJhwpMO0XjqNoegzonuoAny/7ijSm9H8wCwdKBIH2AGUzYiR2fI04cn/bww3aGk
+	 p8aTK6HU0h5g9oqMW1C1irFgSk5IraXzXudh+/eYRmZ3nbTbLcNZsiJq4iJNGWeNJKS3R
+	 hOBGy73t8IdMEutXX7OnR+KwKZ3fnezadwV5pDll30oYW75G457qumMzT57vg2sVcwmHk
+	 Cp2T2WuZMRQsq9UXWLymWNfXSdXKVtSVrdbUChuSC+sa3AnKZF73+Fhs1f6XGH4YacQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056263;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=efmc/dzz1trM8GmVw3j2zraLXKwRFNz0duBOBRE3Yis=;
-	b=i51+tUzRK2+DhSt8fVS3yYMHPUWc+4g4LfnFTH1NHu83wuNkfoXVHPYyrxiVAVHBAAGp
-	 t3LF+f/Cfq0nvChvZqWfk1r8ZTIpuWt8btnv20jX38g9NObiivp+PHTZQ3nH7dRlvH7zN
-	 G0ZTGJE9K1Dscjlj9ZQYGrOFiHSctSzMA7uHXt2miDEifymNX65PudJH1z1zL2t2eb9Df
-	 gImwEoF7PNvGLei023bokklj1y0LntanDMFonnice99ekd4kYE0ZlQT9c5O+yhCwkPCVR
-	 HkiLXUdzU8UcUwmaLb0ZjvcqtqYIOeEtURw6eiLU9N/I0Zue17meMpLlRBiA2jR5B+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059688;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=Au69ACXKJQ7n05QQS+wLMslmY4WtRmhCY3bN81B5u9k=;
+	b=MpOtr0P/NwpSIbGBDHOUw0oKLR8AKsh1p84YnAoTnKjK5EhabxRa9ppQ6bIbtY1gVb1h
+	 A7G8QVGiQ1Gftyo89tzwf6k0MkJxzbL4r+5mRHZpBGkXEyq0sc4ScsSUL/D6u58uRp5ZX
+	 cpWrMdTGrDLfRpkoojfNrtZipjV6DlAuQWqKBk3h/xiyEWc7STpPZ0MizFXK2qhgv227O
+	 8bk2ixiNsaRTPdwZUhq1ohRe0mkZH4UlthyJ8VpU1UTXkeuZhXwgKPHUksp22EbySjAFh
+	 wRBvQ5uJbLWyi/zwG8wcIb7naZrsduhEKxMqJ78ULS+YDWQM3ug0SqT4LwJNnO6dOvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E105606A31C;
-	Mon, 30 Nov 2026 16:31:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E105606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3YZzB6FB;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5su8iCLU;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9049C606A320;
+	Mon, 30 Nov 2026 17:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9049C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 137931516;
-	Mon, 30 Nov 2026 08:30:59 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0309E3F7D8;
-	Mon, 30 Nov 2026 08:30:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796056261; bh=GWDjVxi9DQjwxv7A4B1l4VQ7wjB2wxKZtnPAD3X5Yzc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=skgNX5LtP8maIMUBwArBhHhmPngvE2Auxg96iym53/greHeEHWoxWnUPjHcdVgjOB
-	 LWwxsLuxW7gZpPTBTBsnKV8SWAcNXrmmb/zi+iirDpBg7A7Zh2pUu4cSj/itocpdZb
-	 Eh9OZxLS+ngLGiyO5QM+AA93E4VQtk/d+y6UBxxg=
-Message-ID: <e4b340e0-b5ff-4612-9677-eac1e24a494e@arm.com>
-Date: Mon, 30 Nov 2026 17:30:58 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3YZzB6FB;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5su8iCLU
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796059685;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Au69ACXKJQ7n05QQS+wLMslmY4WtRmhCY3bN81B5u9k=;
+	b=3YZzB6FB0Mq64jzPs08mxLi2Yp8h18ie+j1cd3mkZq/s1rr+W2AbAqMEGTOFuef+fxc2QJ
+	0cVCdL1xCTZ5HbOq8dwsrxKvoASi0i5Hq1Tr1drg9Fm5TOWCc8cymNEKGBc5BtHVcFZcen
+	S0NQLgRO8QISaggyUGlyRXGDxm0VvExxoE2AOT7MgZtaKtxH0UePr7sjy8XfCDYWZ7iDC+
+	TblIjTSqlLNtB2bt9VyVoutTMx0EzkVA/v5KFtee7GnRHtk0djJoqpNvcVenQXu/5s7VF6
+	tCgesP2BJfLaRzV2eC0hWgndvRZHjokOKNLs80gZR/BShReBOU6Yo37kp+qpzg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796059685;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Au69ACXKJQ7n05QQS+wLMslmY4WtRmhCY3bN81B5u9k=;
+	b=5su8iCLUf9j+NoDWzWqZEegMdWUffbO6boeCXhH6osKAyLGIsySH0EpICYTyru1t10W57B
+	IRW3QjYjALrFcXDw==
+To: Eliav Farber <farbere@amazon.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>
+Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>, printk@lists.linux.dev,
+ linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, Eliav Farber
+ <farbere@amazon.com>
+Subject: Re: [PATCH] serial: core: Don't spin for nbcon ownership with the
+ port lock held
+In-Reply-To: <20261130155133.37435-1-farbere@amazon.com>
+References: <20261130155133.37435-1-farbere@amazon.com>
+Date: Mon, 30 Nov 2026 18:34:04 +0106
+Message-ID: <87zeuq1b6j.fsf@jogness.linutronix.de>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -53,128 +75,126 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] dt-bindings: serial: snps-dw-apb-uart: Add
- Allwinner A733
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: linux-serial@vger.kernel.org, gregkh@linuxfoundation.org,
- jirislaby@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Conor Dooley <conor.dooley@microchip.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- ilpo.jarvinen@linux.intel.com, Enzo Adriano <enzo.adriano.code@gmail.com>
-References: <cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
- <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
- <414bbb7a-1018-41ac-a580-cd41708c6a78@arm.com>
- <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-Hi,
+Hi Eliav,
 
-On 10/21/26 19:58, Vinicius Pedrosa wrote:
-> Hi Andre,
-> 
-> On Wed, 21 Oct 2026, Andre Przywara wrote:
-> 
->> So if I understand correctly, this compatible is really there for the
->> clock gating issue, right? As the DLF part is now somewhat correctly
->> auto-detected?
-> 
-> Yes, the compatible is only for the clock issue (SKIP_SET_RATE). The
-> false DLF detection is handled generically by patch 2.
-> 
->> Can you share what your termios test looks like? Because I assume this
->> affects more Allwinner SoCs (the DLF change definitely does).
->> Then we should add more compatible strings here. If there is a simple
->> test, I am happy to run this on a bunch of boards, to give you a list.
-> 
-> I reduced the termios test to a small standalone reproducer and retested
-> it on the A733. While the serial console is continuously transmitting,
-> this program toggles CLOCAL and restores it:
+On 2026-11-30, Eliav Farber <farbere@amazon.com> wrote:
+> uart_port_lock() and its variants take the port lock and then spin until
+> they own the nbcon console context, which synchronizes port->lock users
+> against the write_atomic() callback. The context is requested at
+> NBCON_PRIO_NORMAL, and while another CPU is in panic that request is
+> always refused, so the spin never ends.
 
-Thanks for that, looks simple enough. Now I'd just be interested what's 
-your use case here? Are you driving something through the serial port 
-that needs some runtime adjustment? Because normally I'd expect the 
-serial setup to be done first, while no transfers occur, and then never 
-change later again?
+It is always refused because it is not a reacquire.
 
-Just want to assess the urgency of those fixes.
+Commit 571c1ea91a73 ("printk: nbcon: Allow reacquire during panic") only
+considered the reacquire situation.
 
-Once AI driven people stop spamming my inbox, I might find some time to 
-give this one a try on older boards.
+> The CPU is left holding the port lock, and in the _irq and _irqsave
+> cases it is left with interrupts disabled, so it stops answering the
+> stop IPI from panic().
 
-And for the records: the validity of this fix does not affect the 
-requirement to have a specific compatible string: we should do this anyway.
+Right, not good.
 
-Cheers,
-Andre.
+> ---
+>
+> Not for the commit log:
+>
+> - The spin is in the shared wrapper, so every nbcon console with a
+>   write_atomic() callback is exposed, not only 8250. Tested on 8250. My pl011
+>   boards panic normally, and I have no hardware for the other four drivers.
+>
+> - The IRQs-off caller named in the commit log is not hypothetical:
+>   serial8250_handle_irq() takes the port lock through
+>   guard(uart_port_lock_check_sysrq_irqsave), in hardirq context.
 
-> 
->      #include <fcntl.h>
->      #include <stdio.h>
->      #include <termios.h>
->      #include <unistd.h>
-> 
->      int main(int argc, char **argv)
->      {
->              const char *dev = argc > 1 ? argv[1] : "/dev/console";
->              struct termios orig, changed;
->              int fd = open(dev, O_RDWR | O_NOCTTY | O_NONBLOCK);
-> 
->              if (fd < 0 || tcgetattr(fd, &orig)) {
->                      perror(dev);
->                      return 1;
->              }
-> 
->              changed = orig;
->              changed.c_cflag ^= CLOCAL;
-> 
->              if (tcsetattr(fd, TCSANOW, &changed) ||
->                  tcsetattr(fd, TCSANOW, &orig)) {
->                      perror("tcsetattr");
->                      return 1;
->              }
-> 
->              return 0;
->      }
-> 
-> I compile it with:
-> 
->      cc -O2 -o clocal-toggle clocal-toggle.c
-> 
-> and run 300 iterations from a shell on the serial console, keeping the
-> console busy:
-> 
->      dmesg -n 1
->      (while :; do seq 1 1000; done) &
->      gen=$!
->      i=0
->      while [ "$i" -lt 300 ]; do
->              ./clocal-toggle || break
->              i=$((i + 1))
->      done
->      kill $gen
-> 
-> CLOCAL doesn't change the framing, so the output should stay a clean
-> 1..1000 sequence. A bad run shows garbage characters and missing lines.
-> 
-> On the A733 I ran this test five times without SKIP_SET_RATE and all
-> five runs were corrupted. With the A733 compatible selecting
-> SKIP_SET_RATE, all five were clean.
-> 
-> Running the same test on your other Allwinner boards would be very
-> useful. I also have a small script that checks the capture, if that
-> helps.
+Any foreign panic that occurs between the port-lock and ownership
+acquire can cause this.
 
+> - This may belong in printk instead. Letting a NORMAL requester give up, or
+>   allowing direct acquires during panic, was discussed at
+>   https://lore.kernel.org/all/84frgdcgug.fsf@jogness.linutronix.de/
+>   Happy to drop this if you prefer that route.
 
-> 
-> Thanks,
-> Vinicius
+I do not think the reacquire fix should extend to general port
+locking. The idea with reacquire is that the ex-owner already has the
+port lock and just needs to reacquire in order to finish some important
+task (such as re-enabling interrupts).
 
+> diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+> index 4eeb8253752a..24d1e693d836 100644
+> --- a/include/linux/serial_core.h
+> +++ b/include/linux/serial_core.h
+> @@ -665,7 +665,15 @@ static inline bool __uart_port_using_nbcon(struct uart_port *up)
+>  	return true;
+>  }
+>  
+> -/* Only for internal port lock wrapper usage. */
+> +/*
+> + * Only for internal port lock wrapper usage.
+> + *
+> + * The wrappers must not spin for ownership while holding the port lock. A
+> + * request at NBCON_PRIO_NORMAL is refused for as long as another CPU is in
+> + * panic, so the wait is unbounded. The wrappers drop the lock between
+> + * attempts, so re-test __uart_port_using_nbcon() each time. The console can
+> + * be unregistered while the lock is not held.
+> + */
+>  static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
+>  {
+>  	if (!__uart_port_using_nbcon(up))
+> @@ -674,16 +682,6 @@ static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
+>  	return nbcon_device_try_acquire(up->cons);
+>  }
+>  
+> -/* Only for internal port lock wrapper usage. */
+> -static inline void __uart_port_nbcon_acquire(struct uart_port *up)
+> -{
+> -	if (!__uart_port_using_nbcon(up))
+> -		return;
+> -
+> -	while (!nbcon_device_try_acquire(up->cons))
+> -		cpu_relax();
+> -}
+> -
+>  /* Only for internal port lock wrapper usage. */
+>  static inline void __uart_port_nbcon_release(struct uart_port *up)
+>  {
+> @@ -700,7 +698,11 @@ static inline void __uart_port_nbcon_release(struct uart_port *up)
+>  static inline void uart_port_lock(struct uart_port *up)
+>  {
+>  	spin_lock(&up->lock);
+> -	__uart_port_nbcon_acquire(up);
+> +	while (!__uart_port_nbcon_try_acquire(up)) {
+> +		spin_unlock(&up->lock);
+> +		cpu_relax();
+> +		spin_lock(&up->lock);
+> +	}
+
+Should these instead reuse the trylock variants? For example:
+
+static inline void uart_port_lock(struct uart_port *up)
+{
+	while (!uart_port_trylock(up))
+		cpu_relax();
+}
+
+Or perhaps in order to allow non-nbcon drivers to remain minimally
+affected in behavior:
+
+static inline void uart_port_lock(struct uart_port *up)
+{
+	if (!__uart_port_using_nbcon(up)) {
+		spin_lock(&up->lock);
+		return;
+	}
+
+	while (!uart_port_trylock(up))
+		cpu_relax();
+}
+
+The same for the irq and irqsave variants.
+
+Thoughts?
+
+John Ogness
