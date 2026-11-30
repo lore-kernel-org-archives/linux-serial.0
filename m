@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055141;
-	b=RirHIOwn5ANS6SIBdUe81dH6ye9SHBGwrzvDkcDrWQkOly5V1NNSKLt6nSnwpKBFBqjR
-	 IQ19khJZa3ocxZgM2GYvID8PbFaDewUfJq8vl4dvdtKMy1F6rbqCEEvgXQXo5bL82/V8c
-	 UJHvd+ETw6WJHQelkup3yX92doNNmvoWPMaBVG7ZXHe9mvapGY8JShR0dDxqDGg6wqVlt
-	 SK6kmsUHdraDDx8Rk9VkhUarYyf6fVea5rNbcsyaBoNuP2XdPZ9euA0LLX9E6Y4sjnaTr
-	 ndzwQnaULSNFPevLOltWq/qsSOZJAIVy3fl6DFSZqAjr3ZokRLQ58vqVGc27laB3UmQ==
+	t=1796055482;
+	b=n8wVSpNmQifRGGHMP5YbMuDpV5KrnQP7HXDM0iZNiwRR1wjuxGtjU1GkcD+92vudB3Qc
+	 XT7BpXCNblcMPcAnnaHFpPNy+dwD8KGiSS2z33oFTSQt0khfMBfyBwBHN3T4gSu68+/DZ
+	 1NQplanN/PB9cqUkzagehDR+vI7psHLm2yH+dFTX80bqN+ULXoX6A44GncoSBVyaPeOU7
+	 16/VpFwAdBDvs4jg3bZ0zqtiQmmPgpoUY+KBn5Cda+x7+GWg09cNVW4/LZ2P8wJv4/Q4d
+	 ul8KkaO3ihls3chZwaV/S/73ehVD7hO5h4tc1Lw4//1ezRyTSA5hgxU1OtljXM91lbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055141;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=fZQ66PC0AOx7Tq9cDl5qsd/Duekz2r7TnxVxFw4o/zI=;
-	b=Ul9+nt1Iv77y7ErEOOi1d4kZQizlwvftF4a1IQBhQHQGmHDXDTL2J+NWw7GCA0KJwG9m
-	 MnxtSpcLcIZ4UhhwXlK2Rt2wCPXjKGQ9Sufn2Cx33kFUTATe7b8Pp8JIVjpdktNyhgQEs
-	 9Sw30J8ClrELWWGmO3kxJdx2fQYpvu9J0h8EYlT56/SD31ZdTGUz+6mbKTVRT39hYYB7p
-	 H0c4f2r5EV0varR2rsdIWEGs6tNUpkqJO1J21VwkYHl1vTrW4jxiQRsBOwatWOxnP9f05
-	 ucD5H75G/pYsOGb43FaJF3Kl3DS2b7dhcLr1WveoVPQdZmbeYydh4qfHuoV4EVql7Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055482;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=SQLonTyVZPpYg25WZILYzs5OeWOj/oifS9EZcgAWt1k=;
+	b=LgNuQVvIVUGoNTeOncJ0oDlXs6E7V7xXgthu3/Rn2XVbd8GMdLOoYuUIJumRA5yE7D5Z
+	 ob9ZOvRj5rsIWBUD4/vc/nT4WaH1Z8Yv6GqZJZEVW15RZRHQb3ttCutYRh9g1oXhklWHv
+	 tWPw/JApciiCdEUbelepYU/F3/z+sdOUOqnpVxpHza+i6AFcY9nN9hvigbgecRjec44Fn
+	 mv4Gs4eL8a7u+hcQO82CYexFn1sGkng7l6GBGugLWN5US++zC6kivEQnFOxGs6tWgcNdC
+	 R8c7/N7PrgfHWnIBAPh/3iZkraawo7D67ShFCRTsBlRWH7FGgw6C2S7JYzgFU6KABoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71317606A320;
-	Mon, 30 Nov 2026 16:12:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71317606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=fZQ66PC0AO
-	x7Tq9cDl5qsd/Duekz2r7TnxVxFw4o/zI=; b=ncGVL1qrxoXfN+GLuxFoFXY4Kb
-	eP4w8xgJQUKqK/giDFc1cbqHhyGMYdiUWN6Q4sSmp/S3NzxooLGfKtc6IH7sGBHF
-	5mHqCl7PoUTQlGehGNp7IPkBB1LXW36Dz9tkpLhHD26sQ8wAf6s/tE+/9HqOuLfx
-	gfp/sQJauMctmdflQ=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.11])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkCmygBUoA1r1JpqAg--.53298S2;
-	Tue, 01 Dec 2026 00:12:05 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Peter Hurley <peter@hurleysoftware.com>,
-	Johan Hovold <johan@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] tty: do not drop hangups during reopen
-Date: Tue,  1 Dec 2026 00:12:04 +0800
-Message-Id: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gHc4hb+X;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F44F606A31C;
+	Mon, 30 Nov 2026 16:18:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F44F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gHc4hb+X
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A462E1477;
+	Mon, 30 Nov 2026 08:17:58 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E52873F7D8;
+	Mon, 30 Nov 2026 08:17:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796055481; bh=0rObJMyb/L9/xzuUdTEL5Pf+qOPs7GBgOFjbNgItEYI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=gHc4hb+X9jfcCJY37jwkoLGg8Si2mohEtFD3JaolnjH9Gf5dK7mrbfU2UiztRfDFO
+	 SBecV84uLyduiLEAVWj1JH1w+3caFaaN3GisjSI+BGQqBASgvnTkjECXosE2l7Olgo
+	 gYHRGuxlhIVZaHBx+CPyRKMOHqxt9ILFErSse2M0=
+Message-ID: <a101d9e1-2844-4a6c-9acf-0ed622b7170e@arm.com>
+Date: Mon, 30 Nov 2026 17:17:57 +0100
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,85 +53,73 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkCmygBUoA1r1JpqAg--.53298S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFy5ArW3ZFWfWw1DtrWUurg_yoW8KF4xpa
-	y3GryjyFZ8Gr42kFsrAw4fuay5ua93ta43Cr1vk3srZFn8Aas29ryFqr9Igr1YkrWxAr15
-	Jr15AFWUuFy3Zw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
-	BIdaVFxhVjvjDU0xZFpf9x07j373kUUUUU=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sNk8wJQQAAs0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/4] dt-bindings: serial: snps-dw-apb-uart: Add
+ Allwinner A733
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+ linux-serial@vger.kernel.org
+Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, andriy.shevchenko@linux.intel.com,
+ ilpo.jarvinen@linux.intel.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev,
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Enzo Adriano <enzo.adriano.code@gmail.com>,
+ Conor Dooley <conor.dooley@microchip.com>
+References: <cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
+ <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-TTY_HUPPED is only cleared after ->open() has returned.  A tty that is
-reopened while still being referenced by another process therefore
-remains marked as hung up for the duration of the new open, including
-while a blocking open sleeps in tty_port_block_til_ready().
+Hi,
 
-__tty_hangup() ignores hangup requests while TTY_HUPPED is set, so a
-hangup (e.g. from USB disconnect) that races with such an open is
-dropped: the line discipline and the new file reference are not hung up,
-and the port remains initialised while the driver tears down its port
-data.  The blocked open then calls into the driver with the port data
-already gone.
+On 10/19/26 22:06, Vinicius Pedrosa wrote:
+> The Allwinner A733 UART is a DesignWare APB UART, but it needs
+> SoC-specific handling so the driver can avoid stopping its clock during
+> termios changes.
 
-Clear TTY_HUPPED when reopening the tty, while holding the tty lock, so
-that a hangup racing with the open is not ignored and the line
-discipline and file references are hung up in one go.
+As mentioned before:
+Regardless of any issues that we may need to address in the Linux 
+driver, we should have SoC specific compatible strings for each SoC 
+anyway, to prepare for any quirks or bugs that might need fixing in the 
+future.
 
-This was found while analysing a NULL-pointer dereference in
-pl2303_dtr_rts() on USB disconnect.  Only compile-tested on x86_64.
+So my only reservation was to use the opportunity to add more strings, 
+but in the interest of time, to not block the A733 DT upstreaming, let's 
+just go with this one first.
 
-Fixes: d4855e1fc03c ("tty: Reset hupped state on open")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
-Changes in v2:
-- Clear TTY_HUPPED in tty_reopen() instead of forcing a port hangup from
-  tty_port_tty_vhangup().  The latter left the reopening file reference
-  and line discipline un-hung-up and could desynchronise port->count for
-  console ports.
-Link: https://lore.kernel.org/r/20261130141413.10581-1-25031212351@stu.xidian.edu.cn
+> 
+> Add an A733-specific compatible, with "snps,dw-apb-uart" as the
+> fallback.
+> 
 
- drivers/tty/tty_io.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+So regardless of the rest of this series, I think we should take this patch:
 
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 150052f6d9db..c5bd7f965532 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -1327,8 +1327,16 @@ static int tty_reopen(struct tty_struct *tty)
- 		tty_ldisc_unlock(tty);
- 	}
- 
--	if (retval == 0)
-+	if (retval == 0) {
- 		tty->count++;
-+		/*
-+		 * The tty is being reopened and TTY_HUPPED is only cleared
-+		 * after the driver's open() has returned.  Clear it here so
-+		 * that a hangup racing with a (blocking) open is not dropped
-+		 * by __tty_hangup().
-+		 */
-+		clear_bit(TTY_HUPPED, &tty->flags);
-+	}
- 
- 	return retval;
- }
--- 
-2.34.1
+> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+
+Thanks,
+Andre
+
+> ---
+>   Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
+>   1 file changed, 1 insertion(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> index e2ca126d58ba..532392dd54cf 100644
+> --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> @@ -60,6 +60,7 @@ properties:
+>             - const: renesas,rzn1-uart
+>         - items:
+>             - enum:
+> +              - allwinner,sun60i-a733-uart
+>                 - anlogic,dr1v90-uart
+>                 - brcm,bcm11351-dw-apb-uart
+>                 - brcm,bcm21664-dw-apb-uart
 
