@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047702;
-	b=fGxliulP+i2Ks9w4g+cFzL5DoDuYDltfq2BTpbc73JSsJ7EC2nOofjPPDzhVH8kbYffd
-	 VcZZLapf413cYr4ssDZWX11nI93aWTqHlatrdlniP7Z7DpZL6gXrNNaFjhioa1RXK5VFE
-	 11Jy1X8e+DYLg1FBrfCJIfi1s6564n3YocUM8c2DSSy9mClCVydNrnlY4T2AwgdoOHCPB
-	 bQAy8KAMtBAqjnm5c9cWrlJwFSXuSFWzsjY+NQSeWZm2s0PXhSUWgeIL67nqqZl/32GEG
-	 nsnhSLbvj3qXBsz6EORKA9cQoUI0KiBmakEGPFbCckhdOyQ9f8WboCCQiVzyRRWsZ8A==
+	t=1796048067;
+	b=bV+ibL/Bi4gmXX22mqDzI6QGmYMmtANOUvN5XC1vp5LKTG+XdhrX+th1ma3lyIFbpED6
+	 UjfTP+109xfP1fzY5WbC2HudufbQuyO9NHkvbiMQg1JnKwp9pzsVhDDP1a+ahyCJJF588
+	 Lnt7L1m4JGIzW8eVMIlUUAcI4zuicLuA8pv/406/kw+aL1aSLlqHCUADiwl8MnmYqfx+C
+	 EyTpV4K0YFNGPQgCqMDT2KAmIZZhB2ZnbrFRYZTBwWQVhamlgYmc9GzDLQVrOSEs7zq0a
+	 tdPy50AFLsx9kCo5Un1QX5DdRTCeQFEPRIHeuXw3UhMooeCvsZYWSfAZmdLLyibF+qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047702;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=myj3tNHu7qgFHTSrKim7+HH9REF9DfULJ9Kqg5y8zSU=;
-	b=TlJh5GFUki8N/u7y5eQSAV1TDYAvQWMC/62bsazLz+TZ1a0qNmox0EIriQbFoyVaTlHb
-	 N7U0o6beLnR/K0WHHH7YTxYf83l94oqz/oUwtot1UylSOLCyEiWHcU86bCTiHm6se31Lw
-	 n7lYC5b6Papt8b293RGAxCC0rCO4nnb7Yeio6LZS4ljEm2xs39UE8ec5f5zdLr+Ib3XwB
-	 49nnkoOPSgJNdeLAZQZWpHPVbr8xryrpqW6YUx0mDZ6T75JHU4EfTNTDre9X8n4c55WqL
-	 +j0fg3T/17PwapLdN/xIN3NrgqMAjaayoWKll513UH5B1gv2NqIf4DoCL2KSegGi5VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048067;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qNdLpmp2nr+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=;
+	b=ba1uo23UaslcuXDkkkm/FS5Yvk+oZrXw8S6tnhQaimpp5D+9GXaDILqEMX7BAhIB07qE
+	 PCR5VPEH+PvS44pegGhkN5jG5mxB/SJWPRvx4ED0WUCm0bGlJ4/QaJGaY5KcO/KXNFYns
+	 NNVxgWXFSHWFwZO0nZ2oSvhtZtSnDEIieqNYCpxjZHOUTg8ZjyZ5OljyVkLC+xtuK3GRK
+	 CGgo3dFWlUMo1s9R7enXsj15H6J99iPhh0W51M8aF43vgHLmEwv3tSBZGz1VSW8kTeeIC
+	 0VtnyCrrFOgoQwAPj41NA6VcESudzHPBfZyhazZdFPF1H9HfeCQLFqd4Kjx/mhdu4bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrZu2B6D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BEE7606A320;
-	Mon, 30 Nov 2026 14:08:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VrZu2B6D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3EA61F0089A;
-	Mon, 30 Nov 2026 14:08:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047702;
-	bh=myj3tNHu7qgFHTSrKim7+HH9REF9DfULJ9Kqg5y8zSU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VrZu2B6DqGP8NRIidJ8NxJfJJpb+9B64zjKsb8SNG+J+DnR71aiiGlVtW5E6/jMMG
-	 wUFcpMcgXUYeDFbFMlzYyv0FNKwS/+teQEMS9L5sr6Lo2qNdPf+U0DSSh2YnhVwnCT
-	 Pgae0eQ9v8u5y0BRn8sevAk8ppMlk6Ns4p76LMNr/exi+DQUarB63fl4gDZA5IwgzA
-	 OQwVr7c7oeD/5V0yE+q0zB1T0wVyYgRqOFXPMueQjbDkhR5vcy1Ln5+JwD8L9w2tMP
-	 SF3c/CaDvB1SUW3F87B2NdQjJwmTMvTmPiDOdb82j5cvUBBKwcfsQO9lNhHofeTFyQ
-	 OAjh1x/FYqiBg==
-Date: Mon, 30 Nov 2026 08:08:19 -0600
-From: Rob Herring <robh@kernel.org>
-To: =?utf-8?B?S3J5xaF0b2YgxIxlcm7DvQ==?= <cleverline1mc@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lino Sanfilippo <LinoSanfilippo@gmx.de>,
-	Matous Hybl <hyblmatous@gmail.com>,
-	Miroslav Ondra <ondra@faster.cz>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: serial: pl011: Reference rs485.yaml
-Message-ID: <20261130140819.GA3839021-robh@kernel.org>
-References: <20261121-pl011-rs485-v1-1-0d18008f4a12@gmail.com>
- <20261124195705.GA3075022-robh@kernel.org>
- <ef3ccabd-5093-4ee6-ac21-20e08b97b510@gmail.com>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99B4A606A31C;
+	Mon, 30 Nov 2026 14:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B4A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=qNdLpmp2nr
+	+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=; b=401qPmHGC8bh/MORa22wS71XBf
+	izSl7VgHo429BS9nLjqrZ1A1X3wtWy8h90/nI9P51bD66AREMNSyY4SeTuOjEpRB
+	7oiieNjW+UbUK4g8aIYWXXABTGjnJVF/RaZ1TU0o/HkZXe6CjLPAekHRLzAmxx3W
+	e/PrG9JQhDEOWzzJg=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBGawG1hA1rNrFpAg--.52972S2;
+	Mon, 30 Nov 2026 22:14:14 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] tty: port: fix hangup of a reopened tty
+Date: Mon, 30 Nov 2026 22:14:13 +0800
+Message-Id: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -65,32 +59,89 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ef3ccabd-5093-4ee6-ac21-20e08b97b510@gmail.com>
+X-CM-TRANSID:BrQMCkBGawG1hA1rNrFpAg--.52972S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7CrW3uF1rZFyUGryrZw48Crg_yoW8trW5pa
+	98JrW5tFWkJFnrCa13Ja13uFW5C3Z2va4xGrZrA3yUArn8uwn0kr1F9r909r1rCrs2yFyF
+	yr45JFyUCFy3urJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
+	ylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xryl42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxU42NtUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9rOpAAAsu
 
-On Thu, Nov 26, 2026 at 05:26:40PM +0100, Kryštof Černý wrote:
-> Hello Rob,
-> thank you for the answer.
-> > On Sat, Nov 21, 2026 at 04:10:33PM +0100, Kryštof Černý wrote:
-> > > The amba-pl011 driver supports RS-485 and parses the generic RS-485
-> > > properties with uart_get_rs485_mode(), but the binding does not allow
-> > > them. Reference rs485.yaml.
-> > 
-> > Is supporting RS-485 really specific to the UART? Can't pretty much any
-> > UART support it? Whether a driver does or doesn't doesn't matter. If so,
-> > then serial.yaml should probably just reference rs485.yaml.
-> 
-> You are right. Some hardware might not be able to support it properly, as it
-> could lack essential registers (you need to know when the transmission is
-> done to switch the direction pin), but I do not know of any. As I understand
-> it, these properties describe the attached transceiver and its wiring rather
-> than the UART itself, so they belong in serial.yaml.
-> 
-> In the next version, should I then reference rs485.yaml in serial.yaml and
-> remove it from all of the other bindings?
+Drivers rely on tty_port_tty_vhangup() to synchronously hang up their
+port before releasing port resources at deregistration (e.g. on physical
+disconnect).
 
-Yes.
+tty_vhangup() does nothing if the tty has already been hung up.  If the
+tty is reopened while still being referenced by another process, the new
+open may reactivate the port, but TTY_HUPPED is only cleared once the
+open has completed.  A hangup request during that window is therefore
+dropped and the port remains initialised while the driver tears down its
+port data.
 
-Rob
+A blocking open then ends up calling into the driver (e.g. dtr_rts() or
+carrier_raised()) with the port data already gone.
+
+Make sure the port is shut down after tty_vhangup() also when the tty has
+already been hung up.
+
+This was found while analysing a NULL-pointer dereference in
+pl2303_dtr_rts() on disconnect.
+
+Fixes: b48820de8c1a ("tty: port: fix tty_port_tty_vhangup() race")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/tty/tty_port.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
+index 4ca4796d1309..756a43e0b323 100644
+--- a/drivers/tty/tty_port.c
++++ b/drivers/tty/tty_port.c
+@@ -438,10 +438,23 @@ void tty_port_tty_vhangup(struct tty_port *port)
+ 	tty = tty_port_tty_get(port);
+ 	mutex_unlock(&port->mutex);
+ 
+-	if (tty) {
+-		tty_vhangup(tty);
+-		tty_kref_put(tty);
+-	}
++	if (!tty)
++		return;
++
++	tty_vhangup(tty);
++
++	/*
++	 * tty_vhangup() does nothing if the tty has already been hung up.
++	 * A concurrent reopen may however have reactivated the port while
++	 * TTY_HUPPED was still set (it is only cleared once the open has
++	 * completed), so make sure the port is shut down here as well.
++	 */
++	tty_lock(tty);
++	if (tty_port_initialized(port))
++		tty_port_hangup(port);
++	tty_unlock(tty);
++
++	tty_kref_put(tty);
+ }
+ EXPORT_SYMBOL_GPL(tty_port_tty_vhangup);
+ 
+-- 
+2.34.1
+
