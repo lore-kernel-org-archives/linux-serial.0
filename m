@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013327;
-	b=Bxczs0An7iIjnZ/Grzb7gkuMjMIl0USX4+SfsapcoQzuHasaGctBw/Hor6BZ2Cs0rhy6
-	 ytFsWHyLLt2uJW2pN2NjLOA9/yI/FM4yCXNWZBAy8/SAq023aPFNBr5y55UlKPadtApDi
-	 8f6q17HJLYLubQ4BhgizCtswwBasvgknmiJCN1IGdQT3YagDfB/Br7271BBTbj1dIebAb
-	 SfEiAmMTXkVSoUJeW6vrm4qAeSzBZbJMniaxiWJOWVIn5zHwUVS1KkNbbi/QQ6OIV7lDw
-	 eU4XjX9QWksT+lE2MoKwKngNty9ah7p1jO4avtHKAVYqIjwHFAd+/hgsiRMur+XbJNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013327;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=ovbAOfpVFXZnRXwxFy0DqA1kU3gURuYJa+QlbNZQr58=;
-	b=mzVXt6D9YfRukbFG1E/CGCFOAvqnR4bUdrFP1kkzYFWpik2Rjdam8KEoRxrUqLaliCwr
-	 Tvk9T8oLBq9yK1i++JggIDJ4xAikGoZ1N6/Ee5dn3VT+A2e/+w0oa4znNVyd3zsHCTQv5
-	 gyQ1fPwJOfZBqD0wzOOudJrd/hOcS0dPVAzPo8zUHyizgD5gLCXBWaCsqrYdc7oprOspL
-	 me6yl5Uzrw7bmOWFabQLWrX4ZerfkWNpzm+KqoVDU1DbvidZGYHxDKVidnpTVssiTW5gW
-	 toSUa69A5dJqndKkLXbzeA5WLhoSBCnhacfDIbTsvpURj+DEzNmT1D2WqS/lbJ8bP5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=teCLTQ4G;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796033800;
+	b=KqZdmlRfGCSJuOeWVj08YWSj/MrVesCBYgT9mdyX0179S4I6LifV5babietiDgluJewZ
+	 7wb6Aa1GHMVyI5udnLuCTevc9sJTSTHSfGIyFB7ZEGwRx7TlSnY4JAAdpq3ucAGaTqx7Q
+	 mDfUPPZRbFIt+zp5F5bitZLHg5NDfkSpqE1XccTOOQl/TLlSo2LumAMuPLNOVQ/XQtr36
+	 3kjGVgiadnda6yaZBFD/JzZzEE3+GbTL/wbX40qkaH44FVkhUAqdq3w7hwxro3Iq8q8hl
+	 6Wf96oWplSCNTPovTzn2PguPFH8u1qUJ4pRzN/kQuj+53en3uIx2rkFiLbb8itfANtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033800;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0wQbVfA2Uh2T0gQI/52AmaWcwzSPwBMg8ojEEBoHICI=;
+	b=3ovf6hSVELlGAt3w/xm0m6RPIMWYH8rL1006IWjFlwBNm0P61Fnozx4HI5AndZ6fnt+Z
+	 BPQekZ/3bIQDtx8eLLtrDTyrKuZ6B1iKz7jd9LnN9NSjRSBZ7cIljpQpE3X0Fo6P9Ygp4
+	 zBk88Y2J9UsuFJx+fSLWqVpxGY1QT68TTXqN5gewLeHAHRcAtUGZd7sPqrqzdh8EinXN/
+	 VebUWcdgglA0pv0yAUpTnOfVRGC9FzyAM8gQvdoc3RqZQAOTuLuwPDy66U4ni/MKPIXLp
+	 jb/et00KDyiNIIQ97CQKUwO3TblfMf4K8RxyMNyaBdrzhexSuvUIgtI8CtQTSvUdzQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pfasPVyw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.11
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010011.outbound.protection.outlook.com [52.101.228.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C30E606A327
-	for <linux-serial@vger.kernel.org>; Mon, 30 Nov 2026 04:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C30E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB54606A331;
+	Mon, 30 Nov 2026 10:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB54606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=teCLTQ4G
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5786e099cso9452447c88.0
-        for <linux-serial@vger.kernel.org>; Sun, 29 Nov 2026 20:35:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796013327; x=1796618127; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ovbAOfpVFXZnRXwxFy0DqA1kU3gURuYJa+QlbNZQr58=;
-        b=teCLTQ4GwzQdSdlMOmiLnUThbWbWeYAkB/1INmoUi/MA5YXylpcvBR219hx3Uqo3zO
-         +0QKHFnagaMmITZAeIZzog0nAKQj9gyyUiMVBGOYg0Xe/5h9Aat7n3+6c4vxLa2P0TqB
-         dKJyHN5gxOzoPYhvRs4W+4VZRloLMBohoOSHU+wbzusYAH5f5YEqmuQX90PLU2iXJbiL
-         UYWuq7Or97NT7YfmswyUhif5EKJI5A3ujgbj/FqCzLcE0K4e4xpGKgKFpmsrCXUF+8m1
-         CI938ULSLZOyr+/wDP/du5G6OyhpnKmEu8Klmla6veQOVB9A4F4Q5XxkfCuzWt+FPrsI
-         bRyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796013327; x=1796618127;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ovbAOfpVFXZnRXwxFy0DqA1kU3gURuYJa+QlbNZQr58=;
-        b=k+CJ7IpDBHCN/z1zi4L645pTdKPW+42HCNJAovhYJZh8E76l8vyGCT6LnnkuaUAa3v
-         C666CsT3VFVSZOHw5oG0IAcWlI8V0x7+L6CNv0lqT+5NDl5HqGUk275WSKyDCdUHwSZ7
-         7Ay0IGUL3tMw4ZREE4ahfNO5mmOoOOwtA4Z/yo6aOmbM59F5xqpU7DzEZ91bccDKOyC+
-         mkdeGHA1svDkoa5prtP4ivI87x6/pWqTH0EjLC59UC4ITC28SssIknhkOXRMaQIR8iuz
-         yfbIlwCE17Pa89FqYRVf/LTYSA68AKbz9YwNfxxNv01mHNg70uvEkhVVhmtD7cV6D+JP
-         nrvw==
-X-Forwarded-Encrypted: i=1; AL+hErEf6BkWn284Cqio1T08B6+B5J8eeQtfIFOk0bUxq36w5HGk9yN9R6CNdfuVISHhtcwJVvj7K1HBsAY50Rs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Go82UqsSqdhL1DjpH3Tyt8lB7yucIdAHKZf+Mig/3xBaEJUfN
-	b1Cm5Y65pRPGlpaDzajpjlkmZHQHXWc66eXQDWDjGM2YEdoBRLlGtAPQ
-X-Gm-Gg: AZFdTZcrGicGzeY70v+EJCTlfXleWmwv2nFGn7CPWC++cWGJCAgpxUfbc1VMG/U8335
-	ec0RT0TOfHLao7b+6c7XPal6O6c78bHZdqhcAp5FrbQiiz4R47lRXHsX36sZrRRaryAsprM7Aa1
-	TEFyXqTibjzKRs+CZ8YREnzh+fLJQB++BNZHeXk1MyWSjNsLwrsBSEFJd8kADYqMcZWO4wYBr2J
-	yXd6W4l/oscXugczM0M5blD/ug47932vcDvk1OepnE8CpEyBBG+8OyimuiMl94+dWVeaFmw6Fo5
-	kyb7rKCzcqC49O/fLX3XHqyO2lEafCYdYpZaZrbhKCVtCrzr60BOXNx+yWrq5zk9L/vXrGgoKiM
-	3/bnhzYtq7ZN3qjyWbVHSe/lh9koB4W52mIPhAZVq2cuaCYbWCV7Sh8xGxF9Qg786i5WGIStRrN
-	TyVQcF0PKyBYdM0COu+4gpnr4uxBkXSo96Bbj4T6vhfn+uwrGgeFHE8d0deSRXp6onDDzhmAXMh
-	AlfrJG1bU69su+rQ72zTOUydGWZhc6BU3piXb67SJNP7H/DXuEKX7kMt1su3jWwkljO6ZafoOW0
-	aNtdW2vBIGngxrfqlY0uM8q5xI8L9IBW20+L2EEA3YFdJmvnNE2Kt6TXhKk1eiLGe7WT
-X-Received: by 2002:a05:701a:cc96:20b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b5826535c1mr17564786c88.17.1796013326517;
-        Sun, 29 Nov 2026 20:35:26 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm86612454c88.6.2026.11.29.20.35.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 20:35:26 -0800 (PST)
-Date: Sun, 29 Nov 2026 20:35:25 -0800
-Message-ID: <aad705560d3d562f7ad7703092433a88@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	Michael Zaidman <michael.zaidman@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
-In-Reply-To: <CAD++jLkYkuCLgA27gQwzv4YW3Js5F4njJwDqCeG=5as1u_=KSQ@mail.gmail.com>
-References: <20261117200423.19561-1-michael.zaidman@gmail.com> <20261117200423.19561-4-michael.zaidman@gmail.com> <sashiko-outbox-219595@kernel.org> <CAD++jLkYkuCLgA27gQwzv4YW3Js5F4njJwDqCeG=5as1u_=KSQ@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=pfasPVyw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aPja6tXTgoB75lkJCMfbVNBbMWwZUyoaU9IP+2Fi6hnCepyV7ZmfLUFOxln7KUQg7zoLx+JphVEyTIcPmZgwBd7WlgmPSXwH9vn6IDD0hTyxkLetBD5uBXAiIwjBMSqS70OjCq7IPNaaS0O7PQIPRR+p2xVBMHARo3tM31DvEHfqbVWdCpoKWQA1PR++c6cJxNMAwFwkMU7Cz5URdyeY72KnjG4n9LCwHoIK0sQId0E0nvS727LfJu4W/U6xVJWhKFhSXPt8ceBO+kE9MdkbUIQTCGdFU/Umydec+ghmvkzNoEUAP/hPHjpyw7sqzSH6gAdrw4iMOcex48rUGb2Vag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0wQbVfA2Uh2T0gQI/52AmaWcwzSPwBMg8ojEEBoHICI=;
+ b=AjLPp0uktdxl1JR+RkC3VMNHAJp6tgveA6CxWdzjcJADuq74wbUHQTJw1mb/kovvogHlqEGghH3SRqN/EdoZtEGvflhsstaFarhX5v29LpxHvLyUESdGsf6+BkgPhhoYffhv63lPF/RHlclgwyGB1gESuEEyGttmInKdlov//u4wNQK3skMLAkFj0BuvBO81oBGqcUorel9n4lIUj2hbfnd160YnMJOJnsxMG5jpHM+JasKIbIIr8dMQ9r7iCXMfMDsjp2HfGgYVoLO/oytvU1SBIwHAA4PStZHB9ChzXscodR9VEpDWNQQl5ifoOWPX8F7nf5BHrLHHeQbOyb96Uw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
+ dkim=pass header.d=renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0wQbVfA2Uh2T0gQI/52AmaWcwzSPwBMg8ojEEBoHICI=;
+ b=pfasPVywkR3Vf+ULoPZEZPSnV8Elav2dCE3YnGVA97jWZxF+VMQmc5AdHweIWfYbWsJCpHgJeQGvjNLqHtxP+plAvYz+NXbhoGMyrb1Ot6+mvwKLVYkZfbhBkNKcPOZZ9M2FQSvnLH7LWWlYfbULkifs4pZz20rDeyG5QJ/mxPQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=renesas.com;
+Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
+ (2603:1096:405:1a1::11) by TYCPR01MB11991.jpnprd01.prod.outlook.com
+ (2603:1096:400:37b::8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 10:16:36 +0000
+Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
+ ([fe80::1116:d56:8164:63b4]) by TYYPR01MB15118.jpnprd01.prod.outlook.com
+ ([fe80::1116:d56:8164:63b4%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:16:35 +0000
+Message-ID: <6b9ff20b-992d-4c3c-a26a-28a3cc809e7c@renesas.com>
+Date: Mon, 30 Nov 2026 10:16:26 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/7] Fix transmit handling on SCI/RSCI ports
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>,
+ Au Dang <au.dang.jx@renesas.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+ Thierry Bultel <thierry.bultel.yh@bp.renesas.com>, stable@vger.kernel.org
+References: <20261117-g2ul_sci-v5-0-30b58ea18923@renesas.com>
+Content-Language: en-US
+From: Diogo Ivo <diogo.ivo.sx@renesas.com>
+In-Reply-To: <20261117-g2ul_sci-v5-0-30b58ea18923@renesas.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PA7P264CA0206.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:36d::12) To TYYPR01MB15118.jpnprd01.prod.outlook.com
+ (2603:1096:405:1a1::11)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -101,92 +104,121 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TYYPR01MB15118:EE_|TYCPR01MB11991:EE_
+X-MS-Office365-Filtering-Correlation-Id: 27bfc502-5c7f-4c83-2920-08df4ecb0358
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|5023799004|6133799003|261009223027099003|22082099003|18002099003|3023799007|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022113327099003|261022105027099003|261022075727099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	fgdWpsMvo3/MODcgpr52eCx86Bag6OkI64556nup784UAlkbGdPDSH8PfgB5rBsDSw+mVNLY0OHIaKFGB9qlv17KNj4S5Mw6UOIyeqRFzH7mlOiJywIKYJSma/8UXG5FN7sZjN6fLZKMT233tvzcJBJ0ctDaqVBf2txF3BbUdGmDOHMK1ANz3I0Lq9CH6O3kCg2LNAPkEW61R862JK+cUw7yFuc4ImP5slS2LykToKLjDpkBPVdB1GBND2RE91YzDbwRswDI5HO12KITDK//tkySDtw4k08FcubwtMWXBGU5Q9OIWF9BYUP/c+yTTtOww2G9QziS5GtB/dIf/aJJOr+lCKN2yi9zDd/VFiDlqNA11ZItWA0SiZ6j3A220GEi8nIyrwjDovCUl6yEjCUQICe9RA/b1Szc7rg1mVabEIwUyYzKdLDYOxIaMpNTQo57tfWi/gNqrlCIsSKiIW+i3vHl3MAEQQY00g7CbskGbP4X95Ym+pSMwTbMflJ45sowRz2nmpMxeLjeWFyrkwhH3JVQrkJefpQbWy6+ZLBae98q+mPzM745RReenSKxN59HhTBLVHQ3xc5DsSimHPccxh3gC3JKN459hhBny497tkMDcqkM+wrFndFN7zzGNGIe
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB15118.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VWNRRXZaRk10TFU3b0ZXYitLTnJjWVRLMC93RVJXaGtqMHNja3VZcllhajM4?=
+ =?utf-8?B?bzV5bzhlVHEwcHlBc3JHaXY1aEx5U3J4bHZsS2paWHAzajhNWEcxSURJemR3?=
+ =?utf-8?B?K3ozN1ZmdlRQK2NHUVczSmJIOHN1bDFRSkF0N0NqQWNFOHFzdlJCRnUvN0tH?=
+ =?utf-8?B?NzhTT0VaNW5NQjRVVEp2LytQUmhSTWVaM3hYUnlFdU5wNThlN2svZkhpSnVR?=
+ =?utf-8?B?WXBZN2t6dm1mdEhDRFpCSHdDU3ZNMFg0RUZFK0NRYldpczdKcWgwUUVOblpp?=
+ =?utf-8?B?aFFnQjZOU3lWL1c2cHhmWnRxSjFNdUIvRnBjdjhwTEZBYXYwM0pFMmw0R0I5?=
+ =?utf-8?B?S2NYVHh4WWFoTUhOMkdGRGkzTWVpM0JmdDNNMmUvUXdjVVB5QStkWkRtTllX?=
+ =?utf-8?B?YUQ1ZjhvMysrK2NabFJIVVNSNVR2ZllTRnkyMGZ0YTk1TVhyaWRUZlp5dEh6?=
+ =?utf-8?B?K25vUmJhamJ5WnhTNU5iejNjdWxKNERWY1p5MCttVERvd2FTNkNla1Q4Y3Qy?=
+ =?utf-8?B?SUhjSDd0TkJNcmR6UmFzZEd6RnVrSUN5eGlTMWxVQ3lraHRoSG0xNGxzRTQz?=
+ =?utf-8?B?dHNzTVk2dVJMZDVGNllHN2J1TmxwTEVwZS9WRmFqU3FKTGpuck0wMzgrNDR0?=
+ =?utf-8?B?REZJaUkyTkdjczlINnRhVzk1QzM5anlkSFAxa0c0NTdxbHFydk5MZDBTbzFW?=
+ =?utf-8?B?WmxxdEFqL1E5bkRiMFpRN1cwa0U2ZmxoWmh2RFBEUkVSdWdHU1N0a05LU0Ro?=
+ =?utf-8?B?cWJnTi8xMnZQMk5Td0RseUZQOVhCOS9IT0luL0JIQTVkd1NGZFZHWERmL2RF?=
+ =?utf-8?B?VFN4bWo2Y2NncEtjUE5qRFZqeG9wWnBEM3J2cFdjWGgrdXlWQTJCMU9pekN4?=
+ =?utf-8?B?U3BMY0JwczR4NHd0ajRuRzh4YlVYbWF0cGZtd3ZKQnNXQTI2N1FtaU1YNkFp?=
+ =?utf-8?B?cExhSHBCOHZaNnRkRGxlajBPOFpvNFo1LzlhNGlvenAzYnJlUnFxT1pWSEo2?=
+ =?utf-8?B?WjlldlpxOGdiREhrNWliZ01PQ0RVc3dEV2lTQWY5ZUlHaTVtL3BTbGZId0w0?=
+ =?utf-8?B?VGMvZkE5QmEyWm4vTExLTk9zS21jU2ZSTktzTTlNMlA4R1JqLzBjNkRrUDJM?=
+ =?utf-8?B?NGszU3Y1cHJpS0xDbFJaaFlNSDJKWGZHRk8yN0k0SXJKM0lIdkx3OGxuUDg1?=
+ =?utf-8?B?eVI1Y2NjeDIwMms5bi9hWEphY2FFODNjaGx2L2lyOUpNZS8xMEFDVXlsMjVK?=
+ =?utf-8?B?Rm8vbHp6QXp6OWt3QzBBY2RLSWRRNG1OUDR6c1I4UTc3SzBIRkFrYk1ZV3dR?=
+ =?utf-8?B?Q0RNelAzRHh1SHRsY28vL1JtRXo0YXVwTGE5RW9Bd2UxMHZ5dTNyTHNwbzla?=
+ =?utf-8?B?ZjlBdS9iajhhTVJ6RVcySW9CZVNBUGNZTEJQeDN2K3E0N2JJQ09lblFzcjNY?=
+ =?utf-8?B?RkxmeW1PMThTbG9hYWdNSXJVYy9Mcmh4YTVVNHVmVTRoc0lLaEszL0Rtc3ZT?=
+ =?utf-8?B?N2RUbTJabnZiZy9oNkZ6c0ZyVGV6V2FYYmgvdFJQN2l4cFpRRVdRQ2tGUzhP?=
+ =?utf-8?B?NUdFZHJIM3BLRG44S2w0ZDh5aE9Rc3NqNGVPOXp6ZWpuazZpdWRoalZ1SWUy?=
+ =?utf-8?B?dGZyQTV4amJJZ2tCUC9QUU4wMkptYXAzZnN5b3ljeTNDNmc2MU1ieC9DK1FS?=
+ =?utf-8?B?Q1k5SWN2QnRzR0kwV2hPRHk0TkxSSXBYa2k0Rm9oZmVLY1AzT3BVUVdTMHZC?=
+ =?utf-8?B?T3I3S1grVjdqYzlJM0gxM2Y1SmpXcVJWYzlSWjdaZG9KNGVnY2JBK0h4NWVZ?=
+ =?utf-8?B?UkhIbzBmb1JPcUt3U1BHcmFDRi9hbmtBMndEVjVFdzBKZnc5Q1oySDhGQXhx?=
+ =?utf-8?B?MzhiblNmVzVocjB6VHJZZWU5QzQ1RUFFNUtSeENqd0xsZmpKYUU1SjhVYlZt?=
+ =?utf-8?B?Sk02dGJ5eWsrZ0p4RkN6dVI2azZKQjlKaUJnWU5tNWV6WDdhMmd4bzkwU2lI?=
+ =?utf-8?B?TEFwU1FUOEFTSmFuWEhPZzR1MzZJakEvM2pnUTJXNkE4Y3MyYkVuN2FTZmJW?=
+ =?utf-8?B?QWtyN0d5czljSWJYeXR3R3ArM2Z4dnJkUFRhQktST3YvT3paT0x2QnhzVWdo?=
+ =?utf-8?B?a08wTlNka2gvbU4yM04yb1BWNnI5TFI4VUw1eWFvZFhFSEYwZzNnbHY3bFhk?=
+ =?utf-8?B?SXc4RXBIN1FqT2hFVWFiOHY5WGpMZEpVU2NmMHJUNWhzaTF3N0JyOFNUWUdW?=
+ =?utf-8?B?cmZBdVpEVFF4bG15RkVSbmhpTkswWFRUTlU1a1NuaWE3UTJUZE9BK1NmUndK?=
+ =?utf-8?B?VjlIQ3VacnVneVpiQjBQT0plVU5qSW1KVzhvVEE0R2Q3QTM3V2tYdFRXSkNk?=
+ =?utf-8?Q?mw4js89OGkxO2rOs=3D?=
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 27bfc502-5c7f-4c83-2920-08df4ecb0358
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB15118.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:16:35.6650
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eZLiRc2e4NcLT0Xo4RLOsoQYBiMGtfxkDk2Fl6GIH2VQhTGwD593gHpJIsn2LgR6CwdvuDk7PozRNXWPZDDOO+fovO9PkoYsUBydd9Rjhsw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB11991
 
-Hi Linus,
+Hi all,
 
-On Mon, Nov 30, 2026 at 12:17:47AM +0100, Linus Walleij wrote:
-> And yet your LLM inference fails to see what kind of architectural
-> violation this is. And this should be [Severity: Critical]
+On 11/17/2026 11:40 PM, Diogo Ivo wrote:
+> Hi all,
+> 
+> This is v5 of the SCI/RSCI transmit fixes originally posted by Biju
+> Das. Patches 1, 5 and 6 retain the v3 code and descriptions from Biju
+> and Au Dang, patch 2 is updated to address v4 review feedback, and
+> patches 3, 4 and 7 incorporate additional RSCI fixes.
+> 
+> The series addresses transmit stalls, duplicated output and spurious
+> interrupts on the SCI (PORT_SCI) and RSCI ports of the sh-sci driver:
+> 
+>   - Patch 1 removes the code that disables TE at the end of a
+>     transmission on SCI, which the hardware manual does not describe.
+>   - Patch 2 stops the TEI handler from turning the transmitter off
+>     while hardware or software TX data is still pending, which could
+>     stall or cut off output. It also covers the TE handling that patch 1
+>     no longer does in sci_transmit_chars().
+>   - Patch 3 enables TEIE in rsci_stop_tx() when TE is set, allowing
+>     transmit-end handling to clear TE after the hardware FIFO drains.
+>   - Patch 4 avoids kicking RSCI transmission from the receive-error
+>     handler, which could otherwise cause spurious TEI interrupts or
+>     leave the transmitter in a state that stalls later output.
+>   - Patch 5 skips the software clear of the TDxE flag on SCI, since
+>     hardware clears it on a TDR write and the extra clear caused a
+>     spurious TXI and a duplicated last character.
+>   - Patch 6 forces a TE toggle when restoring SCSCR in the console
+>     write path on SCI, so the TXI that restarts an interrupted drain is
+>     generated. Without it the RZ/G2UL console can hang during boot.
+>   - Patch 7 simplifies rsci_transmit_chars() now that the receive-error
+>     handler no longer invokes it, and reuses rsci_stop_tx().
+> 
+> OpenCode (GPT-6.1 Sol and Gemini 4 Argon) assisted with reviewing the
+> previous discussion, preparing and reordering this series, updating
+> trailers and recipients, and drafting this cover letter, as well as
+> helping debug the various edge cases and proposing code changes.
+> 
+> Changes in v5:
+>   * Patch 2:
+>     - Make the commit message more succinct.
+>     - Drop unused tie and teie initializers from sci_scif_port_params_bits.
+>     - Enable SCSCR.TEIE in sci_stop_tx() on PORT_SCI and call
+>       sci_stop_tx() in sci_transmit_chars() when empty or stopped.
+>     - Check poll_sent_bits in sci_tx_end_interrupt() before acting on TEI.
+>     - Prevent sci_tx_end_interrupt() from restarting TX during suspend.
+> - Link to v4: https://patch.msgid.link/20261113-g2ul_sci-v4-0-6815e41d90c5@renesas.com
 
-Thank God LLMs still cannot figure out architectural direction on their
-own, otherwise we would all be out of a job...
+Gentle ping on this series.
 
-...
-> I wonder if I can add something to review-prompts to make it
-> detect things like this better?
-
-Yes, kernel/subsystem/gpio.md in review-prompts would be the place for
-it. It already triggers on gpio_chip usage anywhere in the tree, whereas
-a separate pinctrl guide would not load when a driver avoids pinctrl
-altogether.
-
-That said, this rule is not really documented in the kernel tree either,
-so neither humans nor LLMs have much to go on. If the diff below matches
-what you have in mind, I am happy to send it as a proper patch.
-
-Thanks.
-
-diff --git a/Documentation/driver-api/gpio/driver.rst b/Documentation/driver-api/gpio/driver.rst
-index 3e53374c7e9f..7cd34b3d1672 100644
---- a/Documentation/driver-api/gpio/driver.rst
-+++ b/Documentation/driver-api/gpio/driver.rst
-@@ -284,6 +284,20 @@ supports more versatile control over electrical properties and can handle
- different pull-up or pull-down resistance values.
- 
- 
-+Multiplexed GPIO pins
-+---------------------
-+
-+If pins handled by a GPIO controller can be multiplexed between GPIO and
-+other hardware functions (such as UART, I2C, SPI, clock, or LED signals),
-+do not implement ad-hoc pin-function selection in the GPIO driver or expose
-+custom sysfs attributes to change pin modes. Implement a combined pin
-+control and GPIO driver under ``drivers/pinctrl/`` instead. When the pins
-+are part of a multi-function or bridge device handled in another subsystem
-+(such as USB or HID), spawn a child device (for example, a platform device)
-+for the combined driver. See Documentation/driver-api/pin-control.rst for
-+details.
-+
-+
- GPIO drivers providing IRQs
- ===========================
- 
-diff --git a/Documentation/driver-api/pin-control.rst b/Documentation/driver-api/pin-control.rst
-index 80106e44a368..27d5e3b1fc49 100644
---- a/Documentation/driver-api/pin-control.rst
-+++ b/Documentation/driver-api/pin-control.rst
-@@ -1470,6 +1470,28 @@ will be done when the state is activated, so in effect one specific pin
- can be used by different functions at different times on a running system.
- 
- 
-+Userspace pin multiplexing
-+==========================
-+
-+Drivers must not expose custom per-driver userspace interfaces (such as
-+driver-specific sysfs attributes) for inspecting or changing pin multiplexing
-+and pin function selection. Pin multiplexing must be implemented through the
-+pin control subsystem in ``drivers/pinctrl/``.
-+
-+When a multi-function or bridge device lives in another subsystem (for example,
-+a USB or HID adapter combining I2C, serial, and multiplexed GPIO pins), spawn a
-+child device such as a platform device and implement a combined pin control and
-+GPIO driver under ``drivers/pinctrl/`` rather than adding ad-hoc mux controls
-+to the parent driver.
-+
-+If hotpluggable or otherwise non-firmware-described hardware genuinely needs
-+userspace control over pin groups and functions (because Device Tree, ACPI, or
-+board mappings cannot describe the wiring), that support must be designed as a
-+standardized interface in the pin control core rather than per-driver sysfs
-+files. The ``pinmux-select`` debugfs file described below is for debugging only
-+and is not a stable userspace ABI.
-+
-+
- Debugfs files
- =============
- 
-
--- 
-Dmitry
+Thanks,
+Diogo
