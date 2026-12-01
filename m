@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796152837;
-	b=J6PcBnxg2x3+9kVobyx0M5BfnVI3LjHqwcoJdAbeZTiqOExbid74g3ATgV5ylgCr29dC
-	 OUzBUGK3A1fmRK/E0T3G5IYQ71x+SSJDihlnuoa7TEZbsW0ucTI6XaWlmP3llb/7G7aaf
-	 JED1SE/H8iTelmYyGG0m1x32pt/JRgsjVmuc9+LI9LEz9yK4mq1yz6fMxts45WgVJF+kz
-	 NA/Q0ypQdEPjS8UEw+lJbodN626Df4JLCnwtkNKDWTTIoN3ujZhfZO0hS5QaOsqqsqued
-	 KwStH95eXl/SM80MvntXxZlrEtV8zbtwee9tAIH6ago+7/RR+VoGE+cBDOhL9hZjoHQ==
+	t=1796152838;
+	b=J2ukNraFpfVnXe8cxQwoGk3FQ8Lsuts+Z2b+9Wf4AnHoGXZCOqfttqSXxGpnYnoPG1tn
+	 4FFSPqAUicwEfl83Sa4NwZYp/T8ErRK6AnRz/oE4QAoQ124FcvUFqmZM/RGpJQitgyKoc
+	 HuI0qyLN5dDbbkgaCcAZe6dg6dM1/i0vgLAxeCCcbW48n5nl7T1CzJoHeYWhC2zHzQvJ5
+	 tTyK2iRjZPQ/Zi2TJ+hhif/oIiB+RWk9wueDWc2tTVaE0VAD14Kf27iQfl6vISfMvJXl1
+	 Ysllx65sGdMz8yyDbHeobaqo78XHvjiIL5PGl3bVp+BRYHA3tFpJn/TsoGmOiK/1APA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152837;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=FtfLeh4YqTnk3qktCgudajDdb4btxbcjh8DiwIKrYuY=;
-	b=GQHtdE/xExOWGkW1eY5dywU9C9oZP1JthuqtCuVDi1jbEKYD/wJFUxTRqi3R7TWnwa4x
-	 oybM3NftV0MRRcFqhNnNQXWHjOmzNZ6cZunw6jUMnkgeuaA57hwv/mco/yfaYizTdSN+T
-	 AT9y5d3Mhraxl/tyur0xqpmTpx2giA/NqPP45Vh7HDTjicFCAR/znieTm83tuvqfEpGSA
-	 tfxeGLRPm3D3r8IjC88iNDTWGFuC3RVdNcuG89o63NW62lzKir5q5FjrBz3wbu/01316C
-	 2+LMOZ/YGGwWJ5fLGfwCgFkkbPBwxaxH6BHtCo+EQupzuVNgZJn58cQ8tAy6ndCvrkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152838;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d/AFwk9snDWzp6d1m0HvWBcxoOfsNtO9HDqfZZfkyzA=;
+	b=TB3TbzRvsZSLIFiea7gsIexT2cjihwGo0582XaZ1De3gXKJK6xKzcwxJdPbxKQayNLPS
+	 gDVmcvPZVvSdoenybA6nUaC08IT19zVsXc+yjuwnGPGXWysZ5/TfqgiV2zgn0HBT1eN/v
+	 1HSytbG4LL/lvD0+GYfjvEu9nt1ooBjvhVB2icKe6/QzY295jVTClCqIb24u2qMTI7IHm
+	 cr8bK8/kcM+UyQ/Nm2eV4GrsqqyLwNB2k3CT1LtJejl9oluH+Hxg4p5CU0l4Lx779/sNj
+	 xJAYRfvRKIFfIX73la2WK1TpXrrUNjIMkF8DiRm3jexu090hguqVoSoZN0UFyvpUG5A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hsfe98fM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgzrfcEy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FBA0606A337;
-	Tue,  1 Dec 2026 19:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD295606A31A;
+	Tue,  1 Dec 2026 19:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hsfe98fM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgzrfcEy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152837;
-	b=qBQcgw/MPWKkfGGZM+fxuaa15nbKqUl3lS/18Frsz71Srm3bIE68HsOcxmHwtIadTPyk
-	 zSCL/tqhjyJQmx6ll4lI91JcuguMGaxMMDfwCN9CMf2Zv0GyBFRAkJghcz9DF5HAN7nN+
-	 AyraOF4nUdJHQ6Ids7Hoe8us7Z6W9/pY6vjs32L3zBieGEbSkvYkPnUUNHJ4f4rkIggVi
-	 McXVZqsuQcpZ+RWuN0cPg93EwJXfu/VKEFub7o94Uoqx+YFLIIgGQQSJS1IkWow00dTtN
-	 h2wwn8M82yT/2DFC3mfR+LObfEUploxUmjTcs7I9PjNJMTrNXsRdUQZBw5tLpJ6yYNw==
+	t=1796152838;
+	b=oqbZbcJvOgNKN6/o64NNLh1ZNZvll+lhXEaiyQvwi2Juwd9nbBIMjhsb2BXXgB7o0nzp
+	 +WSo6taXIMNpYXiM+nCi4bErioxAvUK2odlUJZMSMSvH7ZsPIqhAdWE9VKUcT318nWGuc
+	 P+NG/4wgDGEDrNM07W+I0YgcZxlvfn560Z5AAQ+qg516mJ4sLKDNi1EwGZw8L1wYcJimh
+	 /hQ+rmXBsHmM6E8fSys3Jb0QsrFGwLUY3jVtCUZom6d6wPmvQm+q7uWDvpD09BIh6aNz6
+	 UWfD6DlZudgIlYu9wMVWE4Bwrh+rwWFg6fsyoDo8iguvsh3GBiIVP/m2mAtPCj+GrQg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152837;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=FtfLeh4YqTnk3qktCgudajDdb4btxbcjh8DiwIKrYuY=;
-	b=OkXPhQFWMhNQxri7G2C4OVzd1JrB1d1Fix6GaBlaMPhbp/LP1OHJbw+sNswVtwR7xpbC
-	 PBQOcNRUt8OWu+NQYsZR4VOH+f4+Z4ANn1dq9IAP2wly/9lwVxl+z5DRUV2dkWc7bC9lI
-	 JNaeIYgbwNzJW3BS/3qcA3ysYuxyAPz0SSVheMlD6S6PAZ0IK1L4UuDSip8/YTEAVdsJS
-	 OBGCs48Ux0Ew8TMBEDAElBCsa1109XW/3EGw5IBqxwpoySce2oQWdoJ0f09QuYCPB/M5W
-	 pOv+x8vFto2MgBuGKCiqhjzMIz/o9gU1RbKog2gL3UF5TUVTPbu1kInzsrnIhFcOSsA==
+	c=relaxed/relaxed; t=1796152838;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d/AFwk9snDWzp6d1m0HvWBcxoOfsNtO9HDqfZZfkyzA=;
+	b=owBS+qV1z8Kh8QQKtkOfpnPHEE4R7ZTCShH0UhJuPSCmoiW4F0u2VIAg8Q4bi5PKyJdM
+	 2hWgK75595IQ4OjR9RmXdOF4ZWEh0modR5w6KXuR8l8/uILD7WVG/S/jTAb1kGwFjYg6S
+	 GqN5JQed2MnvWZBtutVJFElHs6HvzahOWgGoHkxCEyTE/RlGjdWNpzFXqDgRBXlNXbTFt
+	 2UBaVitmiD+EEthYDUOOrtN0LaKzmtiY+/MPeWaUGe7puYe+ekuAnRiP8d2h/PbDht07Z
+	 CobRagi3aYdS1A+OY8+5rzYPPVdqcBR2L5zWY8iImX+xwjwaayyGArmuMlqkIJzjDpQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07B851F00897;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3153A1F000C1;
 	Tue,  1 Dec 2026 19:20:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152837;
-	bh=FtfLeh4YqTnk3qktCgudajDdb4btxbcjh8DiwIKrYuY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Hsfe98fME7KELvNkG9pgLF+do/i6S+fE4BhCqZOdrEYKClhomJyZh9FRsWZL7jjZl
-	 KvlIVm9VlQvHBiLgHJkxAj/KrDf61JpRrVSAjeiv8pDLn5friMf6aQpMxsHBwnva0N
-	 S3fPwN/EZe0yY+7hsL6vM8H7/9L4eymLblQXr3jlYVSRKS6wz+9GH7K8hv/c5F5K0W
-	 7ZtXsr/5jLKlY9osDlgDcsYk5RuzPKZ/VdXqqLK0EItkw8quwoPwN4KgblwIjhrydR
-	 X7pYu8sULxO5fLQR7NpjKfqGEO2oiT3ZfKkkcT6EoXUYsmLtkM9cOKeVcEoegcns4k
-	 geJJ0xvNjfsow==
+	s=k20260515; t=1796152838;
+	bh=d/AFwk9snDWzp6d1m0HvWBcxoOfsNtO9HDqfZZfkyzA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=BgzrfcEyuWtnrAdiYJiAlGJUe6fhCVORONi8NQlYE0t9M1iHoX44q1AyBwlcLinjh
+	 HwtuPv2ezRThGvoSEPhR7bdSlHDFSOzVgCkJqqurOzzL/nkl7TB/CdTZvdgPcNL9yj
+	 fUSSVVjsyI2nbYQbINkLTjsdSKp2lCsEBQCTqFFLt9vqPztGJJSEq7rZ3kuMXCQG+y
+	 yO5Ql6hgmWomR1dyPlan3QgqH0v410mHz617QBJpZDol2iNPPxcLsw7q3AcBcl+fIA
+	 eO8wjsWfmYo9NYLETrXrrUoh/lHDVzGukylzORWtWjOnJ+DXG6XmA+pHA114RrUkEu
+	 efmptwUQlZbYw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8C5A64EF59;
+	by lkml.kernel.org (Postfix) with ESMTP id B45DC4EFC1;
 	Tue,  1 Dec 2026 19:20:27 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Subject: [PATCH 0/2] serial: release the port resources in release_port
-Date: Tue, 01 Dec 2026 23:20:23 +0400
-Message-Id: <20261201-s2p-lpr-tty-v1-0-599ae5139f12@mbzuai.ac.ae>
+Date: Tue, 01 Dec 2026 23:20:24 +0400
+Subject: [PATCH 1/2] serial: lantiq: release the memory region in
+ release_port
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -84,57 +84,69 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwND3WKjAt2cgiLdkpJKXRPLFCOzZNO0RAvDFCWgjoKi1LTMCrBp0bE
- QfnFpUlZqcgnICKXaWgBhQfqTbwAAAA==
-X-Change-ID: 20261201-s2p-lpr-tty-49d26c5fa81d
+Message-Id: <20261201-s2p-lpr-tty-v1-1-599ae5139f12@mbzuai.ac.ae>
+References: <20261201-s2p-lpr-tty-v1-0-599ae5139f12@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-lpr-tty-v1-0-599ae5139f12@mbzuai.ac.ae>
 To: Jiri Slaby <jirislaby@kernel.org>, John Crispin <john@phrozen.org>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
  stable@vger.kernel.org, Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152826; l=1218;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152826; l=1333;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=EWTC6ehCUBn1DYc9gYbPqz76VFfXJeHISzdVDv7Gw7M=;
- b=MHZ5Jwu6RSqFNv/P4qCQM73FIhbP40tHzaUW5/fpa8pIDaMFZudClruL7+SDSG6bXcS3iU4H9
- Fmlu06WewpdCEwAsvcv1krLaGhK4Qb4BTEODhhKTzsafZz7POXNgHcE
+ bh=jDGfH2gsN3TgKTPNN9qpJp3oOOIrqnz7ZxFu2gs0BfA=;
+ b=WKPoYjAEhuMLZMNImF7/FvbgEpotWvqmmCiDhk0GwfxVhMVQLInzSg0RAYyjBUAwU3mdOJ6cw
+ 7e/7ex/Bo2jDwxMKOx2dWGto3LHtBCnkG+ob9pWNacbnC/HOEZDeGtG
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
  with auth_id=1625
 X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-lantiq and pic32_uart get their port resources with devm in
-request_port and do not release all of them in release_port. On lantiq
-TIOCSERCONFIG then ends in a NULL pointer access, on pic32 each
-TIOCSERCONFIG leaks a mapping.
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-I found this with spec2patch. I model-checked the probe and remove paths
-of the driver with CBMC against formal specifications of the kernel APIs
-it calls. The specifications are checked against the kernel source, and
-some of them are proved in Rocq against a transcription of the kernel
-code. I also checked lock usage separately. With the help of an AI
-coding assistant (Claude); I reviewed the analysis and the fix.
-Compile-tested only, not tested on hardware.
+lqasc_request_port() requests the memory region with
+devm_request_mem_region(), but lqasc_release_port() only unmaps the
+registers. After TIOCSERCONFIG, which calls release_port and then
+config_port, the region is still busy and lqasc_request_port() fails.
+lqasc_config_port() ignores the error, and lqasc_startup() then
+accesses the registers through a NULL membase.
 
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Release the region in lqasc_release_port().
 
+Fixes: 2f0fc4159a6a ("SERIAL: Lantiq: Add driver for MIPS Lantiq SOCs.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
-Arina Kharlamova (2):
-      serial: lantiq: release the memory region in release_port
-      serial: pic32_uart: unmap the registers in release_port
+ drivers/tty/serial/lantiq.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
- drivers/tty/serial/lantiq.c     | 6 ++++++
- drivers/tty/serial/pic32_uart.c | 2 ++
- 2 files changed, 8 insertions(+)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261201-s2p-lpr-tty-49d26c5fa81d
+diff --git a/drivers/tty/serial/lantiq.c b/drivers/tty/serial/lantiq.c
+index fc75476c0935..37f74ecae937 100644
+--- a/drivers/tty/serial/lantiq.c
++++ b/drivers/tty/serial/lantiq.c
+@@ -498,11 +498,17 @@ static void
+ lqasc_release_port(struct uart_port *port)
+ {
+ 	struct platform_device *pdev = to_platform_device(port->dev);
++	struct resource *res;
+ 
+ 	if (port->flags & UPF_IOREMAP) {
+ 		devm_iounmap(&pdev->dev, port->membase);
+ 		port->membase = NULL;
+ 	}
++
++	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++	if (res)
++		devm_release_mem_region(&pdev->dev, res->start,
++					resource_size(res));
+ }
+ 
+ static int
 
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+-- 
+Git-157)
 
 
