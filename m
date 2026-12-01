@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122402;
-	b=1ATi/tJMR9epy44QEFgfso6BguuS6IwRFmHrCLgg4SAs8HjMcn1mRGbH1BaLujzZpciD
-	 31NnIOK1+So51JzE+d5+H/sSH/c75SSB/YasRndh4EWhOVJFZLVsJgxlat/h7D5HR8pWJ
-	 3fvKz6CkP3Vdydq+7XjBEuea/O+n1M7buGtMD5DJupffevZ4VNhQHE9rjT2MwbmKH11LG
-	 8wvHK2nUtoUesD7FhVGNcHVpZMixL7g4BiTCMA4QUZDBi8bIhNIf4JihqhZVU57neXu/I
-	 6vGp4jJd7m9T2osw6dASwWDRImDLPibBtqk+qgbqm+zpPOzSwVObb/QAhu3G35caeRg==
+	t=1796136515;
+	b=k4rUN03edxUx+prcW4em3sFab5oOFztuo2zOHzEjq+d/OlzNFOvLUuira3hI0R5RqxDj
+	 0z6w4d7+8Xlsgi9DZLIwd1AlQnCbaggqkFDnIU+QywlBsdT+gtDjds5IpQFUpRmRU67/K
+	 hjvGaIEEJL+8slp6QaEV/PJjpqvYLKhxcv6xcSJVjphbUlD1h2ndxYJArf/uPV67I53bO
+	 ND+XhzkI2mBTe1ZSkx+nAw2jgT7UTpL57YJHzWbGPoeYE8ZixneSxvP2HYQwKwm4CKn8O
+	 /5QFUem78YJ40PJ/8014f2XNXbiNRqj2l7n+FUbUp0K5C5rWbmdD26RT7Kqqox1ebag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122402;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mJ9pEUe17EfVZ8FhV5xryvBvp4FWxBMktVD1Ozc9zFo=;
-	b=hEs8PZPeV+PB9iWdTj9M/da5KwLd95TrDv6S9wsJug4tIb8mMHZfi12P2m+DIw860jfH
-	 cbk7xhkDN893ZrLrIQl90AwU8VXUZm9645y40zHqW4USPomv9XG/uZgKaIEJJ2G8LAn5r
-	 bdX23MR3fPyjXBzBKp3MXtb/iU2dMDU6eUHv2SySI/CMViW3ES411T1s7eZUJbe6y1Xt3
-	 PHIWsEsJchXypOwVLfk69wv1CZAZxKe0EsdthOVxa0t1RA6lpZYMeADFwiqwhdipb2OT9
-	 1+yZALmxJ6pGWrxFPk3STIms1ZzWBvNwXD9kOaKQlOq8Ye2TPmcvqEiE29AdIDda1zQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136515;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4L+pBIPIq67RD3Wz4urBnAvPXscjttO7niMCUvCx1mM=;
+	b=upXSu9UPnQTUKiMb7p6Jk98sknlKrsj500bCZfaS0aJVw00TNDkPWpmsPLfULbkjAkPG
+	 9ukBNiMFtPb8Y5a8W6ohDoZoq+fyzpDjOuaqVThsgZpwxkuGjxCOuJiEEFYWaaqFaBvDg
+	 acpchrCTdua+QOS0GiSsJ+ud9nCXttXANTvFpWOiBZwcMEqS0+U3ipw/TaHUo97NeXode
+	 Q3RUsgTEBpIUWfTURoK2J4ZOPXWT58QJCshpgCroqXOjafl3PPL34NuT8dsSGv+FBJWNw
+	 kaQijj/fcb7xXCGC/evYRy7qjQXW1iiJcLpmHosVNlf6+PJ8LTGy1QRPtNHGgkyaX0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYN8q6z8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3A6SI5w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14136606A31A
-	for <linux-serial@vger.kernel.org>; Tue,  1 Dec 2026 10:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52406606A329;
+	Tue,  1 Dec 2026 14:48:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYN8q6z8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A5061F00897;
-	Tue,  1 Dec 2026 10:53:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3A6SI5w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5771F00893;
+	Tue,  1 Dec 2026 14:48:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122401;
-	bh=mJ9pEUe17EfVZ8FhV5xryvBvp4FWxBMktVD1Ozc9zFo=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=UYN8q6z8h8f1Y6y+8gln+bcRmCvkfOyouVDzk1hhT17/YkZRT+j1vMrXsSrwpRF4+
-	 Sj4FjBHl6Ht17ed2XSny6V35Y/b8sXRX0e3J/tXKYrq6+4uLuYELrxB9XU6xA1ClJi
-	 QCd3EBakHVkNGvzDOgga/oiGzhod8gFB/eI1kmH4ZXpTFDAL5LUBwNRytIOhNWHJ0Y
-	 bx55z2pDDsntXJLJLClv6PqcCaFsCqucVlt+Yg5BPDDov0wkIJd4cniIJjYnAs62sA
-	 0C2pL2SZY8tF9pFkzwPIrAloOrs2Spu0cTBNCDx+SzRkSlPxVU0GYWj/iF2d1AC+sM
-	 AEhxMzSTOZQQw==
-Message-ID: <sashiko-outbox-243103@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] dt-bindings: serial: snps-dw-apb-uart: Add Allwinner
- A733
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vinicius Pedrosa" <vinicius.eduardo.pedrosa@gmail.com>, linux-serial@vger.kernel.org
-In-Reply-To: <20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 10:53:20 +0000
+	s=k20260515; t=1796136515;
+	bh=4L+pBIPIq67RD3Wz4urBnAvPXscjttO7niMCUvCx1mM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=B3A6SI5wzzdkiS7t/ABC4xHOgjI5csoUPeGPZGuQtI7SwzIpVx4Ix5teMHkYv7MF7
+	 2FTZFZ8yr8gC46/JZti3b9GDkhiKm2EJZRQsmWqvREiYFWwMdGqRpXLnfjBGe4at/G
+	 UR1mbaMY1tbSA7e1frcvZaLGkZlgEUuh7Ngf/29V7zvwQKnUNGGBM4yRRPGLadn4re
+	 n53w8pNrDp3yqrjb+M9smA7pMr4kMSzw7f1GVyysqtlM53sOd41rkQFThxpPp9y+pr
+	 ek17GnkPpwmnDIe52QdNl4+qhGZ1Ocs78sM8yLq0MB2wae8+E7/RG14iE92GlFUp34
+	 Qjo3qLmrc74yw==
+Message-ID: <4f0159b4-4c4a-43a5-b204-0f6fbaccafb7@kernel.org>
+Date: Tue, 1 Dec 2026 15:48:31 +0100
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -58,18 +50,51 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Subject: Re: [PATCH 0/5] tty: serial: remove redundant
+ pm_runtime_dont_use_autosuspend() calls
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Michal Simek <michal.simek@amd.com>,
+ Peter Korsgaard <jacmet@sunsite.dk>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261031-tty-dont-use-autosuspend-removal-v1-0-7bdadcadc4dd@kernel.org>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261031-tty-dont-use-autosuspend-removal-v1-0-7bdadcadc4dd@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> The Allwinner A733 UART is a DesignWare APB UART, but it needs
-> SoC-specific handling so the driver can avoid stopping its clock during
-> termios changes.
->=20
-> Add an A733-specific compatible, with "snps,dw-apb-uart" as the
-> fallback.
->=20
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+On 31-Oct-26 18:09, Joshua Crofts wrote:
+> Since commit d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()"),
+> driver core is now responsible for undoing any
+> pm_runtime_use_autosuspend() calls on driver exit.
+> 
+> Remove the redundant function calls.
+> 
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
+> ---
+> Joshua Crofts (5):
+>       serial: 8250_omap: remove redunant pm_runtime_dont_use_autosuspend() calls
+>       serial: fsl_lpuart: remove redundant pm_runtime_dont_use_autosuspend() calls
+>       serial: xilinx_uartps: remove redundant pm_runtime_dont_use_autosuspend() calls
+>       serial: port: remove redundant pm_runtime_dont_use_autosuspend() calls
+>       serial: uartlite: remove redundant pm_runtime_dont_use_autosuspend() calls
+> 
+>  drivers/tty/serial/8250/8250_omap.c | 2 --
+>  drivers/tty/serial/fsl_lpuart.c     | 2 --
+>  drivers/tty/serial/serial_port.c    | 1 -
+>  drivers/tty/serial/uartlite.c       | 1 -
+>  drivers/tty/serial/xilinx_uartps.c  | 2 --
+>  5 files changed, 8 deletions(-)
+> ---
+> base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
+> change-id: 20261031-tty-dont-use-autosuspend-removal-e821bc1ec476
+> 
+> Best regards,
 
-Sashiko has reviewed this patch and found no issues.
+Hi, another gentle ping, thanks.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201105034.1989=
-5-1-vinicius.eduardo.pedrosa@gmail.com?part=3D1
+-- 
+Kind regards,
+Joshua Crofts
