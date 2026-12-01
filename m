@@ -1,64 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166512;
-	b=Mq9sjgHnr8A2hgq3BWdLc/JOmn+fETgM+azfkUoxm1yw2eqwfLkpIsIPdXP/m2LAakgJ
-	 vQSggHgTmHvG9uGxMynQzu0cM63Q3OHtZbtF5wKyRxMMIWEpRkzmlGmDo4r85Obxty4Cr
-	 QcUiveHykdmsb0h3qMWUPl5YnZ/rFT0/rwZbB3mG4UaWpMphNzEmdKu9Mt/zjjfxjMpGg
-	 YMjQgfO698buuIu9rhgiq7vMhp5Gl2ot2tCpSVC1DWVDjW9f9dsAfKNHNOfFUo9eBt5q2
-	 TmH0BXZuF36Z7OTt540pQZNcdhHfn4HaMvh2OWjBBQDh0blLTErtWO3Lgua6xnomc4w==
+	t=1796166816;
+	b=iisQhBp5lTLDPEOGSpDJ7V54Lzhv0B8h/IOwYcU7a8V0eTlTuT8n8JspsuapZFjpQSiH
+	 ZYxOYdfaTAx6VxNm41ByAwduzgZzroYcqGeDC4uGw3gnbg6eBKnXsmBa/41Fm3ClusXDQ
+	 7g3YkFJbeB4z6rtvT1mSgtnnJA5bo0keuSjOC3rz30MWTCLh506oeP6aZO/07a5cnfbr1
+	 xc9IQII46znxfw6Krd+49Ch9ehF6IOlCkPOfkuYJ26YCCym+uT4EkP/g85qmbU8nsQEEZ
+	 utpZ0DrYb5RhAcldO5qZRMUo17qXRJpY5iq93i2IBcRptCw1o97adnM3MVI07UM5TKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166816;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=I5+EtboxWaOy2qWZ/ePS6sLoKG7fN6+d4Mgnu7loso8=;
-	b=1cdpyc2lVLqH5kTPvNNCpkQgm2RL1J3VjXpeouCCHavEXVXgRuT6N55UM2s1O+Nkln5y
-	 g3iA0ZpMc8PA1l2tr2CY3id8JFO/DFmEL4PEofVNOKQQjejBal9oYXz9MhahpZR2FBKfP
-	 0oBstyqKP/td5Bvtk0dt5IESjvn1nPdAEpQI0EopH2fJW5jsEKuZpT4+vvnUb7CyBqouy
-	 1R51MQbbpHMGciEQLy5VCPMq3EyjdpCHfdlsP95gf9t9z0PlDrzQFQ+tEsJAV1q/oMSxh
-	 kJbfP7EYFJOO3Xp5HiM/m+H9DHiU8Cn5ZaMo5zx9zpo71Gf01FtX5Tw41yvKqS2LNfg==
+	bh=Jyk+NNx43NGTaAjIQofXoAlqCixqtuzUEp0pNu1JB3Q=;
+	b=CVzPlKZUZ5LBugVnEATtKwX8pD/e/iDq6GBtypEjQxH2KTXGFMd7m4YTM2TuZeR/YH9a
+	 i4ywn5bkz8NAsFciahSVO7B/4rRIfiEEcVMn2K+86woM0vXRHDnZUpYDQVR89uQXzEVK3
+	 qU+DY8oXLI4uID6IGxtZMJLJY7i1U94uuBxu1sznjGGMButu8v9FVN8O1so+2k/7p9A20
+	 D4iQag9JxhivIVig2DLTplzAbV9yWq661Fjbx65SSW94HEB46jiotCv2iuFY5wHHllvfD
+	 OWpB7pZ+mlRlTifgvdjrAhO/hhyfaHzXHUAGBSYoxLohFiuuPRFrpSbksOM055utUdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVUyle4n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQDjrKM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A87E606A31A;
-	Tue,  1 Dec 2026 23:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22725606A31A;
+	Tue,  1 Dec 2026 23:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVUyle4n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 348931F0089A;
-	Tue,  1 Dec 2026 23:08:31 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQDjrKM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD101F00893;
+	Tue,  1 Dec 2026 23:13:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796166511;
-	bh=I5+EtboxWaOy2qWZ/ePS6sLoKG7fN6+d4Mgnu7loso8=;
+	s=k20260515; t=1796166816;
+	bh=Jyk+NNx43NGTaAjIQofXoAlqCixqtuzUEp0pNu1JB3Q=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AVUyle4nI1ITnTFRDyExhY4l7MmZvRahs/jHAbD+CttUQtJcRA63+HsNsfSUEwx1Q
-	 g9lg5t2/iBpjYcp5JBgv2uRUGk3aioqSelkt2LrfXCl6J0NM3Zbh6F/GVDHOkdqEs5
-	 vCkObepjayPW8HYJ1PQwUd0Nuw+vreWcLlXoQirju5hG7ZgSON8PCodphlbLVGDgt/
-	 SB4kgi86BeLjz+AV2eMBjhRgVHsz4+/EZq/ZP9xaC292XyWL0gx2FhnRJxd1LLUgsT
-	 JWrR25dyBIZ8WpuE2f/bWg1Scqtcl7YAOpsWECOFawMbTS4O7jBJ8o2KzZLnzTE0Ud
-	 0aUH+GNiApZjw==
-Date: Tue, 1 Dec 2026 17:08:29 -0600
-From: Rob Herring <robh@kernel.org>
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Thierry Bultel <thierry.bultel.yh@bp.renesas.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	b=OFQDjrKM6X7aumwGnX3Sk6H7DOwJRcOxmU9p05TrqLyMdY5f520e7OExcwe7OzklD
+	 lJO+5fU/5WapR6eQZMdIJfTbmGv9VXh9hM2NoGgg5A9kLYKiOYgMvRdJvt/5a/z/i+
+	 X0QBsjeAvvCTO98hU0qSVLo6ycFIwIe+FW1+cdhZ9mPG5g6BrM8URQut5zoJ0RFvXL
+	 VbYsEEAWqimBajliugsTa7tQmegZ8tq8nXFk6gcrOy0TsTo/Rt1tqGgSPBxJyFmt+E
+	 be37GnCXzR8+7YU6NHiKfPllfjw9wzNJYCVS4aByeUXXN0jXDS/4uQwizr12lqO9Cd
+	 tK2I7A4uMZHlg==
+Date: Tue, 1 Dec 2026 17:13:33 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Han Gao <gaohan@iscas.ac.cn>
+Cc: Michal Simek <michal.simek@amd.com>, Han Gao <rabenda.cn@gmail.com>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	Anup Patel <anup@brainfault.org>, linux-riscv@lists.infradead.org,
+	Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Paul Walmsley <paul.walmsley@sifive.com>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH mainline-linux 2/4] dt-bindings: serial: renesas,rsci:
- Document RS485 properties
-Message-ID: <20261201230829.GA476474-robh@kernel.org>
-References: <20261120-divo-ssgrlpcsrc-2996-rs485-v1-0-a989baae3559@renesas.com>
- <20261120-divo-ssgrlpcsrc-2996-rs485-v1-2-a989baae3559@renesas.com>
+	Drew Fustini <fustini@kernel.org>, devicetree@vger.kernel.org,
+	Radu Rendec <radu@rendec.net>,
+	Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Jiri Slaby <jirislaby@kernel.org>, Alexandre Ghiti <alex@ghiti.fr>,
+	Vivian Wang <wangruikang@iscas.ac.cn>
+Subject: Re: [PATCH v4 02/13] dt-bindings: mailbox: add Zhihe A210 AP to E902
+ mailbox
+Message-ID: <179616681320.518235.8303667816665137565.robh@kernel.org>
+References: <20261121-a210-scmi-v4-0-4a795a0a9fc9@iscas.ac.cn>
+ <20261121-a210-scmi-v4-2-4a795a0a9fc9@iscas.ac.cn>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -70,28 +79,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261120-divo-ssgrlpcsrc-2996-rs485-v1-2-a989baae3559@renesas.com>
+In-Reply-To: <20261121-a210-scmi-v4-2-4a795a0a9fc9@iscas.ac.cn>
 
-On Fri, Nov 20, 2026 at 03:49:25PM +0000, Diogo Ivo wrote:
-> Reference rs485.yaml to allow standard RS485 properties on Renesas
-> RSCI serial controller nodes.
+
+On Sat, 21 Nov 2026 03:15:48 +0800, Han Gao wrote:
+> The Zhihe A210 has an E902 management core next to its application
+> processors. Each side owns a mailbox block and rings the other side by
+> writing to its slice of the other side's mailbox.
 > 
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+> The application processors ring E902 through their slice of the E902
+> mailbox. E902 rings back through the application processor mailbox and
+> writes INFO0 or INFO1 there to say which of its two doorbells it rang.
+> The doorbells carry no data, and clients such as SCMI keep their
+> messages in shared memory.
+> 
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 > ---
->  Documentation/devicetree/bindings/serial/renesas,rsci.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  .../bindings/mailbox/zhihe,a210-ap-mailbox.yaml    | 67 ++++++++++++++++++++++
+>  1 file changed, 67 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-> index 85ebb3056066..9adc7878127d 100644
-> --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-> +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-> @@ -97,6 +97,7 @@ required:
->  
->  allOf:
->    - $ref: serial.yaml#
-> +  - $ref: rs485.yaml#
 
-This won't be needed as rs485.yaml is going to get ref'ed by 
-serial.yaml.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Rob
