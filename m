@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153602;
-	b=NfBisjGD72WGTBoKhEimGJUzycfP1Mav7qwk4TRRNU41AMdddIfhjUYSXH3yPWY24EIm
-	 aRcJfieDj8mIpnhjwv4lh243LK2pe6RfWbPPv4iz4S3bRV+yK4VWjSrIt2Z6mJH0VSKOY
-	 0Iu2O/wifb3sMcHthr72QpsYtBmK+R6unSzN8Q0nq6f5d+is9ZQXdKDU6f8MOaZyrQqzo
-	 j22BBhWlFM18a/toHf/VYDnYFkXSk7bkJWu8420MZ3q/QGCAmeve6bomeulJLFphEnfM0
-	 K0b01cTJk2hOAqNU4O5HfDlWvldnGcwNCGn0k7GKVfdgH5al5llw5MRNeJXqMtMiFbg==
+	t=1796153720;
+	b=dqZXfQbDmiBqwQ+k5X78zKz1upI7AilHwqonFpBoPJTgRQ6SRHa3nLF1FTCZFizFUiI2
+	 gFzahO6Ihvv/QRhYOLZRY2W6cEOUPruwRDkHuRU7eGPhXF7u9Iqm5nAMdWb4+/o+Yekm1
+	 /UeMLAcrux+RwxmMJlYi9rzymrTmpRUIRy+8EeZVtuz08OmB7Uza0l6UHpU+JwIs5CHUF
+	 jvRB+UTUk8ioFcOS0Ql+D/QhaQoQH06XXYjIZ1R9wCx7eOiPbFwfphtU+/7UYGniJi3M3
+	 US5iROiPONjRNarVLeSm9uROlOIZHDE2Zx7I8OSwPFFqAvu+3nAAImilGtLQKT1zKsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153720;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ASpURxPPjxGGBz6FJmo5vqhsHs16+cI7EEtP1mgc8gI=;
-	b=LfYZuzjNrhIfRibGd8YuIvW1xMu4Y76bb0mj1/M3s1U3xZPNFCNsrXgIVivke1B9gCzj
-	 OIA4NhrvcAtkivRgyzz8s9tQAwJCUttUogJmdC1PjIqbJ2601aeEGagKKDMQMWN1NLPj7
-	 4DVndA+WmOOMeH74Azdyuhjbz5jc89VVJNXspanBf3cAZG1CuDwYJXh6eqK3EOVzrRTL4
-	 Dd91dPfmqvbL7y0V9D4of3UPPWTGtHP0mG645UcRb552IoNiZpYlXP7j2bLtj5PkYYA5s
-	 c3tzdCVAszd7GUe+RsYyjtVexIKDMIT5OphseGnJB7gZ4WfD9xigGlck4Xeuh3UALAg==
+	bh=kcIQfm+jljTblHBfDRRAQg9NRkcPyA19TR4pYrkUnvQ=;
+	b=gYl4ku3ari26mfOf8uOm3h99TkcbOuAzANW1TKEu1NjPI0wvY3bLZ9kydNOPF8d9a+VM
+	 fTOQqmpwHnUhKI40dL9dQLCt9dBErsi8hahs8ooWPfvOybRKwpfOihNHb5ZNiMb0Igm47
+	 GYhbYZ1mqIOjGvFoqte1jjTaqbc86ScFn8a9Kyjsw4noGCB/pVkL4usO6xUOhr5odqTti
+	 fHUdRiA+orKPp8wqJAMT+TUrzsrUKhAwA+PFwz9EK/5+glk2fdxxUQxfrYZA18jkOdnof
+	 maPEd/SPUF2HwBU2YKlSpV3+LwQx0vTr44LrZyrSojHYWT5BC2Tq0juGFbIMDpS19fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Et3T2ZTj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5yjEbzu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3613606A320
-	for <linux-serial@vger.kernel.org>; Tue,  1 Dec 2026 19:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5C8606A31A
+	for <linux-serial@vger.kernel.org>; Tue,  1 Dec 2026 19:35:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Et3T2ZTj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80D0A1F000C1;
-	Tue,  1 Dec 2026 19:33:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5yjEbzu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04D581F00897;
+	Tue,  1 Dec 2026 19:35:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153602;
-	bh=ASpURxPPjxGGBz6FJmo5vqhsHs16+cI7EEtP1mgc8gI=;
+	s=k20260515; t=1796153720;
+	bh=kcIQfm+jljTblHBfDRRAQg9NRkcPyA19TR4pYrkUnvQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Et3T2ZTjt2z3VfaFac1mtfnkOk4bPPECIdojZaHQA5H9ZFC/iGuWp5Z8JdQK2gmbT
-	 Y+ZHMDNmKcu6ON0RPmhG+9W1gS4/PR4Dx7QCJEQZFEOk6KN6wJ85d0yKa5gUhKZr7h
-	 RMJ2OS7tgn+p35oTZiPhWq6WyAcs0iA1EpGf/qqdab5/EHLLqSIeJRdydylGIJM+c4
-	 pySyGkBgZwwzXdDdBan7yfR4lI6TPT3eZL8OcTFdKSzzoGMKmppubRSljLqYhwbYkU
-	 shXHQ+WlwVdAI+s5p02ENRt9kcYrpT7ERs5VS6PeTnYEQgaGeXD/ck+yHi0n6j2Wl+
-	 51koklSZrDjeQ==
-Message-ID: <sashiko-outbox-244083@kernel.org>
+	b=R5yjEbzuw9PcxYv12meOLoR44S2Si/idAu4NCqPRqLeZT8HlYpkOuPMjfraTHE7y+
+	 XKpBIvma3rNlJnizhvPVq/sTYrTnYIGl55bDcg0nQBkebNp8Q3k2wWNtDLA6Uu7H0d
+	 L4anmF+VaS/c/uITW179AwWIxb8pb6EKh7paEHahMt2P7C5ZfYrAIxx5l3WBOhaceo
+	 j1i59BxBA9O1cWj+SfHyDtRFhboUV+xNS10qIXoroopE0WHdZNcOY3zz1hcX7xQE3d
+	 S8NFm6EY/esHy2EBL1MwlgREdgq9yQNBjUR6SjEBpXRL/1AuOBJkiuJ6o3dnVb701D
+	 d2Cw4P9BOxkYA==
+Message-ID: <sashiko-outbox-244089@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] serial: uartlite: Resume the device before disabling
- the clock on remove
+Subject: Re: [PATCH] tty: serial: ip22zilog: Free the interrupt on unbind
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Arina Kharlamova" <arina.kharlamova@mbzuai.ac.ae>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261201-uartlite-remove-clk-v1-1-bdffc49566f6@mbzuai.ac.ae>
-References: <20261201-uartlite-remove-clk-v1-1-bdffc49566f6@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-d26-v1-1-a39b4ded58a6@mbzuai.ac.ae>
+References: <20261201-s2p-d26-v1-1-a39b4ded58a6@mbzuai.ac.ae>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 19:33:22 +0000
+Date: Tue, 01 Dec 2026 19:35:19 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -62,63 +61,63 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] serial: uartlite: clk_disable_unprepare() called before
-  ulite_release()
+- [Medium] tty: serial: ip22zilog: race between IRQ and port
+  teardown/re-init in ip22zilog_probe()
 --
 
-commit 61b30e88d1673ed11a94dda9b0b4e0f2531305d8
+commit d9c7f1ddd8187e669adae449f28b7838ada8e286
 Author: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-serial: uartlite: Resume the device before disabling the clock on remove
+tty: serial: ip22zilog: Free the interrupt on unbind
 
-This commit takes a runtime PM reference at the start of ulite_remove() so
-that the device is resumed before clk_disable_unprepare() is called, and
-drops the reference after disabling runtime PM.
+This commit switches ip22zilog_probe() from request_irq() to
+devm_request_irq() so the interrupt handler is freed when the driver is
+unbound.
 
-> diff --git a/drivers/tty/serial/uartlite.c b/drivers/tty/serial/uartlite.c
-> index b9a14dc2f2fdf..993569d3432df 100644
-> --- a/drivers/tty/serial/uartlite.c
-> +++ b/drivers/tty/serial/uartlite.c
-> @@ -893,10 +893,12 @@ static void ulite_remove(struct platform_device *pd=
-ev)
->  	struct uart_port *port =3D dev_get_drvdata(&pdev->dev);
->  	struct uartlite_data *pdata =3D port->private_data;
+> diff --git a/drivers/tty/serial/ip22zilog.c b/drivers/tty/serial/ip22zilo=
+g.c
+> index 3fb8fdf8a853a..e887e01fb4d46 100644
+> --- a/drivers/tty/serial/ip22zilog.c
+> +++ b/drivers/tty/serial/ip22zilog.c
+> @@ -1091,8 +1091,8 @@ static int ip22zilog_probe(struct platform_device *=
+pdev)
+>  	up->port.dev =3D &pdev->dev;
+>  	up->port.irq =3D irq;
 > =20
-> +	pm_runtime_get_sync(&pdev->dev);
->  	clk_disable_unprepare(pdata->clk);
->  	ulite_release(&pdev->dev);
->  	pm_runtime_disable(&pdev->dev);
->  	pm_runtime_set_suspended(&pdev->dev);
-> +	pm_runtime_put_noidle(&pdev->dev);
->  	pm_runtime_dont_use_autosuspend(&pdev->dev);
->  }
+> -	if (request_irq(irq, ip22zilog_interrupt, 0,
+> -			"IP22-Zilog", NULL)) {
+> +	if (devm_request_irq(&pdev->dev, irq, ip22zilog_interrupt, 0,
+> +			     "IP22-Zilog", NULL)) {
+>  		panic("IP22-Zilog: Unable to register zs interrupt handler.\n");
+>  	}
 
-[Severity: High]
-Does calling clk_disable_unprepare(pdata->clk) before ulite_release() and
-pm_runtime_disable() disable and unprepare the clock while the UART port is
-still active?
+[Severity: Medium]
+Can using devm_request_irq() here leave ip22zilog_interrupt() active
+while the ports are being removed on unbind or re-initialized on a later
+bind?
 
-When an open port is removed, ulite_startup() holds a second clk_enable()
-reference, so clk_disable_unprepare() unprepares a still-enabled clock and
-triggers a clk_core_unprepare() warning before ulite_release() ->
-uart_remove_one_port() -> ulite_shutdown() accesses ULITE_CONTROL and calls
-clk_disable() on the unprepared clock:
+On unbind, __device_release_driver() runs ip22zilog_remove() before
+devres releases the IRQ.  For a console port, ip22zilog_shutdown() leaves
+Z8530 interrupts enabled, and uart_remove_one_port() detaches the port
+without clearing up->port.state in the static ip22zilog_port_table[].
 
-drivers/tty/serial/uartlite.c:ulite_shutdown() {
-	...
-	uart_out32(0, ULITE_CONTROL, port);
-	uart_in32(ULITE_CONTROL, port); /* dummy */
-	free_irq(port->irq, port);
-	clk_disable(pdata->clk);
-}
+If the driver is then bound again, devm_request_irq() installs
+ip22zilog_interrupt() before uart_add_one_port() runs:
 
-When a closed or console port is removed, clk_disable_unprepare() gates off
-the AXI clock before uart_remove_one_port() unregisters the console and
-port, so console output during unregistration accesses ULITE registers with
-the clock disabled.  Moving clk_disable_unprepare(pdata->clk) after
-ulite_release() and pm_runtime_disable() keeps the clock prepared and
-enabled until port teardown finishes.
+CPU0                                    CPU1 (<hardirq>)
+ip22zilog_probe()
+  devm_request_irq()
+                                        ip22zilog_interrupt()
+                                          uart_port_lock(&up->port)
+  uart_add_one_port()
+    ...
+      uart_port_spin_lock_init()  <-- re-inits held lock
+
+An interrupt during unbind or re-probe can also see the stale
+up->port.state pointer in ip22zilog_receive_chars() or
+ip22zilog_transmit_chars() and push flip-buffer work or wakeups on a
+removed port, or corrupt up->port.lock.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-uartlite-r=
-emove-clk-v1-1-bdffc49566f6@mbzuai.ac.ae?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-s2p-d26-v1=
+-1-a39b4ded58a6@mbzuai.ac.ae?part=3D1
