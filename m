@@ -1,43 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155323;
-	b=HBZOXmGpQA7ZN8GBwZ9PiHnIhMZOPSWAtGZV8lyiXrB4HegnslxeTypR5BI1DuAVkXfX
-	 5AMw/vbYqiteOFpvesSPiRqclPUbmc7jOZibFhaGSJU5KeAgpa/cFIu1JlOcICVdewDzm
-	 AURi3YIREe4Gyc6WkuvBCSC6jJ8bXJZpRprbL5Kql7bibr5csfA8fxv/ryK4TW8E0kLdI
-	 bDCp2dRDi9YLSxXt0CWg52NARMZtdXEatdvhCPyzLVMiwaONffB+VC++NLBCcnJTCdZV1
-	 K/LMV8TcnRqVCbn1MRNRrkYDuRCZBQVY/Fx/FAkpUorNJq5Nv7AHTLXrnJuvWDtRppg==
+	t=1796155641;
+	b=mI2I1DaQqRruOnbjEbZ1FALsoLc8qCZJA4Uet/JEdOvpGxzkawNEf6x0N2PRThlZd0HU
+	 HbnBaidWTOXUrutxq9jv+vHU9BCb1nStXSim8SFHBf/w/ra1LYdlaceEXwi/BusaaXXtO
+	 lHZJsCKUVl4oe+dQx8XvdsalVy/dbbEGr7mlueoM+bcFiFE+gV7AZshLPYVQ3sJfe7jxT
+	 okvuRraMTYR+Q+UNFs+QjEiUUaHVSfZoEqTYug1tym1/OuxquXLv0B6hI1U8KS/LI7jVc
+	 Srqqag1nxrnu6USdfe8Fz2c08fkRpWr5ZhOyb08Bu+bzNJ1RYbRG1PN6Ell1PimRxwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155323;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2d7haeimX/n27fzJtshnX1IEOk/isC1JtTf4WUPZu9M=;
-	b=xRSGbvRmALCLST/2enTb7JUc+TM5NTZBYODs6UFC+qzVzaj/h7nlp2vAwMbdR70+IXbH
-	 /pXyKFGWXpg9lFpR23y7icZkfKGnE/lju+6yKNf2nQnBfKhHWY6e75aceRZJLnFojKrAQ
-	 YhizSKpjeMrOdKpADtA4MWqK1nkNbySt5PMX4NkWJjY/VmzdV+3wl49YS56w3fqLVcwMp
-	 tQScTZiTnuKxxj9epnPkSZUY3Mq5q1S9oD6yw84ZMq0NzhXaYGUBsfy0XsxmG+PnZ6xXt
-	 Y+JSFBF+yrRc5ztjRrbQw2/mtWQjsJgO5CwjAxB4Hv+00pAeYl85spPxomEh6IT086g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155641;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ED0AOcFCOdalC93WJJVevyndPuR64AzdZh9ZYnMrKHA=;
+	b=ouD7ASYijQBjPCsTKWuGsvF4X/fGCMVj4IVNi+FAclKY3k2vmbMIqyY5CzmwdBsg0wzL
+	 L8Zy4tWp7me3MOpzzFBWGzN3zLv5kf6I5wg1flSgeIK+lC2U17IasjWCztaGCCpRf+s+h
+	 0Um/psbr0K728lIvkaGAhiH4AqPLcHmuaUv6HltbXvJmxwUBFlMEGMSBu+nYrgioaNEVg
+	 LwywdFPzrgeKirS5TRueMcpd0/QAp+KYEh5tSAycum3+AeuwLqE0+IxNLAInuRtPysXv+
+	 y2vsnH6G2TDwOewrkZc0B0DC9DOXncs11KVmK8Ssi/aUNz0nJpfurzub3mPKDtxjpJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDM1Xpu0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B472606A320;
-	Tue,  1 Dec 2026 20:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B472606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1405:15fc:cc3f:79f4:87df:529]
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xYU32-00Atwu-2N;
-	Tue, 01 Dec 2026 21:01:56 +0100
-Message-ID: <a871cbc7-8e38-40de-8b8f-b50c2ec82701@phrozen.org>
-Date: Tue, 1 Dec 2026 21:01:56 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B7EB606A31A;
+	Tue,  1 Dec 2026 20:07:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dDM1Xpu0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12FC1F00893;
+	Tue,  1 Dec 2026 20:07:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796155641;
+	bh=ED0AOcFCOdalC93WJJVevyndPuR64AzdZh9ZYnMrKHA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dDM1Xpu0g8j+46+w8T74yJ5ybbMrNzpLsfC05Rqe3Ua3fPLT/ijX2E9gta272Mjru
+	 4ji7cQsDrdv+FpNYY2Asw0nJ1izLgIusDbQkc2ugyAc2BAfOO/UnEuoNv6yqvIKLM8
+	 sXKGZHlQwIML2Q6bwbIKv6ib2W+xPg8YINc3YkiE=
+Date: Tue, 1 Dec 2026 21:07:16 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: arina.kharlamova@mbzuai.ac.ae
+Cc: Jiri Slaby <jirislaby@kernel.org>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] tty: serial: ip22zilog: Free the interrupt on unbind
+Message-ID: <2026120132-coastal-mossy-280c@gregkh>
+References: <20261201-s2p-d26-v1-1-a39b4ded58a6@mbzuai.ac.ae>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -47,70 +55,38 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] serial: lantiq: release the memory region in
- release_port
-To: arina.kharlamova@mbzuai.ac.ae, Jiri Slaby <jirislaby@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261201-s2p-lpr-tty-v1-0-599ae5139f12@mbzuai.ac.ae>
- <20261201-s2p-lpr-tty-v1-1-599ae5139f12@mbzuai.ac.ae>
-Content-Language: en-GB
-From: John Crispin <john@phrozen.org>
-In-Reply-To: <20261201-s2p-lpr-tty-v1-1-599ae5139f12@mbzuai.ac.ae>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-s2p-d26-v1-1-a39b4ded58a6@mbzuai.ac.ae>
 
-
-
-On 01.12.26 20:20, Arina Kharlamova via B4 Relay wrote:
+On Tue, Dec 01, 2026 at 11:20:52PM +0400, Arina Kharlamova via B4 Relay wrote:
 > From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > 
-> lqasc_request_port() requests the memory region with
-> devm_request_mem_region(), but lqasc_release_port() only unmaps the
-> registers. After TIOCSERCONFIG, which calls release_port and then
-> config_port, the region is still busy and lqasc_request_port() fails.
-> lqasc_config_port() ignores the error, and lqasc_startup() then
-> accesses the registers through a NULL membase.
+> ip22zilog_probe() requests the interrupt with request_irq(), and
+> nothing frees it. After the driver is unbound the handler stays
+> installed, and the next probe fails to request the interrupt and
+> calls panic().
 > 
-> Release the region in lqasc_release_port().
+> Request the interrupt with devm_request_irq(), so it is freed when the
+> driver is unbound.
+
+Then don't call unbound :)
+
 > 
-> Fixes: 2f0fc4159a6a ("SERIAL: Lantiq: Add driver for MIPS Lantiq SOCs.")
+> Fixes: 3fc36ae6abd2 ("tty: serial: ip22zilog: Use platform device for probing")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > ---
->  drivers/tty/serial/lantiq.c | 6 ++++++
->  1 file changed, 6 insertions(+)
+> The interrupt is never freed, so binding the driver again panics.
 > 
-> diff --git a/drivers/tty/serial/lantiq.c b/drivers/tty/serial/lantiq.c
-> index fc75476c0935..37f74ecae937 100644
-> --- a/drivers/tty/serial/lantiq.c
-> +++ b/drivers/tty/serial/lantiq.c
-> @@ -498,11 +498,17 @@ static void
->  lqasc_release_port(struct uart_port *port)
->  {
->  	struct platform_device *pdev = to_platform_device(port->dev);
-> +	struct resource *res;
->  
->  	if (port->flags & UPF_IOREMAP) {
->  		devm_iounmap(&pdev->dev, port->membase);
->  		port->membase = NULL;
->  	}
-> +
-> +	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-> +	if (res)
-> +		devm_release_mem_region(&pdev->dev, res->start,
-> +					resource_size(res));
->  }
->  
->  static int
-> 
+> I found this with spec2patch. It has formal specifications of kernel APIs
+> such as devres, runtime PM, clocks and locks. Each one says what a call
+> acquires and releases and what a driver has to undo on the error and
+> remove paths. I checked this driver against them. With the help of an AI
+> coding assistant (Claude); I reviewed the analysis and the fix.
+> Compile-tested only, not tested on hardware.
 
-The imbalance is there, but it only shows with TIOCSERCONFIG, which nobody runs on a SoC UART.
+Please test on real hardware, devm_request_irq() has BAD side affects if
+used incorrectly.
 
-I do not think this is stable material, please drop the Cc: stable.
-
-this feels like some rogue / fire and forget LLM report material
-
-
+greg k-h
