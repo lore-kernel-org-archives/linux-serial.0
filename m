@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113846;
-	b=BY74gpP8zA4Fd34zouf9Mp8+TukAcOIn1KFPFEQNy/e8fEGXNsd0pjvNMxQGRaqPrke7
-	 bmhsNROwUA/0CirBoX+qQrNSHgXnPrdiGLITTuq0TZgx+IG+InykOUq8xJkMC/H5j5ot2
-	 F2lWIdJ12sLqmkIB4KP0opCZuB10vKPmhqFB8NIdy0FtGArhMZ5QIXSHMQ1wsoXFjqtkJ
-	 j5pUTOHPc7IL10C4YNtttrqr18FY7pWSsbIPytMbtGOZ9zBh93cI484wtZL2uSAe4wwt5
-	 RaIalSAkMxLZWc3t4RBM2khim1xB2SYzGZ6TOcWt1FvKPeMRoNTo0TXwLXEf9D07UCg==
+	t=1796114476;
+	b=R0DQhd2gthFLtoK3iBfxzBhe7Kc6ZYiH+42XZ9FtDuzGobGb406bnT9cMgLIPFcr1rrL
+	 bSDl4S4g0ssl6sYJNC6NO+SOOpo77svPO9yLvDpXxFRFaqVQK/whUI+O8Eo+iy9xYyA6X
+	 ySx9P0G22tStLsz0N34JD2vhqZ2yAz0NLT7m7rV9Y2E3nLaliP56lCsDvhGuHqom7Uy/i
+	 n4GZQFziWSnX413Ka329HxahLM9Q+FJHqvzefy7/eLDiI/tGK8ppVYuGRMXQL/YixeXUJ
+	 +xAJWDiBU5Ua2a8jjp5geCfl6nvVCNvJA0Dvq90hdRlraHAj/V2ZGZYhJi9DFmIEXPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113846;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=rpsfgGXzl0eMqRPa4O03OAIm9iReQ99AKRIQG92qcw0=;
-	b=ypTQbwFbAWxeZHjhSaeKujlLZYRECyeP16/VAEF/ni9GEdGbcZUmn9dqGuEW4aV35pQ4
-	 Z3fzG4cVtoy6I/1gL9fzsBD9hZasZJncMRCMGgH3PPE+jcHx+Sm1gux2DTNPUy2d8CNk8
-	 GE/AZKFoCNJYOcqMdQziVY0JAKtevLeMjeGCc4xOE45mDVvdMfo6xzM8CzfFIMsmOS/X3
-	 vh8SJlGmJZSe0BWXSCkOxAjPuikmMPKISGTsiVFmUleO+faYEg4VvY38pPeT3DLrL12Qc
-	 12+u14U4VlHJBn6cfR7xJbKTaF7SfEd9GS4GJoEHtJbRcErO5wIk1/HEzmFvr4aQThA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114476;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=O0RyeAPBCnfGCjX7P4oDTOFU9Hw2TIATDi3hXHp7ZAA=;
+	b=TiW1MOzc2HeGa0D3QJbVGkucMlpl2/mVa4R21IQC/VHPwayCbf2O2xHXNcKLj9DFHm9+
+	 /NYBjeryq3BaPY8Z9V7IkTVNVpFHL291ipje1A/OP/i9wC6JKD0DTqDGpTPrfaddftb3C
+	 RVXxeyAPWsGPJSOZJ2A2775c42b4Xhhr0svxWK+MrvanCRvXSis4fbbd7bcG6J7lxIxN/
+	 gYL5Vb6zYxrgFrZlVeJ/sDvpKe0PuAH2Z1oBOHPOjbXUClIlP8hz9pqur+/EnvceVRcXL
+	 BYcfhagkImkW03jNK+/l0u4jDjvAUHVtKEJ8et0j63A8iRkRjcI/LkvYlWdG9DFVxsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enneenne.com;
-	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=fB6hYK0z;
-	arc=none smtp.remote-ip=62.149.156.161
-Received: from smtpcmd14161.aruba.it (smtpcmd14161.aruba.it [62.149.156.161])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="gumyhL/Q";
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DBD8606A32C
-	for <linux-serial@vger.kernel.org>; Tue,  1 Dec 2026 08:30:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DBD8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A193606A32C;
+	Tue,  1 Dec 2026 08:41:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A193606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=fB6hYK0z
-Received: from [192.168.0.186] ([101.57.122.26])
-	by Aruba SMTP with ESMTPSA
-	id YJFzxi1U0TDqGYJFzxecxc; Tue, 01 Dec 2026 09:30:36 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1796113836; bh=5N2ZzSlfeouKyxd/+jSHTT30UimMorNH+rfoGoDZwwA=;
-	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=fB6hYK0zVfzZxjDu2ziyB4AyxWbZL6pJghkGeWkSBoBD7KtcgpzX5vxjuieJwh3BK
-	 rn4K5hmjLlEsL8EhOc0l6KYvkVFVZa9mcbUueThY7DMpz/voBHOzCcMRr46eTHBH4T
-	 v0QJlNyyeo1fz0yu5SKCVf247nkkZG7iUo8oSRH0GqBlJ14u8bGHoIK7Ydjg1NxQsd
-	 85JRJaVBQGxfqlJ+JwPNaXnWthbu9elkNXbbqEGNE3Ap2/tQGS2/O3aMBC4f3+pTgE
-	 dUEqn3JYNsZyUvDIfd+0UMLIyY8B3Q4Srie2ZC709vY0X5ZO0WwCzW5SNM1kqjneu3
-	 Njd5aoirbH8HQ==
-Message-ID: <7ed7c9d8-8a35-4203-8499-0f428a3e334d@enneenne.com>
-Date: Tue, 1 Dec 2026 09:30:35 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gumyhL/Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796114473;
+	bh=CYA+25um0biha6Domj8xCOHux+xYgTDqZU9kyKgKgJI=;
+	h=From:Date:Subject:To:Cc:From;
+	b=gumyhL/Qqicl/3vOOkVmQu1HoesYrgx6bXpc8aIpukx2YR9aYznwFEwPT7rBmWKB1
+	 zj3Bu22GEwXYHalBVMuVkkauKmntIvKdyLlyZG92fTzBJDOZuatZDQSznWBOGLsWxP
+	 Ut6evvKl+T4O+hmss7jPrubOpg2uCxIc8i4bnCF+zyg0vJVTDcvgTht7wA/LFVwAzs
+	 dRfJKB08VWhZ9lb6I0gBcu0bY+DZHuNa8zbXtIweTIOv2RLqE3FXCWAj8iqePc42Ug
+	 K6uzwYf9rir0IiQpyRqpb0nMexAgUM7xX8WT41WNGHGunbH2U3QVIO5zj8IK1Mvvbn
+	 0ehOUY1GvnuFQ==
+Received: from yukiji.home (unknown [100.64.0.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: laeyraud)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B25C817E0657;
+	Tue, 01 Dec 2026 09:41:12 +0100 (CET)
+From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Date: Tue, 01 Dec 2026 09:39:49 +0100
+Subject: [PATCH] dt-bindings: serial: mediatek,uart: Add compatible for
+ MT8189 SoC
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -56,85 +63,68 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] pps: clients: ldisc: Fix uninitialized info.echo in
- pps_tty_open()
-Content-Language: en-US
-To: Ian Rogers <irogers@google.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
- linux-serial@vger.kernel.org, llvm@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261130225404.97988-1-irogers@google.com>
-From: Rodolfo Giometti <giometti@enneenne.com>
-In-Reply-To: <20261130225404.97988-1-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfIa76HrttxmQNvK71EcwCNaHrfCyp7ezdAZu6BkK9banBENH0PKfMYko5H0U+p4FhWuGLDO7B9rhhDVYmGr0nzZYoq0AjxUX+EyV7anWtXwGblGeuZEV
- tUrNfC9GzUn7xDa+XiXm8vujSFIQcYSixJldbwPBTCFGO5yUHGA4NN+SgK4s5iLssopxi1QNfxwLfUxWB3bLeGNgWKYQCQMa05ifyUpaaT8DoQq4+udtvZJF
- EUzmFuOZI0ecvD3npfjk/AD3v/QsXtGdbwv5/t8KE9q1iMtIZzDCl6RoLxlu1tp9GqFqsjyaUEDMb6d/aYMQ4FvUXYTftbxHaxSa+YYM3nymxukWH62Pi062
- yTGPakMMqtGlfe1q9VA60o/Hpgtdbpoxa7C5kZ51b40gkueRu/rXRSoeaA4uAvX2Lsiv0FLwHuhJK/pmngQYhRH+qMSl5g==
+Message-Id: <20261201-mt8189-dt-bindings-uart-v1-1-fc430da08e05@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQ6CMBBFr0Jm7SRtQa1cxbAo7YizaNF2MCSEu
+ 9vA8v3kv7dBocxUoG82yPTjwnOqoC8N+LdLEyGHymCUuWmjNEax2j4wCI6cAqep4OKyYNe1dPf
+ a2asLUN+fTC9eD/NzODnTd6kBOUcYXSH0c4wsfZNoFTwiulUw7PsfXTifvJoAAAA=
+X-Change-ID: 20261201-mt8189-dt-bindings-uart-443e7c1a85ad
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: kernel@collabora.com, linux-kernel@vger.kernel.org, 
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796114472; l=1546;
+ i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
+ bh=CYA+25um0biha6Domj8xCOHux+xYgTDqZU9kyKgKgJI=;
+ b=qjfRSUUwXijB+r5+FzSg2QPiv22uQlqeAr9LDyCnZuAbBbEdaNSRHVsPv5Nan/hFZZDpZH1Bs
+ DwqaWsN8OSyBJ1RyBcVHFm0I3s27fE/IdryNwm6pXgHCzQkOICZcE0M
+X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
+ pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 
-On 30/11/2026 23:54, Ian Rogers wrote:
-> pps_tty_open() declares struct pps_source_info info on the stack without
-> an initializer and never initializes info.echo before calling
-> pps_register_source(&info, ...). pps_register_source() copies the entire
-> struct via pps->info = *info, leaving pps->info.echo with uninitialized
-> stack contents that are read by echo_show() when /sys/class/pps/ppsX/echo
-> is read.
-> 
-> Initialize info using a designated initializer so info.echo and any
-> remaining fields are zero-initialized, found with Clang's
-> require_explicit_initialization attribute.
-> 
-> Fixes: a0880df0ccde ("pps: serial clients support")
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
-> Note: Found using Clang's require_explicit_initialization attribute;
-> an AI coding assistant helped audit call sites, verify Fixes commits,
-> and draft the changelog.
-> 
->  drivers/pps/clients/pps-ldisc.c | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/pps/clients/pps-ldisc.c b/drivers/pps/clients/pps-ldisc.c
-> index fa5660f3c4b7..dc24b2a32236 100644
-> --- a/drivers/pps/clients/pps-ldisc.c
-> +++ b/drivers/pps/clients/pps-ldisc.c
-> @@ -40,19 +40,19 @@ static int (*alias_n_tty_open)(struct tty_struct *tty);
->  
->  static int pps_tty_open(struct tty_struct *tty)
->  {
-> -	struct pps_source_info info;
-> +	struct pps_source_info info = {
-> +		.owner = THIS_MODULE,
-> +		.mode = PPS_CAPTUREBOTH |
-> +			PPS_OFFSETASSERT | PPS_OFFSETCLEAR |
-> +			PPS_CANWAIT | PPS_TSFMT_TSPEC,
-> +	};
->  	struct tty_driver *drv = tty->driver;
->  	int index = tty->index + drv->name_base;
->  	struct pps_device *pps;
->  	int ret;
->  
-> -	info.owner = THIS_MODULE;
-> -	info.dev = NULL;
->  	snprintf(info.name, PPS_MAX_NAME_LEN, "%s%d", drv->driver_name, index);
->  	snprintf(info.path, PPS_MAX_NAME_LEN, "/dev/%s%d", drv->name, index);
-> -	info.mode = PPS_CAPTUREBOTH | \
-> -			PPS_OFFSETASSERT | PPS_OFFSETCLEAR | \
-> -			PPS_CANWAIT | PPS_TSFMT_TSPEC;
->  
->  	pps = pps_register_source(&info, PPS_CAPTUREBOTH | \
->  				PPS_OFFSETASSERT | PPS_OFFSETCLEAR);
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Add a compatible string for the MT8189 SoC.
+The UART IPs in this chip are fully compatible with the one found in
+MT6577 SoC.
 
-Acked-by: Rodolfo Giometti <giometti@enneenne.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+---
+It was originally sent in series [1] (from v1 to v3) and has been
+split from it without change. The received trailers from series review 
+were also kept.
 
+[1]: https://lore.kernel.org/all/20260924-add-mediatek-genio-520-720-evk-v3-0-2ec5c80677d4@collabora.com/
+---
+ Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+index 5bd8a8853ae0..3f0f4aea0a4c 100644
+--- a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
++++ b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
+@@ -47,6 +47,7 @@ properties:
+               - mediatek,mt8183-uart
+               - mediatek,mt8186-uart
+               - mediatek,mt8188-uart
++              - mediatek,mt8189-uart
+               - mediatek,mt8192-uart
+               - mediatek,mt8195-uart
+               - mediatek,mt8365-uart
+
+---
+base-commit: c38c0dcbcf0d701aa9775b6cdfeb219050efde8c
+change-id: 20261201-mt8189-dt-bindings-uart-443e7c1a85ad
+
+Best regards,
 -- 
-GNU/Linux Solutions                  e-mail: giometti@enneenne.com
-Linux Device Driver                          giometti@linux.it
-Embedded Systems                     phone:  +39 349 2432127
-UNIX programming
+Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+
