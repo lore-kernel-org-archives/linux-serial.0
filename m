@@ -1,72 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796101442;
-	b=4+20buFqnrzi9T7zIe2jyEf6/tFkU3sb0CAUlEX4mb3xwQUAZLjWVuOLw6kPVdNAqnmj
-	 zvWbHCYiuZ79nkRDsCoxDtw/icxUNldruEUReKoDFb3/pZ8EH16yjnvLEsZdOymfG5aaw
-	 smyq3KVDh03hX8oZ8vXsXPtTyYZocAV2oT5Dcd6Ytwt6fJ2Lk7odpfqz8LbcnUDQM1aLm
-	 WAtt64H7S6fLKy9IRT6SmOZTleLqP90RGG5VH2cSFNFmKYR/odTFiYEFaH4cVt1+9mJrH
-	 HaZoTYf6BE72ZQo0QIRT9nVIDjxdMtR+rNDd0e1bq/A6hhoZaTt3JcTgf7iT3mOBVQg==
+	t=1796111398;
+	b=Ba97ltlqX31usS+cbM0+HisUgQBUR/wo2sRaXYl/mDWOtr+Zl10ibcBM2w74S/JScPvg
+	 mM6eLb3IoXEQwOiszpD00hC8Je+TSbSAWdYA/cZBg2A/ZjENtxGFki/YOsej0elp/P2xV
+	 n0Wq2dDzubcmbd/iho5mUaCc1+pqIO8TzDY8VaCnnG9yytY0f49ewNS1OI34Ng0ChLl9X
+	 QekLsGiaUq142a3sTASak4gJpc2KqZuwnBVpuC8bCinrTnOsA8lQ+3Upjb+N3seMGFVtB
+	 f7f5yYJW255gztwADPWf9svma4GvkIQBSUMcnGcFUERW+Q8gnIMAwa6j0zVJN9D1Trw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796101442;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=1pJapTymT02FjnF88bEEih3ZverRcummgRkMFdspORk=;
-	b=lQDkD9Un3QTWV33bJy9qXpbfZSx4kMn8digljhs6xf5I5/fyznuL8GU+Nvgve9vJ9FMi
-	 tg+ooopXoyRfxXkOm/MQ3I4CEuY1mx37Fi3cZwzUGN/iNvaEGU3iD2bFhz/UtwuJNGfxi
-	 cLBieoFS5qGh8mEDXESA3OoS+WEUWtl5d4dJfvMPdHMbwtS8lPVQYyz58TEtXPN8rdQiQ
-	 EAE64Jzrf4PLWC0eAsfuXKbfgKP9cwXF6BO+3Az1u82G/IioAW/OnZTBEUCXQw60Eo4zJ
-	 IoX/+xyMqTzNHs2AmGryEioBIRylJfYq/v+meUIk3glZdyXjN9G9kyQoZQjistpGQ2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111398;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uc/Xq5ZXHvgi1f8cGwjZIGEDMajPQBI7WLxgPIsmX7U=;
+	b=WAZoM/bgDQ4HgZhNnvFqU3J6ofcmz5hFvibUdcXqeG5JxadtwC0aZ4t80vmXOgD+8+b2
+	 O+KTDVssZFTZkM8hxmVTkXXz2oIfZpQAytICjw7ET5dcogvbkcSLAR+LM2OdcPdWoLL9S
+	 6+IG63qPSykt7OcZLMx1ezvMSPdPST/u7YLEMy8zWOjAD5i9Q1thyi5UpgO1s0b9aHyDO
+	 RBjJ1vRflCt5OXc6lt1xeQYJRBaCAbtBET7T5RlmnDAhXEjhEVZitr4kUso9bJeJuDerz
+	 HXrLy0jW/vdI/ZhoARyv9/UFl8nX+9JUSdi1Zf/ccJbfWa5yaVqvRB9y3x07fZcjofg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nnMq4m3X;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B46606A325;
-	Tue,  1 Dec 2026 05:03:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B46606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=NLx6q2f1;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14271606A31A;
+	Tue,  1 Dec 2026 07:49:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14271606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nnMq4m3X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=1pJapTymT02FjnF88bEEih3ZverRcummgRkMFdspORk=; b=n
-	nMq4m3XlJyRbc5sccr6p38zNzJIqQsdhLVsa66XzH7z5fTUB0PAodmmTNmcCoF95
-	WTenfm2JcIt6b7Aw1oBe0TGOHtMUZTDU8qSFZlBT5kUKRnQ6Ajpdr4fYGD4BMyH1
-	6Oi25PsisjHbhrC8XO+MIVqrATbkDQmzO4qJ46/KvE=
-Date: Tue, 1 Dec 2026 13:03:13 +0800 (CST)
-From: zl020895  <zl020895@163.com>
-To: "Rob Herring" <robh@kernel.org>
-Cc: "Krzysztof Kozlowski" <krzk@kernel.org>, longzhao@ambarella.com,
-	"Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
-	"Jiri Slaby" <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	"Linus Walleij" <linusw@kernel.org>,
-	"Andy Shevchenko" <andriy.shevchenko@linux.intel.com>,
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>,
-	"Conor Dooley" <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=NLx6q2f1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=NLx6q2f1Dc3WEFGRqElzf59JtQlyZbhwmQ/Z6/0K97VnFAIiYAbkwJumywEBmWthYAys2wgo+SgA/
+	 AV+lvJNE/Wms9Q9QazYh25HJmO8ntQVT8UjJM8eu2pygpkwKOBxqh/DzwnhtWCKCaWoBVnyJjvvDtn
+	 fpyixBenylE4vRg0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b0e7c1b5ef-4fbc9;
+	Tue, 01 Dec 2026 15:49:48 +0800 (CST)
+X-RM-TRANSID:2ee36b0e7c1b5ef-4fbc9
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from DESKTOP-3K8GUTQ (unknown[223.108.79.97])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b0e7c1a324-15b54;
+	Tue, 01 Dec 2026 15:49:48 +0800 (CST)
+X-RM-TRANSID:2ee76b0e7c1a324-15b54
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+To: gregkh@linuxfoundation.org,
+	jirislaby@kernel.org
+Cc: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	hugo@hugovil.com,
+	hvilleneuve@dimonoff.com,
+	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re:Re: Re: [PATCH 1/2] dt-bindings: serial: snps-dw-apb-uart: add
- ambarella,cv75-uart
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <CAL_Jsq+MfGrf+7iYfaB+AKjHxUzXpPhiLxG9wEH214aE+=LMpg@mail.gmail.com>
-References: <20261009-cv75-uart-v1-0-38c098efaa99@ambarella.com>
- <20261009-cv75-uart-v1-1-38c098efaa99@ambarella.com>
- <a9e45c44-00ae-4963-b8e5-dbf6ffa18975@kernel.org>
- <6883d29c.81aa.1a16813c5a6.Coremail.zl020895@163.com>
- <CAL_Jsq+MfGrf+7iYfaB+AKjHxUzXpPhiLxG9wEH214aE+=LMpg@mail.gmail.com>
-X-NTES-SC: AL_Qu2SBP2bvksi5SaabekdnUoTj+Y/XMK0uvwk1YdVc+MEsjzA6B8nXG9SNkL389+dMQqCmRK4WRFL7fZ0fYR/xSUepdJBDM9NFE1WbkoJEQ==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v2] serial: sc16is7xx: Fix clock leak on invalid clock frequency
+Date: Tue,  1 Dec 2026 15:49:46 +0800
+Message-ID: <20261201075600.2144-1-laixiangwu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261113103855.2144-1-laixiangwu@cmss.chinamobile.com>
+References: <20261113103855.2144-1-laixiangwu@cmss.chinamobile.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -76,18 +73,29 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <d60da49.44a1.1a22ffc4ce8.Coremail.zl020895@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:bCgvCgD3F_4SVQ5rgXJ5AA--.3106W
-X-CM-SenderInfo: d2oqjiqyzvqiywtou0bp/xtbC7RK3KWsOVRKvfQAA3R
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-QXQgMjAyNi0xMi0wMSAwMzowNDozNCwgIlJvYiBIZXJyaW5nIiA8cm9iaEBrZXJuZWwub3JnPiB3
-cm90ZToKPk5vdCBzdXJlIGlmIEdyZWcgaXMgZ29pbmcgdG8gbG9vayBhdCB0aGlzIHNpbmNlIHRo
-ZXJlIHdhcyBzb21lCj5kZXBlbmRlbmN5IGRpc2N1c3Npb24gYW5kIGl0IGlzIGZyb20gYmVmb3Jl
-IHRoZSBjdXJyZW50IHJjMS4gWW91Cj5zaG91bGQgcmVzZW5kIHRoaXMuCj4KPklmIHRoZSBiaW5k
-aW5nIGRvZXNuJ3QgZ2V0IHBpY2tlZCB1cCBieSB0aGUgNy41IG1lcmdlIHdpbmRvdywgSSB3aWxs
-Cj5waWNrIGl0IHVwIHNpbmNlIGl0IG1pc3Npbmcgbm93IGNhdXNlcyB3YXJuaW5ncy4KCkhpIFJv
-YiwKCnYyIHJlc2VudChubyBjb2RlIGNoYW5nZSk6Cmh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL3Iv
-MjAyNjEyMDEtY3Y3NS11YXJ0LXYyLTAtMTJhNjYxZjk1NTVlQGFtYmFyZWxsYS5jb20KCkJlc3Qg
-cmVnYXJkcywKTG9uZyBaaGFvCg==
+Hello Greg, Jiri,
+
+A gentle ping on this patch, sent on Nov 13:
+
+  serial: sc16is7xx: Fix clock leak on invalid clock frequency
+  https://lore.kernel.org/all/20261113103855.2144-1-laixiangwu@cmss.chinamobile.com/
+
+The patch switches the probe path to devm_clk_get_optional_enabled(),
+so the clock is released automatically when the frequency cannot be
+determined instead of leaking it prepared and enabled on the -EINVAL
+bail-out.
+
+Hugo reviewed v2 and gave his Reviewed-by on Nov 13, and the 0-day
+build report from the same day was confirmed as a false positive by
+Philip Li on Nov 16, so the review side looks closed.
+
+With the review done, could this be queued via the tty tree?  Happy to
+address anything else if needed.
+
+Thanks,
+Xiangwu Lai
+
+
