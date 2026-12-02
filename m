@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244969;
-	b=FyV9GZTZOIMyWTmEM43tDzc4DEbMjnqoTOjBDXdGDx/Igwq6MP350axr5hhAte1EpWgQ
-	 k/h+ozbsh673Rs0OuZwR6g/FDZQo+tkyhuDZyQGD+s6s9vHvKYfMzPsdBUOI7hF1Y7rI6
-	 V0rkCnjLl++jnPfvcK7PETtl3i5/GSmIXAbYzx+MMGt71Z8KCzmMgI181tbkbc7M1QcSN
-	 SvGpIJJOikiq2L7WfMS/sboNf8dFCARsz7ofKxizgXV/UAMjbTNPw/Cx9xh9Fce7Krah/
-	 Bo+6Vcb1d++Zf/a52CDlDm5pEzz0xrEZqIs0SpSi2Rf8OkD+6MvPBCWG1LL4YT5L/Yg==
+	t=1796244982;
+	b=kcdbQa1YmA3gDYWj1XkZVWVhZ4/KXFmq/Y/m1ZZT2dLDAeZzx72Yh3sWqflakPLSDqff
+	 hnIppq8LTH+juZ0wilV5hgYszZhylkChWOWRVfbf3xwUdwJt6JCXyVhoHosl3F2NT0a84
+	 L1g+U0iPUcnZ57V9BUjmZ/8kt/sFzROXm//hPVZ6hDbhptG7gAc3eYGzCU3bUQ6TWuA8Y
+	 DNDPxSE0Fozl/aLIpdSIMUOdPtH5b/ozLE/XHaMtYZHyKRYKfUN/WTaQNlqafIGR+V3sw
+	 1nCkMQ86+QMNTxI+UEJzDWpo3h9luVp9UJYAoiHuk5bVuMPdY3wGDTK/Wu0SfF+ISWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244969;
-	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=nYFXfJRpD1xe/ouz2XeaM7CMkJdhKS/TwmnEW5GYSdQ=;
-	b=Jcegp9J/gUxT71WhYhRiTO8h4/53ts1KiBOh/lOxWOPhGtXpRjEQ9fFgHHo8iPBkhXD3
-	 YJMHLXLN3GE2Fytz8ex+Is3xw2sjz6g83yP0FzorKu5AVts5kVqCLRZw6Gg/+X+hZ2oUi
-	 rmdBa5jKsXl1DWVVLXOlQAtnngEq/270GNnVtdNZAR3p9vU4P1RiuZ8D6Zy7aXuM/0PPd
-	 tResajAsT5HW4IQdnZyh7rUWhdpXt6pGNRcd9tue2T9hVYSb3HkmJjnRzuBRKSjPCs0I0
-	 8dLYFC6Am3L2euMqYWKx72RY8XNb3xNDwCsTwmdykp6IYvCOY8cD7q4UzYArjQNh01A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244982;
+	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A6rubyxD77II36PyuCebqJinZ50fwdjeGLfVY6Tls8s=;
+	b=mdsFusocX4iDHdeNIdt6csSO2xIV6kSCvI10SmNDThiLaW3h78QPolI+CxYrH2LJ5gTy
+	 NFsWeYs9dCF5bVYSgm0+Z4nUxHAjJhlgG/G0Ignix73kUPUpjUMDYYbPlX6z+SeyG5KWS
+	 vDFsFxOsP0O4OpqKL5Z4lKCvVulvUkzEQWwyb5T0Jyxg8FQWo/iOZUd6uDe2FN/EWCk/6
+	 Q0KfZAVh/HddPQDc7lFR7/3Ef7oMzF5fdF3ssRwbRdsUAFj45ZDxYP9OY4IutCTIQ9eFF
+	 /qrgS+OeUwnFCuAxY9yhYoxsEy0LDPjwAjyJrQpFKtpTu1B+2Mm22UXt05LpitdufKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FD8606A322;
-	Wed,  2 Dec 2026 20:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31FD8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CB8606A322;
+	Wed,  2 Dec 2026 20:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77CB8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xYpll-000000004XZ-0OnQ;
-	Wed, 02 Dec 2026 20:55:49 +0000
-Date: Wed, 2 Dec 2026 20:55:45 +0000
+	id 1xYpmD-000000004YT-0g2q;
+	Wed, 02 Dec 2026 20:56:17 +0000
+Date: Wed, 2 Dec 2026 20:56:14 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -56,8 +56,9 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
 	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
 	linux-clk@vger.kernel.org
-Subject: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
-Message-ID: <cover.1796234065.git.daniel@makrotopia.org>
+Subject: [PATCH 1/6] clk: mxl: Look up the CGU regmap by device node
+Message-ID: <6bc254adf8f54ce8976f14f24847e4f65a8dabf8.1796234065.git.daniel@makrotopia.org>
+References: <cover.1796234065.git.daniel@makrotopia.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -69,96 +70,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <cover.1796234065.git.daniel@makrotopia.org>
 
-The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
-URX641, are network processors built around Atom Airmont cores. They
-have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
-device tree to the kernel. Drivers for several of their peripherals
-have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
-ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
-for any board using them.
+The CGU binding defines "intel,cgu-lgm" as the only compatible of the
+clock controller node. syscon_node_to_regmap() creates a regmap only for
+nodes which also carry the "syscon" compatible and fails for all others,
+with -EPROBE_DEFER since commit b73d5593bfde ("mfd: syscon: Return
+-EPROBE_DEFER if the syscon is not found"). The driver hence never
+probes with a device tree which follows the binding, and the consumers
+of its clocks, the console UART included, never probe either.
 
-This series adds what is needed to boot the MxL25641-HDK-6 reference
-board (URX641, two cores) into a shell on the serial console:
+Use device_node_to_regmap(), which creates the regmap for the node of
+the clock controller itself.
 
- - clk-lgm probes with a clock controller node which follows its
-   binding, which only allows the "intel,cgu-lgm" compatible
- - the "intel,lgm-asc" compatible, matched by the ASC driver, is
-   documented
- - the HPET binding is converted to DT schema, so that the new device
-   tree passes dtbs_check without warnings
- - root node compatibles, a platform Kconfig option and the device
-   trees themselves, in arch/x86/boot/dts
+Fixes: 036177310bac ("clk: mxl: Switch from direct readl/writel based IO to regmap based IO")
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+---
+ drivers/clk/x86/clk-lgm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The x86 device tree code already sets up the local APIC, the I/O APIC,
-the HPET and the secondary CPU from this device tree, no change is
-needed there.
-
-Booting: the vendor U-Boot (2022.01-MXL) starts a bzImage with the
-standard boot protocol and passes the device tree as SETUP_DTB:
-
-  tftpboot 0x8000000 mxl25641-hdk-6.dtb
-  tftpboot 0x8200000 bzImage
-  setenv fdtaddr 0x8000000
-  setenv bootargs mem=4G
-  zboot 0x8200000
-
-mem=4G is required with this boot loader, its e820 map reports RAM
-from 4 GiB to 17 GiB which the board does not have. The console is
-taken from stdout-path.
-
-Tested on a MxL25641-HDK-6 on top of next-20261127: boots into a
-busybox shell from an initramfs with both CPUs online, serial console
-input and output work, reboot resets the board through the RCU restart
-handler. dt_binding_check and dtbs_check are clean for the touched
-bindings and the new device tree.
-
-Known limitations, to be addressed separately:
- - a panic or emergency restart hangs, as
-   native_machine_emergency_restart() never reaches the restart
-   handler of the reset controller
- - the kernel probes for a CMOS RTC which the SoC does not have, which
-   costs about a second during boot
-
-Tool use: An LLM coding assistant (Claude Code) was used to find out
-which of our downstream changes mainline still needs for a console
-boot, by booting unmodified linux-next on the board and analysing the
-failures, and it drafted the patches and changelogs of this series.
-I personally review every line of code before submission, and test
-manually on the hardware, then add my SoB. LLM is producing drafts
-queued for human review and submission.
-
-Daniel Golle (6):
-  clk: mxl: Look up the CGU regmap by device node
-  dt-bindings: serial: lantiq,asc: Add Lightning Mountain
-  dt-bindings: timer: Convert intel,ce4100-hpet to DT schema
-  dt-bindings: x86: Document MaxLinear Lightning Mountain
-  x86/platform: Add MaxLinear Lightning Mountain SoC option
-  x86/dts: Add MaxLinear MxL25641-HDK-6 board
-
- .../bindings/serial/lantiq,asc.yaml           | 46 ++++++++--
- .../bindings/timer/intel,ce4100-hpet.yaml     | 37 ++++++++
- .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++
- .../devicetree/bindings/x86/timer.txt         |  6 --
- MAINTAINERS                                   |  6 ++
- arch/x86/Kconfig                              | 16 ++++
- arch/x86/boot/dts/Makefile                    |  2 +
- arch/x86/boot/dts/maxlinear/Makefile          |  2 +
- .../dts/maxlinear/lightning-mountain.dtsi     | 87 +++++++++++++++++++
- .../x86/boot/dts/maxlinear/mxl25641-hdk-6.dts | 26 ++++++
- arch/x86/boot/dts/maxlinear/urx641.dtsi       | 13 +++
- drivers/clk/x86/clk-lgm.c                     |  2 +-
- 12 files changed, 257 insertions(+), 15 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
- create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
- delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
- create mode 100644 arch/x86/boot/dts/Makefile
- create mode 100644 arch/x86/boot/dts/maxlinear/Makefile
- create mode 100644 arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
- create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
- create mode 100644 arch/x86/boot/dts/maxlinear/urx641.dtsi
-
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+diff --git a/drivers/clk/x86/clk-lgm.c b/drivers/clk/x86/clk-lgm.c
+index e3cad72431c3d..7d3c59437d963 100644
+--- a/drivers/clk/x86/clk-lgm.c
++++ b/drivers/clk/x86/clk-lgm.c
+@@ -434,7 +434,7 @@ static int lgm_cgu_probe(struct platform_device *pdev)
+ 
+ 	ctx->clk_data.num = CLK_NR_CLKS;
+ 
+-	ctx->membase = syscon_node_to_regmap(np);
++	ctx->membase = device_node_to_regmap(np);
+ 	if (IS_ERR(ctx->membase)) {
+ 		dev_err(dev, "Failed to get clk CGU iomem\n");
+ 		return PTR_ERR(ctx->membase);
 -- 
 2.56.1
