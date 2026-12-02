@@ -1,88 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229694;
-	b=MSLAJ0iqShRMxYlNW2fayjrQz6dAjKXZHUawOGOAV3QnwB/oMFl9PEPOt0dsHCrZJ5VL
-	 //yIthd4SuOKLYAPl7LE14jIOFBZv7w5wX52we1zMKLSgo6nnb9fQ784QspbSJYE0Nq/8
-	 VN59Sc2MotXzZCVY8fLimnhVn6qv86iOtw/vNkWU6Qlds4uXlGEv5TIU2VRlh27yv+It/
-	 9s0W4tt0Su8/Ond0yYkAo16f80xWHXTUHr21evayP5CV1FCFD2ALlfQ456AdnSPtry/lE
-	 wNxQgSi6Kf2hm8SpNxbxf8TBdvYropeNIfJH+sjF1fAxaohlJzyXLr+niTv5fhGW1Ng==
+	t=1796229900;
+	b=ZETd/uMIzzwMls8yWVwGVFAuoYEgjUj7FMYM6i8zoGbd13TWTRAcuRAvc3ejFXdOUijN
+	 TzYa0FGD7n6qqZF0mwUukiMolqRJSxUqiuWf5lkI9ynOMYe+27dXv4qDYhhDhRUj6wlT5
+	 wSaFM85CDdQ0d9avvNQ4dXEeevqT35zt5VyC1VvyJVDXyVGiTCe5swb7ZrV6k2UBsw639
+	 cmbCSqadBUAeyCfwpJz4oA2wdm8G1TVXwgFiP+/Gim3Qi1ZA2SWuyFQnHP03P4Ss+5eTE
+	 VdkPKaNal32ornx7G0xEwq5xrTZTxyjbN3MgBebpXpbaJTxwuAR2uppA1CBwTxTiJJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229694;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
-	b=SiEomqDN6sYroltXButT6E8pyMMe9yGQvJaOB1gOdMNHhIT2+okAiPPdrOqxtSNL44qj
-	 hypN/Qpf3J2QG+ldQna0itoVWO0mtY+XfdixWtopSXYf3nUUVAYzsP+yBkCOUTY9kHeEJ
-	 tATXAlW9rPwBAd4MN2Tb++EBVgtnYOpzTTBApuLpg9p8VSqsksQWrjOXI2ygHb25KsQwH
-	 OZcsaEFAQiI5VPvFCYE/4FIbCqHegrD6kvtBrtY2847QFNkMIb1doUR8r6iZVCn2050EY
-	 6m1HOYplrgRq8fJOQ3LujWlx9+Iju+rNM0txeZduWD/TSDpTmcjVyyQdEzTasmzymsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229900;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=MI1BBznoFgnBfwfcwYwvtsCjfMxY+uhngVijAbrJxf0=;
+	b=zQS2FzagLRDMHD4xoAjRtKoyDyCMx8QgGGOTvdtfkhwbzphzOjVlXzJHTivlTS+c7YCR
+	 2VXGDaGIKqr7yt0Ns8NkrzD3/3FAbwRoD3N9WMFZGz6NZXci/z1gXrccrk03ACXdredxJ
+	 zsgNpabqSSjYcAUqmKqJd4KuMPgah1HCRTGXSilzat3tD2kZaz8uVYYy/0QJEPTJ2ehAs
+	 znjUcyyPTb7FRnML/CWGPN6lbdbYfNrNZ5mfIlOiM6TJrjBvg25peGydQByvR761MBz/h
+	 5dp1+LS1+r+qzBe/wLamph0OZLzdpuF2gqkEaoaPX2V6cbo53JHoUMw17zHzKNL+iKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRfO2nlS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7995606A31A;
-	Wed,  2 Dec 2026 16:41:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC511606A31A
+	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 16:44:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40AB1F00893;
-	Wed,  2 Dec 2026 16:41:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRfO2nlS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E23B1F00896;
+	Wed,  2 Dec 2026 16:44:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229693;
-	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XFqbr4xVj2pg5nPG6onTFHYGwL3fB1Z7s8JFVoG6kxHQW9pnjlH2HPvd2dOl1dweq
-	 1joMgAXzsjSmsudHBmFV/mQ8UKCenlypcY7MnM5wuXMmDlj3Yk5O55hFjnwG9zKV6E
-	 euUwpPPs9EU4gWDc4PoNFXdKxpkatQnuQtskpqSdntdym+RhUA1XdJ4AzMK6h9BhsB
-	 gKYR1b7/D5JusNDR9Q1w6axVTuBBLNOzWkQ7C09Y+jxwiOfMEvBoccH02JYAqih+cu
-	 90B3q5I0olxf90VC54nMnJf9GvADthk1V7lkvqJ34ZbhrQceGsbpcYcoaJwRfJk7FD
-	 bOG/9dI7BcyPw==
-Date: Wed, 2 Dec 2026 10:41:30 -0600
-From: Rob Herring <robh@kernel.org>
-To: 1579567540@qq.com, Linus Walleij <linusw@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Elaine Zhang <zhangqing@rock-chips.com>, Lee Jones <lee@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Jisheng Zhang <jszhang@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	David Wu <david.wu@rock-chips.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Jaehoon Chung <jh80.chung@samsung.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev, linux-gpio@vger.kernel.org,
-	netdev@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, linux-serial@vger.kernel.org,
-	linux-mmc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
-	linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
-Message-ID: <20261202164130.GA3326332-robh@kernel.org>
-References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
- <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+	s=k20260515; t=1796229899;
+	bh=MI1BBznoFgnBfwfcwYwvtsCjfMxY+uhngVijAbrJxf0=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=eRfO2nlS5omYB0iIVCTI88N6eLEwcEm+4k7owcfPA0AKw6duteKw0j8SewlAK2bLf
+	 iaNXDY/p++YGIPCzVf7WOl9Dc++/VBv7zCMTNEC3oHRaW/UQrfUSDZr2p+KObv7SJG
+	 8TIDQd4DI60zIafUwXZTWj6qQZ4AOBv+X1MwSympHUo6wYVdtGetgrKDJalJO0EMB3
+	 s8E8vadKy42rVFk8aYUAhuQDxwSSFYa8lVfB9O89BHY/omGAtd2Ri12xxnHtrNOaSZ
+	 VOYsApByH1vMtkVp7E775cuG+cuelvLWnA8vEV/XbotZWxFI4L49nE2UXu7Vck2D7+
+	 7uD9e7nVnDCuQ==
+Message-ID: <sashiko-outbox-246245@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] serial: imx: disable TX interrupts when already
+ stopped
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michael Glembotzki" <m.glembo@gmail.com>, linux-serial@vger.kernel.org
+In-Reply-To: <20261202163424.698658-2-Michael.Glembotzki@iris-sensing.com>
+References: <20261202111526.664966-2-Michael.Glembotzki@iris-sensing.com>
+ <20261202163424.698658-2-Michael.Glembotzki@iris-sensing.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 16:44:59 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -91,31 +59,32 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 
-On Thu, Oct 22, 2026 at 12:11:05AM +0800, Cunhao Lu via B4 Relay wrote:
-> From: Cunhao Lu <1579567540@qq.com>
-> 
-> Support RK3572 pinmux, bias, drive-strength, and Schmitt controls.
-> Enable input buffers during mux changes for the RGMII receive clocks.
-> 
-> Signed-off-by: Cunhao Lu <1579567540@qq.com>
-> ---
->  drivers/pinctrl/pinctrl-rockchip.c | 230 ++++++++++++++++++++++++++++++++++++-
->  drivers/pinctrl/pinctrl-rockchip.h |   1 +
->  2 files changed, 230 insertions(+), 1 deletion(-)
+> On i.MX8MP, watchdog diagnostics captured repeated UART TX-ready
+> interrupts with tx_state OFF, an empty transmit buffer and no pending
+> x_char. The normal transmit handler calls imx_uart_stop_tx(), but that
+> function returns early when the state is OFF without clearing
+> UCR1_TRDYEN or UCR4_TCEN. A still-enabled TX interrupt can starve the CPU
+> and prevent the watchdog from being serviced.
+>=20
+> Clear both TX interrupt enable bits before returning from the OFF branch
+> of imx_uart_stop_tx(). This also handles stopped transmission with data
+> still queued, a buffer drained by the transmit handler, and platforms
+> using a separate TX interrupt handler. Keep the existing DMA and RS485
+> handling for other TX states unchanged.
+>=20
+> UART and RX remain enabled. Subsequent transmission can enable TX
+> interrupts again through the normal start path.
+>=20
+> The origin of the inconsistent state is not yet known. This change
+> addresses the observed interrupt loop, not the initial state mismatch.
+>=20
+> Fixes: cb1a60923609 ("serial: imx: implement rts delaying for rs485")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Michael Glembotzki <Michael.Glembotzki@iris-sensing.com>
 
+Sashiko has reviewed this patch and found no issues.
 
-> @@ -4296,6 +4503,7 @@ static const struct pinconf_ops rockchip_pinconf_ops = {
->  
->  static const struct of_device_id rockchip_bank_match[] = {
->  	{ .compatible = "rockchip,gpio-bank" },
-> +	{ .compatible = "rockchip,rk3572-gpio-bank" },
-
-This now warns as undocumented in linux-next because the GPIO binding 
-change has not been picked up.
-
-Rob
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202163424.6986=
+58-2-Michael.Glembotzki@iris-sensing.com?part=3D1
