@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235482;
-	b=lJfSneb4xImCCVlosJbm5VcyCSLQ9GGkSFxWFIFsK6jMFRh/Y5ogeFN6jdrsHIJQaC40
-	 p67lzSIENJANq6N2KblwPISaD2eDiN5a3XUmgLB7tFF88PKjKyLqOx2cAvGvrZWjPPH6U
-	 yZw2s3OefZPY8s/KlQL2U5UILOSByaihua5Zgvpavj9TF8LoMYZyvLQUbE04oax+DG5ff
-	 gVmMBVpl+3rUF8DKZcCkxwT09nG1TgcFOvTQ5pCNj+YiCIKqEu4k/rNI6LlUnsiz6q4Qx
-	 uCK5FX10PpWRaT77/eB18g076TlevdcNbUF5u2NtseGf82b3WTDy/7CFTLG1hTD2K7A==
+	t=1796235995;
+	b=gwKZuz6KhQ6l192z1lkLaiREYhnKl3L9t30HoZZPaU0RWhRzQv84uLvvHKs0BFF7d+LZ
+	 +mWQ3r3iwy38LIWpCiDTACMBkeCBXksd8tcSk1xnuYoWAjMw4whUnoL4Abrew1VQdR0bC
+	 MKS3R2dMadA7chJPnVTJQeHIjd05Sk4C4MpYkeoSxejtkbcvASp7EfDhGebbpwCKtpcD5
+	 Kksn/Dy2x3vB/ftb97JXpjioY5y/U7x/F+O0kjwdipNR8aUkB+2YKyRlfQdjenBml7TDi
+	 bS4XzxHjz7aEJO7bsIy3/eFh1j91JqZPqJtyFBkSIwcm9mFqBtIHPrz0ZfR3QzNV3lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235995;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=rTaIGwgApcPOh15wq0p/NXNNq2feFZB2HoOctuMeajU=;
-	b=z/MSbDXSDW1vwbGW8MAAcM1JaPPneil0/o+GgMvld09tuE8XU2UMpJYR4BdQKcMMnrY4
-	 UIGnh3E00FMJTBQ5m79/S7DMpP5x8SwBIkFEfo2i8n5vHHWNsQGLUko1cWzZ2yCC0vZgK
-	 9KAlb52nJi8euGQPXVO7fViY2eP17ndQfqzHJnms53GUVWouwEHirL85itG6ryto3LAVW
-	 puPwXcP41nsw44ZTG30JLXsxagBiXrHjCMF+wT3UGqWxprjP8ZPoPZwWV+h+zEjvg6SKI
-	 +53ZkSTl09BYN+GhoqAEU9XMc9BrKfpaflkb50g9RfjKp2cGKXDAJp/E9z3m7DMrwjA==
+	bh=P5Wfu9QZNXAiql7VzM0lIMrOQs6FpdilTw5QFhB4gC8=;
+	b=dSSIsqU+XB8b7SVJiMGVqhRkyjw7QpEcohhZB1CDmVqsCpSp4TkJWj0g8exHxyYEhJAY
+	 aUnI09mELtpLIG0gU+CeD1S5XM/eygwBq8p3xUN6FPmP/B+GooMocFOXsD/HYM6lXpXAC
+	 j3QbkRJGgCy4CT1sUjVBko7/bip3I5mzSxNcCEfTgHsGfyXruS9Y5O11qvPQN/ek7P8tL
+	 Bmfk9fz16TeBMlO31pWtxcJrJ28gUGleR3nkRDAmONeqjq77LdQsNuSZFcFDRngQ+oDH7
+	 3iMxw6jE4Fk8EgNgdN7Aj1bWdZQHea444CQwSt/P8d37hZBjBwU1Z8weNy4DNdctCmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3YbfpEX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwlGfdeK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4E5606A335
-	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 18:18:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EA9606A32C
+	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 18:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3YbfpEX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60EA81F00897;
-	Wed,  2 Dec 2026 18:18:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwlGfdeK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 769871F0089A;
+	Wed,  2 Dec 2026 18:26:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796235482;
-	bh=rTaIGwgApcPOh15wq0p/NXNNq2feFZB2HoOctuMeajU=;
+	s=k20260515; t=1796235994;
+	bh=P5Wfu9QZNXAiql7VzM0lIMrOQs6FpdilTw5QFhB4gC8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F3YbfpEXC3VvYG62VFScfeQW8IwFppW9O3yGDr5KktR6VuJMyDSLzYV8M17TGLoUL
-	 hQLRbvsdzhHnXL5Zb88IoDMFt52k24EtPSGoFAnHps9qTXR2WKuBJfKJ3L3SgwcpR8
-	 7Dq4yHPF0E50fBU/mTVr0/rY5v5cufJCCJncbV1DuuyfCF3KwFGkW8RGbc2Kg82E4R
-	 QLMaNlNtcpU4kz1wUE5Ywyj4UnQE2NR31FACo4oYgQAt3mGkS/pZJZH2s+T+q87V9W
-	 p6jMNPOq8rodILIIF6PqsXFSO4TYGLm9P58ij0VZT1sXOzlfE2qwbRZwYKEEa1AKSv
-	 RO53hFXtQ5ktQ==
-Message-ID: <sashiko-outbox-246424@kernel.org>
+	b=HwlGfdeKc+J7P13cHvxIEI/doJFmlST/bZiL2xazclG0aReC0gn18xRco7gdlsA3W
+	 N+AYVd+sEoy3XXkBymjehFiUuTpjqtZmn3L4bqFm12IhBR8/6zUz121fWQo5d6o2hk
+	 fn+kQXFinAcuGh0zJjXGQeyNdg8SbxBKjKY5+7x//KTAfHEnv0+TyuRQw1pBmyVyId
+	 o/xbKDWMTR1Kchvac5wnyMbHzv/HHoZVpFCR55FvG7LCcRUpMuTkBkov4qhIkk4Ixj
+	 /h0MCBSBZAlB/7Dg2H3wgTS0k3fyYl4Y7UblGHN1J9RHCRELix2CEOxyyLmDSDcT9a
+	 Pqlgak3LvZCZw==
+Message-ID: <sashiko-outbox-246432@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tty: n_tty: hold termios_rwsem in
- n_tty_lookahead_flow_ctrl()
+Subject: Re: [PATCH] vt: drop console_lock before calling __do_SAK() in
+ vc_SAK()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiayi Zhang" <zhangjiayi1014@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
-References: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261202181217.4160067-1-zhangjiayi1014@gmail.com>
+References: <20261202181217.4160067-1-zhangjiayi1014@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 18:18:01 +0000
+Date: Wed, 02 Dec 2026 18:26:34 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,30 +60,89 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 
-> syzbot reports a data race between the XON/XOFF lookahead and TCSETS:
->=20
->   BUG: KCSAN: data-race in n_tty_lookahead_flow_ctrl / tty_set_termios
->=20
->   write to 0xffff88811a4798e0 of 44 bytes by task 9666 on cpu 1:
->    tty_set_termios+0xc0/0x900 drivers/tty/tty_ioctl.c:335
->    set_termios+0x36e/0x4b0 drivers/tty/tty_ioctl.c:516
->    ...
->   read to 0xffff88811a4798fa of 1 bytes by task 9026 on cpu 0:
->    n_tty_is_char_flow_ctrl drivers/tty/n_tty.c:1196 [inline]
->    n_tty_receive_char_flow_ctrl drivers/tty/n_tty.c:1217 [inline]
->    n_tty_lookahead_flow_ctrl+0x1b0/0x2d0 drivers/tty/n_tty.c:1492
->    tty_port_default_lookahead_buf+0x91/0xc0 drivers/tty/tty_port.c:59
->    lookahead_bufs drivers/tty/tty_buffer.c:435 [inline]
->    flush_to_ldisc+0x28b/0x350 drivers/tty/tty_buffer.c:505
-> [ ... ]
-> Reported-by: syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D0479f67e520e4910d370
-> Reported-by: syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D2430ce6b487fe0119d03
-> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] vt: premature tty_kref_put() in vc_SAK() before re-acquiring
+  console_lock
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit ae876e3ff5feb53c222ade62935a9819ac41e34c
+Author: Jiayi Zhang <zhangjiayi1014@gmail.com>
+
+vt: drop console_lock before calling __do_SAK() in vc_SAK()
+
+This commit drops console_lock around __do_SAK() in vc_SAK() while holding
+a tty reference to avoid a lock ordering deadlock between console_lock and
+the tty buffer lock.
+
+> diff --git a/drivers/tty/vt/vt_ioctl.c b/drivers/tty/vt/vt_ioctl.c
+> index ecefe4a666f26..62a52df1c2c15 100644
+> --- a/drivers/tty/vt/vt_ioctl.c
+> +++ b/drivers/tty/vt/vt_ioctl.c
+> @@ -986,17 +986,25 @@ void vc_SAK(struct work_struct *work)
+>  	struct vc_data *vc;
+>  	struct tty_struct *tty;
+> =20
+> -	guard(console_lock)();
+> +	console_lock();
+>  	vc =3D vc_con->d;
+> -	if (!vc)
+> +	if (!vc) {
+> +		console_unlock();
+>  		return;
+> +	}
+> =20
+> -	/* FIXME: review tty ref counting */
+> -	tty =3D vc->port.tty;
+> +	tty =3D tty_port_tty_get(&vc->port);
+>  	/* SAK should also work in all raw modes and reset them properly. */
+> -	if (tty)
+> +	if (tty) {
+> +		console_unlock();
+>  		__do_SAK(tty);
+> -	reset_vc(vc);
+> +		tty_kref_put(tty);
+> +		console_lock();
+> +		vc =3D vc_con->d;
+> +	}
+> +	if (vc)
+> +		reset_vc(vc);
+> +	console_unlock();
+>  }
+
+[Severity: Medium]
+Can calling tty_kref_put(tty) before re-acquiring console_lock() allow the
+console to be freed and reallocated before reset_vc() runs?
+
+If the process killed by __do_SAK() closes the tty before tty_kref_put(),
+dropping the reference outside console_lock() can trigger con_cleanup()
+and drop vc->port.kref to 1 while unlocked:
+
+kworker (vc_SAK)                  other tasks
+__do_SAK(tty)
+  /* last user exits, closes tty */
+tty_kref_put(tty)
+  release_one_tty()
+    con_cleanup()
+      tty_port_put(&vc->port)
+                                  vt_disallocate()
+                                    kfree(vc)
+                                  vt_setactivate()
+                                    vc_allocate()
+                                      INIT_WORK(&vc_con->SAK_work, ...)
+                                    /* configures new vc_con->d */
+console_lock()
+vc =3D vc_con->d
+reset_vc(vc)                      <-- clobbers newly allocated vc
+
+In addition to reset_vc() overwriting the new console's vt_mode and
+vt_pid, vc_allocate() calls INIT_WORK() on vc_con->SAK_work while vc_SAK()
+is still running, which corrupts the work item if fn_SAK() re-queued it.
+
+Putting the tty reference after console_unlock() at the end of vc_SAK()
+keeps vc->port.kref elevated across the entire unlocked window so
+vt_disallocate() still sees the console as in use.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202180854.4154=
-340-1-zhangjiayi1014@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202181217.4160=
+067-1-zhangjiayi1014@gmail.com?part=3D1
