@@ -1,93 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203388;
-	b=V3a3GNHvd2/P+Oa2iG5FIi0NCG9L0WrIzbwRyRPEcP8I7hEeRK6b0kzgQMXF2z2BwSx1
-	 tuQQpbKZNI4rKFnTl5ZvQSeOCCOrVXqeSA4P63AwO8bEREbH7ObhZ6XeIdyUnhZAmUx9l
-	 iI64dY3QIFTFq7+mGToV7OsMewFPhBWjeiUuS5GdMjUQV2oNG4dw5Qips9Y/I4w7i3qpK
-	 knrq8ns08RFmsHfvdxE4CrIQHL5KKXBPlA/th6wjenL05b5OcGa7jMfUdEoEXnCtMO020
-	 lHhouZ5zyGoZme/Rtov94umy8QAvqkJMxAQ2l4dUeb69BjU2aVfTbjOqpRZAL71+48g==
+	t=1796203643;
+	b=DERb+n3rBQjWxTTlEZfqvMXzuq4ChCVKUiV7jYcAHMY5FTqQECuJeUqESKpYPC33JZ4I
+	 mio7mwk5/WgKFoqiyo8avGcSqEbnFuZtBj6ppeUmf1NMegpC4AeQh76baAiBBI/ZlJ0UC
+	 8Hrguurtg45GtHIlt0ZxAOzd7ONPBSkjXjYCwq9jdIPRXDM2JK8An/AErWlAVSLDQd3z0
+	 319C8o9Zix7n8+XS1O3uIBD4zCTMgaL7PlDeHLNkeWkUTDk8FE0RRKO0MH7+sqVCdtWQf
+	 Pb5MaMa967WCd2YXtnEqZ1i9Kck78jwnefkCQMQ6JlEOxyU06Jr0sQVOQ+sgaj/XBFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203388;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
-	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 In-Reply-To:References;
-	bh=kspCIt1fVObhUyAgO1n4EgSH4JGZ8HZaM7cXnC2YaPc=;
-	b=nEFDiUtHM6eu5ewYL4MItR6oEiHzFr9nxdQdRMbXiRqah+/b9QzLk6fcd8b06+ZnHSbE
-	 ZyeFarOhtul+mTYY3AgH+VM5mz++C6RUceUJ7HFIGo1Gw45VuPe8tlO/Ajchbf4l+0UfO
-	 4A+T6n/I77mKsKPmhaE7TFyawclR8rXPOkwv8t5upAa+ZoNHiriRrb/LPFVcpAuexDe5a
-	 fkTkAmjDPuxgRo2ke65rkGuBkz4mtV3MU3+e3iZio0+nE2Vm8S86bi2deiVaHqduHy7bj
-	 rBD8jQWDgLckqokzFLpb7a0hRh7wrHOlXxZvplbvay+gQCr4qnAm84pugLcYkvTQ57A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203643;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=xZl5Zvb92N/I/pDitlA+r2QT9Af7ukHYccmub0FhwK0=;
+	b=Gr63IlspDS3S9ezd6UGNM+zD0ikzN13sZbY/Q7VcTBk5ikFmj8DiYGKiAEyJh/WQ0MJ7
+	 DkEaQQdWrs8JeaoV3j5SmaxObjJa5iBaQq92l6VlPZbrnqEpPx6Zk/eAhLbk69CbK33BQ
+	 ckdSWsy69SfvjyZIBOLtRvtvbFqimXMQezVDjtoqdT3euwcPzkrmYwfCGc7Lv1TToK8Ki
+	 02p1B1HQPxPijY8s02DYzKG2TV3+1hbGsenpfd2Uhwuaw6BtkvSGjO9RIS/WahGKY3aUg
+	 BM1GMpO4LYUVXMMZ86wQuhAo4AqX7XFHMxzmjSCQmpqyafNvg/qULet7huN654Y3gtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=knpr2WbI;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=eNALPgl6;
+	arc=none smtp.remote-ip=52.12.53.23
+Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BBB606A322
-	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 09:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0BBB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6A6606A32D;
+	Wed,  2 Dec 2026 09:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A6A6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=knpr2WbI
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b265399b07so877587c88.0
-        for <linux-serial@vger.kernel.org>; Wed, 02 Dec 2026 01:23:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=eNALPgl6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1796203387; x=1796808187; darn=vger.kernel.org;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kspCIt1fVObhUyAgO1n4EgSH4JGZ8HZaM7cXnC2YaPc=;
-        b=knpr2WbIJywSSOsW3I/JauwTJtRwBS9jmZ2aEGNnCI9K3R438HizGtm+8GjKepNBpE
-         l3mKRIgTqe9CNZipqTYvn16p3DVp0Ag6yl7CCJEWOOdPtqcalrdsrnMqF3ajNZuP7tUk
-         8Ed7xJNV6RxIh/T7MBX3udgLBJFYNwqFmX04LnWvx/+CfyoILpXtych4NR3OZ3AEgNog
-         x0KU+7MkMeVixEpX3tbzxuQ9GQzchc2rMuRMtI2aUfaHOnEvTTw0PLiyt6QXiUM3ueZW
-         VichmevNyXbOFlIDjkyymgia+ozgT99fWMUmSsEGwOLtH0NEBFQ3Yfbz6jEedplELPaH
-         7aZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796203387; x=1796808187;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kspCIt1fVObhUyAgO1n4EgSH4JGZ8HZaM7cXnC2YaPc=;
-        b=zTKMh8vQlk9i3Q32sqMuAv2Sj0swoq60wb6TH5ATOlhac0ipGS4zaG9QwWLzd8/gc7
-         cj6t1yeXUDtFytD0r+o4TX714RCKSiivaNQcJ6MGBKhT2wEZnywvqOyPkE83Xz+g9VM7
-         zcZpS7J6LKxrcM+Chfv9Qsce767cG93ozZYZpkqws4jNN1wMvVZVyfn4vIWDWk/5uPP1
-         nE1SkuYxKD1RntKlUDbRiK8ym59kjuorzqsvwZifAk4ahb5BylCmImPAvfcQVqkYWRN3
-         M2JpWaqAQr9txxw2C/XRKkoV0ZlGjGR4MQp7+kdYlkT+/F56GvDtoEx7xo13GaEjzEEL
-         ybSw==
-X-Gm-Message-State: APuU4Z/xbSNA/bejdTZSiuWNgk5GI3I7ISo55Xgs4PJdVjHQi0jDZleE
-	EwZ3qB3/dRA7ukJWsvBvhBFcBwd1J4uBokC6uCvyqDLXlrqQznxifLaex1Xi1trfZQ==
-X-Gm-Gg: AZFdTZfN+4RNNMIHedieFmlOIaZ/v1nVtNuLARrDujaMngG+KPpXjE9D0x896Lgv3ir
-	fJpeQFEPtV75Tj80Vy/Z+WEkjb/2gETEV7aYPJkhJ6+6m040BzQwOdBOq89s0B+4sTcGofOf7RR
-	rF6Ryk/66j41/HfYVlkR4nMWlXFfwNfxyWHRROqF9rIV8hjC1KqC0SiXqi2N0AtogwOZ19jI0Il
-	mL09cNa9eJbkiGeTaTgqmibH2VIP65ZK6I1/y6bPVE+mTwO6lLgTP37v4rbN9Sv6WW2RcIYrPtl
-	qLUIaiYPVyKknRvGREdK8ULlx2tXnhEMArVKs0kIGj6o/WmIJuu12FIzSzlTm88Q5ACKJIXP0Sb
-	Nk1NlA4Y9oB1j1JZbVZzqu73fddTS3RlFWNa0q8aD+sJZbEQ4UVMlnJ5GU4bu5PWXxX+XAFLObq
-	gEc/DmO1QG41uwp9CoEWeD78bEpuVibRobtrD35zAcXKQjVTBhhRi/qQN4K56Naf5wwkm0OurE2
-	kMwn9YK6A04s3YTW3w9ue0kG7XbRTp1DQV/OlUzFqJzqkCaUXNnfwCgWKORX8VizFShwdIIZ87v
-	Bk1CWl7iufDc+06DDCM=
-X-Received: by 2002:a05:7022:f516:b0:17f:641e:7f6b with SMTP id a92af1059eb24-1b556850c86mr51246964c88.1.1796203386514;
-        Wed, 02 Dec 2026 01:23:06 -0800 (PST)
-Received: from 06-sysrq-toggle-double-register.eml ([2607:fb91:4185:7cd1:cb94:a89d:255b:5c40])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm88879971c88.2.2026.12.02.01.23.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:23:06 -0800 (PST)
-Message-ID: <6b0fe37a.fa539071.2f0826.409f@mx.google.com>
-Date: Wed, 02 Dec 2026 01:23:06 -0800 (PST)
-From: Rahul Priolkar <rahul.priolkar@asu.edu>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
-Subject: [PATCH] tty: sysrq: serialize sysrq_toggle_support()
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796203642; x=1827739642;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=xZl5Zvb92N/I/pDitlA+r2QT9Af7ukHYccmub0FhwK0=;
+  b=eNALPgl67DTk34WlZCR40Z64kWAc2cdFvZCn1Bg02KZmEa4DcShPUuil
+   /5ZOrBWp2H4cFYRMJpP4BwFA6fHLQ9Ph3EzcR5NUvBgjcNXbvLarToMyX
+   /Tb6HxyaOhe+Eolc9eKeUzjHoDToOjB9OwKbt5mH0YNKrBZhWtL83HZjM
+   jyrUsxgkMdvmvxtEAb+MSAmQWcwDm3KFUFA/XDqvAUtIzV9Err0yD7+8u
+   AZgjbeqtQAjFnEfb/bUOP1wY63DL9XLaGFgt3N/VfgDO9iT8pzO8CAM+5
+   tUJ9ch3oJzaPG7x04lAx3pYglr+RZUeyt8mVlvlO8wQCyN2clmi9lZYDl
+   w==;
+X-CSE-ConnectionGUID: kqcxd+UKQ72+/AKY1m4Eig==
+X-CSE-MsgGUID: A5aiTQN2Soe6ZxHz+mIINQ==
+X-IronPort-AV: E=Sophos;i="6.27,246,1787011200"; 
+   d="scan'208";a="35524890"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 09:27:19 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:31739]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.230:2525] with esmtp (Farcaster)
+ id ccc66d6e-639e-4367-823d-b6b69c40b35e; Wed, 2 Dec 2026 09:27:19 +0000 (UTC)
+X-Farcaster-Flow-ID: ccc66d6e-639e-4367-823d-b6b69c40b35e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 2 Dec 2026 09:27:19 +0000
+Received: from dev-dsk-farbere-1a-46ecabed.eu-west-1.amazon.com
+ (172.19.116.181) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Wed, 2 Dec 2026
+ 09:27:17 +0000
+From: Eliav Farber <farbere@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby
+	<jirislaby@kernel.org>
+CC: John Ogness <john.ogness@linutronix.de>, Petr Mladek <pmladek@suse.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Sergey Senozhatsky
+	<senozhatsky@chromium.org>, <printk@lists.linux.dev>,
+	<linux-serial@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Eliav Farber
+	<farbere@amazon.com>
+Subject: [PATCH v2] serial: core: Don't spin for nbcon ownership with the port lock held
+Date: Wed, 2 Dec 2026 09:27:12 +0000
+Message-ID: <20261202092712.18975-1-farbere@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -97,52 +87,153 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <2026120242-corridor-chase-3d79@gregkh>
-References: <2026120242-corridor-chase-3d79@gregkh>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi,
+uart_port_lock() and its variants take the port lock and then spin until
+they own the nbcon console context, which synchronizes port->lock users
+against the write_atomic() callback. During a panic on another CPU the
+only acquire still allowed is a reacquire by the context that lost
+ownership, see commit 571c1ea91a73 ("printk: nbcon: Allow reacquire
+during panic"). The wrapper's acquire is not one, so it is always
+refused and the spin never ends.
 
-Thanks for the response. Here's the patch.
+A panic on another CPU only has to land between taking the port lock and
+acquiring ownership. The CPU is then left holding the port lock, and in
+the _irq and _irqsave cases with interrupts disabled, so it stops
+answering the stop IPI from panic(). Triggering a panic from a shell on
+the serial console reproduces this: a CPU enters the wrapper while the
+tty is transmitting and never leaves it. On an 8250 console the panic
+output slows to tens of milliseconds per character and never reaches the
+reboot.
 
--- >8 --
+Fix this by retrying with the port lock released and interrupts
+restored. __uart_port_using_nbcon() is re-tested on each attempt because
+the console can be unregistered while the lock is dropped. A caller that
+already has interrupts disabled still spins, but no longer holds the
+port lock.
 
-Concurrent enable-mask updates in sysrq_toggle_support() can both
-register the static SysRq input handler, corrupting input_handler_list.
+This message and change were written with the help of an AI coding
+assistant. I reviewed everything, corrected a few things, and tested
+the result on arm64 hardware with an 8250 console.
 
-Serialize the mask update and the corresponding handler registration or
-unregistration with a mutex. Both callers run in process context.
-
-Fixes: 97f5f0cd8cd0 ("Input: implement SysRq as a separate input handler")
+Fixes: 4126f149c48b ("serial: core: Acquire nbcon context in port->lock wrapper")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rahul Priolkar <rahul.priolkar@asu.edu>
+Signed-off-by: Eliav Farber <farbere@amazon.com>
+Reviewed-by: John Ogness <john.ogness@linutronix.de>
 ---
- drivers/tty/sysrq.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
-index f4571d05b..882d7ae43 100644
---- a/drivers/tty/sysrq.c
-+++ b/drivers/tty/sysrq.c
-@@ -1100,11 +1100,17 @@ static inline void sysrq_unregister_handler(void)
+Changes in v2:
+- Commit log only. The diff is identical to v1.
+- Reworded the first two paragraphs per review: the wrapper's acquire is
+  refused because it is not a reacquire, not because it is at
+  NBCON_PRIO_NORMAL, and the window between taking the port lock and
+  acquiring ownership is now named.
+- Added the Reviewed-by.
+
+v1: https://lore.kernel.org/all/20261130155133.37435-1-farbere@amazon.com/
+
+Not for the commit log:
+
+- The spin is in the shared wrapper, so every nbcon console with a
+  write_atomic() callback is exposed, not only 8250. Tested on 8250. My
+  pl011 boards panic normally, and I have no hardware for the other four
+  drivers.
+
+- The IRQs-off caller named in the commit log is not hypothetical:
+  serial8250_handle_irq() takes the port lock through
+  guard(uart_port_lock_check_sysrq_irqsave), in hardirq context.
+
+- Tested on arm64 with a 16550A console at 115200. The panic was triggered
+  by sysrq from a shell running on that console, so the tty was
+  transmitting as the panic started. Before, one record took 11.8 s and the
+  board never rebooted. After, 1.5 s from crash to "Rebooting in". A WARN
+  that used to kill the board now prints 1172 characters in 104 ms.
+
+ include/linux/serial_core.h | 38 +++++++++++++++++++++++--------------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
+
+diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+index 4eeb8253752a..24d1e693d836 100644
+--- a/include/linux/serial_core.h
++++ b/include/linux/serial_core.h
+@@ -665,7 +665,15 @@ static inline bool __uart_port_using_nbcon(struct uart_port *up)
+ 	return true;
+ }
  
- #endif /* CONFIG_INPUT */
- 
-+/* Serializes enable-mask updates with the handler (un)registration they imply. */
-+static DEFINE_MUTEX(sysrq_toggle_mutex);
-+
- int sysrq_toggle_support(int enable_mask)
+-/* Only for internal port lock wrapper usage. */
++/*
++ * Only for internal port lock wrapper usage.
++ *
++ * The wrappers must not spin for ownership while holding the port lock. A
++ * request at NBCON_PRIO_NORMAL is refused for as long as another CPU is in
++ * panic, so the wait is unbounded. The wrappers drop the lock between
++ * attempts, so re-test __uart_port_using_nbcon() each time. The console can
++ * be unregistered while the lock is not held.
++ */
+ static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
  {
--	bool was_enabled = sysrq_on();
-+	bool was_enabled;
+ 	if (!__uart_port_using_nbcon(up))
+@@ -674,16 +682,6 @@ static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
+ 	return nbcon_device_try_acquire(up->cons);
+ }
  
--	sysrq_enabled = enable_mask;
-+	guard(mutex)(&sysrq_toggle_mutex);
-+
-+	was_enabled = sysrq_on();
-+	WRITE_ONCE(sysrq_enabled, enable_mask);
+-/* Only for internal port lock wrapper usage. */
+-static inline void __uart_port_nbcon_acquire(struct uart_port *up)
+-{
+-	if (!__uart_port_using_nbcon(up))
+-		return;
+-
+-	while (!nbcon_device_try_acquire(up->cons))
+-		cpu_relax();
+-}
+-
+ /* Only for internal port lock wrapper usage. */
+ static inline void __uart_port_nbcon_release(struct uart_port *up)
+ {
+@@ -700,7 +698,11 @@ static inline void __uart_port_nbcon_release(struct uart_port *up)
+ static inline void uart_port_lock(struct uart_port *up)
+ {
+ 	spin_lock(&up->lock);
+-	__uart_port_nbcon_acquire(up);
++	while (!__uart_port_nbcon_try_acquire(up)) {
++		spin_unlock(&up->lock);
++		cpu_relax();
++		spin_lock(&up->lock);
++	}
+ }
  
- 	if (was_enabled != sysrq_on()) {
- 		if (sysrq_on())
+ /**
+@@ -710,7 +712,11 @@ static inline void uart_port_lock(struct uart_port *up)
+ static inline void uart_port_lock_irq(struct uart_port *up)
+ {
+ 	spin_lock_irq(&up->lock);
+-	__uart_port_nbcon_acquire(up);
++	while (!__uart_port_nbcon_try_acquire(up)) {
++		spin_unlock_irq(&up->lock);
++		cpu_relax();
++		spin_lock_irq(&up->lock);
++	}
+ }
+ 
+ /**
+@@ -721,7 +727,11 @@ static inline void uart_port_lock_irq(struct uart_port *up)
+ static inline void uart_port_lock_irqsave(struct uart_port *up, unsigned long *flags)
+ {
+ 	spin_lock_irqsave(&up->lock, *flags);
+-	__uart_port_nbcon_acquire(up);
++	while (!__uart_port_nbcon_try_acquire(up)) {
++		spin_unlock_irqrestore(&up->lock, *flags);
++		cpu_relax();
++		spin_lock_irqsave(&up->lock, *flags);
++	}
+ }
+ 
+ /**
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.56.0
+2.47.3
 
