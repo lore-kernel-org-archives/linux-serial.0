@@ -1,91 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199515;
-	b=pYvg5nHPmWzy2S/dAFmS3Fr7WjVV2reCBCncf3wmAJNiucoDsZjjrDIrlLLKBQDVVrT7
-	 MA44mjETJRiYCUZ2Wz1mtec2qSTAyVfEg+t70WWb4wY7MsJaPTScyoq1sVe1GqNPBXfNm
-	 pzwyiBe+rKtWglrQKD2QHx3Yz3T0Cs1E51MI9LSBXRI5b7NLx1mqLGRkK93fQuXff8jQb
-	 iT3h8uArVEMnUSBWdNo95BFi8VwLIdLa6w7gOHy4cO626IXqc6olNWyQlHgJZqSCIzv3b
-	 dNzDeOLOVDnCzWXB5IPWPU3fSgCwe03SxsvHmWGKsiC5KX3SMKE8ek7FmjdAu7JC3pw==
+	t=1796201731;
+	b=ha2xDHTqOcJXeHl+3UeP6FlI8JwOox3oJKltvjFPnf+6UwoOZExR+DM5Sqg4k9wDmGDz
+	 Aht7hn+UhJ1Ysrq1MPNWwSSe8kUq2ryBws2CibxYUUE+coirlCpVX3vvlxYiq7OdFjz6I
+	 14SmdPjw31kuf+3qi7c5hMUpgLBZhjF+XefIJ2Ic/bXUIliGIim33Bk6zHRQp/Lf153Z4
+	 Fp7okqLbfO0AvIXNkZuU+PPxfuqMdGbb2ROexOTa2Hfl3SxRve8D/IlvKEiEGfL6t/5k6
+	 o9nZCmFTdnPVew9PsnmdaA0hCZxk9yCd1yGGsb5PfhrjdvgV6zpasF6McjSHGBAbaDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
-	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=BEwgJka/P0zTsXx5QtSLXWMW6NFjTjy/9/zl10wbWFU=;
-	b=DKGEC+EJRXMS7GPMNgBfZRlrd/c6s9r1qtF+/i5sYwMkyQklQ3QH7XUoKFIiPfaqTK+w
-	 P8/HGHV9lRXIlqi0KmW4WgAeJEam/iKfoRhPWudMXTzgSFVsHOGw/fpL9IGRShjepzDPe
-	 a4jbkEKs1fACCo/L8qOodsIb9hzTup2CG654KT8FEfLqcPWRqgg4/bg5TKWsnoroAmQUV
-	 phFHJ6sa7cBKjG3AUfwHeJuRtFC+HdNDLlZN2jQ8VfVXLFmwa5vQGvkI8SO6ZLjIYjCCw
-	 vlWBzceMlSWiB+UUCFEebk1LF5xN3Ergsfx9XoScoqPWeSwME1kCAQGfWBnPZidE8Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201731;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=KfEjBSLrHZk5YnPFbYLz9ekAIpKFrK6m37WqDoxjkKw=;
+	b=hORCBFX828TXCKrNCr8KoPIw9XlIXZ/sZr1omJQ4EW2wTfwcLZgEEnRIu2S7G3EusN1l
+	 oRYVO44UGk1dpprtN9Gn96pyPb0IGcyI1IAa4MW+Jk8erphcZXw37WfhC3u1J1ZNANb+c
+	 dHg91D+Do0GA1xKTE4B7lLI4pCOuVgT1bZg4gDYczibm/wellKzTn+XNbrziGTSxZC7eb
+	 oFn1U0rvM7dHJj7+0+AS9MhbdIPBRJ3vOorhZEZfhW0RHbWynfKLA6PnsZfX5OnjvXOBC
+	 aFVcZxszIhs8askOd05NSWn5r1Bh+l6bRn1YimpITONozAeJt3+pbNrCYAVKzIdQccA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=cmXkKDt4;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DWFjgD53;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=aB4cpqEr;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A0F606A323
-	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 08:18:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A0F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5B8606A339;
+	Wed,  2 Dec 2026 08:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D5B8606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=cmXkKDt4
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3861d608cdcso1741732eec.3
-        for <linux-serial@vger.kernel.org>; Wed, 02 Dec 2026 00:18:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1796199514; x=1796804314; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BEwgJka/P0zTsXx5QtSLXWMW6NFjTjy/9/zl10wbWFU=;
-        b=cmXkKDt4fweUMgN1cWViwT1RumLbnsh1GjgSBV4nNje3RkS450FTh4kcgY3BE46Wmp
-         nSO8f9BZLwvoztfxYk9Qguob1QwMjlsMTzg3a9ehETC+pNQxM6bD+ffUzMiUPROAIJEE
-         RA+LT9PjTH6r3FvpUTjFpQ6IuGnfD0KGOHyUbDC0nmuWkCiMIWFdkF2wAZ0i1605PXxS
-         PeZa8LBt/xAYCUunbd0i2ZdSW7PQnc+KvjPS24EY4GfZorzjh7JeKa9mh2Rrj+oLKTMQ
-         Hm09K92oBa1V1XEod+VYAYKEMTBeuxs3CIpJJ++MBum2K/p85JhOAD3v5tByTTkoNDWw
-         pJ8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199514; x=1796804314;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BEwgJka/P0zTsXx5QtSLXWMW6NFjTjy/9/zl10wbWFU=;
-        b=R6dhz/4sNTBQLCk978MzABp9vSDQ/HXaPHLQ/BnYXFENZmqr2t+C3YeoNjJsHuParm
-         pFqgWd1qsk92V8qKTG0YHxpIfxChchxHz6nQb2DjrSlZZD2ko+RVEMTenv50TQpsXLp8
-         VM27zQHb+LMYa79AoW54BnTiLhPsEuaB5oiCHqyJ5HghB7eVGDnzf8b93fr5xTKQWyNX
-         CRQ6MFwTbD/ag9YfHd91DBvBuZ7ymwBJca8eJAkiRzwlHOkcaL+eW21aPX3KXQABDs80
-         eE3qG8eHIuZUS2tegZtLIswnvziRB6xziuEHUzoSg1HIBK/+G6e0/AcW9w3cM+Tp+HXz
-         PDTw==
-X-Gm-Message-State: APuU4Z/E4PXYMdy97hOl9l/jBUbPYTmU5sC3dI3Hx+a8NFRBYRwJcC8A
-	ouiojRoZwaPp3JmQp7FqU7lOz+gtGcef7rPwNEI0Y2LliMAD9+y+UMhLtM+ykD6G+w==
-X-Gm-Gg: AZFdTZf694Z6/NRd5ndmBAquh/KAtPSU7yGXCrDWMn5TTdmninJjWCf7TEr0RN/YJKA
-	GtD5a/uV2r75afHaVbcM1o3X9nWUA5uFzljT2Sg2qtkmACHWCqsuVnS711JvVlTJB+PEz8SY1ta
-	kU2RZoKDmzGAl4vRzKOgaZkHUqItg2rVv/SyPsA1TEfcOzysa81m/g+tDjO4zxlkwacPQ8WxX/m
-	1FyTkfRhmWT+3VrVMPLczTbguDg/uBLH7H4YtWMwsN0V5mc8FLKV1pQc53DwHLw2YPa0wNj2enp
-	fWhEbwuCxkgJhShU6GVR+jlDS3hjkOeyyY+3hMhbC/8KKeupouny6H04AVgQaQdXEKQmaitHa17
-	50IDENF1d4LCbApQ0j0RUXO2b7iaRpHb+e//VsHud/hh8afqUheqSbT0QD1VALuXJzGTYfwu30c
-	e3jSjusmhzOxCkx9U7zRUzzmZCyCvXLZ7lnoApBIRYMFQTQIxdNUlzdOWQ58knKUL7ZWm1NnpWy
-	RWEBVB15iCeTMctg3ri+QPfc3q276I8GHi3DpXaiE2rdjqPzpV/2NlXvkE+BiENKMY5PtBNWBGm
-	lE7v3qnTxo0uS2iu6bM=
-X-Received: by 2002:a05:7301:1a08:b0:386:a698:6755 with SMTP id 5a478bee46e88-386a69868cbmr48817680eec.0.1796199513386;
-        Wed, 02 Dec 2026 00:18:33 -0800 (PST)
-Received: from 06-sysrq-toggle-double-register.eml ([2607:fb91:4185:7cd1:cb94:a89d:255b:5c40])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm103400831eec.8.2026.12.02.00.18.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:18:32 -0800 (PST)
-Message-ID: <6b0fd458.e5646aef.135df4.76b7@mx.google.com>
-Date: Wed, 02 Dec 2026 00:18:32 -0800 (PST)
-From: Rahul Priolkar <rahul.priolkar@asu.edu>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
-Subject: [BUG] tty: sysrq: duplicate input handler registration on v7.4-rc5
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DWFjgD53;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=aB4cpqEr
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796201729;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KfEjBSLrHZk5YnPFbYLz9ekAIpKFrK6m37WqDoxjkKw=;
+	b=DWFjgD53B7489cJSQercgxfFOTt+xhQX+qM/9C2SH5VGxTLVCrnUgKL9Y5Ya0dk/yYlHR5
+	PmRmZmIaIOIaLRhf/L8r6fbKwwTXgrObErczgImTNfbaQz2xv3NqN3lFw7EAIHkuNtdLUx
+	d1ABSqnhpKrSqzwdVcyVrCiEQtCM3Ek6bKIlr5I1yMw6pw+8feUJi+HTZXJDGK4vM4VZG/
+	UW1t1VE52v+0KW8DDT3it2uSaVmtoTBDlRA+aLryaYVS6WXyZ/AjP2ivBDKC+NzZgqQ1sN
+	5Hz5m6qRffuucVY9zOFRp77iU4UXSSqBM0dSWa7XrXfHZv+fpaHXUxjWKW25Lg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796201729;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KfEjBSLrHZk5YnPFbYLz9ekAIpKFrK6m37WqDoxjkKw=;
+	b=aB4cpqErlAbEQiXjWV4Ue88lTcew/oM8mKBfecH+uwfSzNhG9T2yRxd67t4fVZWSZHT2ZK
+	06FbyZJXO5lpl+CQ==
+To: "Farber, Eliav" <farbere@amazon.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>
+Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>, "printk@lists.linux.dev"
+ <printk@lists.linux.dev>, "linux-serial@vger.kernel.org"
+ <linux-serial@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH] serial: core: Don't spin for nbcon ownership with the
+ port lock held
+In-Reply-To: <BY3PR18MB472263F7CCC5816927BC856AC64C2@BY3PR18MB4722.namprd18.prod.outlook.com>
+References: <20261130155133.37435-1-farbere@amazon.com>
+ <87zeuq1b6j.fsf@jogness.linutronix.de>
+ <20261201145819.10941-1-farbere@amazon.com>
+ <87ld696k2d.fsf@jogness.linutronix.de>
+ <BY3PR18MB472263F7CCC5816927BC856AC64C2@BY3PR18MB4722.namprd18.prod.outlook.com>
+Date: Wed, 02 Dec 2026 10:01:28 +0106
+Message-ID: <87v75coydb.fsf@jogness.linutronix.de>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -95,36 +80,32 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 
-Hello,
+On 2026-12-02, "Farber, Eliav" <farbere@amazon.com> wrote:
+> Would you like me to send a v2 that fixes the commit log per your
+> comments, with your Reviewed-by added? The diff is identical to v1.
 
-On Linux v7.4-rc5 (fe6ff8d5d675), we observed duplicate entries for
-the SysRq input handler on a defconfig-based x86_64 guest. In each
-trial, we updated kernel.sysrq and checked /proc/bus/input/handlers
-for exactly one SysRq entry. With concurrent updates, the handler
-appeared 60 times in one listing after 98 trials. Updating kernel.sysrq
-requires root in the initial user namespace.
+I do not think it is strictly necessary.
 
-Our reading of drivers/tty/sysrq.c is that sysrq_toggle_support() can
-register the static handler twice because the enable-state check and
-registration are not serialized. Does that match your understanding of
-the failure?
+>   uart_port_lock() and its variants take the port lock and then spin until
+>   they own the nbcon console context, which synchronizes port->lock users
+>   against the write_atomic() callback. During a panic on another CPU the
+>   only acquire still allowed is a reacquire by the context that lost
+>   ownership, see commit 571c1ea91a73 ("printk: nbcon: Allow reacquire
+>   during panic"). The wrapper's acquire is not one, so it is always
+>   refused and the spin never ends.
+>
+>   A panic on another CPU only has to land between taking the port lock and
+>   acquiring ownership. The CPU is then left holding the port lock, and in
+>   the _irq and _irqsave cases with interrupts disabled, so it stops
+>   answering the stop IPI from panic(). Triggering a panic from a shell on
+>   the serial console reproduces this: a CPU enters the wrapper while the
+>   tty is transmitting and never leaves it. On an 8250 console the panic
+>   output slows to tens of milliseconds per character and never reaches the
+>   reboot.
 
-A debug build with DEBUG_LIST and BUG_ON_DATA_CORRUPTION stopped in
-the first run. The relevant frames were:
+This commit message provides more context, so I certainly am not against
+you posting a v2 with the updated message and my tag.
 
-  kernel BUG at lib/list_debug.c:37!
-  RIP: 0010:__list_add_valid_or_report
-   input_register_handler
-   sysrq_register_handler
-   sysrq_sysctl_handler
-
-On the unmodified kernel, we ran the updates one at a time as a
-control. All 3,000 trials showed exactly one handler entry. We then
-tested an rc5 build that included a mutex around sysrq_toggle_support()
-along with our other candidate fixes. Across 6,000 concurrent-update
-trials, we saw no duplicate entries or kernel warnings. I can share
-the candidate patch if useful.
-
-Thanks,
-Rahul Priolkar
+John
