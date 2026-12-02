@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229900;
-	b=ZETd/uMIzzwMls8yWVwGVFAuoYEgjUj7FMYM6i8zoGbd13TWTRAcuRAvc3ejFXdOUijN
-	 TzYa0FGD7n6qqZF0mwUukiMolqRJSxUqiuWf5lkI9ynOMYe+27dXv4qDYhhDhRUj6wlT5
-	 wSaFM85CDdQ0d9avvNQ4dXEeevqT35zt5VyC1VvyJVDXyVGiTCe5swb7ZrV6k2UBsw639
-	 cmbCSqadBUAeyCfwpJz4oA2wdm8G1TVXwgFiP+/Gim3Qi1ZA2SWuyFQnHP03P4Ss+5eTE
-	 VdkPKaNal32ornx7G0xEwq5xrTZTxyjbN3MgBebpXpbaJTxwuAR2uppA1CBwTxTiJJA==
+	t=1796230646;
+	b=SpWT4ShT9pP+3mIY6M02ALv/RuOMSCHeQpoAgEC9f/4a3pBwKUS26zZgAqQOmcdioHBR
+	 3O4IULwDluQkMVLXIhOPIg5sNaIcyRRpu1+XjeJu+H5Ttf9me/xYwLYLsTWomy30KA+vM
+	 XHPHRX5euIvoaUstqrhDm8k3/yKwz5ElbuT9u9nnxZ65sncAbnwd1gZclecoCp86LO2yC
+	 qGXI123Zx/xr3ohAmb9r6qVAgmp+RAPqwQe+XDwlxE0twGhWGLr+zJRGk4p5JBo7TaIqI
+	 ZlE61F6vhfrI3DUfL1B21eNmOhv6hU+a4aHvaB4S96Jnk5SeB9B7T8nUioE+xesx/kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229900;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MI1BBznoFgnBfwfcwYwvtsCjfMxY+uhngVijAbrJxf0=;
-	b=zQS2FzagLRDMHD4xoAjRtKoyDyCMx8QgGGOTvdtfkhwbzphzOjVlXzJHTivlTS+c7YCR
-	 2VXGDaGIKqr7yt0Ns8NkrzD3/3FAbwRoD3N9WMFZGz6NZXci/z1gXrccrk03ACXdredxJ
-	 zsgNpabqSSjYcAUqmKqJd4KuMPgah1HCRTGXSilzat3tD2kZaz8uVYYy/0QJEPTJ2ehAs
-	 znjUcyyPTb7FRnML/CWGPN6lbdbYfNrNZ5mfIlOiM6TJrjBvg25peGydQByvR761MBz/h
-	 5dp1+LS1+r+qzBe/wLamph0OZLzdpuF2gqkEaoaPX2V6cbo53JHoUMw17zHzKNL+iKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230646;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam_score:X-Spam_bar;
+	bh=Pl+q77K+1CKOox5dcbscfyF0rn5bVOdZ4xMWPEp1G2Y=;
+	b=nDMo9bLII5wrIApt7zcmmhIMJGUEYYIl5wISY8t2iOpvw0ptiTbMNrGG9SI9exOkMQX8
+	 cOrhfWQZ8xzD7ws6BsWdWBi/0AAznaP1uOHk++thyeDXTLLjqjXi9rh9WaviY7umukKah
+	 c/b6nIWbcpl8pwRYkL0GhKQp0dSSYeLAidnb6jTBI2ll+zMtY3KRt4PFohzSaBA73vEMs
+	 vqdCPr/y0qeDJ1OzvMSlhV3puYiwk0azRRU1zOinAdxITy+IQT2+qBJMTGA6tAbGuKAMp
+	 Gik5J40edPnx4n12+0c0wNDiP4UErK7sIa+Srk5BaSC9CmmvNrJh02Z3OG+qmCths8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRfO2nlS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hugovil.com;
+	spf=pass smtp.mailfrom=hugovil.com;
+	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=UTTCnBBI;
+	arc=none smtp.remote-ip=162.243.120.170
+Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC511606A31A
-	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 16:44:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D77606A31A;
+	Wed,  2 Dec 2026 16:57:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D77606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRfO2nlS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E23B1F00896;
-	Wed,  2 Dec 2026 16:44:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229899;
-	bh=MI1BBznoFgnBfwfcwYwvtsCjfMxY+uhngVijAbrJxf0=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=eRfO2nlS5omYB0iIVCTI88N6eLEwcEm+4k7owcfPA0AKw6duteKw0j8SewlAK2bLf
-	 iaNXDY/p++YGIPCzVf7WOl9Dc++/VBv7zCMTNEC3oHRaW/UQrfUSDZr2p+KObv7SJG
-	 8TIDQd4DI60zIafUwXZTWj6qQZ4AOBv+X1MwSympHUo6wYVdtGetgrKDJalJO0EMB3
-	 s8E8vadKy42rVFk8aYUAhuQDxwSSFYa8lVfB9O89BHY/omGAtd2Ri12xxnHtrNOaSZ
-	 VOYsApByH1vMtkVp7E775cuG+cuelvLWnA8vEV/XbotZWxFI4L49nE2UXu7Vck2D7+
-	 7uD9e7nVnDCuQ==
-Message-ID: <sashiko-outbox-246245@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] serial: imx: disable TX interrupts when already
- stopped
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael Glembotzki" <m.glembo@gmail.com>, linux-serial@vger.kernel.org
-In-Reply-To: <20261202163424.698658-2-Michael.Glembotzki@iris-sensing.com>
-References: <20261202111526.664966-2-Michael.Glembotzki@iris-sensing.com>
- <20261202163424.698658-2-Michael.Glembotzki@iris-sensing.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 16:44:59 +0000
+	dkim=pass (1024-bit key) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=UTTCnBBI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
+	; s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject
+	:Cc:To:From:subject:date:message-id:reply-to;
+	bh=Pl+q77K+1CKOox5dcbscfyF0rn5bVOdZ4xMWPEp1G2Y=; b=UTTCnBBIh9vIkGzuXQgcv+kSce
+	GMd+uxAVl0P4b16TqPv3fOxLPYhJP0zt/6en6wDotnRdsc2dKyeZdr6w9dqyKxyYaKKKfrkTkM2di
+	BDjLrHqkwKNoErhpEuUhMTtAZg/paZoVInAqHPyEd/DLYRmV25ET5UmKhtwO9FMf1v8M=;
+Received: from modemcable168.174-80-70.mc.videotron.ca ([70.80.174.168] helo=localhost.localdomain)
+	by mail.hugovil.com with esmtpa (Exim 4.98.2)
+	(envelope-from <hugo@hugovil.com>)
+	id 1xYne0-000000003oi-2cjg;
+	Wed, 02 Dec 2026 11:57:24 -0500
+From: Hugo Villeneuve <hugo@hugovil.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: Hugo Villeneuve <hugo@hugovil.com>,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: [PATCH] serial: icom: fix off-by-one in baud rate table lookup
+Date: Wed,  2 Dec 2026 11:56:53 -0500
+Message-ID: <20261202165708.36577-1-hugo@hugovil.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -59,32 +63,40 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spam_score: -1.0
+X-Spam_bar: -
 
-> On i.MX8MP, watchdog diagnostics captured repeated UART TX-ready
-> interrupts with tx_state OFF, an empty transmit buffer and no pending
-> x_char. The normal transmit handler calls imx_uart_stop_tx(), but that
-> function returns early when the state is OFF without clearing
-> UCR1_TRDYEN or UCR4_TCEN. A still-enabled TX interrupt can starve the CPU
-> and prevent the watchdog from being serviced.
->=20
-> Clear both TX interrupt enable bits before returning from the OFF branch
-> of imx_uart_stop_tx(). This also handles stopped transmission with data
-> still queued, a buffer drained by the transmit handler, and platforms
-> using a separate TX interrupt handler. Keep the existing DMA and RS485
-> handling for other TX states unchanged.
->=20
-> UART and RX remain enabled. Subsequent transmission can enable TX
-> interrupts again through the normal start path.
->=20
-> The origin of the inconsistent state is not yet known. This change
-> addresses the observed interrupt loop, not the initial state mismatch.
->=20
-> Fixes: cb1a60923609 ("serial: imx: implement rts delaying for rs485")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Michael Glembotzki <Michael.Glembotzki@iris-sensing.com>
+The lookup loop only test indices 0 to BAUD_TABLE_LIMIT - 1, leaving the
+last entry 460800 unreachable. Requesting exactly that rate always falls
+through with new_config3 left at its initializer 0, silently programming
+the hardware for 300 baud instead.
 
-Sashiko has reviewed this patch and found no issues.
+Fix the loop bound to include the last table entry.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202163424.6986=
-58-2-Michael.Glembotzki@iris-sensing.com?part=3D1
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hugo Villeneuve <hugo@hugovil.com>
+---
+ drivers/tty/serial/icom.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/tty/serial/icom.c b/drivers/tty/serial/icom.c
+index b6399d86a0bc3..e594fc6b655f5 100644
+--- a/drivers/tty/serial/icom.c
++++ b/drivers/tty/serial/icom.c
+@@ -1397,7 +1397,7 @@ static void icom_set_termios(struct uart_port *port, struct ktermios *termios,
+ 				  icom_acfg_baud[0],
+ 				  icom_acfg_baud[BAUD_TABLE_LIMIT]);
+ 
+-	for (index = 0; index < BAUD_TABLE_LIMIT; index++) {
++	for (index = 0; index <= BAUD_TABLE_LIMIT; index++) {
+ 		if (icom_acfg_baud[index] == baud) {
+ 			new_config3 = index;
+ 			break;
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.47.3
+
