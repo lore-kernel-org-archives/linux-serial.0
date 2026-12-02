@@ -1,94 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210208;
-	b=t12TELbBUnThEg1Cer/8jUBQFeBPdO5BSjZerZQlIq88XCmKUZVsXK0xOuo8S7rqoc90
-	 VvIiaFZxjM2aQVGVU4OTtJ/4THpxVhlsibxXTAKKsYSrg3EDGs7ECyVBof4lZY8WEvrX3
-	 L9XPX8TEieVQR4pxLjilejr8hk725+4OyoPrmdkp6bxx6toU3/il3t4YPS9L2UEuaomb4
-	 w5WgdSAbYt5xz5+IIzrDE0qqug9+OpvTmulgu9jb2BK7hKLj+WQWkhUkJlljKYK7kLKmM
-	 3x1toAVoY8yoiD0Sn+Blph3dxI5SteGLVRV0tm1jzw1UR4l/jelk66ZJra25CYGqWnw==
+	t=1796210967;
+	b=x9FfauJUBHs9MuM/nAmFI+lA5g6QDjM4q0d6mgOBSM7vBxFWEw+mUBSMhhu7aq2HtASS
+	 l3O9CQEpV5R1zedPHR3fvKPikhLuVIXKh6ZuaZcKwNjCTmy74uFQd5G7sWiWKy2jSigR7
+	 8ehJ/35By/r4X6lKAW46yVBzRqJvnmC/JwX1B52jtn3D/tySlgQQKdLidruQFvyBlEtnr
+	 ieQNFn2Oq76aiJzpn0Ey/WBauchW0+g7N7BCWkZe+WCcSCne+TOT71dbAq2Jgo8ijxT2Y
+	 YvgzpGlv0YaAq7VnWgWnrQbl01jFe8Z3L3nMIE8BeLstTJG6iS5xpQf4sVltnXf/EYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210208;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TmQWhIIOZKQ5bQDrmxfJ3YV5oix/4CWCoDL5uSQ1/Mc=;
-	b=X3USluS/8upxlBHPh6tjAOx7/boqNQvnJeCf0Ee8QXOQa29xEkyGpKp0vheTN8JyV4FF
-	 KdFMXKTZu808L6FryGMaJSwy7r4NGCufKjDMsReTgVI9NwdY01i88TMViMQBHf7k6yWBe
-	 2aEWb1ZGe7IBSk/JyjVD+k3yOsPyBo6Pj7FyoEDeTJzDhbguldKBJbmFgul3yj/zpwO+m
-	 kYILFJczM79DKIhWcJqKPRLT2BA74n59yTIvHjByj1uMJsMCGZtMta4PRveXO7aODaK7N
-	 W+/eJ+vUgYcbscGA8KHAPQGdRVvwzmw46QaMbATF8TQs8XIvQxBNw86dS+JCN9tjoZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210967;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=lZ0sMPTK4VAYWx3B455B8pYG+VOMKTdi5Q3topTnSDo=;
+	b=BsThHD+tREr/nlbNuqJoEiNnHLTIH2XeQ/Lj2lvhtMJDpKnB4lRLxypd2K8xtn9BlRXC
+	 wRCchk9W5K0VTxkS9s/QJnZqNQWN9gVawlnkxngaBf1iat7+/RuTjomzKbgMJ7YkAa5p5
+	 3XrnD9be8u/fgQIIYrMlc67n1bxILP2y1rhWqfiJk83eYkXjPrsTriZVt2bOZVFhfepVu
+	 hBQTcw1NI9Rd2VmxYPYS/FMQpcjBXb5D4Otr5o3N5OlqolnwUuHS/ZUC9A5c9Uc6aZxfo
+	 YZu+5gpoHrPGbiC6KJMQJEvzMss026vaDq/F6Q96t7rhJKtvpzwu5nlep639AvhqIMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=clfO734B;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kJxZPjne;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBB9606A322
-	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 11:16:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDBB9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032C1606A32F
+	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 11:29:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 032C1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=clfO734B
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48e09aa5264so7479174f8f.2
-        for <linux-serial@vger.kernel.org>; Wed, 02 Dec 2026 03:16:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796210206; x=1796815006; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TmQWhIIOZKQ5bQDrmxfJ3YV5oix/4CWCoDL5uSQ1/Mc=;
-        b=clfO734BUyC34KaJ1vKyoL0kHOHK3RWGWeDhXRjLKB5aVJbQ1YwgHbiXQvCyzY2Pnu
-         gAAaFUXeNTI3drieyLFJnRS8od2yhqCBgV02Yf2MfL8IAyFhqI/JExVte8/GLnrGQbha
-         j6cTHiE1nrloBbYx2eZYsmFAyM+LXR+ubIZb0/QxvaIMZpZq8RhIdlWBS4tBclQMEoaY
-         oOVS7bymayibg1me0MUz3/RaJ4n5wwqkBuvN7K8KTlspvsEHvGAmXnE5PhL4nyb3n2od
-         ks9o7yHyXBIq4wWmklx4It812G8Ag9LgEAx/sSdTtp01vJ5/92psTXKHL2M/pR/XqaQh
-         Gp7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796210206; x=1796815006;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TmQWhIIOZKQ5bQDrmxfJ3YV5oix/4CWCoDL5uSQ1/Mc=;
-        b=cE88WRpZFNMBUF8jFG+f544GWfasLcVpMdm457YUbRvdvx5RsxWQE/wFitE2odG7AH
-         JGdoENJ1pWfCzJk4ZBV9yuQooJGVEAasV3NE73o+yTfLgxKBE+1dj+R8nTxAKqRyA0Az
-         6BqKwduj93QR8/MoW3u6iODrv99gUp4RXvdMu6G3T5tgmisQoB3JWa9RZoD3Rqp5f27c
-         3xsCsZWrFwi5hOXaCLXhUs2nWVy1sARSGLDknLXwR8WBCS3BtOLJnkALFLeNmAEEXvU7
-         LX61dWyf4g1ICnM8EKmyu0HpycWcmnbSGoT4S9DRjXQiVrrsmmIKktzg5/ZOUJOMDof4
-         Aceg==
-X-Gm-Message-State: APuU4Z9Fw4B+KidsDLkilBYW3D2Ky9ryFC5YCGEh8ZzD97ZxTgv3mxbV
-	HxP15NVAkjVr3OMmwFp0HyXO5NcjmLVt1aRaM417TqqZBUu0vZ1VGpodzdZSFw==
-X-Gm-Gg: AZFdTZfoS63OCAEMnmIOgJKpFOBC0PVZQy+k1FqFfveHrFLpFbQ30rSWC0uVCeLAg0r
-	hYxLafq9vmAAQj3y0benMz/qsZNZawGQuDB8z209iJbp/Kaj/UXOMZVDqMjTIELFKPPgWt43XK8
-	9pnb4IxcsIEWbGe/HIFLGaEUdV1VqjYwz0iqRop2CXAZkIyyfGQ3UPa05jt7EIkyIxILCZ8oO5y
-	qJFsLUHadjiGua5BPs1MJ34ObKdyw8lfM2nxoronpgnV7KwcTra8ClNTtgQR3DMb+WEzqLMRFYz
-	DoBZAitKY3ELbFl1yl5wXYs8D28iNzOaPN5J84Ufr6mpasANbrkiwPdkxTu0UGTzVwjtKuSbXrC
-	hVPTIqPc/iV2VSERs5K7/ZGoU5kMpUqxE6mV4dAXY0Ud2pT80QB0Tq65LPNa102+0U7fatKwSbM
-	ehAAqmvWsi42j9AcKPg/MSUPMYZ92RUVe7eeTeFt1DyKzaBzf31YVMji19Z44dQWw56aq8GBUrR
-	ZZQ9fUbDq3ZuMq8z9pCdhnsRv0y/lTXraMmZ0MQI6HLLRqrxhww2jgVdt7NoBvYHgFzlZzC9psY
-	wTpy0hIjJ5qEHLwrtLde4IxNtZm2FASuGPDxpVJy6NAQIVjFUDn7xqgAiSLzhtIAsv5IZt0KbS2
-	xoH8bDimL
-X-Received: by 2002:a05:6000:40e0:b0:4b8:5ccc:eed7 with SMTP id ffacd0b85a97d-4b85cccefccmr49699429f8f.51.1796210205861;
-        Wed, 02 Dec 2026 03:16:45 -0800 (PST)
-Received: from PC-2635.irisgmbh.local (i577B6E91.versanet.de. [87.123.110.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c50sm75205111f8f.37.2026.12.02.03.16.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:16:45 -0800 (PST)
-From: Michael Glembotzki <m.glembo@gmail.com>
-X-Google-Original-From: Michael Glembotzki <Michael.Glembotzki@iris-sensing.com>
-To: linux-serial@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	s.hauer@pengutronix.de,
-	Michael Glembotzki <Michael.Glembotzki@iris-sensing.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] serial: imx: stop TX-ready interrupt storm on idle port
-Date: Wed,  2 Dec 2026 12:15:27 +0100
-Message-ID: <20261202111526.664966-2-Michael.Glembotzki@iris-sensing.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kJxZPjne
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 165A71A18B1;
+	Wed,  2 Dec 2026 11:29:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D4A376075F;
+	Wed,  2 Dec 2026 11:29:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E7E1A11EA288B;
+	Wed, 02 Dec 2026 12:29:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796210964; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=lZ0sMPTK4VAYWx3B455B8pYG+VOMKTdi5Q3topTnSDo=;
+	b=kJxZPjnefQFf9Eomcf7LslDJbLWjzX2mUsw7c7WeuR/6itwgJAE1BlKiTkKqiF0oHyLqi4
+	jDvwAmiuvBflMgL8d7Sq+AelbI4hXaG0+J5efxFzdd9z7BwGZIajRWophn8yjPpjPy7cvK
+	c9MkmtL0pw6zhMgOYsZNgrc+GzfM0VAxgdcXtObQZ+eWHY4KIiH3Y2GJueSosfq3vgmkMB
+	Af6Zk0qBRSzeCMPJnxv6X5bPSXaqIWILzF/Qfe2h18E+0p0n7kZWx7jKEZj2WENSdhAKeI
+	G0lneCRDTFyDk6pGfckkdkssnGt0Twb0UwM4mYSymv3MuNn6zEC63BRS8hWyhQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Arina Kharlamova via B4 Relay
+ <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Cc: Pali =?utf-8?Q?Roh=C3=A1r?= <pali@kernel.org>,  Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Jiri Slaby <jirislaby@kernel.org>,  Gregory
+ CLEMENT <gregory.clement@bootlin.com>,  arina.kharlamova@mbzuai.ac.ae,
+  linux-kernel@vger.kernel.org,  linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: mvebu-uart: do not leave a stale port behind
+ when probe fails
+In-Reply-To: <20261201-v08b-v1-1-add40eb9ffee@mbzuai.ac.ae> (Arina Kharlamova
+	via's message of "Tue, 01 Dec 2026 23:19:52 +0400")
+References: <20261201-v08b-v1-1-add40eb9ffee@mbzuai.ac.ae>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 02 Dec 2026 12:29:20 +0100
+Message-ID: <874icvor8v.fsf@bootlin.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -98,56 +73,27 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-On i.MX8MP, watchdog diagnostics captured repeated UART TX-ready
-interrupts with tx_state OFF, an empty transmit buffer and no pending
-x_char. The normal transmit handler calls imx_uart_stop_tx(), but that
-function returns early when the state is OFF without clearing
-UCR1_TRDYEN. The still-asserted interrupt can starve the CPU and prevent
-the watchdog from being serviced.
+On 01/12/2026 at 23:19:52 +04, Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org> wrote:
 
-When this precise idle condition is observed in the interrupt handler,
-clear TRDYEN and continue the normal handler. Keep UART and RX enabled;
-subsequent transmission can enable TX-ready interrupts through the
-regular TX path. Do not change behavior when characters are pending.
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>
+> mvebu_uart_probe() stores the devm mapping in mvebu_uart_ports[] before
+> it gets the clock and the interrupts. If one of them fails or defers,
+> devres unmaps the registers and frees the private data, but the static
+> port keeps membase, mapbase and private_data.
+>
+> mvebu_uart_console_setup() only checks membase and mapbase. When
+> another port registers the console first, for example with
+> console=ttyMV1 and ttyMV1 still waiting for its clock, the setup
+> callback uses the stale port and accesses the unmapped registers.
+>
+> Keep the mapping in a local variable and store it in the port only
+> after the last step that can fail before uart_add_one_port().
+>
+> Fixes: 68a0db1d7da2 ("serial: mvebu-uart: add function to change baudrate")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-The origin of the inconsistent state is not yet known. This change
-addresses the observed interrupt loop, not the initial state mismatch.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael Glembotzki <Michael.Glembotzki@iris-sensing.com>
----
-
-Tested on i.MX8MP hardware with an NXP-based Linux 6.6.161 kernel.
-The mainline adaptation was compile-tested for ARM64, including
-console support, but has not been runtime-tested.
- 
-For a 6.6 backport, the transmit-buffer check needs to use
-uart_circ_empty(&sport->port.state->xmit) instead of
-kfifo_is_empty(&sport->port.state->port.xmit_fifo).
-
- drivers/tty/serial/imx.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/tty/serial/imx.c b/drivers/tty/serial/imx.c
-index 0831bd5..258e03b 100644
---- a/drivers/tty/serial/imx.c
-+++ b/drivers/tty/serial/imx.c
-@@ -1038,6 +1038,14 @@ static irqreturn_t imx_uart_int(int irq, void *dev_id)
- 	}
- 
- 	if ((usr1 & USR1_TRDY) || (usr2 & USR2_TXDC)) {
-+		/* An idle transmitter must not keep firing a ready interrupt. */
-+		if ((usr1 & USR1_TRDY) && sport->tx_state == OFF &&
-+		    !sport->port.x_char &&
-+		    kfifo_is_empty(&sport->port.state->port.xmit_fifo)) {
-+			u32 current_ucr1 = imx_uart_readl(sport, UCR1);
-+
-+			imx_uart_writel(sport, current_ucr1 & ~UCR1_TRDYEN, UCR1);
-+		}
- 		imx_uart_transmit_buffer(sport);
- 		ret = IRQ_HANDLED;
- 	}
--- 
-2.56.1
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
