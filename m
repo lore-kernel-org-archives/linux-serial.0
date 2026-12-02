@@ -1,52 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202051;
-	b=4vmgj26Td0sB5/928hUQZC3gHKPFdvfwy9xnhPQ+DyoW7NKos2tfqrzdX/bX5Gie+N3w
-	 FdGQzVQ0Xo+IYRtDR3+qGjDKoxX1zMK/oFPwDpCsYwO6ubjD8YQWhyMeKGXq593bYRBMX
-	 k2ED2syDOtjSvg2wBY3GVOnYMo2tpIVEoEyEEBtfENVJQCamIQQswutQuruqtxkDFmV+1
-	 8gybNAvE0Zen38+0va7/uEyQSTDICFiKBkRFHZUDG/r4ymuiP8U+LVBbE+hlhXqh/0Euk
-	 A+My538vyUCUg/2zk0Y0FOVZdG84xcBbYapKf28Chlp5QKpefVSbKkG3+nJRxNpJEpA==
+	t=1796203388;
+	b=V3a3GNHvd2/P+Oa2iG5FIi0NCG9L0WrIzbwRyRPEcP8I7hEeRK6b0kzgQMXF2z2BwSx1
+	 tuQQpbKZNI4rKFnTl5ZvQSeOCCOrVXqeSA4P63AwO8bEREbH7ObhZ6XeIdyUnhZAmUx9l
+	 iI64dY3QIFTFq7+mGToV7OsMewFPhBWjeiUuS5GdMjUQV2oNG4dw5Qips9Y/I4w7i3qpK
+	 knrq8ns08RFmsHfvdxE4CrIQHL5KKXBPlA/th6wjenL05b5OcGa7jMfUdEoEXnCtMO020
+	 lHhouZ5zyGoZme/Rtov94umy8QAvqkJMxAQ2l4dUeb69BjU2aVfTbjOqpRZAL71+48g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202051;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=d4dnlKKh0NGHjwAE/six2rHrOnJdys8bxID5b+AfgCc=;
-	b=thbSBYvWxLKYf0uCakl7tdDVGsmTNNfDxHzwzOMn89j6OWZSMHtLt5OIBsTlofrd5Zet
-	 bherXR2G17oG4U4QhoioOvEzCsynfkBynycjBA4pLY+1WqBCr1KZzordP9mPKLefb0Q0z
-	 gKUaBmnQI5CR+IksSv8306geH6sTU80Ymd14FkxF6xccTOPcxFsX0kRUUVuQtp9xHOyzZ
-	 vUuDCsBT5hEaXU2Ey6HZ7ldqWNWFKalRDvBFbrBDOLNjESP33szANyTMEECNMBlr9C2xm
-	 1Mrtibcjr47GVqkLCX5SbQ9TMZldb4B0Drdq94U7M/LpjYPqTfNDh1ucMnS/E1FxMBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
+	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 In-Reply-To:References;
+	bh=kspCIt1fVObhUyAgO1n4EgSH4JGZ8HZaM7cXnC2YaPc=;
+	b=nEFDiUtHM6eu5ewYL4MItR6oEiHzFr9nxdQdRMbXiRqah+/b9QzLk6fcd8b06+ZnHSbE
+	 ZyeFarOhtul+mTYY3AgH+VM5mz++C6RUceUJ7HFIGo1Gw45VuPe8tlO/Ajchbf4l+0UfO
+	 4A+T6n/I77mKsKPmhaE7TFyawclR8rXPOkwv8t5upAa+ZoNHiriRrb/LPFVcpAuexDe5a
+	 fkTkAmjDPuxgRo2ke65rkGuBkz4mtV3MU3+e3iZio0+nE2Vm8S86bi2deiVaHqduHy7bj
+	 rBD8jQWDgLckqokzFLpb7a0hRh7wrHOlXxZvplbvay+gQCr4qnAm84pugLcYkvTQ57A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jii+yYZH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=knpr2WbI;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91302606A693;
-	Wed,  2 Dec 2026 09:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BBB606A322
+	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 09:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0BBB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jii+yYZH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FA1D1F00897;
-	Wed,  2 Dec 2026 09:00:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796202051;
-	bh=d4dnlKKh0NGHjwAE/six2rHrOnJdys8bxID5b+AfgCc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jii+yYZH8eR6ZKnCm3rBigUmOYjUDXX2c08BAY2Cxy1IIGycw5+9o3JjOrkqYm9T+
-	 csBD5tyI5Bo7865H6G4tfBBhXiNHRXRjOcVkZVq6hP7T5/G+mcvX6Q9GAX55dVeGOn
-	 VCVOSkzpTca2s0DG3WxoH9vP4m9TjpxiXEWg/gEk=
-Date: Wed, 2 Dec 2026 10:00:47 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rahul Priolkar <rahul.priolkar@asu.edu>
-Cc: Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-input@vger.kernel.org
-Subject: Re: [BUG] tty: sysrq: duplicate input handler registration on
- v7.4-rc5
-Message-ID: <2026120242-corridor-chase-3d79@gregkh>
-References: <6b0fd458.e5646aef.135df4.76b7@mx.google.com>
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=knpr2WbI
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b265399b07so877587c88.0
+        for <linux-serial@vger.kernel.org>; Wed, 02 Dec 2026 01:23:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1796203387; x=1796808187; darn=vger.kernel.org;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kspCIt1fVObhUyAgO1n4EgSH4JGZ8HZaM7cXnC2YaPc=;
+        b=knpr2WbIJywSSOsW3I/JauwTJtRwBS9jmZ2aEGNnCI9K3R438HizGtm+8GjKepNBpE
+         l3mKRIgTqe9CNZipqTYvn16p3DVp0Ag6yl7CCJEWOOdPtqcalrdsrnMqF3ajNZuP7tUk
+         8Ed7xJNV6RxIh/T7MBX3udgLBJFYNwqFmX04LnWvx/+CfyoILpXtych4NR3OZ3AEgNog
+         x0KU+7MkMeVixEpX3tbzxuQ9GQzchc2rMuRMtI2aUfaHOnEvTTw0PLiyt6QXiUM3ueZW
+         VichmevNyXbOFlIDjkyymgia+ozgT99fWMUmSsEGwOLtH0NEBFQ3Yfbz6jEedplELPaH
+         7aZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796203387; x=1796808187;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kspCIt1fVObhUyAgO1n4EgSH4JGZ8HZaM7cXnC2YaPc=;
+        b=zTKMh8vQlk9i3Q32sqMuAv2Sj0swoq60wb6TH5ATOlhac0ipGS4zaG9QwWLzd8/gc7
+         cj6t1yeXUDtFytD0r+o4TX714RCKSiivaNQcJ6MGBKhT2wEZnywvqOyPkE83Xz+g9VM7
+         zcZpS7J6LKxrcM+Chfv9Qsce767cG93ozZYZpkqws4jNN1wMvVZVyfn4vIWDWk/5uPP1
+         nE1SkuYxKD1RntKlUDbRiK8ym59kjuorzqsvwZifAk4ahb5BylCmImPAvfcQVqkYWRN3
+         M2JpWaqAQr9txxw2C/XRKkoV0ZlGjGR4MQp7+kdYlkT+/F56GvDtoEx7xo13GaEjzEEL
+         ybSw==
+X-Gm-Message-State: APuU4Z/xbSNA/bejdTZSiuWNgk5GI3I7ISo55Xgs4PJdVjHQi0jDZleE
+	EwZ3qB3/dRA7ukJWsvBvhBFcBwd1J4uBokC6uCvyqDLXlrqQznxifLaex1Xi1trfZQ==
+X-Gm-Gg: AZFdTZfN+4RNNMIHedieFmlOIaZ/v1nVtNuLARrDujaMngG+KPpXjE9D0x896Lgv3ir
+	fJpeQFEPtV75Tj80Vy/Z+WEkjb/2gETEV7aYPJkhJ6+6m040BzQwOdBOq89s0B+4sTcGofOf7RR
+	rF6Ryk/66j41/HfYVlkR4nMWlXFfwNfxyWHRROqF9rIV8hjC1KqC0SiXqi2N0AtogwOZ19jI0Il
+	mL09cNa9eJbkiGeTaTgqmibH2VIP65ZK6I1/y6bPVE+mTwO6lLgTP37v4rbN9Sv6WW2RcIYrPtl
+	qLUIaiYPVyKknRvGREdK8ULlx2tXnhEMArVKs0kIGj6o/WmIJuu12FIzSzlTm88Q5ACKJIXP0Sb
+	Nk1NlA4Y9oB1j1JZbVZzqu73fddTS3RlFWNa0q8aD+sJZbEQ4UVMlnJ5GU4bu5PWXxX+XAFLObq
+	gEc/DmO1QG41uwp9CoEWeD78bEpuVibRobtrD35zAcXKQjVTBhhRi/qQN4K56Naf5wwkm0OurE2
+	kMwn9YK6A04s3YTW3w9ue0kG7XbRTp1DQV/OlUzFqJzqkCaUXNnfwCgWKORX8VizFShwdIIZ87v
+	Bk1CWl7iufDc+06DDCM=
+X-Received: by 2002:a05:7022:f516:b0:17f:641e:7f6b with SMTP id a92af1059eb24-1b556850c86mr51246964c88.1.1796203386514;
+        Wed, 02 Dec 2026 01:23:06 -0800 (PST)
+Received: from 06-sysrq-toggle-double-register.eml ([2607:fb91:4185:7cd1:cb94:a89d:255b:5c40])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm88879971c88.2.2026.12.02.01.23.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:23:06 -0800 (PST)
+Message-ID: <6b0fe37a.fa539071.2f0826.409f@mx.google.com>
+Date: Wed, 02 Dec 2026 01:23:06 -0800 (PST)
+From: Rahul Priolkar <rahul.priolkar@asu.edu>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
+Subject: [PATCH] tty: sysrq: serialize sysrq_toggle_support()
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -56,39 +97,52 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6b0fd458.e5646aef.135df4.76b7@mx.google.com>
+In-Reply-To: <2026120242-corridor-chase-3d79@gregkh>
+References: <2026120242-corridor-chase-3d79@gregkh>
 
-On Wed, Dec 02, 2026 at 12:18:32AM -0800, Rahul Priolkar wrote:
-> Hello,
-> 
-> On Linux v7.4-rc5 (fe6ff8d5d675), we observed duplicate entries for
-> the SysRq input handler on a defconfig-based x86_64 guest. In each
-> trial, we updated kernel.sysrq and checked /proc/bus/input/handlers
-> for exactly one SysRq entry. With concurrent updates, the handler
-> appeared 60 times in one listing after 98 trials. Updating kernel.sysrq
-> requires root in the initial user namespace.
-> 
-> Our reading of drivers/tty/sysrq.c is that sysrq_toggle_support() can
-> register the static handler twice because the enable-state check and
-> registration are not serialized. Does that match your understanding of
-> the failure?
-> 
-> A debug build with DEBUG_LIST and BUG_ON_DATA_CORRUPTION stopped in
-> the first run. The relevant frames were:
-> 
->   kernel BUG at lib/list_debug.c:37!
->   RIP: 0010:__list_add_valid_or_report
->    input_register_handler
->    sysrq_register_handler
->    sysrq_sysctl_handler
-> 
-> On the unmodified kernel, we ran the updates one at a time as a
-> control. All 3,000 trials showed exactly one handler entry. We then
-> tested an rc5 build that included a mutex around sysrq_toggle_support()
-> along with our other candidate fixes. Across 6,000 concurrent-update
-> trials, we saw no duplicate entries or kernel warnings. I can share
-> the candidate patch if useful.
+Hi,
 
-Always send a patch.
+Thanks for the response. Here's the patch.
+
+-- >8 --
+
+Concurrent enable-mask updates in sysrq_toggle_support() can both
+register the static SysRq input handler, corrupting input_handler_list.
+
+Serialize the mask update and the corresponding handler registration or
+unregistration with a mutex. Both callers run in process context.
+
+Fixes: 97f5f0cd8cd0 ("Input: implement SysRq as a separate input handler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rahul Priolkar <rahul.priolkar@asu.edu>
+---
+ drivers/tty/sysrq.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
+index f4571d05b..882d7ae43 100644
+--- a/drivers/tty/sysrq.c
++++ b/drivers/tty/sysrq.c
+@@ -1100,11 +1100,17 @@ static inline void sysrq_unregister_handler(void)
+ 
+ #endif /* CONFIG_INPUT */
+ 
++/* Serializes enable-mask updates with the handler (un)registration they imply. */
++static DEFINE_MUTEX(sysrq_toggle_mutex);
++
+ int sysrq_toggle_support(int enable_mask)
+ {
+-	bool was_enabled = sysrq_on();
++	bool was_enabled;
+ 
+-	sysrq_enabled = enable_mask;
++	guard(mutex)(&sysrq_toggle_mutex);
++
++	was_enabled = sysrq_on();
++	WRITE_ONCE(sysrq_enabled, enable_mask);
+ 
+ 	if (was_enabled != sysrq_on()) {
+ 		if (sysrq_on())
+-- 
+2.56.0
+
