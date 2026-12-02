@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245028;
-	b=tjfTTtLOu2JGH1+1y0iBeWU0e9Zpfbee97H4fb8Fp6GUOjCK9HMVDFQRYcnkjcS6XrkJ
-	 mgVztNieQKhZ50R/eI/jA9s1twjJDjsVYSDs6NK2fE86b6eBvClhl/P9Sokx9456BpVje
-	 H0X8/MVjY8pctR1tqYH6slyEPbQg4nfrlynXJ0QTruk1/NJ549q7GadlincQWSQo3Zyd+
-	 UuC5WlmeNN7xESpen/uUgW2Z0DjfSKqwkTpcv0WN8Fwu/VKJIVY/fJES1LuIpkAxnSPxF
-	 z7Ueb16l+lr0YFaBfscyP7G7Y+6dZ46BqmvUTK5exs8df6FIByuihG0x58jef86eXYQ==
+	t=1796245049;
+	b=M8YbyK04LdujdGcGfLdNHODvzOBFoJunF+uT+4FslfbM8rLPfvXVpBghUfvqoIjzi2DU
+	 S4InzXfFoD+eTYRM9QN5siudYxuwYYPRLTzNgTIOPhiItsm6EUhGW8/wxOnvxLomlASES
+	 OAlLO5ZN52tJkm+dhaLb0DsPmswSsW7EU7dQnVC+a5B0Z//42roHitNF9C0X3tffh3k85
+	 pFrYhfIWusrd3fDGEVXpFNjn6TKDII57+osgju1/wkUj3r6SDR0TtG/WX4E8VdUfZINAn
+	 k2UTe6g7YHjxedjWcqojJK0uNSWP+Ufk5soQVTphzErTm2dY5AN/hZwSLHIy+6Bupgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245049;
 	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TE5QhEJmFvbPujzulIlEk5dnN9Bk4+2sc+BpgvuyaCg=;
-	b=19hqZzfe0kK38Y+SzESUUrya7rUnWyN51DRrFQhdCpqXTPEQvEjfcGDNio7Ge5y52wXs
-	 UW06Zgs+s+gEGmvyEah8UmqFK4vy5KNoMfrIHKOQrA6R4LK3knSuZkQuDjyf/LNlUrL9v
-	 haFRWweB6oxXozB+WUDm+v4S4c+xZWgbCjtFW15gLKSfizMQ0y34uDxLCAjN6CO/epCRu
-	 0/jjisayK61Va4VWZ1b/vk+JelticCwtBC3oT21xWjfnr7pa3VIwpxWbhaBSx5TfQZ5R+
-	 lhL0TaSu2LzaWw2tLbxt1A69JPH3qB4ck0lYX5u2BbnKSrWED9np7/n0TVI8WWfZKAQ==
+	bh=4zVmnIHNZzogHIYkuuHZ5gSVSkfVD3B0UmR9348tbS0=;
+	b=3THp4T+JItza2EBWzl6FZESgmOoe9rQiFKk8xiJhS769vswx9gphWGgOVYTzWS1doBxR
+	 3N/zszfX86YxO+V8GpwdTB/EPEvn6B9tN+SbjV9Xly1HhUwrFmqvSVXT724onmpTGmDyc
+	 Ns3tYJnz/D9q9jHRERRtWyPm+YEt7LSpaXYKlfH4GdCoZQEV995wc5spDq11cCBey5MOF
+	 LtTxGp2jjWlQsyEpmp5dXArgkdooxMXTCne/FTLXoS0aI4xGiWFdAi3I8BxshTm+qBRv0
+	 J7FrM3vhE2d/cFVob8leftU4xWdKbExxS4mqLZN4HkjGvs6TF2OG5rHCf8+xN3jkZng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB22F606A322;
-	Wed,  2 Dec 2026 20:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB22F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C914C606A335;
+	Wed,  2 Dec 2026 20:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C914C606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xYpmw-000000004aY-30uX;
-	Wed, 02 Dec 2026 20:57:02 +0000
-Date: Wed, 2 Dec 2026 20:56:59 +0000
+	id 1xYpnH-000000004bb-2U76;
+	Wed, 02 Dec 2026 20:57:23 +0000
+Date: Wed, 2 Dec 2026 20:57:20 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -56,9 +56,8 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
 	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
 	linux-clk@vger.kernel.org
-Subject: [PATCH 3/6] dt-bindings: timer: Convert intel,ce4100-hpet to DT
- schema
-Message-ID: <1f0ed22909f5051d243b02678e5ebc047e7119ae.1796234065.git.daniel@makrotopia.org>
+Subject: [PATCH 4/6] dt-bindings: x86: Document MaxLinear Lightning Mountain
+Message-ID: <199d8843c2d9fa3e3c59f0e6f299ea12ddd22e88.1796234065.git.daniel@makrotopia.org>
 References: <cover.1796234065.git.daniel@makrotopia.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
@@ -73,73 +72,70 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1796234065.git.daniel@makrotopia.org>
 
-Convert the binding of the HPET found in device tree described Intel
-SoCs to DT schema, so that device trees using it can be validated. The
-reg property, which the kernel reads to find the timer, becomes
-required.
+The MaxLinear (formerly Intel) Lightning Mountain SoCs are x86 based
+network processors without ACPI, their boot loader passes a device tree
+to the kernel.
+
+Document the root node compatibles of the URX641 SoC and of the
+MxL25641-HDK-6 reference board built around it.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
- .../bindings/timer/intel,ce4100-hpet.yaml     | 37 +++++++++++++++++++
- .../devicetree/bindings/x86/timer.txt         |  6 ---
- 2 files changed, 37 insertions(+), 6 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
- delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
+ .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
 
-diff --git a/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+diff --git a/Documentation/devicetree/bindings/x86/maxlinear.yaml b/Documentation/devicetree/bindings/x86/maxlinear.yaml
 new file mode 100644
-index 0000000000000..bc89703ceb8f3
+index 0000000000000..7031ac1cdbff2
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
-@@ -0,0 +1,37 @@
++++ b/Documentation/devicetree/bindings/x86/maxlinear.yaml
+@@ -0,0 +1,29 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/timer/intel,ce4100-hpet.yaml#
++$id: http://devicetree.org/schemas/x86/maxlinear.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: Intel High Precision Event Timer (HPET)
++title: MaxLinear Lightning Mountain SoC based Platforms
 +
 +maintainers:
 +  - Daniel Golle <daniel@makrotopia.org>
 +
 +description:
-+  The HPET of Intel SoCs which are described by a device tree. Like other
-+  generic devices of these SoCs it carries the ce4100 name in its compatible
-+  because it first appeared in the CE4100 SoC.
++  Boards with a SoC of the x86 based MaxLinear (formerly Intel) Lightning
++  Mountain family shall have the following properties.
 +
 +properties:
++  $nodename:
++    const: '/'
 +  compatible:
-+    const: intel,ce4100-hpet
++    oneOf:
++      - items:
++          - enum:
++              - maxlinear,mxl25641-hdk-6
++          - const: maxlinear,urx641
++          - const: intel,lgm
 +
-+  reg:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    timer@fed00000 {
-+        compatible = "intel,ce4100-hpet";
-+        reg = <0xfed00000 0x200>;
-+    };
++additionalProperties: true
 +
 +...
-diff --git a/Documentation/devicetree/bindings/x86/timer.txt b/Documentation/devicetree/bindings/x86/timer.txt
-deleted file mode 100644
-index c688af58e3bdb..0000000000000
---- a/Documentation/devicetree/bindings/x86/timer.txt
-+++ /dev/null
-@@ -1,6 +0,0 @@
--Timers
--------
--
--* High Precision Event Timer (HPET)
--  Required property:
--     compatible = "intel,ce4100-hpet";
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f2670f0547b2e..aaededbe26f0f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16726,6 +16726,11 @@ S:	Supported
+ F:	drivers/net/phy/mxl-86110.c
+ F:	drivers/net/phy/mxl-gpy.c
+ 
++MAXLINEAR LIGHTNING MOUNTAIN SOC SUPPORT
++M:	Daniel Golle <daniel@makrotopia.org>
++S:	Maintained
++F:	Documentation/devicetree/bindings/x86/maxlinear.yaml
++
+ MAXLINEAR MXL862XX SWITCH DRIVER
+ M:	Daniel Golle <daniel@makrotopia.org>
+ L:	netdev@vger.kernel.org
 -- 
 2.56.1
