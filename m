@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210982;
-	b=j/0znpkL3rJTATtXb6q6cUKaxwKmQ3NO1zUlY4mpFYTs2O58C3SHTT7UGlBp6o1umMbt
-	 sSSCb6sOPvMJnl5aMk6rfpnBdP3WDe6D2INqo8xTMIuJ/lFy8ZzQ7ymgwsFnIfHovUuN6
-	 DsG9rekCh3OxJFbC6nraEs/6c+0g+kXlu0ZFf+qSmPgcIiGcgHltay3JcUHaUCy+JvJsh
-	 i4/cJx+Z1CMBdh+ld46DEAfEK2Ax66KyUvOYohM2XxuoYnXryM2rKYa8Qflg1lmT6QNLz
-	 hHV0xtw+uNEEnRH9Yd+F7sOlbZAp1HNo6seOHP3q3rIbj+PXAVTEJTudDmlVaPMluMA==
+	t=1796211262;
+	b=e7Mx4BrLTnCaGWj/PmSE+MSmOQPYYz09BSQMtlXbx/poilLiGdyu5jMaizHpahsVYIME
+	 dENMQbNT3wm6U3x5HIojXnXHJeDeNwaGQ0+koW4qDJT7t2GY73209r5fdvZhEGvLYFn8L
+	 0CQ5IRQH1YuqPdzJf7teO4iCHadcXr7adNmDdY7UNCigFQDn3GoOhkavtCWaqX66jaQ5H
+	 ynC9Cc2Y170raXzFkPQc9g0TYy94PLJxxv4lTNqykvB3VIw49mJ9cSopLVEv09IzAu1kp
+	 l6s3sU1vwek3sLk+wJbd64pDZzquBd2bEOOU3ltfyL9absoQ2B8QfMuTkCyGd32BZdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210982;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211262;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ub8xzx0aTBu+dYAqSLs8RiMqU61Yvh3wp31VJ4Ahxi4=;
-	b=DW3G585fDevXzxdrDLEuWH+B/oPk/1QaAEoCX8WqmbcnvqS8ameak3vua4oABlpMR7JX
-	 C1dE/1hVpt+OqrfERncvsAsAsDZOS402ljmQfWhn0Cth/TMPelOub68QxsGD4qyjUSnR1
-	 5Ad/yANcHZOWalEXXa9u8Li/T6OLV96INcZ+xs17kaAknMTtcwAKjmjN90uIcHw+2YsKF
-	 ymIZzZsUqkxVqpLIE0dJZ5nwWCnbs3JGNcPbG0WDknDtTSB2YsOrxEuHchsdZUKk/poq2
-	 dI+POfw+6Xz9ktvYisTlgkezaXDt+WfDTUGXWNvprSL3i62QaECAj/sdDE7P+xxphFQ==
+	bh=PE1c8ElQhJAvZ9DgFe8brgbdB7xRcLD2rWFQ8PakZ+M=;
+	b=kNLU1bZVL4YaqNzJfJv8IPARIprM93r0BHa+L1VdBbhoVs385oDe++366Vc+6NGOqAia
+	 gEjrUQyZgCXwSVNZZBv9D0cgrSD2SExE7kM8XHOqEJbPbLGhA/z+XKsFMQLchfaKlpX0S
+	 sxEfNo2aPalzv/IGv1t+8IS4DNMFbkgCAc+WMYffGdIcG63dq8KNrsgjcvGC7FjswrZEB
+	 x0oz6mSZD9fBMi93N5PXlcUntEFS9dq8+He9c+FYu8BsBf/G/vEd/w+MoeerHBPKcJml7
+	 7bJt5wEuQQgr+d+JDfZjV+zRPGK5/j/0yONM5WgDSOd6+gORNHEV8p6TaQZuEmZOIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F49JsgXz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azbCKsqg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF56606A31A
-	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 11:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09671606A31A
+	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 11:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F49JsgXz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 769C01F00896;
-	Wed,  2 Dec 2026 11:29:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azbCKsqg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80A261F00896;
+	Wed,  2 Dec 2026 11:34:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796210981;
-	bh=ub8xzx0aTBu+dYAqSLs8RiMqU61Yvh3wp31VJ4Ahxi4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F49JsgXz9vA8WgfDj+UEM6MsQ+oZqcYG8Txdug6bjTiWkiAkYcPp2J4QmbOefipYe
-	 eoINU8Hn+ahxNEdgInP/UN5ih35DHnXsp1JVct4FYEvHmWolp9++XxOTwd2LwqOz4A
-	 KkXYhOykY5IDNUS8eDBBl5dFsYzqjwSzjsolcXJLq4Tw1pEPAkQi3Hu6xfo3dA6/W8
-	 0qo5hSwO1iPjAp34nyRaPJFBcIVnXI7d76Q4zG8AuHCHw5u2rwRBpy7jvpx+1G7xrV
-	 ZtqZ80+8IMluoyb50Q1VnZPs04vTqsaKy2k7T0s/iqR1wx8xOZZwz2TQyJWkh68RkM
-	 9Nn1H8dQOCx8A==
-Message-ID: <sashiko-outbox-245597@kernel.org>
+	s=k20260515; t=1796211261;
+	bh=PE1c8ElQhJAvZ9DgFe8brgbdB7xRcLD2rWFQ8PakZ+M=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=azbCKsqggJEzWqQAusGQPVhiceM7zZCA9Gv10FbPjJIxOxPOY1P8UiFxHJq/hU6rL
+	 UaflcbkCjkt6SPwxgPKLXrdTOQBaR770t0ZnxxVC0drS6lXQk/V7Bw5LtDiCpbGnv8
+	 SWQ7K4rkQqdiLO+YyttW7p6y4TJ3N8Ho6nXNWhR8uw8exJ53cnDtl/AwyUBKGyS3Sw
+	 QJQo2o445aVvg/vb3EWMkW3CnBNB6ZiF6NpH1I4qicWzeHMsgxufR4hNSDzIwbDMDb
+	 d5Ct7fEOgZd61kPZAjQ3CPuiu3tUBE3hJE6BSrMnEV95EXfg0vwW5I+qWzgf0OI+u2
+	 lVwzZ/XSGjH6g==
+Message-ID: <sashiko-outbox-245608@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] serial: 8250_of: set UART_CAP_NOTEMT for ports with
- rts-gpios
+Subject: Re: [PATCH] serial: imx: stop TX-ready interrupt storm on idle port
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nicolas Thibert" <nithibert@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261202111032.981532-1-nithibert@gmail.com>
-References: <20261202111032.981532-1-nithibert@gmail.com>
+To: "Michael Glembotzki" <m.glembo@gmail.com>, linux-serial@vger.kernel.org
+In-Reply-To: <20261202111526.664966-2-Michael.Glembotzki@iris-sensing.com>
+References: <20261202111526.664966-2-Michael.Glembotzki@iris-sensing.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 11:29:41 +0000
+Date: Wed, 02 Dec 2026 11:34:21 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -62,73 +60,94 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] serial: 8250_of: setting UART_CAP_NOTEMT skips uart_config
-  default flags
-- [Medium] serial: 8250_of: gating UART_CAP_NOTEMT on rts-gpios misses
-  native RTS em485
+- [Medium] serial: imx: incomplete TX interrupt storm fix in
+  imx_uart_int()
+- [Low] serial: imx: missing Fixes trailer for commit cb1a60923609
 --
 
-commit 3ce247ebc56619daf138861af9c248e9f1ac7b45
-Author: Nicolas Thibert <nithibert@gmail.com>
+commit 11d7b6ef67792384c5672f5466f0d1655bebf34b
+Author: Michael Glembotzki <m.glembo@gmail.com>
 
-serial: 8250_of: set UART_CAP_NOTEMT for ports with rts-gpios
+> serial: imx: stop TX-ready interrupt storm on idle port
+>
+> On i.MX8MP, watchdog diagnostics captured repeated UART TX-ready
+> interrupts with tx_state OFF, an empty transmit buffer and no pending
+> x_char. The normal transmit handler calls imx_uart_stop_tx(), but that
+> function returns early when the state is OFF without clearing
+> UCR1_TRDYEN. The still-asserted interrupt can starve the CPU and prevent
+> the watchdog from being serviced.
+>
+> When this precise idle condition is observed in the interrupt handler,
+> clear TRDYEN and continue the normal handler. Keep UART and RX enabled;
+> subsequent transmission can enable TX-ready interrupts through the
+> regular TX path. Do not change behavior when characters are pending.
+>
+> The origin of the inconsistent state is not yet known. This change
+> addresses the observed interrupt loop, not the initial state mismatch.
+>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Michael Glembotzki <Michael.Glembotzki@iris-sensing.com>
 
-This commit sets UART_CAP_NOTEMT on 8250_of ports when the rts-gpios
-Device Tree property is present so that software-emulated RS485 direction
-control releases the direction line after transmission completes.
+[Severity: Low]
+Since this fixes the early return before clearing UCR1_TRDYEN in
+imx_uart_stop_tx() and is tagged for stable, should it include:
 
-> diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/=
-8250_of.c
-> index b41ca604083f6..b58535f73cb88 100644
-> --- a/drivers/tty/serial/8250/8250_of.c
-> +++ b/drivers/tty/serial/8250/8250_of.c
-> @@ -292,6 +292,9 @@ static int of_platform_serial_probe(struct platform_d=
-evice *ofdev)
->  			&port8250.overrun_backoff_time_ms) !=3D 0)
->  		port8250.overrun_backoff_time_ms =3D 0;
+  Fixes: cb1a60923609 ("serial: imx: implement rts delaying for rs485")
+
+> diff --git a/drivers/tty/serial/imx.c b/drivers/tty/serial/imx.c
+> index 0831bd5ee3dc2..258e03b744c06 100644
+> --- a/drivers/tty/serial/imx.c
+> +++ b/drivers/tty/serial/imx.c
+> @@ -1038,6 +1038,14 @@ static irqreturn_t imx_uart_int(int irq, void *dev=
+_id)
+>  	}
 > =20
-> +	if (of_property_present(ofdev->dev.of_node, "rts-gpios"))
-> +		port8250.capabilities |=3D UART_CAP_NOTEMT;
+>  	if ((usr1 & USR1_TRDY) || (usr2 & USR2_TXDC)) {
+> +		/* An idle transmitter must not keep firing a ready interrupt. */
+> +		if ((usr1 & USR1_TRDY) && sport->tx_state =3D=3D OFF &&
+> +		    !sport->port.x_char &&
+> +		    kfifo_is_empty(&sport->port.state->port.xmit_fifo)) {
+> +			u32 current_ucr1 =3D imx_uart_readl(sport, UCR1);
 > +
->  	info->uport =3D serial8250_register_8250_port(&port8250);
->  	if (IS_ERR(info->uport)) {
->  		ret =3D PTR_ERR(info->uport);
-
-[Severity: High]
-Does setting UART_CAP_NOTEMT here drop UART_CAP_FIFO and the rest of
-uart_config[type].flags when the Device Tree node omits the optional
-fifo-size property?
-
-Earlier in of_platform_serial_probe(), UART_CAP_FIFO is only set if
-port8250.port.fifosize is already non-zero.  When fifo-size is not in
-Device Tree, fifosize and capabilities are still 0 here, and
-serial8250_register_8250_port() -> serial8250_set_defaults() only loads
-the per-type default flags when capabilities is 0:
-
-drivers/tty/serial/8250/8250_port.c:serial8250_set_defaults() {
-    ...
-		if (!up->capabilities)
-			up->capabilities =3D uart_config[type].flags;
-    ...
-}
-
-Because capabilities is now UART_CAP_NOTEMT, uart_config[type].flags is
-skipped.  Without UART_CAP_FIFO, serial8250_clear_fifos() becomes a no-op
-(including during serial8250_em485_stop_tx()) and console writes fall back
-from FIFO bursts to single-byte polling.
+> +			imx_uart_writel(sport, current_ucr1 & ~UCR1_TRDYEN, UCR1);
+> +		}
+>  		imx_uart_transmit_buffer(sport);
+>  		ret =3D IRQ_HANDLED;
+>  	}
 
 [Severity: Medium]
-Should UART_CAP_NOTEMT also be set for RS485 ports that drive the
-transceiver direction pin with the UART's native RTS signal instead of
-rts-gpios?
+Can this still leave UCR1_TRDYEN enabled in an interrupt storm when
+uart_tx_stopped(&sport->port) is true and xmit_fifo is non-empty?
 
-of_platform_serial_setup() enables software-emulated RS485
-(serial8250_em485_config) for all 8250_of ports, and serial8250_out_MCR()
-toggles UART_MCR_RTS as well as any rts-gpios.  Gating UART_CAP_NOTEMT on
-rts-gpios leaves native-RTS RS485 ports with the same bug where
-__stop_tx() returns early when UART_LSR_TEMT is not yet set and never
-deasserts RTS.
+When flow control stops transmission while unsent bytes remain in
+xmit_fifo, kfifo_is_empty() is false, so this new check is skipped.
+imx_uart_transmit_buffer() then sees uart_tx_stopped() and calls
+imx_uart_stop_tx() without draining xmit_fifo:
+
+drivers/tty/serial/imx.c:imx_uart_transmit_buffer() {
+	...
+	if (kfifo_is_empty(&tport->xmit_fifo) ||
+			uart_tx_stopped(&sport->port)) {
+		imx_uart_stop_tx(&sport->port);
+		return;
+	}
+	...
+}
+
+Because sport->tx_state is OFF, imx_uart_stop_tx() returns early without
+clearing UCR1_TRDYEN, repeating the interrupt loop and starving the CPU.
+
+Handling this in imx_uart_int() also misses a few other paths where
+imx_uart_stop_tx() returns early while sport->tx_state =3D=3D OFF: draining
+pending characters in imx_uart_transmit_buffer() fails to clear
+UCR1_TRDYEN at the end of the transfer, USR2_TXDC with UCR4_TCEN set is
+not cleared, and platforms with a separate TX IRQ use imx_uart_txint()
+instead of imx_uart_int().
+
+Would clearing UCR1_TRDYEN (and UCR4_TCEN) in imx_uart_stop_tx() before
+the sport->tx_state =3D=3D OFF early return cover all of these paths in one
+place?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202111032.9815=
-32-1-nithibert@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202111526.6649=
+66-2-Michael.Glembotzki@iris-sensing.com?part=3D1
