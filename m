@@ -1,105 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796206345;
-	b=UTy1l9ZSpmuu3a7/10dbHqXTPJBJoV+SppjMinkRxqDwVLq2dqXbgsldFCda0A4lAybQ
-	 LfrpA53j3rmzngERhQxL7i9S5r+M3bcfNe6jODq5eoOni1jz9RG8OHvRMkuHqWWazKk9P
-	 R2se3jP1BT64usLqKzzclk25cyLQ9+2b0ZNVExTzSgAOgtlYuhv5Q5IInu9zg/w7ANqv2
-	 y4qn5tqW15MQBMV1PngP9+3iGLoUUnVb69jl9bQKQfzniaz7arhijGOwHqtXbtof8czoe
-	 ARplQqTeZlJm2bcAbuo8lFaog8wntnlaTEjHRntaY+MxcmCHTU0rXGhBxDLi2D/Hw6g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206345;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Lu1crI8DD/F2Yc5Ccc+M+zyo973OumUPvdBm35aKlR4=;
-	b=ifrVp8olDEN3RZ151iBO/SpYxx+bnlSCipUmGDgpKneHOL4HZ25tt2AbLJdtO3bHD2VX
-	 obd8yFMA10TCjkH9RIviMm463la+DQtJ9hkT4j0I0jGCQvS4XaKPVdMY+8HH4iRrBBXG3
-	 /2ha6O9Z/zcv1oCNGUhAVEUHjG5qns6Y/gv1+g02qWuU6vkNFrT4kZzfKIzTS0ilzFSB4
-	 6pFzHOzWOJqwhuTsfT1c9+QC0++lyiN5o71vmbZK2bJ2A5wdI4ruRfI76sIEW/jd2vDmW
-	 afpHtuIDqIsb9R4AcZK+QO9cx1xygxnNcxvHS5Viv4lOzm9m7ZGyOg0z2UeOP8taqJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=adXjG3Y8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.35
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010035.outbound.protection.outlook.com [52.101.228.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796209839;
+	b=JfKNdk5XjeKtbd83Z4D+Uq1d1JC/XU7Sfbm0VXn95+lGmy5BmcnYG34SvJWOxiKKq8iT
+	 vIvpkPeFT77PtOM2JCBPSCDfjK5zaTpokFtYxmuPLZ5CZigkShuUaQkBp3ustxCvZsmrf
+	 dhWMofOt8MCTHXUTdW2vqx66JJjhThSimMGuuWEim7vM/cDaKBaI97GM+tq49h7DEIfV+
+	 4ZR/RoCHIvV+3cccERIX2EXUghpbtNyOFCa/dRnBjWsdljRNQEMPAdwhkgWU3R/jQoHx9
+	 4D/LL0pZgdB9wtm/QFt+zoh9wVKF+wFEWmNGFbbjH2OqIQYz49dEsDFCtg1Vd3BQ0xQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209839;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+WlEWgAcbjVCG91JAprwlZvxOQ7a3usFdX7A6qhKdEQ=;
+	b=jMl8Z6evTWvH6G0pDcyVzuaohd7EsbgK3VSH9q8NubAFle12cJl1Crag4GTgmM3AnIgb
+	 kVn78gkpoh6m/LegXXKXgZhV7jXDZWg8zf0N6Jj3bItfhp9wTp1LHWWjkVg1731awK+qk
+	 CHilQ9naSsh5IwvN8mvLdc+rwOuS5httW8kpiZVgMbaEkN66f52Iv/Mb+N4E6JIx9zXug
+	 PbRe3htKsGnFOdKiLdKgjHQtZbT8qP8xwNxlPFosNxfvaERy8i5brotfZQASIuwphTQ+a
+	 XtnCgkWmOUgJJdUeteRwLMHJ8ZqiPPu9sm+crXA+iHBIYE8uU86H+Oxam87FWf+UN+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HsQotapA;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259E060A2601;
-	Wed,  2 Dec 2026 10:12:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 259E060A2601
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DE7606A322
+	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 11:10:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DE7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=adXjG3Y8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=m9HLY0HAC1lvHoIDrljDxwGEXJfDd56bU8LF7149Rf+C333kSCUoD5Zam5eTGxipkHYschEEbSqg0zDX2xVvOwRVzC9MfbYExU61Vo5eFIBJUlrvQfS185KNZWU/Mc56B3+OZEVM4gBEDNqEoh+ZsqCPwVhIzRIZji9R35tPS4YU3p9n5CaHlK7MMYAK8l+nxZbUiTvsV3S4PZRvyv5Xs9WwroXNwJsCebSEMxPk0B44iIvWpHAcBTfht9CWHTqcvu/bgjrqUkmZn+gT3tPhiRjDee+qFcllNxyEZocarFB27Iy13mXF2SWVQTOB11avz+3ANojnhdEoNpePiekNtg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Lu1crI8DD/F2Yc5Ccc+M+zyo973OumUPvdBm35aKlR4=;
- b=jHUK3X39c9n6ZFU3/hkJy7abc+3UEV41Mb3tnU6vIVgQ54JEd+PCv8gCRsVDai7qRQpFL2osH4gn2ThPE/xdRo3/CIKxWF2PLCXP8yojDgb0vy9rv4iJVAPkvwHe9Z81mWmT1VwFmosAudaAnqHdEDBM04YshoLnSqu66c86v8hkN8qpDEbBeiFjSN2jo4U9kJYZo7J4OXIyKeLJBq7H3ERIZGf+R3RvKaApL5fZL5N2Si5Mgqiil/25S7ef5qF4mXLNOZBgwG7EZ+vYZeO83bPxPfJ0UwuVCoDQyCpQhSb0SUN5hQ1eaNTKRtGSIeBacXFR4DXStGtGATHiz0G0tw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
- dkim=pass header.d=renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Lu1crI8DD/F2Yc5Ccc+M+zyo973OumUPvdBm35aKlR4=;
- b=adXjG3Y8BZTgw1ojEMeF4CRcST4WSaaBUVZ+a7WWRgHsUnKF+C3bzbYCdqSbi3fifY4dfWg5Iwqn6OaKT/MMYTRv3h/8ooVX7gdxxoynWmYaSrZ3NH1McVifZsNqSzl4k5hBxtPgzj1D/Ni+myhUXRGeE0X71hJ8lJu8RX2Gf2c=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=renesas.com;
-Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
- (2603:1096:405:1a1::11) by OSZPR01MB8578.jpnprd01.prod.outlook.com
- (2603:1096:604:18b::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 10:12:20 +0000
-Received: from TYYPR01MB15118.jpnprd01.prod.outlook.com
- ([fe80::1116:d56:8164:63b4]) by TYYPR01MB15118.jpnprd01.prod.outlook.com
- ([fe80::1116:d56:8164:63b4%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 10:12:20 +0000
-Message-ID: <220223d7-86b2-4638-a22f-911a46fa4010@renesas.com>
-Date: Wed, 2 Dec 2026 10:12:08 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH mainline-linux 2/4] dt-bindings: serial: renesas,rsci:
- Document RS485 properties
-To: Rob Herring <robh@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Biju Das <biju.das.jz@bp.renesas.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Thierry Bultel <thierry.bultel.yh@bp.renesas.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-References: <20261120-divo-ssgrlpcsrc-2996-rs485-v1-0-a989baae3559@renesas.com>
- <20261120-divo-ssgrlpcsrc-2996-rs485-v1-2-a989baae3559@renesas.com>
- <20261201230829.GA476474-robh@kernel.org>
-Content-Language: en-US
-From: Diogo Ivo <diogo.ivo.sx@renesas.com>
-In-Reply-To: <20261201230829.GA476474-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: AS4P192CA0008.EURP192.PROD.OUTLOOK.COM
- (2603:10a6:20b:5da::6) To TYYPR01MB15118.jpnprd01.prod.outlook.com
- (2603:1096:405:1a1::11)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HsQotapA
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso12503905e9.2
+        for <linux-serial@vger.kernel.org>; Wed, 02 Dec 2026 03:10:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796209837; x=1796814637; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+WlEWgAcbjVCG91JAprwlZvxOQ7a3usFdX7A6qhKdEQ=;
+        b=HsQotapALnMMvCUC0OOqISf5PlqiDW4/jYTX/NOwgS5qh95b7I776xmhndooTSuvFI
+         2A/SKA9HTiL8aEtY/jtK+c3SaqmgI1Tyc0gZH9VmE20aNNwggzQhH7/uPCbFFBbsmGWP
+         PuWo7FnbpO6n3O4VMP38Cnt6A2YxAZkrwh18RACkNbJatRRoYbXA9L+UBWr4SU9V3rh3
+         EHn8FnKO2fbHTVL7yQ+6KHoPTxozSSnK8dwHsbiHtA/f72aLuBRbXNYHd9hN50zY7UZD
+         daPhVIb6Fc7KbU+ssfXOwHbGbBxoYULAD6gGIrDyuMprcFYYF/jwuBVBfyEqeUhzEBe4
+         g15w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796209837; x=1796814637;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+WlEWgAcbjVCG91JAprwlZvxOQ7a3usFdX7A6qhKdEQ=;
+        b=IjJg+4I8DODuQSRvW5MWEGsL5ckMn++VFHO428Pd4z0z5nOnsqcAd7yghXCxVFJ8ga
+         +7n6HBhdHHrV8Uij4UuQ/xnRJ2CEjcL83SctyMaZBDero6MZ9kt/GRhmD6lsKlLk0CfA
+         5Oe9nEq93PSe17soS/p+LPhBae195CAf3MglK6ArPdoxSG3oWkukVIygGwXgpZ63Wlby
+         rYhsQwXyjyJwXAqW85hYDkLhCbIU277IsYHaYWFraBlDyYco9PMfDOt1tPC/59MF2HfZ
+         6CcUUm0u0HXYceI45Zf4NtUqdp8MmecYBx/IJd1+1R12tsFx4uli9+AsXnq3LDzAqFjR
+         /SIw==
+X-Gm-Message-State: APuU4Z8kp1iMnYfOYXei84XakzYYpJHD8yCCqQiCVMkLNGzAI77jLHyd
+	YfeJNLB7qOrauY5u/9u1a7PkQKeXNdJA4vGWyJyuweuL0cADaXUm/Blq
+X-Gm-Gg: AZFdTZebeIa4uqS1ZpMLVkPYc/bMw7oBWXskSlKDBGsqm0MB6F9ArqPaPcPimpXj/od
+	YS7avJAGwsvmCMlznRismLqv/b2Gwta9mbyj7vz/chjyQPhzydY1ORo9IskNlnTYWwRXEeuhony
+	yYbefhwtM4GZVQY3wxrpLPa1bBJaziTzdC+KVcI5YbYyY3BPWd/rCvyLb0gwB/Plqv9+HLFXDk2
+	iDxoRIeovQIwdXUNVEe3WZxurY6k4RW8eGzQhiv/ruYDkUr3e71UkCV1eGaAtHFVg5nVo78se99
+	40429onvnvl7q3kXW9y9b+DvKxuh9knweSvIAxrnKFhSgN+ELTbcq3q7zJb8SOrAFFvYYy0zOqw
+	2uTBh2eZ2L/Yc+5tsUoKR5l4XoNpxWsvndMnKwpY3ymHmLS8gapJPcTt7rQW6z/vRYZlCmOSdDq
+	uw05hvXuYHFy24TS0SyWVMMEfc8ZEHmu9zuc/8Du1fr0e+VhO3wbFGx/NDzsYZc/xrOKpX79ABb
+	9yPzvHoS0B5t6P0ITS6NMxEqi86sIyw+JrVMdgIIM6MKeOMrfDL1fw7WveltOTt1Aw7N+KwpFr/
+	yHB3kY3HHNLEIs9nAK6D3sLfHsbVVbZXCxsFth+gtaA/kVrKFYeJm07Hg51wdBzxmocqH9H5Tjq
+	VafBIuE70dVvg2TWXUjrBw7uuHKRJ7JZK8ClHAqAgI2JdCVu/hCR9/fXW
+X-Received: by 2002:a05:600c:5493:b0:4bb:d8fc:22f9 with SMTP id 5b1f17b1804b1-4bbd8fc239dmr23054285e9.8.1796209837369;
+        Wed, 02 Dec 2026 03:10:37 -0800 (PST)
+Received: from MYL150-3871.blob.core.windows.net (57.11.28.93.rev.sfr.net. [93.28.11.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm922138365e9.2.2026.12.02.03.10.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 03:10:36 -0800 (PST)
+From: Nicolas Thibert <nithibert@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Heiko Schocher <hs@denx.de>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] serial: 8250_of: set UART_CAP_NOTEMT for ports with rts-gpios
+Date: Wed,  2 Dec 2026 12:10:32 +0100
+Message-Id: <20261202111032.981532-1-nithibert@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -109,98 +96,70 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TYYPR01MB15118:EE_|OSZPR01MB8578:EE_
-X-MS-Office365-Filtering-Correlation-Id: 642b54f5-9e6a-4b27-3898-08df505cc036
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261021121427099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	psXHNP9EeKTrEZCOEI+ZQcKXrKzEGZCbp4JZBLh3zVmROq6dqOuOamw5XaN9ICmYSCeeCcKCmjHbWVNSWpEjLLWWa+dF3iXxyK8rdPKp73Q5WVF0tjWZOC7TY16exP5OkBuDDqrB/JvIUlbxgI/+0k4N09DTqnoysUjvS2J6BFM1y7cZSSHRoUaI23gHvrJf9V7EkzuQjQwmkmVMn0Woku2SE7g6bp/n+++w2jCf+1ghm1FBMNmhlY83TAqw+h7LGObDnORxx2yR7F0fpd0ZnsPyM6LYolE0xcnxOJkvgFyOTassNq+U3qQyN7h4kIMjCTtAa8FobYCROxmf1AhlhxId3ylPiyvwyh/Z4iaLJVVQCHA1OuoRpQtjj7FQIYrHK1oA1QAjq+nWuAvjuzrgSxft1C6Ls3AwZ2k/JtlkWC/dPdRL3+2ECXGUs2wqsDPkNoS2uOPfOqbk3hNI9bGbybcqI2elp/HXCHCuMPQGgGf3nMve+ZwVdSQ4V6BijKHsCHUEJbL3+394B0VPyrnf0E3V4LyAtbH1OrYSzUYC6JnD2vxrsXUWtKt75ZZ6pes8FXP/iZWpjn+0ttW1VqH9OonBtXSgqfNXZvu7LBxeAP2r/wtiWduo+sYkn+NhzSbkXCkA/ZkwyHi8Ee619B/CeE4cyUaDFjeQnkcCHwfXQUY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB15118.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WFBtN3FwUlVnWWVXS1dublpHMnNTUFJ4ZmtmTmlVY2Y5dlM1UnU1b1lvQUZr?=
- =?utf-8?B?a096RGhVU21QWkdVMzh2UUE1bjJhenVTNW1QajVWYnd5UFZqUFFiM2FNbklt?=
- =?utf-8?B?a1JNWmdNeGNWdGl4SnBOdFhod05lTWtyaWJsdXhRVHEyb2RiNXBPWkx3ejZk?=
- =?utf-8?B?N1Y0WVpOcmdTMWNUZjFIQVMyQmFkU2FGTy83ZkIreTZXd2xpZ2pYdGF1Umd6?=
- =?utf-8?B?QVFoT0p5MWdacWtwVGRvTVRpQTl2VFBOTnN5czBUajdSZzRiV09yMUpNNkVQ?=
- =?utf-8?B?Rk9pNmNOVjNGZ3FqbllzVDJEZHUvWHJBODd0b0YxYmhseWEwREJmYXQ1YSs0?=
- =?utf-8?B?eUlPUm5UMFNEZ2tudkZmSmMzeFc1NklVeFlWMmc3MjZjMS9oWENUemIzdXNq?=
- =?utf-8?B?TnVYcUN1R3k1WUhzZE5wQTN3VnR6ZVRja2greURxaTlDRmt0dSs4VFFsZGNZ?=
- =?utf-8?B?cmlhUVl5Q1J2bmNBbDFHdlJ0RW8xUzBCQnRUT1YyRG90TC91VDZIQ3A0RUcr?=
- =?utf-8?B?bHMybW5UZWt2ZDlCMVN2VHFlOU9wcGJKS1YzczgvV01IVUVjeU1QcGV1SVNr?=
- =?utf-8?B?K0NXaU9zaGVmc0cyMkVSdWgzU2lNVXBRYmNaY0dJeUI0Sld4ZU9QWU1NSjJ3?=
- =?utf-8?B?bFZkSGozenJaRDA3MVhNSVZpUmduWHU0OEF1b2xsL3lyMUdSeFUxazVRbjBI?=
- =?utf-8?B?RTVNVXFZVW5yZzBjUFA5SVYxbVBsR3RRUXZPNjlTczlEWUxZMGJCQVJlWXg3?=
- =?utf-8?B?bUdDUnlCZW1XWDc4SVNEdnJNV0lsRWtMMG5OeEZKbkplZTBFUWZlZ29nNzI5?=
- =?utf-8?B?R29VbnZZRnozVkNOdlJmZ21DWWJaRjJBWTd1WVJRRU4zTXR6ZjJFckdaMzRZ?=
- =?utf-8?B?dmo0a0hqbHIrMklXVy9nL2lLSldpM3dZTW1nRmN1dGVsZnFCNDRNc1VqT3ZV?=
- =?utf-8?B?QTNCdnZFTnFER2NRUzRKS0ExQTBjeEhCMlBweTRVemxrV25Kb0NxN0hsa2Nu?=
- =?utf-8?B?ZGhzc1VxWDVUSkwyWHo1TCsyMEkzcExMQWc5aUx3UUhXZ0F4R1hUQVpDNDd5?=
- =?utf-8?B?eGpiZVpQYnNDNVlNeTlyUXcxR2Q0bWlrSEZXVW9MblYyL0gxMFhzK0U5Tm5N?=
- =?utf-8?B?S0lpc0lZSnFlZCtVYitWTWcxaXRSUkQ0RGUrZWx1SG1yN1ZLUEVzQnl4eEMw?=
- =?utf-8?B?WmhYaWRLL3dBQVJ1SEZNNUlKd0d5WjhwUjZ2UnplbXg1MmEwZk1TRmQvSGZa?=
- =?utf-8?B?NFByYjdSZE9ZTEpXWmpqL0hpbG1odkNaRm1KTWF4SlN6R2o4RDROUWhEc3No?=
- =?utf-8?B?ZkpVWS9YcHlSOEhvWGkzdWszWFEvdUZuSnRsRngzeVlXRi9FTnRJL3RoMzFz?=
- =?utf-8?B?Zkt2ZE5OWVllYzNqc2o0OFUrVFZ3RUVZTEhXQ3hRd0FmZ21zUndkUEZyWG9Y?=
- =?utf-8?B?MnNkN3daTTZrZ2ZDTUVHRVR1NlY0OEV6ZzdoeFRXVzRyQitTd1I4TjYwRkRT?=
- =?utf-8?B?QkhWYm1zRnUwcU94YmxsbjBudVNTb1R0WlpWaHJCbis1MHdKTWhsWWRieHBw?=
- =?utf-8?B?TXJBYkJOQXliVThNeXNtVEttRi9vc3c4eWdFNWdoTzhyeGh2ZTBUdkJudnlF?=
- =?utf-8?B?Y1VhYjJjcWlhR1hLTE0wZ2M0K3FzOHpkQXVBUzM3QTMrdThSSDZsS2k1eitO?=
- =?utf-8?B?WXpiK0lTRklvUjMrUEJMZXY3ellPTVZkaEFoZlhkSE9RS3ZIUVRld0Zzc1hU?=
- =?utf-8?B?ckY2Um1HQjFBOUV6dGN4SXFoNEcwcDAxb0I2YnRubjM2NFNzMThGNHBKK1kz?=
- =?utf-8?B?MUxrLy90SE1DbE8zZ29id1ZjK3MxMWwvTHMxaTBJSXBldHkyYzJKVDllaE5J?=
- =?utf-8?B?bys4M0lFc28xTU8xRW1yR29vS1RINWZWN0llTEZ4ZVVWV2UwcEt1RjBibStu?=
- =?utf-8?B?a0JqUHZoQlhJNUl6aUxzWE9BNnhSbVpaSVozRlNwVkpBcW5lR1JyVGVQRE1R?=
- =?utf-8?B?TmxzSzBoRU8zdi9rczh5T0tXV2d4aGs1S1VTMjhHSUJNaDhrR2xXclR5QWp5?=
- =?utf-8?B?UEJiY2NZNitpbUVWWE4xaHBGa2NScFRHaVZKWlRvTzNsMFlwWmtLSzhxQnVL?=
- =?utf-8?B?bUZ0M2hVRGplYnluNThLTThFSWwrTGVNWTNyNDJ2VDlVY0JGcWpJS0dzVUpy?=
- =?utf-8?B?YStXa21EV0JRU2JVcHlUNUU5SGNDSXJRTFAxOVJqNEhEbFRmZHpEZGo4NmYy?=
- =?utf-8?B?eFBHd1ZTaHg4VjNyQzJueTU0K0xJV2NETlhmMjNqZzlzWWJ4VzlkSWhzQkJt?=
- =?utf-8?B?MnE5NUFZVDBtWjBzSHFrbndpSmwxMjAzZ29hQTFzc1A2ZCtXNXdaNHhNK05n?=
- =?utf-8?Q?e/jg3Q8odUeGAT8I=3D?=
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 642b54f5-9e6a-4b27-3898-08df505cc036
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB15118.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:12:20.6151
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6L2tMhYWU2wQ1ZzvUk/vff3anYrD+V4/ZEq6zG5fsT2pRqLUISsRHe4fvXrXNtQpfI/58zq5IyGrEJM6wHzFp/n6oYzualT845t+RdERAW8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSZPR01MB8578
+Content-Transfer-Encoding: 8bit
 
-Hi Rob,
+Since commit 0c11b88883db ("tty: 8250_of: Use software emulated RS485
+direction control"), 8250_of uses the software RS485 emulation (em485).
+At the end of a transmission, em485 releases the direction line only
+once the transmitter is empty (TEMT). A 16550 has no interrupt on TEMT,
+so when the last THRE interrupt comes before the shift register is
+empty, __stop_tx() returns and nothing releases the direction line
+later: it stays asserted and the board cannot receive the answer from
+the other RS485 node.
 
-On 12/1/2026 11:08 PM, Rob Herring wrote:
-> On Fri, Nov 20, 2026 at 03:49:25PM +0000, Diogo Ivo wrote:
->> Reference rs485.yaml to allow standard RS485 properties on Renesas
->> RSCI serial controller nodes.
->>
->> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
->> ---
->>   Documentation/devicetree/bindings/serial/renesas,rsci.yaml | 1 +
->>   1 file changed, 1 insertion(+)
->>
->> diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
->> index 85ebb3056066..9adc7878127d 100644
->> --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
->> +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
->> @@ -97,6 +97,7 @@ required:
->>   
->>   allOf:
->>     - $ref: serial.yaml#
->> +  - $ref: rs485.yaml#
-> 
-> This won't be needed as rs485.yaml is going to get ref'ed by
-> serial.yaml.
+8250_dw solves the same problem by setting UART_CAP_NOTEMT, which makes
+__stop_tx() release the line one frame time later instead. Do the same
+in 8250_of for ports whose direction line is a GPIO (rts-gpios).
 
-Got it, will drop for v2.
+UART_CAP_NOTEMT is only used by the em485 stop path, so ports without
+RS485 are not affected.
 
-> Rob
+Tested on a QCA9531 board (ns16550a UART) with a CA-IS2092A RS485
+transceiver whose DE/RE pins are driven by a GPIO (rts-gpios,
+linux,rs485-enabled-at-boot-time). Without this patch the GPIO stays
+high after the first transmission and no answer is received. With it,
+the GPIO goes low after each transmission and the answers are
+received.
+
+The problem was analysed and this patch written with the help of an AI
+coding assistant (Claude, Anthropic); the tests were run on hardware.
+
+Fixes: 0c11b88883db ("tty: 8250_of: Use software emulated RS485 direction control")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nicolas Thibert <nithibert@gmail.com>
+---
+v2:
+- Rewrite the commit message.
+- Drop the code comment.
+- Put Signed-off-by last.
+
+Answers to the review of v1:
+- What changes on existing systems: UART_CAP_NOTEMT is only checked in
+  the em485 stop path, so only RS485 ports whose direction line is a
+  GPIO are affected. If the transmitter is already empty at the last
+  THRE interrupt, nothing changes. Otherwise the direction line is now
+  released one frame time later, instead of staying asserted.
+- How it was tested: see the last paragraph of the commit message.
+- v1 was sent twice by mistake, first with a mail client, then with
+  git send-email.
+
+ drivers/tty/serial/8250/8250_of.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/8250_of.c
+index b41ca604083f..b58535f73cb8 100644
+--- a/drivers/tty/serial/8250/8250_of.c
++++ b/drivers/tty/serial/8250/8250_of.c
+@@ -292,6 +292,9 @@ static int of_platform_serial_probe(struct platform_device *ofdev)
+ 			&port8250.overrun_backoff_time_ms) != 0)
+ 		port8250.overrun_backoff_time_ms = 0;
+ 
++	if (of_property_present(ofdev->dev.of_node, "rts-gpios"))
++		port8250.capabilities |= UART_CAP_NOTEMT;
++
+ 	info->uport = serial8250_register_8250_port(&port8250);
+ 	if (IS_ERR(info->uport)) {
+ 		ret = PTR_ERR(info->uport);
+-- 
+2.34.1
 
