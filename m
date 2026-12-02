@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234770;
-	b=KNx8yYHnUOK5AZCyvIlarSWcWC+G4Cy87klN6PjK1xqeSV1Xk2EaQsc1ZJ/HWc8dXEGX
-	 MgVnyxm6bz7EiDSzmZF6ozWgEfRPnwBBtCmH72QN9oeHjnlEaqzg6Q05uDhrh/cJnqNOZ
-	 kYfHYwZb7HBPefPM0fHI/Vj6vKTA0dr3rfA45JOohIHl5ZyqhqUF2RLahRf+OMM0LkMGX
-	 I3v6qvPvnFqyLdXhjPK5osYGAYRb3YjyId8XRm2J8WCOwrlYiCkdEFHgWjz4l7lXJZuhk
-	 XpXpYPj/WooVg0jlIgZoFGYicDouxq6BmxJ3ulufQFte+V8tvfvDLRDtxW9O2j2aNwA==
+	t=1796234774;
+	b=eYcFBDUZ+g34/E6pRkmPysAW9pv6duEBhM1ZgfXWG522Jndq8QzK409zLXT9zcCdTo89
+	 h6DAYAVI4hWMJNy8PTLvScVmbnbKAuhBRqf/QbnCMTLzK1QmKNJHyMvNPNuZuCxPfWGVe
+	 cgePAhEN/SCqp3NL0wZn8nrnUpojnq7nkcyF5io30IyHiVjHbkwM/QHzejhiPCT2ob1WP
+	 7WiiFPr8EpdiYHhaKiDHw9gctVJej73LENmAw4m8Y6Q3cGkFbhyxnhi2cP9ZFi8AINd92
+	 QnYrIjqbxGg6ozPoWrtzYFfyNTOI0mnQwPbA7spygOqZnIIg8DbEcYEzVlRPTkYr8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234774;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=L0oH+PwZfvo5rQNN+YJJF7CDnkzF+ir4oGHp5DKtiXc=;
-	b=e1BxK8Q3tF3IyBzd4OVJYucDlhrwLVYolMpME6oAV9EeioE/1AoaC2JJDqDo22DxmhOy
-	 UvmiH0tElimwatuBjB2pk/qV63zPCtB+VNss+AYMnFsULsFXeSx4/aAkAQ/hrjGdVAHnJ
-	 qMSiaq5JyOWP+DJdKEiAiGMNrOWEDm0/C2mgh1lRWNx1nIo0KXNtuftQDZZlOfF/ak4eE
-	 nZTl3TVGpnHDvjTAZxWr0udwoOjGkRYcON6gs8ue2DlElG4mVuEoJNkG96xjfep9cQBsx
-	 Ch05cHpyS3kxu4TTCDdP2KjZQJ7TFEiFvJdpkKRDk82tDx9rM1svkl2Thh+CgZsoxDg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fwiL/Xn6WbzU/AXegLqGEXZDEUAYuEYx4KkXb1l3sww=;
+	b=XoCotARnKgHet4Y8oLtmkZ36QxjKjeQRLQ4xvSairYYh6XvU1D7ATrC7Jrdy9Wj4BOLE
+	 JXMmZPkySfLd84PUXWHKXqry9flt/Rxg/hjrv86d/1Nea29ktBHj1thYz+ov9G7zdGSaz
+	 0U/7mU07SXMLvYP2trPr+hXTFyFlHLSui3ue4b6rxSm+AffHxiDqBSHP3308y8rUjb8sC
+	 f0XdyalfkL7v9oxqRsnGg+Sr5oqIaLxurfMdKP5b2zpnyp/gFE29n/8sxPacE4vTPY6IV
+	 ZRrbo9uISLM60YsYhK3DITDb5FazCewvt9GnIVctken6FCjJbS8i+NXzzo27l+8c8Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmDqQHgm;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1f3SuP5;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC09606A682
-	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 18:06:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DC09606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92143606A33E
+	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 18:06:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92143606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmDqQHgm
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-382afece6d8so2861286eec.1
-        for <linux-serial@vger.kernel.org>; Wed, 02 Dec 2026 10:06:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1f3SuP5
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-3869c1f4d19so3422840eec.0
+        for <linux-serial@vger.kernel.org>; Wed, 02 Dec 2026 10:06:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796234766; x=1796839566; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L0oH+PwZfvo5rQNN+YJJF7CDnkzF+ir4oGHp5DKtiXc=;
-        b=NmDqQHgmuxlG9jeBYALd1Ur75Qs5NzILPDaNu3nT66NsvBSCz1m5U+2IGL/sxw3dap
-         jk9uqFPiOQLP0dq3waaVMSCU2UgUZK2r4yGGdEvbLASio1p7mxCRxqQ9AJT25fMcNZWi
-         TyIFhOi0WzoQ7n0APTIr7NhrCgbU83UNNn2k8tIl3Onj74Ztp39hw++orErRRiPtVnus
-         /SZpZZ2Hqteya5jUbP7yvaw1lduVqn32ymqVooOaCPgkcSn78gbv31MLCXxMhMA/gHrS
-         RQY7G7onO4VsfwQMxfw0vqslhnR0ff0IGB+3XylgnwSQNF6SkRCNU9eleD+bBQUHDyr5
-         i3hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796234766; x=1796839566;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796234771; x=1796839571; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L0oH+PwZfvo5rQNN+YJJF7CDnkzF+ir4oGHp5DKtiXc=;
-        b=F6Co4Xkl7lLsI4w9t8DSdyDa6lBRZtyjRX+/BjjQEitKaAV7cBcoAIJxUnN0rf6W2H
-         wnW48RXkjV5dmF4ziMeZKLGUEy+XJ9x9CYCyoWB9QP55KywkKAjsecXV/C/NsbrcDmtQ
-         KAXTUrEQDSzo3/GN9W3Yper195+wRtX8j4e51ybS7tJQT9jf8IUnjs9SfRHqqHhAM201
-         XHcjIcTjLZxKiIksrJoTAe3/5FAupx6wuBUegvLhkMIDLm/NUtM3hRhpECnQ4+4QLlJE
-         QF7V6+UIPrFwzPyQpk2EesKofuUqGH9YSuqHPoGEtP7y/sjtOO996ZnDQ5ed+enTrrnN
-         PFNw==
-X-Forwarded-Encrypted: i=1; AL+hErFuM330uobNxmIY+oDDKYJVJnWI3eeH0RBEIDr7qAVTraJGc2wJprkcVYN5NUhqXc7HGp1TH+1hBywthPM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/e4MDNxBgGXltUgdTU6aWJTJyI6xy0YoxObuR6/uV/9Ta7QQg5
-	Wq9tcqHuqbJqI92S5fVfI3h7d1GfJFjqxT7WF2Li4jDI8PwxQOAga7m7
-X-Gm-Gg: AZFdTZeR3Wbp1zRCjRqyLEL08pge2bUrmfw/X9VCdpWi5+4ojuV3mlbSvONjlv2XRIU
-	LXaZRpAIgfgauTZLu0Y2jyKXkbT+Wh9+MOxplZVSQN/lhZF+CI/AemMm7GxKgYoCt9FNmsS8bln
-	VNtJKK1g3Xcc0nZpzVixrJPzfAtzWNXYjILUHeIPyIvqb4xwSxCqNi37kT081PLAXKOeqznDgU/
-	yTb6TNE2nb+IapnQg5/J30E0yvL3v+hfAp16Iw/yqC7OXvZSfXfvFbRxsdZgZ5drCtobbNcXahb
-	WtOE6FcdeJ/YdHY7NMY3y+BvGbdtA58h1hrVw1IcozMq4aExjk3U3K+p3+x2sfQecK+EIn7Mnjr
-	2WjdwlPhzMEW01gdjKebr1kgdhxbnPzzD59HTlywG+7hpWNrDkA6dQwsBhvRgPFaKcVabUKvBE4
-	aJdm3AjjdoRq4Lx/nGJ/BPEzbB4ZOaEUvyOB1+U3r0SBsuQyOnhGLludy6thKRTkQIn42SqIqks
-	VmXboxgnm3MXB8MWYU3y7yEt8yoRLljVCDdzFQSastZ1WCIAsvejV4/WA9BlT9GHizAR/+a9fLB
-	9ZRfvUtYd6ZQUUVCr6RyxJfZoEvjC6ObEVVi6NsXsb2kdFNP8IDMKuf0
-X-Received: by 2002:a05:7301:140b:b0:386:ca0e:430a with SMTP id 5a478bee46e88-386ca0e44c5mr26436043eec.24.1796234766340;
-        Wed, 02 Dec 2026 10:06:06 -0800 (PST)
+        bh=fwiL/Xn6WbzU/AXegLqGEXZDEUAYuEYx4KkXb1l3sww=;
+        b=k1f3SuP5FPuEvtlkT5N+OXju3i+Nj1rALgUimdb3O1HG2UBz6ONHBqk7OAL8coCafs
+         U1IFfZwUKZD+uHVLKpc5DBNdjpJOJVpHskYMQOqVhW9fZ6OznaoOleSq1cy93yvo5tfO
+         Tu68/yO7Q+RE4XvOw1T3+heVaL9qzmVXH1FFfPaYkDsyFR7LbGctbBA5fLHdVbKFLVsH
+         3U8In/a6wyVlojiUAo+B7VrscTN3JqjmNU64/F0InXKA9NUvi/U5ajzxIc3EGiSRSFTG
+         viVwMQTUEmdhR8nUDQRc7hGqJZiCLipdZfBJCuGo4ZyS4lBqmXEB7vBlTCHYblx2cPdb
+         uZkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234771; x=1796839571;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fwiL/Xn6WbzU/AXegLqGEXZDEUAYuEYx4KkXb1l3sww=;
+        b=RDozkePR2NRAlr7vop8tn6ZTXfzwVGKU/i52cbpEz1w6tBfmtLMr2JZoW4Pezi2m4o
+         UXzZMqyk4arLC3ZhNZE5R7+tqCahS4T/fsHmEee5nBdzaS+k4zkeOUZmNm082y+vFo6q
+         zxCSHyQyKKPAt9FgTcduPmLEt14fZeTJ20xtliHmU406F8Fvh4bv0TW6pM6fWrZe8Ebu
+         l7u9VB93/xrqVHOMyiAvB8xlyjB4icHS5MU6/uogJZ33U2UK6PpCWt/5n9aTt21Vea7k
+         WpX4kY7wXF/dnH6cwFVHDHZHGwEyNuL/hUnkppNWC+x9iMDZFXxUU6h/I1I+ldlhUwtZ
+         zIAw==
+X-Forwarded-Encrypted: i=1; AL+hErFWXtumdeNkzIgrAc7IeuK1w/EugaOL5uZ/G5orXN6uTJ8JF77POUwaIuL0GWXnA5gx+jhb9Ndjo+5KZZg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/KYaYk4X8mUEFYgW6bhomQSCYApf8rUvZbxjTt7dZuIIOzDWcu
+	WyMqcYOjC5qbP6u482csUZzKivMcOMLwMWs0upNAJFYv7a3lJaUl2SqA
+X-Gm-Gg: AZFdTZcZuHW0ZVPPaDKi/mN+ZTpBDX71dFdP6NOu9N8dEUQOZcQQx+mtbTDGjuXxad2
+	wKvqQIWqV4YIVlp+tYmPY1h4N/Favx9pr6s+DYWAu929nzSJL0d/9VRX9+dBnmRNPfGh1hX1smz
+	MAcOHVO09IqrnBphtTwLVQdRicAhr9dt0Jw8vTC63dqQOtlJehYT1wiszH1Q06n++2ZcZzUSe4r
+	WZMQahJrntzdxvfHvFSkNrMmuiliVeoZphoenzTHEJ5ihSl35W4uL0wD5W4Pxd2IKdUtaFabas+
+	zKZL9p/hjCGT+/yWh2/SAXg8QMoUENClV/jWcHNrmWeLDRoqjTeQlPCfwtPOFroakVgBUotF3TY
+	eOCH769GizcKHM+n077vUR8vGc0hAytoDZeAqJG02ofjuh1X/7SZzfjdAbiPJY4rgvzBcZ3X5+E
+	mKcl9SjYYnOGMSav7sKcptwm+4Do49isGTvHk/qBp1Ui5KrmI/C4Umr1JSvIBmEB1k56AEo2d2H
+	asv5D6D3IsEU5/3RHyWkK7lT90TfrX1541fGK9tJ9gBI61kMJavX4//p0UkKq3rlT9LpdnAECGW
+	MfPLLjXfJlPAtRz2rmFINloyFcWPDQqqhoF1x4D+zytI9L3ybNt/o+C6
+X-Received: by 2002:a05:7301:6187:10b0:386:a193:7eeb with SMTP id 5a478bee46e88-386a1938b8dmr36585748eec.30.1796234770506;
+        Wed, 02 Dec 2026 10:06:10 -0800 (PST)
 Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385f68bc0adsm115475415eec.13.2026.12.02.10.06.04
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385f68bc0adsm115475415eec.13.2026.12.02.10.06.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:06:06 -0800 (PST)
+        Wed, 02 Dec 2026 10:06:10 -0800 (PST)
 From: Jiayi Zhang <zhangjiayi1014@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>
@@ -86,10 +87,12 @@ Cc: Joshua Rogers <linux@joshua.hu>,
 	linux-kernel@vger.kernel.org,
 	syzbot+098cefc0911c68db5dab@syzkaller.appspotmail.com,
 	syzkaller-bugs@googlegroups.com
-Subject: [PATCH 1/2] vt: keyboard: take a tty reference in fn_hold()
-Date: Wed,  2 Dec 2026 18:05:55 +0000
-Message-ID: <20261202180556.4149260-1-zhangjiayi1014@gmail.com>
+Subject: [PATCH 2/2] vt: let the console port hold a reference to its tty
+Date: Wed,  2 Dec 2026 18:05:56 +0000
+Message-ID: <20261202180556.4149260-2-zhangjiayi1014@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202180556.4149260-1-zhangjiayi1014@gmail.com>
+References: <20261202180556.4149260-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -101,105 +104,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fn_hold(), the handler of the Hold key, reads vc->port.tty without
-taking a reference and then calls start_tty() or stop_tty(), which take
-tty->flow.lock. When the last file of that console is closed at the
-same time, con_shutdown() clears vc->port.tty, the last reference is
-dropped and the tty_struct is freed from a work item, so fn_hold() can
-use a freed tty_struct.
+The keyboard handler runs in atomic context and cannot take the console
+lock, so kbd_keycode() and fn_hold() get the tty of the console with
+tty_port_tty_get(), which reads vc->port.tty and takes a reference under
+vc->port.lock. con_install() and con_shutdown() set and clear
+vc->port.tty directly, under the console lock only, and the port holds
+no reference to the tty. A reader can therefore read the pointer before
+con_shutdown() clears it and take its reference only after
+release_tty() has dropped the last one and the tty has been freed.
+kbd_keycode() has had this window since commit e25d47a52693 ("vt:
+stabilize tty reference in kbd_keycode with tty_port_tty_get") made it
+use tty_port_tty_get(). With only the previous patch applied, the
+syzbot reproducer triggers it in fn_hold():
 
-syzbot reports this on mainline. Its C reproducer binds Scroll Lock to
-K_HOLD, makes VT 63 the foreground console and presses Scroll Lock
-through uinput while other threads open and close /dev/tty63. On
-v7.3-rc4 with the syzbot config it triggered the report in 4 of 4 runs:
-
-  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x3a/0x60
-  Read of size 1 at addr ff110000295cc418 by task syz-executor175/5550
+  BUG: KASAN: slab-use-after-free in tty_port_tty_get+0x64/0xf0
+  Write of size 4 at addr ff11000030529000 by task syz-executor688/5536
   ...
-   rt_spin_unlock+0x71/0x200 kernel/locking/spinlock_rt.c:84
-   fn_hold+0xaf/0xd0 drivers/tty/vt/keyboard.c:525
-   k_spec+0xf0/0x150 drivers/tty/vt/keyboard.c:648
-   kbd_keycode drivers/tty/vt/keyboard.c:1574 [inline]
-   kbd_event+0xe0c/0x1a60 drivers/tty/vt/keyboard.c:1592
-   input_handle_events_default+0x119/0x1b0 drivers/input/input.c:2614
-   input_pass_values+0x74e/0x880 drivers/input/input.c:128
+   tty_port_tty_get+0x64/0xf0 drivers/tty/tty_port.c:323
+   fn_hold drivers/tty/vt/keyboard.c:517 [inline]
+   fn_hold+0x37/0xc0 drivers/tty/vt/keyboard.c:510
+   k_spec+0xf0/0x150 drivers/tty/vt/keyboard.c:654
+   kbd_keycode drivers/tty/vt/keyboard.c:1580 [inline]
+   kbd_event+0xe0c/0x1a60 drivers/tty/vt/keyboard.c:1598
    ...
    uinput_write+0xb26/0xff0 drivers/input/misc/uinput.c:682
 
-  Allocated by task 5549:
-   alloc_tty_struct+0x96/0x8e0 drivers/tty/tty_io.c:3075
-   tty_init_dev.part.0+0x1e/0x500 drivers/tty/tty_io.c:1373
-   tty_open+0x963/0xe40 drivers/tty/tty_io.c:2093
-
-  Freed by task 3452:
+  Freed by task 1270:
    kfree+0x2b9/0x580 mm/slub.c:6801
    process_one_work+0xabf/0x1e00 kernel/workqueue.c:3396
 
   Last potentially related work creation:
-   tty_kref_put+0x7e/0x90 drivers/tty/tty_io.c:1527
-   tty_open+0x94b/0xe40 drivers/tty/tty_io.c:2093
+   release_tty+0x4ce/0x5c0 drivers/tty/tty_io.c:1566
+   tty_release_struct+0xb7/0xe0 drivers/tty/tty_io.c:1665
+   tty_release+0xe3b/0x1480 drivers/tty/tty_io.c:1825
 
-Commit e25d47a52693 ("vt: stabilize tty reference in kbd_keycode with
-tty_port_tty_get") made kbd_keycode() take a reference, but it drops the
-reference before the key handler runs, and fn_hold() reads
-vc->port.tty again. Take a reference in fn_hold() with
-tty_port_tty_get() as well.
+Use tty_port_tty_set() in con_install() and con_shutdown(), as
+tty_port_open() does for other drivers. vc->port.tty is then set and
+cleared under vc->port.lock, and the port holds a reference to the tty
+from install to shutdown. A reader that finds the tty in vc->port.tty
+takes its reference while the port's reference still keeps the tty
+alive. The reference is dropped in con_shutdown(), which release_tty()
+calls before it drops its own reference.
 
-This patch alone does not close the report: the next patch is needed
-too.
+Wentao Guan proposed the same change to con_install() and
+con_shutdown() in April; it received no reply.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: e25d47a52693 ("vt: stabilize tty reference in kbd_keycode with tty_port_tty_get")
 Reported-by: syzbot+098cefc0911c68db5dab@syzkaller.appspotmail.com
 Closes: https://syzkaller.appspot.com/bug?extid=098cefc0911c68db5dab
+Link: https://lore.kernel.org/all/20260410065546.2106592-1-guanwentao@uniontech.com/
 Cc: stable@vger.kernel.org
 Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
-Tested in QEMU with the C reproducer and the kernel config of the syzbot
-report (PREEMPT_RT, KASAN), on commit efb44d93a620 (the commit of the
-report), 5 VMs per job, each running the reproducer for several minutes
-or until the first report:
-- without the series: 4 of 4 VMs report the use-after-free in
-  fn_hold() (one VM did not boot)
-- with patch 1 only:  1 of 3 VMs reports the use-after-free in
-  tty_port_tty_get() that patch 2 describes
-- with both patches:  two jobs; none of the 7 VMs that ran the
-  reproducer reports anything (3 VMs did not boot: a drm vblank
-  timeout WARNING during boot, with panic_on_warn set)
+Both patches are needed for the syzbot report; the test results are
+below the --- line of patch 1/2. With both patches applied, none of the
+7 VMs that ran the reproducer reported anything.
 
 AI tools assisted with the analysis, the code and the changelog.
 
- drivers/tty/vt/keyboard.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/tty/vt/vt.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
-index 51d6d42..b0dc224 100644
---- a/drivers/tty/vt/keyboard.c
-+++ b/drivers/tty/vt/keyboard.c
-@@ -514,9 +514,13 @@ static void fn_show_ptregs(struct vc_data *vc)
+diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
+index 6a6eb8b..7cfb9d7 100644
+--- a/drivers/tty/vt/vt.c
++++ b/drivers/tty/vt/vt.c
+@@ -3875,7 +3875,7 @@ static int con_install(struct tty_driver *driver, struct tty_struct *tty)
+ 		return ret;
  
- static void fn_hold(struct vc_data *vc)
- {
--	struct tty_struct *tty = vc->port.tty;
-+	struct tty_struct *tty;
+ 	tty->driver_data = vc;
+-	vc->port.tty = tty;
++	tty_port_tty_set(&vc->port, tty);
+ 	tty_port_get(&vc->port);
  
--	if (rep || !tty)
-+	if (rep)
-+		return;
-+
-+	tty = tty_port_tty_get(&vc->port);
-+	if (!tty)
- 		return;
+ 	if (!tty->winsize.ws_row && !tty->winsize.ws_col) {
+@@ -3908,7 +3908,7 @@ static void con_shutdown(struct tty_struct *tty)
+ 	BUG_ON(vc == NULL);
  
- 	/*
-@@ -528,6 +532,8 @@ static void fn_hold(struct vc_data *vc)
- 		start_tty(tty);
- 	else
- 		stop_tty(tty);
-+
-+	tty_kref_put(tty);
+ 	guard(console_lock)();
+-	vc->port.tty = NULL;
++	tty_port_tty_set(&vc->port, NULL);
  }
  
- static void fn_num(struct vc_data *vc)
+ static void con_cleanup(struct tty_struct *tty)
 -- 
 2.53.0
 
