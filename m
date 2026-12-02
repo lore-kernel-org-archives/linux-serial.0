@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203945;
-	b=0hcLn7jh5qsYLlTD1KpQnb9OXZZ1ohBDW/c6PPXU5rLLum+C6mL6ttUnRg2lX0TFeuF1
-	 3uBkoMwl0Vc5dxzN08ypk3Sut1iuZdNEFX0qfwOehp0UiGkMCqnouDv2ZZaCeJsRHo2EX
-	 ci1Yf9+rHhxTAKS95csXWWLb7fRQKemB/TdE8ijuvAkET7gtktJ/9TBjMSt23EQNWoFEI
-	 x0ld4MJAGb99znxjutTL3GxTk03Gj0yJCsd7x7OQ3NY6IPJyONmgb5o8s7MY6/8Dlg7gc
-	 9Jl+So0cr9e760Hujnkis/BFLWGs9nyJDNG+CywA5bPuDPV1onKiY/CG9ZfS9ZQDD2w==
+	t=1796204176;
+	b=tm0TYP4GgedwIFgDuVOwTyW5o4vqm92wU2Wk7t/k/StaQGLa//L0T3xh1oPBEIaom+zi
+	 JmYsE0NfUIV5DulKtd5inoNZvY0B0dOKJRjVgeN3njPXd+d08h0k6sn/xhp2yZ1sliOr8
+	 DHR9mACiIRVLsUolbpJ9evCHwMx5liI0refNV+pRzMsLmC0tzDhraOZdcuTXxrAaVAA4n
+	 WgO3D7i0B/ZDFeYI9CkGDuEy0QqXhyQCjchbFPcuFJVTuA7VbNknhhpqgzbiFvdr4g1ur
+	 +s39Bmabz50pjm/baEBKBIHbuXPqf2oxfAhK3Bl4s2QkkQb8uhmGZCy+JL6AhbCbznw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204176;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=32u/K5RYT+uWcqVD5FJE/RFWHcZWl0tLUDW5DxyJHpg=;
-	b=ENBBh3iTl9uAaE8GB2jjPJH8PY0Sch4OPStXFE8LiA/bmFwaskgD1FlhL1H8oAyfzUiu
-	 A2/CISqTJKybUojKoJ4C4BRdW0iPDVa5g51fE/sjhSuPrCGync5ADccR7z0Y5ou5/mWJB
-	 CLtl92RfEL+FLME48s4Qq9Hm8rBxPBJGJczBCn3J3axCAeqfYQKxea6PPqSlCXmCLRKmn
-	 hslU+4aXIDP/RTicDeipu4uvKdzI2sKIFKWiAZRS3d2U53RD34XYWoWAn0NPx6k/2XXHG
-	 wi/GoUDum/3N5f1ICnPcZQl5lY/xN5a0tMVKTnd1D1kuvExtCPfwwoUj3vPOBbD9kAg==
+	bh=Nt5Yf46ooAymS30IU+guJUYeVC0KZa8OWm26texcNRc=;
+	b=Vb2IdbISzthMHfNnlAI34n0vliYqQr7wtuwvXsYiIXLk+ujpWuFJpo6RkzuHY/HpRxeh
+	 Sm1xa8Nxu3YCN9b6kFoOPfVkEDvjnwN029ni7gnAQzGdHG44JYQbXsQg3ZL0rbjfxGz4k
+	 +GA1dBISApRkmnUMfHRDeetH9UvnEO7Jbz4oCsyoaeRSh6QeOrAXD63VYOoCF7Nj50Jly
+	 NNon0J7UaWomFPw4VrqF6X3cuSv9DNolotckaaL9kKkNaAf6EaKPCFYYpsua5J2DCKx+M
+	 afhDufNgocJQvg8kaTWOtX1qo2TQMAQ1zRgjldhyMA5ScFw3wtroI3QpRSiKUmLcLuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQMDxgpM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOcKOniG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2669C606A31A
-	for <linux-serial@vger.kernel.org>; Wed,  2 Dec 2026 09:32:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C484606A31A;
+	Wed,  2 Dec 2026 09:36:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQMDxgpM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909A51F00896;
-	Wed,  2 Dec 2026 09:32:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOcKOniG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50C981F0089B;
+	Wed,  2 Dec 2026 09:36:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203944;
-	bh=32u/K5RYT+uWcqVD5FJE/RFWHcZWl0tLUDW5DxyJHpg=;
+	s=k20260515; t=1796204175;
+	bh=Nt5Yf46ooAymS30IU+guJUYeVC0KZa8OWm26texcNRc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eQMDxgpM1NY2QHbHmNwXUMRbfUcql8ZyWvPCAoKYTOD3jjKRlKKPDLxL409cse2cH
-	 cC0wyIEKOykhbkyVsU14YTsyQwetFyIRMPFH3Hrl8Hr34bAnaoqYLyH6vPK69Jf3IV
-	 llm6lAFOvlLuFgvfdrzLbDj6SzyQ3l4OxE/Gew5ySi5+wL1tkka1U/ETPoWou5QedE
-	 +zdA6O7UG3goar6oAda4i9UWTnnHdczBtoOs9vZY5mjwzMJSW9Lw8tjIS0vuefd0xr
-	 dPJf/mI7sxBMXP21WmkHICSIn8GD+yz9/XMwiNgu+2vIUjwvMprAerx7XZd9PVVnMU
-	 w87S6GR39Nn3w==
-Message-ID: <sashiko-outbox-245312@kernel.org>
+	b=lOcKOniGhMjV6BTVSehhF44d8DSrZp4mJ2otFdfu+DdxZCjCykhpgKC/1wZPeUrm8
+	 hyZ9/2EwziIZJ4C7hYltYCa8b9OYnE3WQ6MvVCpMFh9nCVGsoh1nP/cMEjM9bRUsOD
+	 8kk1710uss7jDFIOqPxcIQPwEJ3c9rg0byZ+dGIJlQ9c2TTuXgWJeFUlvb7RPBNYRX
+	 5fHYeVefoboAl1zzix5DdYAUAJYC2In5lY6vS76uPwEn1XhROOjMYQrT6f9XDvr4lH
+	 EF6KhMtj2H5M0Oe0dHXv7Q7RJeCXKaMJ/cm6FPkO8fPw51gTrhMVwySvhyGb6DB+GN
+	 7w4QeOrT3DDig==
+Message-ID: <sashiko-outbox-245318@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] serial: core: Don't spin for nbcon ownership with
- the port lock held
+Subject: Re: [PATCH] tty: sysrq: serialize sysrq_toggle_support()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eliav Farber" <farbere@amazon.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261202092712.18975-1-farbere@amazon.com>
-References: <20261202092712.18975-1-farbere@amazon.com>
+To: "Rahul Priolkar" <rahul.priolkar@asu.edu>
+Cc: linux-serial@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <6b0fe37a.fa539071.2f0826.409f@mx.google.com>
+References: <2026120242-corridor-chase-3d79@gregkh>
+ <6b0fe37a.fa539071.2f0826.409f@mx.google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 09:32:24 +0000
+Date: Wed, 02 Dec 2026 09:36:14 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,40 +60,37 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 
-> uart_port_lock() and its variants take the port lock and then spin until
-> they own the nbcon console context, which synchronizes port->lock users
-> against the write_atomic() callback. During a panic on another CPU the
-> only acquire still allowed is a reacquire by the context that lost
-> ownership, see commit 571c1ea91a73 ("printk: nbcon: Allow reacquire
-> during panic"). The wrapper's acquire is not one, so it is always
-> refused and the spin never ends.
->=20
-> A panic on another CPU only has to land between taking the port lock and
-> acquiring ownership. The CPU is then left holding the port lock, and in
-> the _irq and _irqsave cases with interrupts disabled, so it stops
-> answering the stop IPI from panic(). Triggering a panic from a shell on
-> the serial console reproduces this: a CPU enters the wrapper while the
-> tty is transmitting and never leaves it. On an 8250 console the panic
-> output slows to tens of milliseconds per character and never reaches the
-> reboot.
->=20
-> Fix this by retrying with the port lock released and interrupts
-> restored. __uart_port_using_nbcon() is re-tested on each attempt because
-> the console can be unregistered while the lock is dropped. A caller that
-> already has interrupts disabled still spins, but no longer holds the
-> port lock.
->=20
-> This message and change were written with the help of an AI coding
-> assistant. I reviewed everything, corrected a few things, and tested
-> the result on arm64 hardware with an 8250 console.
->=20
-> Fixes: 4126f149c48b ("serial: core: Acquire nbcon context in port->lock w=
-rapper")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eliav Farber <farbere@amazon.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] tty: sysrq: unstripped email preamble and scissors line in
+  commit message
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit 7992cfdce4f708a1da206da163fafa133eba488b
+Author: Rahul Priolkar <rahul.priolkar@asu.edu>
+
+> tty: sysrq: serialize sysrq_toggle_support()
+>
+> Hi,
+>
+> Thanks for the response. Here's the patch.
+>
+> -- >8 --
+>
+> Concurrent enable-mask updates in sysrq_toggle_support() can both
+> register the static SysRq input handler, corrupting input_handler_list.
+>
+> Serialize the mask update and the corresponding handler registration or
+> unregistration with a mutex. Both callers run in process context.
+>
+> Fixes: 97f5f0cd8cd0 ("Input: implement SysRq as a separate input handler")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Rahul Priolkar <rahul.priolkar@asu.edu>
+
+[Severity: Low]
+This isn't a bug, but the email preamble and "-- >8 --" scissors line
+should be stripped from the commit message.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202092712.1897=
-5-1-farbere@amazon.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6b0fe37a.fa539071.2=
+f0826.409f@mx.google.com?part=3D1
