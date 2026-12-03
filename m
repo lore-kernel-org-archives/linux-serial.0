@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308809;
-	b=meTy8JBMgBd79pxXZyDpxtGg5Tonx5fZvsu0h+tJRkS9n8zJ97mlQys9An1CuCyJonJp
-	 JeQ8qr9SAWvhBodZBLukPGW8RtTTnbnDWouqtAYLSk3FoNRcLUXpHms2jBBYfQsHlPYyO
-	 w4+Qs2QiE983L5uvYGf/pIvpQuy+djl9O2ZP6fikSL9SuXM8FtlcNSAiMB46HT6ySHQ1h
-	 9BU12/xdDsR+o1sOEJxYmLo8jRSXWTYXY1HcxaTxURRVDmi8fNDQsPg7eaGLMESN++PKB
-	 K5hlhA7fns8oJFiqXEPh9R2ppxRz/eQ2SkCJNG8F+c8lv2DZHX4+jf7JKNos+e1wtBw==
+	t=1796310136;
+	b=ehvhoY0hXlspFVr00odyevmbD+X8T3PTOcGpFPNWT1xfG0+bO38xWiauGTiUnwh929Py
+	 3wCMD0C0HO/PnptETHEDNr7RdVi3zzqOftxcTJLcKKGXnhCuwU9P9kIGQccYqVRj22nUx
+	 0+tuM2k6UlX1tJdM0X8kOCBwgOWoKsqkKn7k/KDc29S4lzAcRePn2pnIr0p261y9AAzt2
+	 2Xaof1ejRWgAtwF1+8VxP7Psi3C0r4ZS/dCPniSqbyZjdDnpbJgHxi0hdCpyMNVvHtNam
+	 iwULMqh4QVAa48ZX4RorrYE5sg0wXJPHr3tbKQWeGAuJLgEZ0ZdzZ6w/DaDKxoG0HVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308809;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Nk0UL6/ubHQoe1hMZNT0MNsStZ9YmMLl6ennZj3evY4=;
-	b=tgBiUbEOwTPZ1tBtRwQ+rsU+KXjLdH8iON+Sr2ep0LVIQy7Tn2xhhc4Wj6/Qc7HDj4BO
-	 0m9BfZlR3RnB8OOjTml9w/1S8Zv7NRZV5OXS4PE1Zqbd8c4lnhp2jti2zg1eYMM54cKPc
-	 k6weNM3ijI3sXURNAb2gpBja8SYTJ0lY/S8ddUamedO1EXRxK0b1T5jhvelvPCMHGe8uH
-	 MCUUi10q7O8UH4Kmy4qYrbkJJSfhbT5qQjBLVAhviuRgU7cbSGX0kTS5mmYeLoV9UAj0v
-	 WWRp2j/Ap/SHcsBZMOWNKVQIQ3fWymGpZHDJgqBY6SSiV7pBIZD9TaS/tUfDP1oSvGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310136;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
+	 Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ccOlJsaxB0b503a+eLk/szcnGJLlnjrRtOSOJkQUXVs=;
+	b=GX18KK41CFVgDMFDJQr5u+8sIA7ETDfx7nzffigmHoPerSLa/eMwVKG/ipcwrOlEbivh
+	 rnbQ5t4aYs2PoqpKkJIxshQFqVkakteOWWgtV4YeRnwK47A3GA9y5WQcqhUo09KCuBzvk
+	 kyI4MHNpuDcJi4wr+WbOhU5xjAB6cz4/V3rZLREzINi/HuzD0sWkX9KCbRV5t9eCK7gJf
+	 wwlDqHTwa0wlTVc0SW80OzP4xxuFYIDyzqKJ5uOg8x1kgcR4KX92FkD9BXT1CRDh+NpMU
+	 LL82QhShuxLIzsexsSHXKA4nbM8tmUY/li6WZVVr584Z5zoC2l6Nzwkb+qfbcu0RLEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DETJ8FSq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdhjjLQc;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BDB4606A322;
-	Thu,  3 Dec 2026 14:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAB9606A690;
+	Thu,  3 Dec 2026 15:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EAB9606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DETJ8FSq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC8FF1F00896;
-	Thu,  3 Dec 2026 14:39:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308808;
-	bh=Nk0UL6/ubHQoe1hMZNT0MNsStZ9YmMLl6ennZj3evY4=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=DETJ8FSqFGXcHCjhoKr9o6MEP42P+9/+4JZvz3PTxSt8OtKuJrNouVmyX8dRbp1MI
-	 YQRH9FzPLas2iIt6A2urwc3QzKkwD8rK4kVxb7io9G/P2t8zsHTnA+ddQS39rowPlD
-	 jVdQlA8PxO4AJdA0y9CENJ9f6TNLUd10KfvTKE1qd6uNXxix7xXGcnbW2FMVOyCWel
-	 z0O6I6GMhF/UKZNtngDOE6ORVvx4gS9vjyuuWHdFH4XTUb3oKb2nwwAsUvQhoEm3BI
-	 IAv0EQemt7YlwOjLADaSqm4XPcmn09fXIPD3/cbdV5Lk0PLiFQOg47rP8hvHXdIBTT
-	 qtZW/KCJ/iq5Q==
-Message-ID: <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
-Date: Thu, 3 Dec 2026 15:39:56 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FdhjjLQc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796310136; x=1827846136;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=Eipe5V1WNlhaa9j50Y/OVKjZGyNzcv/t7K0Pehhg/7M=;
+  b=FdhjjLQcVgM5ach1/D950zeGrEb33MdrmVuCM8IUDEJevk2B1UXbpoXz
+   Zj7P+Lk9stm2nxUawb/QX8WTmCx6JotMiwTdh2zgdScR3HZs2ojWenEJv
+   01JPADfiClRg4igLwVkpJaFPqHhnynozdoM/Qu8wCHTRTChovwq/BzJzp
+   Yr4eo07FZzcIa/Sy2A/NYbEu4fNkUniJY/hOhVqBbkXfxvbu2e1VV99bG
+   8q+RwAn0QxFughPpS4ySsTKvD85PmiEZBO+vrioc49gdecsGIE7RiJYiz
+   ZuO3fj1DUHqbz+FC6jx5DG6ClUldF+ImFe6kF99UEmMkpnCda7ifSUaRz
+   Q==;
+X-CSE-ConnectionGUID: ygs/BiSXSKScQjjzSPozjw==
+X-CSE-MsgGUID: plJcLvBUSlW+jh7tbOWTig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="16096"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="16096"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:02:14 -0800
+X-CSE-ConnectionGUID: FVPLk6hTTGms7qsldCvzOQ==
+X-CSE-MsgGUID: l0mzNf2tQ5WRbypQh+LHWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="13908989"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.108.39]) ([10.125.108.39])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:02:12 -0800
+Message-ID: <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
+Date: Thu, 3 Dec 2026 07:02:11 -0800
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -53,7 +74,8 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
-To: Daniel Golle <daniel@makrotopia.org>,
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Daniel Golle <daniel@makrotopia.org>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
  Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
@@ -69,67 +91,75 @@ To: Daniel Golle <daniel@makrotopia.org>,
  linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
  linux-clk@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>
 References: <cover.1796234065.git.daniel@makrotopia.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+ <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <cover.1796234065.git.daniel@makrotopia.org>
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 02/12/2026 21:55, Daniel Golle wrote:
-> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
-> URX641, are network processors built around Atom Airmont cores. They
-> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
-> device tree to the kernel. Drivers for several of their peripherals
-> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
-> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
-> for any board using them.
+On 12/3/26 06:39, Krzysztof Kozlowski wrote:
+> On 02/12/2026 21:55, Daniel Golle wrote:
+>> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
+>> URX641, are network processors built around Atom Airmont cores. They
+>> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
+>> device tree to the kernel. Drivers for several of their peripherals
+>> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
+>> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
+>> for any board using them.
+> 
+> That's a DTS platform, so I propose it should be handled just like other
+> DTS platforms - via SoC tree. But regardless of that decision, DT
+> bindings rules are applicable, including clean dtbs_check.
 
-That's a DTS platform, so I propose it should be handled just like other
-DTS platforms - via SoC tree. But regardless of that decision, DT
-bindings rules are applicable, including clean dtbs_check.
+Do you mean the SoC being the one that funnels the code upstream? Or
+does that imply a different location in the kernel tree?
 
-Best regards,
-Krzysztof
+I honestly don't have a strong feeling about it either way. Grepping
+shows only one other existing .dts file in arch/x86 and it's from 2010,
+so ancient history:
+
+	arch/x86/platform/ce4100/falconfalls.dts
