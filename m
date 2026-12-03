@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272692;
-	b=Ute+cwM/NvfOuEeByxvC3D2+pUQ6oqNFTo1HGrRqfuVHjwqJDUWXREPVnDei1drPIsp5
-	 RrKdiV3+pu3JMiIW3Q19MDJZjdzwfqVIl+CuC1BTiNA26EbbRZhVMEUfP6h9Ve4DQ8PGj
-	 XE/LRj2kmFclPjxWNU5jHcLzyTDk1ltwmxtBqsSBNWGcmWVladBAIjNCCXYo4htxY0/Pt
-	 LWNncoTwdGT6G9G3cDf6YrdfQv0Z/6hPSParow6H0XASmdabYHPnFMDb9XRE6pu/zoQg/
-	 5b+DiwgRAJGQny5ONefmnf9/Ng0c7NuMZHEz0+2rSlpdIwv2mvsgLsZ+zMmR6kxAY2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272692;
-	h=DMARC-Filter:DKIM-Signature:EX-QQ-RecipientCnt:X-QQ-GoodBg:X-QQ-SSF:
-	 X-QQ-FEAT:X-QQ-BUSINESS-ORIGIN:X-QQ-Originating-IP:X-Originating-IP:
-	 X-QQ-STYLE:X-QQ-mid:From:To:Cc:Subject:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:Date:X-Priority:Message-ID:X-QQ-MIME:
-	 X-Mailer:X-QQ-Mailer:References:In-Reply-To:X-QQ-ReplyHash:
-	 X-BIZMAIL-ID:X-Address-Ticket:X-QQ-SENDSIZE:Received:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=XdKhEKjjrWtM5Xj7mOpSBUzXkhGuKjDMx4x4hK3zB2g=;
-	b=r/4x8Rj+Oc67CHDP4YoDuUCyV2bO8IV6bvyPG1h5c08UocFgOX9ZW9z284mEOE2zRqKl
-	 IHVyXjXaL7x2Fjwipk1TlILO30RcEQ+6nRXdIBsNtHOk23ry9/C4FmLtflxyQ3ixRg7Xp
-	 ZI93aK29VZAfQibH3yAgjCaJBkeD4eLGIFSGi6YrZlIDXJ6dey8+DaCKkUozdUAUAr1hh
-	 gy3/9KGXFJj/94te7zN2EcmuzN2AH3J4JE85bxRNL0tfrR0sCe6ge0LRv+MVdtFW+oU0G
-	 GNkAGj5aXlvDThPWKQS7NnRZnYl+8RrtEFO9jWE1qYGLgVCKOSwp7HbSnkMeu/osYMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=IhIp2fp4;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796275345;
+	b=iO75e+EP+ydKvqribHKsmP5pfXnSuQ3t7MpDoU0PJq+Tka73KKaId+FAxxYXLuOITvK0
+	 8Es/Xj6XruLT7uENDTQLu34to3UOuYGp7Bak7xg7ziT878J+O4w4Tc6LGEZcg4hlIVElV
+	 Ggdp+gfr2Q0Mk6tGT+fRRjlbflWYtyP1/3N3SwLkg967slrxVtlX0NsztxDAmoLP5GtK8
+	 tltcBOMehC375Lc4rjahWXkecohuB41bLZHKQacnYOVQUwyDFxITm0TLdiuauuKpcGJlo
+	 37Tvq7nAwr4nTbDMb6IWGfSSS49JcZxRu0/vsnHD4aHmfYFGoSFFiNtUgmhesMD4u4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275345;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
+	b=mlYGrP+FhIgkYpUySSyfltQKRtTq9M8lv9dieo4y9QXBm/sMRKmVeTgszM6mD2DvhOQU
+	 R2QQjtsCZdytWkPqS9s0wBEKeTRunEmRTzvcVxjlEbB0v13OOmkscxjqcbbdxKmd/xcSR
+	 TLKUpfAa1nN+h3w3bwCvayyE9MfF/OvzvVGaUfN18x2GQpZqss3OU/1J9GhgOWOs2JInJ
+	 R4tGWoR8G5w6nfMJCwsrEvU3q1WjC0kNJVnv7cFxOX0BLbI4I7+pyZX0p7UzTWVoRGtFW
+	 IWgyPKlV0dzcGv1nqvq5KYAAMgzr74ovBc1iOEotzpY0bDzjhRkvlZU2L5u5y1y1O2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf1sWc50;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEFB606A322;
-	Thu,  3 Dec 2026 04:38:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEFB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5882606A322;
+	Thu,  3 Dec 2026 05:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=IhIp2fp4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796272631;
-	bh=XdKhEKjjrWtM5Xj7mOpSBUzXkhGuKjDMx4x4hK3zB2g=;
-	h=From:To:Subject:Mime-Version:Date:Message-ID;
-	b=IhIp2fp4GRHHZVIfHZArkCJkV0Do5ALD0ww22xHSCOEQ53AE0GxYGfFLoHkV+0T6z
-	 0i6XKmmnKLG400u/hOpTshBrHxWw1lNwgkk45JnwNt/zQ7r0iqIEx1Qk0BoKKIAfhG
-	 qxbS7e8wI3ZI2lMgbcFd0FhvdCQNdhlqAEnKqKEA=
-EX-QQ-RecipientCnt: 8
-X-QQ-GoodBg: 1
-X-QQ-SSF: 00400000000000F0
-X-QQ-FEAT: D4aqtcRDiqSlXlpbK7AkXTDcolCrkFqn3C7Hjr8FHuU=
-X-QQ-BUSINESS-ORIGIN: 2
-X-QQ-Originating-IP: D90ZmC6SYZY2yMAYTAILlT+WE6A7a89wpil15XCjTFo=
-X-QQ-STYLE: 
-X-QQ-mid: lv3gz7b-6t1796272629tf45ec07e
-From: "=?utf-8?B?5YWz5paH5rab?=" <guanwentao@uniontech.com>
-To: "=?utf-8?B?SmlheWkgWmhhbmc=?=" <zhangjiayi1014@gmail.com>, "=?utf-8?B?R3JlZyBLSA==?=" <gregkh@linuxfoundation.org>, "=?utf-8?B?SmlyaSBTbGFieQ==?=" <jirislaby@kernel.org>
-Cc: "=?utf-8?B?Sm9zaHVhIFJvZ2Vycw==?=" <linux@joshua.hu>, "=?utf-8?B?bGludXgtc2VyaWFs?=" <linux-serial@vger.kernel.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?c3l6Ym90KzA5OGNlZmMwOTExYzY4ZGI1ZGFi?=" <syzbot+098cefc0911c68db5dab@syzkaller.appspotmail.com>, "=?utf-8?B?c3l6a2FsbGVyLWJ1Z3M=?=" <syzkaller-bugs@googlegroups.com>
-Subject: Re:[PATCH 2/2] vt: let the console port hold a reference to its tty
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf1sWc50
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796275345;
+	b=J4HrahTlC7bcveQ3N4nzurVWifxbFFOkwd/z79+7xCDb+W3JllBDlXDjvOSqTPW3UQBM
+	 51CaYZpP2bXBUfb0FD2j67zsuQO1wVd0l2HUNpVJC5VLrWrVD6bz4GYjhQFRZrpEHpFpf
+	 y5Cm2kihLyQJEEDGapUoXuSQP+aOQc8iSvvsrogBVFdcWvyvDE5S4PShqs9kFkdExCrMl
+	 T68IQZndZJ5zw7lX7r84w8gAHqEwtGzpcdMDBIINepY8dgUbdwskNe12ROBklZn3HmEJw
+	 lAEDjY1DQoSF/C+JAvex+uc3DzlA1ZRAwGk5ZQh9SK1HhYvqpxH2hLrnadcrLVuC5rQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796275345;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
+	b=L3fZAhMD9kwUoSUi6+TAkpeif0LAa6grbcHnrXI6Q9IkHY7/MMYtLqT+O077wqPi9Agb
+	 +aaNqlkhNE+6z5uEYYZ1M0UHEsxHuFDphLkcDOOmisipGNlMPXpst2cGg2lD+hn9dXY+0
+	 eWHILKuC5f1oz4lzUozkjHyTDUyPftimabiZ6D5Qtq96xsuz9ZDF38au5nW1Iav1cKSSl
+	 Ke3LHPvKnAmhmuwo7sGO0gFoM1uvl0pakzsqSPe065NrRbNR4q5hMUkx35Ccbu951ihDt
+	 3hRkkM1oJpWBKLp4MzzETdlKXDDhy3bwxyrKU/VoqiWCxEBOifJCAmYaUGEZ7Xpe0Yg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B88B91F00896;
+	Thu,  3 Dec 2026 05:22:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796275345;
+	bh=ARbip1GXTnYVUiHjq3vBN8lpc+484EYIsnKFNawjW0M=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Gf1sWc50fQCa7kwyxMXu9/jnLUkYK5V9fBuntNaUx0U9dEf3EDN5GchYAmQVklSF7
+	 NVJmv08mI5MOAYCJsRjb6gwSGhx4XjzwGnSrdy88IgXB1AGd0YwZKLjMTOgyL9nIb8
+	 QuB5/HXLm/221dan2K//q173uZXP4qD4pktaRfCYDzCILNRnd2tIkfD/KoauhpGP3N
+	 0pk1uzLJYFsO6kzSEuXPcptXfBbXaXI3khY5dLtKSt8j04YgFcfB1lbl6UxZp95fiF
+	 3PArAyzFcbOfarvsBw6NUh+mdyeiH8ZziX5zgBIrBBeP4Y6tBX16XLfP4yz6/c6ap9
+	 NyrMl7koDaHnQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1474F4F7EA;
+	Thu,  3 Dec 2026 05:22:24 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Thu, 03 Dec 2026 13:20:42 +0800
+Subject: [PATCH v2] dt-bindings: serial: snps-dw-apb-uart: Add RK3572
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -63,125 +81,74 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Thu, 3 Dec 2026 12:37:09 +0800
-X-Priority: 3
-Message-ID: <tencent_5A5B49A41A6B01751C5CEA28@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-References: <20261202180556.4149260-1-zhangjiayi1014@gmail.com>
-	<20261202180556.4149260-2-zhangjiayi1014@gmail.com>
-	<tencent_3AE33D3111D129544DDAD431@qq.com>
-In-Reply-To: <tencent_3AE33D3111D129544DDAD431@qq.com>
-X-QQ-ReplyHash: 2582620389
-X-BIZMAIL-ID: 16421827781661853313
-X-Address-Ticket:version=;type=;ticket_id=;id_list=;display_name=;session_id=;
-X-QQ-SENDSIZE: 520
-Received: from qq.com (unknown [127.0.0.1])
-	by smtp.qq.com (ESMTP) with SMTP
-	id ; Thu, 03 Dec 2026 12:37:09 +0800 (CST)
-Feedback-ID: lv:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-1
-X-QQ-XMAILINFO: Od5NkcYPf0eInu9tWCH0oKOBC1tNL00t7oHAgEMVJk25TG+a5LbZzdgg
-	Z/bSV2Ahmq94NM62ck7LSH7YCDAFQgtTMtAE3NpbhTA8R0JTEMCv1s8q5QrTgd7qIlD88cy
-	dhlYGNaQItjG9PXZukSAo1X+yxBiPFHj2akM31JQRlz51y6De3yB0fQMAC4gjiZBpIUKlkC
-	0uhRwEfYZtt+lytTWNA0Jc3kFftp7aH3IjIFSWu7aYK5UBd+pQeUMOGIPRPm0yYxexvFdIt
-	qs8HXRdX5msxJ9HIDafnt+BxcFyVKylTfFDszTIQ8ZJMTHvpTFxZhadKCqAZFy+OLycoSRa
-	uZoetthFwi/JysUcWchYK0YB8dyGmXTwZJ92AWE/phwfy6ZhXUSjWlwxZe+7H7eAC4jxqXM
-	AIczJ2+68EcBHLqeCgICalNi6UXRAOOI4FsIzE+/gQBad+KN5k/K5UBxAfxi54HrvFHl+tG
-	VFLojlLf7SkF8wSsP8wbQD8VL1LChPdqHB3gRUEF8/HShuHNut8av53ilVyVGqarugZp4lw
-	wGULchDZHYb79VE/QRDg0Yp8SAECE2wTJTakr8cu1knIae579f6ZMYwyIOZvOfkkYO/nF63
-	c9KjBfxvXpH6pyiPsFqh70rdkiIEdVOnBz6n1DzwFokGtMyQCd0qfgmetKfX4Ejb1MuQvRi
-	QeeYc1/blCrO1VKBwdWNRm3eM+qyxJsAMc4AXoM6EweuF8YNEfAyGzxkBvWxLocHyN9Q+EE
-	2aiNQxE2EILSIc2J7LK/kqC7k6Jo0u/JXQGyq7/sWzcxzc6r8lvhAncTiZ1zCC0dTFjA/Xj
-	iRSHNW64+8QAIUqhJney7ws5HfEhBwb1R0GI42tzm3Hq+SEM+mZbsFrd9GRkRhr9z2f3R85
-	h7RGFt4zckCRJRY1Vct+zMeFH2Xxf2II8PNs06LtocFFoZ23iZcl9ShcitZtJcdky3U0dmb
-	FfVZ5VkadZWNTEXs12oQ6TPybYkl/nQzPlRV+hssHyB86TMM94G36pOIKCGLehRGAjN6pKF
-	YNlCD3JU+At20p/6aMiR7GRzvnSOB7V7zu8zpLEh2uHpTPqB3VZmhi3yXKIjtJl4eHiIhUQ
-	6etiLIC/enRTizdr6XqggEovGhCfNsOZ7V3zocvYwWH4+aoJ3aYK64=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-add-board-ok3572-c-serial-v2-1-4e5205e92e43@qq.com>
+X-B4-Tracking: v=1; b=H4sIACn8EGsC/22Nyw6CMBBFf8V07ZiZNiBx5X8YFn0MUh9UWiQaw
+ r9LYevyJPeeM4nE0XMSp90kIo8++dAtIPc7YVvdXRm8W1hIlCVJVKCdAxN0dBDuqjhKsJAV+gG
+ VUdSgIyZViuX/itz4z+q+1Bunt7mxHbIwL1qfhhC/a3ykvNs6KOW/zkiAgAYbVxVaEfO57w82P
+ EU9z/MP6l9w48oAAAA=
+X-Change-ID: 20261203-add-board-ok3572-c-serial-8b31f0d1e136
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796275341; l=1440;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=qAARlx264eMG+GLqpq+OxuW42qg7i8K1mcTKXIAKYY0=;
+ b=Z1uSgmSAjeq6eMg0OuA747mpZekf/rSY+ARHSUUTaxNVLzgF6gg0n4l6WOdZXes3codTmPNBV
+ hw+LlL7w6nPB6fzJqMUaO+ne2KMvYl7jkyv6LflFKjPYdWd4QpB9wy4
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
+Content-Transfer-Encoding: 7bit
 
-PiA+IFRoZSBrZXlib2FyZCBoYW5kbGVyIHJ1bnMgaW4gYXRvbWljIGNvbnRleHQgYW5kIGNh
-bm5vdCB0YWtlIHRoZSBjb25zb2xlDQo+ID4gbG9jaywgc28ga2JkX2tleWNvZGUoKSBhbmQg
-Zm5faG9sZCgpIGdldCB0aGUgdHR5IG9mIHRoZSBjb25zb2xlIHdpdGgNCj4gPiB0dHlfcG9y
-dF90dHlfZ2V0KCksIHdoaWNoIHJlYWRzIHZjLT5wb3J0LnR0eSBhbmQgdGFrZXMgYSByZWZl
-cmVuY2UgdW5kZXINCj4gPiB2Yy0+cG9ydC5sb2NrLiBjb25faW5zdGFsbCgpIGFuZCBjb25f
-c2h1dGRvd24oKSBzZXQgYW5kIGNsZWFyDQo+ID4gdmMtPnBvcnQudHR5IGRpcmVjdGx5LCB1
-bmRlciB0aGUgY29uc29sZSBsb2NrIG9ubHksIGFuZCB0aGUgcG9ydCBob2xkcw0KPiA+IG5v
-IHJlZmVyZW5jZSB0byB0aGUgdHR5LiBBIHJlYWRlciBjYW4gdGhlcmVmb3JlIHJlYWQgdGhl
-IHBvaW50ZXIgYmVmb3JlDQo+ID4gY29uX3NodXRkb3duKCkgY2xlYXJzIGl0IGFuZCB0YWtl
-IGl0cyByZWZlcmVuY2Ugb25seSBhZnRlcg0KPiA+IHJlbGVhc2VfdHR5KCkgaGFzIGRyb3Bw
-ZWQgdGhlIGxhc3Qgb25lIGFuZCB0aGUgdHR5IGhhcyBiZWVuIGZyZWVkLg0KPiA+IGtiZF9r
-ZXljb2RlKCkgaGFzIGhhZCB0aGlzIHdpbmRvdyBzaW5jZSBjb21taXQgZTI1ZDQ3YTUyNjkz
-ICgidnQ6DQo+ID4gc3RhYmlsaXplIHR0eSByZWZlcmVuY2UgaW4ga2JkX2tleWNvZGUgd2l0
-aCB0dHlfcG9ydF90dHlfZ2V0IikgbWFkZSBpdA0KPiA+IHVzZSB0dHlfcG9ydF90dHlfZ2V0
-KCkuIFdpdGggb25seSB0aGUgcHJldmlvdXMgcGF0Y2ggYXBwbGllZCwgdGhlDQo+ID4gc3l6
-Ym90IHJlcHJvZHVjZXIgdHJpZ2dlcnMgaXQgaW4gZm5faG9sZCgpOg0KPiA+DQo+ID4gICBC
-VUc6IEtBU0FOOiBzbGFiLXVzZS1hZnRlci1mcmVlIGluIHR0eV9wb3J0X3R0eV9nZXQrMHg2
-NC8weGYwDQo+ID4gICBXcml0ZSBvZiBzaXplIDQgYXQgYWRkciBmZjExMDAwMDMwNTI5MDAw
-IGJ5IHRhc2sgc3l6LWV4ZWN1dG9yNjg4LzU1MzYNCj4gPiAgIC4uLg0KPiA+ICAgIHR0eV9w
-b3J0X3R0eV9nZXQrMHg2NC8weGYwIGRyaXZlcnMvdHR5L3R0eV9wb3J0LmM6MzIzDQo+ID4g
-ICAgZm5faG9sZCBkcml2ZXJzL3R0eS92dC9rZXlib2FyZC5jOjUxNyBbaW5saW5lXQ0KPiA+
-ICAgIGZuX2hvbGQrMHgzNy8weGMwIGRyaXZlcnMvdHR5L3Z0L2tleWJvYXJkLmM6NTEwDQo+
-ID4gICAga19zcGVjKzB4ZjAvMHgxNTAgZHJpdmVycy90dHkvdnQva2V5Ym9hcmQuYzo2NTQN
-Cj4gPiAgICBrYmRfa2V5Y29kZSBkcml2ZXJzL3R0eS92dC9rZXlib2FyZC5jOjE1ODAgW2lu
-bGluZV0NCj4gPiAgICBrYmRfZXZlbnQrMHhlMGMvMHgxYTYwIGRyaXZlcnMvdHR5L3Z0L2tl
-eWJvYXJkLmM6MTU5OA0KPiA+ICAgIC4uLg0KPiA+ICAgIHVpbnB1dF93cml0ZSsweGIyNi8w
-eGZmMCBkcml2ZXJzL2lucHV0L21pc2MvdWlucHV0LmM6NjgyDQo+ID4NCj4gPiAgIEZyZWVk
-IGJ5IHRhc2sgMTI3MDoNCj4gPiAgICBrZnJlZSsweDJiOS8weDU4MCBtbS9zbHViLmM6Njgw
-MQ0KPiA+ICAgIHByb2Nlc3Nfb25lX3dvcmsrMHhhYmYvMHgxZTAwIGtlcm5lbC93b3JrcXVl
-dWUuYzozMzk2DQo+ID4NCj4gPiAgIExhc3QgcG90ZW50aWFsbHkgcmVsYXRlZCB3b3JrIGNy
-ZWF0aW9uOg0KPiA+ICAgIHJlbGVhc2VfdHR5KzB4NGNlLzB4NWMwIGRyaXZlcnMvdHR5L3R0
-eV9pby5jOjE1NjYNCj4gPiAgICB0dHlfcmVsZWFzZV9zdHJ1Y3QrMHhiNy8weGUwIGRyaXZl
-cnMvdHR5L3R0eV9pby5jOjE2NjUNCj4gPiAgICB0dHlfcmVsZWFzZSsweGUzYi8weDE0ODAg
-ZHJpdmVycy90dHkvdHR5X2lvLmM6MTgyNQ0KPiA+DQo+ID4gVXNlIHR0eV9wb3J0X3R0eV9z
-ZXQoKSBpbiBjb25faW5zdGFsbCgpIGFuZCBjb25fc2h1dGRvd24oKSwgYXMNCj4gPiB0dHlf
-cG9ydF9vcGVuKCkgZG9lcyBmb3Igb3RoZXIgZHJpdmVycy4gdmMtPnBvcnQudHR5IGlzIHRo
-ZW4gc2V0IGFuZA0KPiA+IGNsZWFyZWQgdW5kZXIgdmMtPnBvcnQubG9jaywgYW5kIHRoZSBw
-b3J0IGhvbGRzIGEgcmVmZXJlbmNlIHRvIHRoZSB0dHkNCj4gPiBmcm9tIGluc3RhbGwgdG8g
-c2h1dGRvd24uIEEgcmVhZGVyIHRoYXQgZmluZHMgdGhlIHR0eSBpbiB2Yy0+cG9ydC50dHkN
-Cj4gPiB0YWtlcyBpdHMgcmVmZXJlbmNlIHdoaWxlIHRoZSBwb3J0J3MgcmVmZXJlbmNlIHN0
-aWxsIGtlZXBzIHRoZSB0dHkNCj4gPiBhbGl2ZS4gVGhlIHJlZmVyZW5jZSBpcyBkcm9wcGVk
-IGluIGNvbl9zaHV0ZG93bigpLCB3aGljaCByZWxlYXNlX3R0eSgpDQo+ID4gY2FsbHMgYmVm
-b3JlIGl0IGRyb3BzIGl0cyBvd24gcmVmZXJlbmNlLg0KPiA+DQo+ID4gV2VudGFvIEd1YW4g
-cHJvcG9zZWQgdGhlIHNhbWUgY2hhbmdlIHRvIGNvbl9pbnN0YWxsKCkgYW5kDQo+ID4gY29u
-X3NodXRkb3duKCkgaW4gQXByaWw7IGl0IHJlY2VpdmVkIG5vIHJlcGx5Lg0KPiA+DQo+ID4g
-Rml4ZXM6IGUyNWQ0N2E1MjY5MyAoInZ0OiBzdGFiaWxpemUgdHR5IHJlZmVyZW5jZSBpbiBr
-YmRfa2V5Y29kZSB3aXRoIHR0eV9wb3J0X3R0eV9nZXQiKQ0KPiA+IFJlcG9ydGVkLWJ5OiBz
-eXpib3QrMDk4Y2VmYzA5MTFjNjhkYjVkYWJAc3l6a2FsbGVyLmFwcHNwb3RtYWlsLmNvbQ0K
-PiA+IENsb3NlczogaHR0cHM6Ly9zeXprYWxsZXIuYXBwc3BvdC5jb20vYnVnP2V4dGlkPTA5
-OGNlZmMwOTExYzY4ZGI1ZGFiDQo+ID4gTGluazogaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcv
-YWxsLzIwMjYwNDEwMDY1NTQ2LjIxMDY1OTItMS1ndWFud2VudGFvQHVuaW9udGVjaC5jb20v
-DQo+ID4gQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcNCj4gPiBTaWduZWQtb2ZmLWJ5OiBK
-aWF5aSBaaGFuZyA8emhhbmdqaWF5aTEwMTRAZ21haWwuY29tPg0KPiA+IC0tLQ0KPiA+IEJv
-dGggcGF0Y2hlcyBhcmUgbmVlZGVkIGZvciB0aGUgc3l6Ym90IHJlcG9ydDsgdGhlIHRlc3Qg
-cmVzdWx0cyBhcmUNCj4gPiBiZWxvdyB0aGUgLS0tIGxpbmUgb2YgcGF0Y2ggMS8yLiBXaXRo
-IGJvdGggcGF0Y2hlcyBhcHBsaWVkLCBub25lIG9mIHRoZQ0KPiA+IDcgVk1zIHRoYXQgcmFu
-IHRoZSByZXByb2R1Y2VyIHJlcG9ydGVkIGFueXRoaW5nLg0KPiA+DQo+ID4gQUkgdG9vbHMg
-YXNzaXN0ZWQgd2l0aCB0aGUgYW5hbHlzaXMsIHRoZSBjb2RlIGFuZCB0aGUgY2hhbmdlbG9n
-Lg0KPiA+DQo+ID4gIGRyaXZlcnMvdHR5L3Z0L3Z0LmMgfCAgICA0ICsrLS0NCj4gPiAgMSBm
-aWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkNCj4gPg0KPiA+
-IGRpZmYgLS1naXQgYS9kcml2ZXJzL3R0eS92dC92dC5jIGIvZHJpdmVycy90dHkvdnQvdnQu
-Yw0KPiA+IGluZGV4IDZhNmViOGIuLjdjZmI5ZDcgMTAwNjQ0DQo+ID4gLS0tIGEvZHJpdmVy
-cy90dHkvdnQvdnQuYw0KPiA+ICsrKyBiL2RyaXZlcnMvdHR5L3Z0L3Z0LmMNCj4gPiBAQCAt
-Mzg3NSw3ICszODc1LDcgQEAgc3RhdGljIGludCBjb25faW5zdGFsbChzdHJ1Y3QgdHR5X2Ry
-aXZlciAqZHJpdmVyLCBzdHJ1Y3QgdHR5X3N0cnVjdCAqdHR5KQ0KPiA+ICAgcmV0dXJuIHJl
-dDsNCj4gPiANCj4gPiAgIHR0eS0+ZHJpdmVyX2RhdGEgPSB2YzsNCj4gPiAtIHZjLT5wb3J0
-LnR0eSA9IHR0eTsNCj4gPiArIHR0eV9wb3J0X3R0eV9zZXQoJnZjLT5wb3J0LCB0dHkpOw0K
-PiA+ICAgdHR5X3BvcnRfZ2V0KCZ2Yy0+cG9ydCk7DQo+ID4gDQo+ID4gICBpZiAoIXR0eS0+
-d2luc2l6ZS53c19yb3cgJiYgIXR0eS0+d2luc2l6ZS53c19jb2wpIHsNCj4gPiBAQCAtMzkw
-OCw3ICszOTA4LDcgQEAgc3RhdGljIHZvaWQgY29uX3NodXRkb3duKHN0cnVjdCB0dHlfc3Ry
-dWN0ICp0dHkpDQo+ID4gICBCVUdfT04odmMgPT0gTlVMTCk7DQo+ID4gDQo+ID4gICBndWFy
-ZChjb25zb2xlX2xvY2spKCk7DQo+ID4gLSB2Yy0+cG9ydC50dHkgPSBOVUxMOw0KPiA+ICsg
-dHR5X3BvcnRfdHR5X3NldCgmdmMtPnBvcnQsIE5VTEwpOw0KPiA+ICB9DQo+ID4gDQo+ID4g
-IHN0YXRpYyB2b2lkIGNvbl9jbGVhbnVwKHN0cnVjdCB0dHlfc3RydWN0ICp0dHkpDQo+ID4g
-LS0NCj4gPiAyLjUzLjANCj4gDQo+IFJldmlld2QtYnk6IFdlbnRhbyBHdWFuIDxndWFud2Vu
-dGFvQHVuaW9udGVjaC5jb20+DQo+IA0KPiBCZXN0IFJlZ2FyZHMNCj4gV2VudGFvIEd1YW4N
-Cg0KU29ycnksIGxhc3QgbWFpbCBoZXJlIGlzIGEgdHlwbyAoUmV2aWV3ZC0+IFJldmlld2Vk
-KS4NClJldmlld2VkLWJ5OiBXZW50YW8gR3VhbiA8Z3VhbndlbnRhb0B1bmlvbnRlY2guY29t
-Pg0KDQpCZXN0IFJlZ2FyZHMNCldlbnRhbyBHdWFu
+From: Cunhao Lu <1579567540@qq.com>
+
+Add the RK3572 UART compatible using the Synopsys fallback.
+
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+---
+This is one of the subsystem submissions for RK3572 support.
+
+This patch documents the RK3572 UART compatible. The controller uses
+the existing snps,dw-apb-uart fallback in Devicetree.
+---
+Changes in v2:
+- Split the original RK3572 support series by subsystem.
+- Link to v1:
+  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
+---
+ Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+index e2ca126d58ba..777abf72bcd0 100644
+--- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
++++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+@@ -79,6 +79,7 @@ properties:
+               - rockchip,rk3528-uart
+               - rockchip,rk3562-uart
+               - rockchip,rk3568-uart
++              - rockchip,rk3572-uart
+               - rockchip,rk3576-uart
+               - rockchip,rk3588-uart
+               - rockchip,rv1103b-uart
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-add-board-ok3572-c-serial-8b31f0d1e136
+
+Best regards,
+--  
+Cunhao Lu <1579567540@qq.com>
+
 
