@@ -1,70 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297974;
-	b=xdY/uqUS68L/Gi5jDfLLw4GVSzuXVOO9YxWRFw/u/J8d4NmJfOFiWXr3Yodv/EMfPX18
-	 qywwLKCPdA2nDCX7IG9SxTFE4HJPX3dat7cmSS0BdVnhIsoz0ZjHWx/j9GSmDOeyVmZHm
-	 jwqwy/wV136HebMGPKD56rU1BOPACUrdU6yzBmZ3WINdqTj+p5SAojqtogOQr4o3XBGwc
-	 jZBZWfsNU1fPdx9lMoHbmZ+zkMtwykMYmAOC7Ri2Icjz+lwNxEQlbZNs4TEdpF5AhjjUq
-	 E4kmhoZnyK2/YjHONLyywgdzlppcsGfemNqkkqwH/PFr4IYHHlq4hBkNHrqBMGJ+UqA==
+	t=1796304999;
+	b=JQIT/wyVWRr6EhKFV4eBoEZbCoYU/mUHkNIgUY0p1It6GxSjG2nX8weOE00qFAR7kyL3
+	 DLUOh8PXTzA0h9NYkeYgqQt+OOaHztHoY61xpjurq9oZYXJC7BZTZRG5FpWxxRqepupwk
+	 /QNk/cHpp/IPZsgskZi00VSu3BOZGwKqn5i7NERhcava5r1j5t5RsULK9ZuLaQRxib9G8
+	 MRuVJqpVeeaRx4jvnkemR7P675tiwKRJm8Iwtkmr5SCZGtLnyNd9aVtMHfHQjw3hJg/lK
+	 K+IBsvz9qJ3G3kxHYLAVyrKCzFFEjdvMCUM/E38fpEzBVK6hECX6hmKWHKWloQ9ogVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297974;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=KB4+fr9AKdVg6FzSDAkov9xz15MN4wzlEcf4lRlqWOE=;
-	b=2lXAhb55y2JOQSd9Tw2xgpR6ZnrQlem3qATNz3Le9FnuVg9WixuBfB53M4OkovrJzYBP
-	 66la0hes55f1AV+cZsemHUSBjzuMDBwokBGjbrhlkLTK1F7HmQbyoazYMRmNCfjAgLVS8
-	 ImJvP4cWTrnCNwMlqP+7TPwRJy7+mVmobq0Xtoxoi99PgyRvd9UOW6SHTOI7S/1lWs+bz
-	 Ejav7ZwseMJdeNY9mgkpuiF9mEuY9Y2tXktDbBbfX7BaWokVX1g/nhR1rbuKv7aQkjjph
-	 XKGINtqe4pA1CCkiw/uTeWtzuV+6If2M8eV6XnXL3zfwcppEAmlL2LrkVE1JI0jNlZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304999;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=UnRcgXoyKNzCYWZD/dGuOuJdfqjWlMIEYkCqlSFe4ik=;
+	b=pwdZH5p5myNjWakvdpmUoX39UuLgnyD+ACw1TAJNu9fliiQ11GoVYiyTXo83UyrlDv5/
+	 TvdAtxviJb2SDj8TX27L9gk9IXjk2oyzE6zczBNgeVSfgyOcpSTH+rGwC+nSSp2YyJ/OS
+	 6nEC/THnSt7EhOv7I2jqaIewExibX9kcgR5MH6x/jfaDtOMYT0hI49t6KKEe9MVpFhwCu
+	 gyYhe2zKQ5cZQvh70FymNUZ3kj1SQ62x/4RlMsR2xf3MJOTfG73pqylNBTbsBVDknA+fU
+	 1euQuLY/cDM7G5GzwidjRFMQ6FEEhCrFTMAnb6YzkMRhqDEnPrx2Wc+YB1PBoc+bPGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u0j4pHAM;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+pBap9f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457B8606A682;
-	Thu,  3 Dec 2026 11:39:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 457B8606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE95F606A322;
+	Thu,  3 Dec 2026 13:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u0j4pHAM
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 4CBB2C0133E;
-	Thu,  3 Dec 2026 11:39:43 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CAB04604ED;
-	Thu,  3 Dec 2026 11:39:31 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4CD5911EA1A0B;
-	Thu, 03 Dec 2026 12:39:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796297967; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=KB4+fr9AKdVg6FzSDAkov9xz15MN4wzlEcf4lRlqWOE=;
-	b=u0j4pHAMjkNdngtV75Mx6htl2QsbIMHkzuGGfw1Z/FAhgPCQtvK3xw5gVDG+MgOs5KlDLv
-	/LCHmCF8I8ioKFgPGsHeyS64JA6EabBtPm/M8n6Ib556rAJhlDbs3V120daI/Qw5Cih+HG
-	4z7dZ3HEcOvE8zAkKnurbVCua+yUUSzLGUg24isfCwdV4Vb7HPm0x2qZ2s2j7uQxgFqoUY
-	8Wdm2V9GSq8FtdKc68jto+suDNAz8q8mJ9LUdZYDEFQiGJRZLL7Dh8hwGw1U1AlxRj9xqD
-	0X6Jell5SQT1W0UqBn3cK04cSglh3t+ZeRhOJNRjrVZVE1nKF8O7IrOvVG1kGw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Arina Kharlamova via B4 Relay
- <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Cc: Pali =?utf-8?Q?Roh=C3=A1r?= <pali@kernel.org>,  Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Jiri Slaby <jirislaby@kernel.org>,  Gregory
- CLEMENT <gregory.clement@bootlin.com>,  Wilson Ding <dingwei@marvell.com>,
-  arina.kharlamova@mbzuai.ac.ae,  linux-kernel@vger.kernel.org,
-  linux-serial@vger.kernel.org
-Subject: Re: [PATCH v2] serial: mvebu-uart: do not leave a stale port behind
- when probe fails
-In-Reply-To: <20261203-v08b-v2-1-79564cfdbb46@mbzuai.ac.ae> (Arina Kharlamova
-	via's message of "Thu, 03 Dec 2026 15:11:44 +0400")
-References: <20261203-v08b-v2-1-79564cfdbb46@mbzuai.ac.ae>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 03 Dec 2026 12:39:23 +0100
-Message-ID: <87a4mmioes.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+pBap9f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 731481F000C1;
+	Thu,  3 Dec 2026 13:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796304999;
+	bh=UnRcgXoyKNzCYWZD/dGuOuJdfqjWlMIEYkCqlSFe4ik=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=a+pBap9fnXvWtgctK6jUNqOjHZMBNhzm1JWXiwQVURkucnZTyA+vs+wOTIUDqPD/G
+	 c5fjUMFUrWf+UqyM4EVEI0kKtTRlocVeiQrRjL2f5XrepcsCTACnFpP+D7PJSnWO7T
+	 zkEFaTvydi357iN98Iw/5h0t2l7Hb8y+SielGBMzGGStExRmZtXlbqXo7qNkjmh+6f
+	 7sE2HJ9AO4hdm8JsUsicj8YNQ/XPAnLD8/IvfLdzQzGimjnV53IJ3AlVjzoR3PGGVL
+	 G0I5j2fQlEjC2rhaZoEJ8wRI+F5iKjuCKX5iw3nQgjH7Ijw+COjIz4UYxf0M8Vgi5t
+	 44aEUqN8SmKeg==
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -74,55 +49,57 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] dt-bindings: serial: Add compatible for Qualcomm
+ Seca SoC
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Praveen Talari <praveen.talari@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <d41a6a0104cc10d450c23ab5790c009b940044fb.1796218513.git.yadu.mg@oss.qualcomm.com>
+References: <d41a6a0104cc10d450c23ab5790c009b940044fb.1796218513.git.yadu.mg@oss.qualcomm.com>
+Date: Thu, 03 Dec 2026 14:36:35 +0100
+Message-Id: <179630499535.127483.18252463668308282119.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On 03/12/2026 at 15:11:44 +04, Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org> wrote:
-
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->
-> mvebu_uart_probe() fills the static mvebu_uart_ports[] entry with the
-> devm mapping and the devm private data before it gets the clock and
-> the interrupts, and keeps them if uart_add_one_port() fails. On any of
-> these failures devres unmaps the registers and frees the private data,
-> but the static port keeps membase, mapbase and private_data.
->
-> mvebu_uart_console_setup() only checks membase and mapbase. When
-> another port registers the console first, for example with
-> console=ttyMV1 and ttyMV1 still waiting for its clock, the setup
-> callback uses the stale port, accesses the unmapped registers and
-> dereferences the freed private data.
->
-> Keep the mapping in a local variable, test is_ext through mvuart
-> instead of the port, and store membase, mapbase and private_data in
-> the port only after the last step that can fail before
-> uart_add_one_port(). Clear them again if uart_add_one_port() fails.
->
-> Fixes: 30530791a7a0 ("serial: mvebu-uart: initial support for Armada-3700 serial port")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+On 2026-12-02 19:05 +0530, Yadu M G wrote:
+> This series was prepared with help from an AI coding assistant
+> (Claude). It assisted with review on the device tree, bindings and
+> driver (formatting and alignment fixes), rewording commit messages,
+> and running the validation steps (checkpatch, dt_binding_check,
+> dtbs_check and W=1 builds). All changes were reviewed and tested on the
+> Seca Ride board.
 > ---
-> The static port array keeps pointers into devm memory after a failed
-> or deferred probe. This patch moves the assignment of membase, mapbase
-> and private_data after the clock and the interrupts and clears them
-> when uart_add_one_port() fails. It is independent of my earlier clock
-> patch for this driver; both add the same ret variable, so the one
-> applied second needs git am -3.
->
-> I noticed this while working on "serial: mvebu-uart: disable the clock
-> when probe fails":
-> https://lore.kernel.org/r/20261129-s2p-v08-v1-1-342b7170e692@mbzuai.ac.ae
-> The Sashiko review pointed at it. With the help of an AI coding
-> assistant (Claude); I reviewed the analysis and the fix.
-> Compile-tested only, not tested on hardware.
-> ---
-> Changes in v2:
-> - Set private_data after the clock and the interrupts too, and clear
->   membase, mapbase and private_data when uart_add_one_port() fails
->   (Sashiko review).
-> - Fixes: point at the commit that added the uart_add_one_port() path.
-> - Drop the Reviewed-by from Miquel Raynal, the patch changed.
+>  .../bindings/serial/qcom,sa8255p-geni-uart.yaml           | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml b/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml
+> index 8496f822dfa5..89fcddbd6adf 100644
+> --- a/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml
+> @@ -19,10 +19,14 @@ properties:
+>            - qcom,sa8255p-geni-uart
+>            - qcom,sa8255p-geni-debug-uart
+>        - items:
+> -          - const: qcom,sa8797p-geni-uart
+> +          - enum:
+> +              - qcom,sa8797p-geni-uart
+> +              - qcom,secaau-geni-uart
 
-Not sure it changed enough to drop it.
+I cannot find secaau being added to qcom-soc.yaml. Was it posted
+somewhere? If you are doing concurrent work, then please don't and align
+internally, because we have unfortunately little patience upstream for
+misaligned teams from the same company.
 
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Best regards,
+Krzysztof
 
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
