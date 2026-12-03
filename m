@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796352748;
-	b=uPBD6o7bYqcd4irunwLJGcMyadpUBpcIpv4/K/mYFWXAJ8HWzyWhHrXQaCvQmR5h18Kc
-	 peR1PUaLguyKVw/wuA/G+Ne6DqUiBAUYIKqHmS50O7apg34aJI7HK/Fb9qYO+DPG/RlWb
-	 YSp11BToiYeCOeMFh6Vk95sywBYCMA9IaAWKASOHWotnHKgPVs4ctSJDgbck+NK1FOu1o
-	 ztTp2R/NLyuB/+ob6dw6tA9yR/V68Z9HCnld5GFowoDGMr2LMLOjOPaPVY3Rq6vKHJqOv
-	 gKnJTFySr3pqk0DjRJkd2kFhskodedWcWOMNd0FRKnrHuhUz6tVlGdyB+HZ2CQG5l+g==
+	t=1796354626;
+	b=imjtrmzNHKb/6WjLQP8XZFfDIwdNHKX4C6wOWoqusebrZSYrUhKk210KtlVT4q00lsGC
+	 F+oY4/dVs11t1cKvBIu7VL2riQ4YMO+XFB2juybLDvNEbBIoHKfeluJytY040eD69KsF4
+	 Oc2sotJ18pHI74qzZS/CklYnbH6Gu75RorBbIYaTiZlcrM/ExWNLHqRcHFeeTR5EMHyw0
+	 n7ZZ4rNXux2rOTQzvy0BVQRCQU0YdFkdxVgjNa+dfgF4vMNFKyMwlKs1qh5sGAaXzwEDU
+	 VMlCZJuc9NuBOydbYexDxhML9JSua/J7ufig+b5iiwn++rjJ1+HqK7Bcc4d74BXM73g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796352748;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=63Zcb4bf+XXi5ALVfsbc5okN9zYEv4FM3xLy9DroZaI=;
-	b=KfJUjnPWQtfdWQNllErBIIhc2m03RBOOCRfYIQqdVS3vc1EGhZDCZrQ9LAucgaey4goW
-	 R6PB+0zc2UYDSniPXYWlUt0/QwSbeHBEWqpHGWdqcoKfKzXLjDPn2+qZFQY1Acp1jjdk6
-	 QVT5HQey3207n9D8LTt6wTErBOHJvEPsAdV8s0yRYA1oJAnJVbueAOtUADPSr2mvC/O7p
-	 1k/Rz+u5LJlJqJ1Xg5e2CvXEOQGxd+TYWDPKMyuujKoSu2EwViGfhL4ANLc2JiRxnLStn
-	 JzCFt8J+Rk7XZEvpWaKHfoyjZNu6BMwWjwgVUZrsf1VvCb9yRR4z6SlXUXnNjbNMVmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354626;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=W8jMt0zrbpjt7OvAkNhUvrXldhS6bQfmvvVlKIXediU=;
+	b=jLO1B2QR1REAaNSt8SXxDF0mXaMLzMSoPnK2K9YvdpDUHP+WeUQddBBgkegQOik3SqBx
+	 Xx0PdP90zYukTXMruth++AjgbaSbSkNHAhVqmu5eeL5F+qlZNQsaYac4feHhgIP4w4eWA
+	 Hdv5WlRj5FmNchAThoRfBs3o1UC6HVyr/kRBbz5UC2aSsFjUkBCdcHzCXrEPm6neSCF+v
+	 AFewH7UIPVif+yZR5rHG/eyH3iGBmMTh7fkPSBjgOhDqwpKefqGiXs+u+fH4jQWseQUQ0
+	 ibTZh4j1uhH5gawyXeoc3nQfc7ch53d2Toyb8ea0VNrqp/rGrFJZ9AeSs9NDPAgCYBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DERbzR4k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E12h11Of;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E780606A32C
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 02:52:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B603F606A336;
+	Fri,  4 Dec 2026 03:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DERbzR4k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C221F000CE;
-	Fri,  4 Dec 2026 02:52:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796352748;
-	bh=63Zcb4bf+XXi5ALVfsbc5okN9zYEv4FM3xLy9DroZaI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DERbzR4kEZbRm3R9atXWpH7yrRidDNVKaF7JDcy6f7EIJlL7MmFdiFbje3/v12ZNd
-	 F62ZgxYADka2YbcY/oD+OcNF+IRPM+e49tblhHGTZmMegb8Q26A+DF/cvnE3nVh3rw
-	 tAZC3+pO1+PbFzeYuzrVynm0hk49pr29n1gxdVjuIpWpqDLoB6DDz/1ndZ1JCZHt/7
-	 UtvFIVckCi3jRJHzuoGOscK2t69KwMjnc42PSBPMFobGN9TYRHS+z2ziVARvuYgvfK
-	 D0t+qu/BSd++9ObyzW/l9zVvvRnbLfopRKNdxoMDZS5LxR34nuM83heOd8uzTVLgsV
-	 sbgxPDEjRPxYg==
-Message-ID: <sashiko-outbox-249010@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] serial: pch_uart: allow DMA channel lookup with modular
- PCH DMA
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pengpeng Hou" <hppiscas@163.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <179635165732.74470.15556338453226119146@163.com>
-References: <179635165732.74470.15556338453226119146@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:52:27 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E12h11Of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 778A81F00934;
+	Fri,  4 Dec 2026 03:23:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796354626;
+	bh=W8jMt0zrbpjt7OvAkNhUvrXldhS6bQfmvvVlKIXediU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=E12h11OfzI19jqs+NG4Ra+OtbnoeZ19kGeXavz/R0TboSH29kKozPq2Q8L8cZbi+a
+	 nzM4KNYSQXqq28YMf4UFeMw6o+xem+EMOFJBM3uIWqNZYwxsh4SMbJ/WxPV4wNGbi9
+	 BoLe26GnS8knI+r83ihyOuoXBfn6hnAsLw219oBA=
+Date: Thu, 3 Dec 2026 18:56:57 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: rafael@kernel.org, johan@kernel.org, david.m.ertman@intel.com,
+	iweiny@kernel.org, leon@kernel.org, ojeda@kernel.org,
+	boqun@kernel.org, gary@garyguo.net, bjorn3_gh@protonmail.com,
+	lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
+	tmgross@umich.edu, daniel.almeida@collabora.com, tamird@kernel.org,
+	acourbot@nvidia.com, work@onurozkan.dev, igor.korotin@linux.dev,
+	bhelgaas@google.com, kwilczynski@kernel.org,
+	markus.probst@posteo.de, driver-core@lists.linux.dev,
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH 6/7] rust: usb: remove the disconnect() callback
+Message-ID: <2026120344-mongoose-preset-ee7b@gregkh>
+References: <20261112005455.1224352-1-dakr@kernel.org>
+ <20261112005455.1224352-7-dakr@kernel.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -59,21 +62,20 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261112005455.1224352-7-dakr@kernel.org>
 
-> When PCH DMA is built as a module, pch_uart_verify_port() returns
-> -EOPNOTSUPP before attempting to acquire a DMA channel.
->=20
-> Test IS_ENABLED instead. This lets the driver look for channels when the
-> DMA provider is modular. DMA mode is still enabled only after channel
-> acquisition and RX buffer allocation succeed.
->=20
-> The issue was found by our static-analysis tool and manually reviewed.
->=20
-> Fixes: 3c6a483275f4 ("Serial: EG20T: add PCH_UART driver")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+On Thu, Nov 12, 2026 at 01:53:00AM +0100, Danilo Krummrich wrote:
+> The driver model uses native Rust lifetimes to let driver data retain
+> device resources and an Interface<Bound> reference for the duration of
+> the binding. Both remain accessible from the destructor, so a separate
+> disconnect() callback is no longer needed.
+> 
+> Remove usb::Driver::disconnect() and document that device teardown
+> belongs in Drop or PinnedDrop.
+> 
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-Sashiko has reviewed this patch and found no issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179635165732.74470.=
-15556338453226119146@163.com?part=3D1
+Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
