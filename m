@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374924;
-	b=Ucp0+qQCesRZUl8TsLu2rsJ3J/i5/WKvNLKGKwZTjRoHv+zHhmHGWmhL+4ye7MOFUwJv
-	 NsE4LPlgwSK90M/qW9UP9e5Y4CqpwLhteZ9qgntFxzgRVOPE7spO9CqHECteSfpBnimOs
-	 e62SYLqTRv1W48n2ro8okkV1d3/6/3M5aSd3SiNVdyU/zDqWEQBuY+7/Z4B3mkJJeXJDb
-	 4WjecpdWoZHFk8GKKxN2ijAp0Hl9+u4f8mOE8LaIb9g1TIXFB1HVGKi7gbwxC/ZVqkL83
-	 maCqNDnFW+Xh/I+QTZcvFSvn1akGbMQQKokmSs/3RuPGkKlN/zeLZM4GGet/huZVgCg==
+	t=1796374922;
+	b=5c7TUdKzzuUPX0Qt+sEWH5w+9LZ+PMiBIB69hDVGsiZCJ6Xca+L2mq1o43XJYI/ANn6C
+	 m1W8qvQawwvEL/tz9UIZub5cALOVVA9Efc9+3qBTmlbIHlfZEV2gZ/WEfGwhHH037b1is
+	 aAuh7JB+nSzBqDir+1WerYn6o5No9R3ZtD+sSGtvuUybXR2xT/MooERbJPCOW4qr5fAP7
+	 FFqx6/Up6u5ETDIZjVr2DFgcfctS3A1AytCBiIpYJBDOyAmSL15yeciB1lCLeZcbg59HZ
+	 GC7fTGGK8nt5VqgfxRpLv8cmjx04V2qP0Wd62scUXnpwmx6HjvAyoPOpyjzCyGabWVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374922;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AD1i7Wsm+QSI6JidPY+HPNbQPBz82ht3TSmIaGLs5to=;
-	b=Vu5Zu2i1IqjEls1ugQWjubLlfUxyKbnOVsIKKqXvwStkKrHS/4avSIvpeSD7nuJgj/5E
-	 dASxomBfPoCnQc58qfKs93Sm148+AZ3pfglXTPeo469fUB62yeIoCj0ZoISipTHaoqoUy
-	 dU/Oc7xkPQ4hD4SFc87oT+1lTqfUpJSJTcfWMgWpGtmkPRrn+B53c14HRtPkRBwO8/u+a
-	 1jLsIhkua8Lv9cMa3JXNrYqDOfY9C5t6+XX9zrlMBZSFK9g5tgu+dPwpzf0NCX40LxhcP
-	 A44JU/U+cQwTxSXUNHKlJsdaEOHNnxIp2KnxB9FKwHseATt9hKKovZLl9Ap58COhTOg==
+	bh=gx3H7b1ABR5OTxvfqUAm3qmfv708INsi0+c0FLcTrP8=;
+	b=FaB9KHor29HL1p+NcnsbFrYtlppjGSLfuZzNb+P3ong56lKeyVLwZqtsQUzJ5iZW1qLw
+	 hz3LYTarczDewgFG5JiDtc3EbZt8oBWbyeIwbNN3S/Yhz4tDlDQCN0mLy83q9blxLhu2Y
+	 B/den+9Yp+ZhWv22XmBqUnplJPMmUboKCo4DSuEAjvKr99g80WUY4ogSK4BQbiV8yFHAU
+	 UHrixPcpa6R2JVJDP3RvpcgfK4rGv0EDvS9cY6+aLi90IwMkk0BOfBuIrtBCdoBCzi9wW
+	 up3401YzO1Qj+0bWGfe+ckh/gsF6uWyewvFM5rANnYbk/syU1rWAlPDfI21FfgZS5fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hpTDKZIJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z4qedSSu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1FA606A6AE;
-	Fri,  4 Dec 2026 09:02:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC27606A69E;
+	Fri,  4 Dec 2026 09:02:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hpTDKZIJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733EA1F00934;
-	Fri,  4 Dec 2026 09:02:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z4qedSSu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CDF41F00A08;
+	Fri,  4 Dec 2026 09:02:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796374923;
-	bh=AD1i7Wsm+QSI6JidPY+HPNbQPBz82ht3TSmIaGLs5to=;
+	s=korg; t=1796374921;
+	bh=gx3H7b1ABR5OTxvfqUAm3qmfv708INsi0+c0FLcTrP8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hpTDKZIJlwSbscLCR3BmaRdFqxOeyVyzoA4MmOLuR3b6zkZqwNRsuBODP+6IHG6pk
-	 X09YTM1N9AV/fB4/wUKFE9Mz8i2go9xN6tLyDZlfecO1o17z6wD4p7rFT4vExeo/uQ
-	 VVpGSvtQx6FJuX+hnCiLyXJxZdoRG4ZV9eBXAIL4=
-Date: Fri, 4 Dec 2026 17:50:10 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Yingjie Wang <1075151112@qq.com>
-Cc: jirislaby@kernel.org, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250: Disallow runtime changes to nr_uarts
-Message-ID: <2026120435-emphatic-renovate-e3bd@gregkh>
-References: <tencent_23BFCCE74C508AD599E72011EAE5E409C006@qq.com>
+	b=z4qedSSuDW+36VhEhKoBbApUc9Q9PF6/k7EmINo8zUKagpYD0FeTm70S+h6KbL8bN
+	 XYEt3+9K0hrQSvhvU1NxEvJUAZgJC+V7Z4/9f2grIt/i0qRUYRBLtXHWsT9dOzWOcY
+	 kcXpZU42mb6Ahce0b8tdwQSDhX8+Azfib1l13M5w=
+Date: Fri, 4 Dec 2026 17:47:58 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com,
+	syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] tty: n_tty: hold termios_rwsem in
+ n_tty_lookahead_flow_ctrl()
+Message-ID: <2026120429-sharper-approval-9326@gregkh>
+References: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -55,57 +61,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_23BFCCE74C508AD599E72011EAE5E409C006@qq.com>
+In-Reply-To: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
 
-On Sun, Oct 25, 2026 at 10:06:09AM +0800, Yingjie Wang wrote:
-> nr_uarts is clamped to UART_NR while the initial 8250 ports are
-> initialized, but it is also used as the iteration bound by the remove
-> path. serial8250_get_port() assumes that the index is within the
-> serial8250_ports array.
+On Wed, Dec 02, 2026 at 06:08:54PM +0000, Jiayi Zhang wrote:
+> syzbot reports a data race between the XON/XOFF lookahead and TCSETS:
 > 
-> Allowing nr_uarts to be changed through sysfs can therefore make the
-> remove path access beyond the end of serial8250_ports. The value also
-> describes the number of initialized or dynamically registered ports, so
-> changing it after setup is not safe even when the new value is within the
-> array limit.
+>   BUG: KCSAN: data-race in n_tty_lookahead_flow_ctrl / tty_set_termios
 > 
-> Make the nr_uarts module parameter read-only through sysfs. Boot-time and
-> module-load parameter parsing remain supported and still go through the
-> existing clamp.
+>   write to 0xffff88811a4798e0 of 44 bytes by task 9666 on cpu 1:
+>    tty_set_termios+0xc0/0x900 drivers/tty/tty_ioctl.c:335
+>    set_termios+0x36e/0x4b0 drivers/tty/tty_ioctl.c:516
+>    ...
+>   read to 0xffff88811a4798fa of 1 bytes by task 9026 on cpu 0:
+>    n_tty_is_char_flow_ctrl drivers/tty/n_tty.c:1196 [inline]
+>    n_tty_receive_char_flow_ctrl drivers/tty/n_tty.c:1217 [inline]
+>    n_tty_lookahead_flow_ctrl+0x1b0/0x2d0 drivers/tty/n_tty.c:1492
+>    tty_port_default_lookahead_buf+0x91/0xc0 drivers/tty/tty_port.c:59
+>    lookahead_bufs drivers/tty/tty_buffer.c:435 [inline]
+>    flush_to_ldisc+0x28b/0x350 drivers/tty/tty_buffer.c:505
 > 
-> Tested on x86-64 with CONFIG_KASAN=y under QEMU:
-> - 8250.nr_uarts=5 is honored at boot.
-> - Writes to /sys/module/8250/parameters/nr_uarts are rejected.
+> and a second one between the lookahead and a hangup:
 > 
-> Signed-off-by: Yingjie Wang <1075151112@qq.com>
+>   BUG: KCSAN: data-race in n_tty_flush_buffer / n_tty_lookahead_flow_ctrl
+> 
+>   read-write to 0xffffc90002eed270 of 8 bytes by task 368 on cpu 1:
+>    n_tty_lookahead_flow_ctrl+0x52/0x2d0 drivers/tty/n_tty.c:1483
+>    tty_port_default_lookahead_buf+0x91/0xc0 drivers/tty/tty_port.c:59
+>    ...
+>   write to 0xffffc90002eed270 of 8 bytes by task 19255 on cpu 0:
+>    reset_buffer_flags drivers/tty/n_tty.c:322 [inline]
+>    n_tty_flush_buffer+0xa8/0x180 drivers/tty/n_tty.c:350
+>    tty_ldisc_hangup+0x77/0x480 drivers/tty/tty_ldisc.c:699
+>    ...
+> 
+> n_tty protects the termios and its buffer state with tty->termios_rwsem.
+> tty_set_termios() replaces tty->termios and n_tty_flush_buffer() resets
+> ldata->lookahead_count with the semaphore held for writing, and
+> n_tty_receive_buf_common() holds it for reading while it processes
+> received characters. n_tty_lookahead_flow_ctrl() reads the termios
+> (I_IXON(), START_CHAR(), STOP_CHAR()) and updates lookahead_count
+> without the semaphore. So the lookahead can see a TCSETS half done and
+> start or stop the tty on a character that is no longer a flow control
+> character. Its update of lookahead_count can also undo the reset done
+> by a concurrent n_tty_flush_buffer(). For tcflush(TCIFLUSH), tty_ioctl()
+> first empties the flip buffer, and the ldisc flush then resets the
+> count, so a lost reset keeps counting characters that were discarded.
+> The receive path then treats that many new characters as already
+> handled by the lookahead and skips their flow control action.
+> 
+> Take termios_rwsem for reading in n_tty_lookahead_flow_ctrl(), as
+> n_tty_receive_buf_common() does. Both are called from flush_to_ldisc()
+> with port->buf.lock held, so this adds no new lock order.
+> 
+> Fixes: 6bb6fa6908eb ("tty: Implement lookahead to process XON/XOFF timely")
+> Reported-by: syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=0479f67e520e4910d370
+> Reported-by: syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=2430ce6b487fe0119d03
+> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 > ---
->  drivers/tty/serial/8250/8250_platform.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Both syzbot reports are still in moderation and were not sent to the
+> list; the Closes: links show them.
 > 
-> diff --git a/drivers/tty/serial/8250/8250_platform.c b/drivers/tty/serial/8250/8250_platform.c
-> index 9d9dba4e0439a..2b07337407fd1 100644
-> --- a/drivers/tty/serial/8250/8250_platform.c
-> +++ b/drivers/tty/serial/8250/8250_platform.c
-> @@ -385,7 +385,7 @@ MODULE_DESCRIPTION("Generic 8250/16x50 serial platform driver");
->  module_param_hw(share_irqs, bool, other, 0644);
->  MODULE_PARM_DESC(share_irqs, "Share IRQs with other non-8250/16x50 devices (unsafe)");
->  
-> -module_param(nr_uarts, uint, 0644);
-> +module_param(nr_uarts, uint, 0444);
->  MODULE_PARM_DESC(nr_uarts, "Maximum number of UARTs supported. (1-" __MODULE_STRING(CONFIG_SERIAL_8250_NR_UARTS) ")");
->  
->  MODULE_ALIAS_CHARDEV_MAJOR(TTY_MAJOR);
+> Tested in QEMU on 946d9ed1aa02 with the syzbot C reproducer and the
+> kernel config of the first report. The second report has no reproducer
+> and was not tested. The reproducer runs for 5 seconds and does not
+> turn KCSAN on (the config does not set CONFIG_KCSAN_EARLY_ENABLE), so
+> for the test it ran for 9 minutes, wrote "on" to
+> /sys/kernel/debug/kcsan, and filtered four unrelated races
+> (move_linked_works, queue_work_on, process_one_work, ksys_read).
+> Without the patch 5 of 5 instances reported this race within seconds;
+> with the patch none of 5 did. Three of the patched instances later
+> reported a race between copy_from_read_buf() and
+> n_tty_receive_buf_common(), which this patch does not touch.
 > 
-> base-commit: 1184f87e2790e8af9be3116f608d2e86b4792d7d
+> AI tools assisted with the analysis, the code and the changelog.
+> 
+>  drivers/tty/n_tty.c |    2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
+> index e6a0f5b..725d6ed 100644
+> --- a/drivers/tty/n_tty.c
+> +++ b/drivers/tty/n_tty.c
+> @@ -1480,6 +1480,8 @@ static void n_tty_lookahead_flow_ctrl(struct tty_struct *tty, const u8 *cp,
+>  	struct n_tty_data *ldata = tty->disc_data;
+>  	u8 flag = TTY_NORMAL;
+>  
+> +	guard(rwsem_read)(&tty->termios_rwsem);
+> +
+>  	ldata->lookahead_count += count;
+>  
+>  	if (!I_IXON(tty))
 > -- 
-> 2.43.0
+> 2.53.0
+> 
 > 
 
-You are breaking an existing userspace api for no good reason other than
-"root did something that broke the system", right?
+What changed to cause this to be needed now?  And why the "private"
+syzbot reports?
 
-Why not properly fix the issue instead of papering over it this way?
-
-thanks.
+thanks,
 
 greg k-h
