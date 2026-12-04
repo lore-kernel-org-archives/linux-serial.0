@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378724;
-	b=nF1wDEp/x4+FFCb8UblPggT/852/vUSd+0vzmKd8/KE0MGIRGavzd/g7oAYAAKTY9y/x
-	 uYn/ISY4duT2kww9RoMynXG98h6aQDNK2cbY1F7Nzv5UNY73MLwk+WjJpokXUel7KWZZq
-	 4RK+Io97j+cnuVvWhwIRBjSJNaBJllSKy4ErCyAsV9HoX4WF13Fw/4F8jqNZyHMxeYqQD
-	 ifmvJON7awOO5nrLVIbw3Fi1LgFk2YYaWpQu9DaPDbFUr3Bdy0uvQ45j8v2YkmPR8+piO
-	 6upUfydgeyn/CxdQyOkD7GVzLGC4mDPk+dnHq7B/dRb84+ayOql9pO0u8qt0aCk2Qrg==
+	t=1796378847;
+	b=OSaBmk8T5TR4jmv+3tmSlSiq8RSKAyNBroMb0CYHUjsOW0Dp+DbJCx/KlBXjJnzRqgVB
+	 NnDRlkxyzQt4LKaGc39ezuDWco4n4xzdDoIKdy8iq0vjqhZe+/amwjqJC4VIhWnpHAeQP
+	 qoQGPN2fsIgu3uYYd1DiMLfFfwThzvnl8B/6seBQcG79VHLWegj13/GbcQ2L4ag3yFMlz
+	 cNIOT8Xi/Jm6tmZveDFE9YAlx25q4GQgXDm+4iLC/gMM+MOm+xYWEzF++x/Yb39uvroQA
+	 pqQeDxZHz8/f0Mtw/+memnUxeOAGsElS8A6q5FdVZWOqyrnZUVpUYWDEf+bMwwVlx6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378724;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=x5PTzfkUDVqNF8/kYEUCrlP6vitI5harNBsz7RI/Hjk=;
-	b=LpZfRaHo4M8uqFRtW81Hu0U0A8iTwcMneoTSP+RhklrVwfr7GCBVYdfoHQ1/Wa7DGWwy
-	 9944dioNPfh2xC1shBS/aeCbIrsOIiyOHip8Bu7r1EEIkm6ftQrTQPr7RGMvnXGZYo0jv
-	 4aAe/pkTmU8o4m9In/+XhLx/qWcDg4nlp67QWrQtksibLIJjkAD+rBs5v2jrzlXiNDWZl
-	 ik/J/YvmXmoy781nGibBZ+IImVMsGoy2Vnu3ZhpqERhpvozH0o2KJ0WH6lFsdVX/fd1ho
-	 QUTGNYqoMnFLRKUsWNCz5uvnfcNRSDR5I1GGDt2AFv3aUIkLuYaWg1/65IyRG6Y/f/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378847;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bImJ7B+cMozEb7Rygh2iADJmHHW452MeJmhA4Zzb9i0=;
+	b=ykR41kBdF8aR7pGhIyrDnSW1M1Eol2bvCv2WxacKILOjhpkOEu4yddPZqrqw+WvNV2ui
+	 1LhDz1OjWYFQNoxW9D2XickFH0zTM7awwVI1Xbyso1asm/Vpm5US9W/v5bKQqi/RPHb5g
+	 t7TzLosPYwoDMuB3GJuZixs1EJSXUbd57x3KM8Mna4in5uvdnnnyxUBr9XvqzHYLgNAob
+	 g0lYz8AgsjndzlJa/DKRxv16YY1gOvI8V6wBO0PyXyO5p1tiun1GcGYJ8pHHV1j1uGhSV
+	 0C4d95I0yPV/i/la0JqQVXydOshfjpkXxMgCTTCrEMxiWX1Vo5EE6reBW42GzKc1h6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAqX+xvp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=razTakkm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E55606A683
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 10:05:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98082606A32C;
+	Fri,  4 Dec 2026 10:07:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAqX+xvp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5323F1F000CE;
-	Fri,  4 Dec 2026 10:05:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796378724;
-	bh=x5PTzfkUDVqNF8/kYEUCrlP6vitI5harNBsz7RI/Hjk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bAqX+xvpHD9Z9g39qmmNCU2EY9vVLWRr4pyKSOsThGiCenuSvhgkEw0K6IdgSYI+t
-	 ikwT9OZmP7I8cUY5ddk6mjETShKXTN2ND5BiK3FosM50Wdour9+E0g8H7bqviAJ5tC
-	 bTwbZwvqw/+lAsMVvuyWMOtAUN8psdD3sDvJmM1mI4iZYI9GJRTpJMtjpoOutd6L/B
-	 6mcmG17xccbF56Kj2qamGaqoXSiGwVcy7DmWwAJUbqk6E+8EZ5X7kUdUdfL/UKj6aN
-	 gZ+W0ePQxcKdWsmNm8UqWZGSv4RNQus/Z4sYJoxif9V600B4IA5ZcgAdrqj/4fNtGE
-	 FqvtMLdoFOeQg==
-Message-ID: <sashiko-outbox-249568@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] serial: 8250: account for partial receive DMA
- delivery to TTY
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261204-submit-serial-8250-dma-rx-accounting-v1-v2-1-f84eb4abbb2d@gmail.com>
-References: <20261204-submit-serial-8250-dma-rx-accounting-v1-v2-1-f84eb4abbb2d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:05:23 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=razTakkm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3BD31F00897;
+	Fri,  4 Dec 2026 10:07:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796378847;
+	bh=bImJ7B+cMozEb7Rygh2iADJmHHW452MeJmhA4Zzb9i0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=razTakkmenE3CF0WtT22ST+5N1F8lAhs9dBEpKwTj4oXYiwaR7bDeLwdSbtq1aHgT
+	 E7x843fwEhsJBpq+puiVaUqXbJ7ykTQ7M4kTteyxk++d4TMzc2PA2oSsgvTE4zo0Gs
+	 Ph3DwqgiIO7Rto0iA82TJ2DYctR93xAfsLwgFDSU=
+Date: Fri, 4 Dec 2026 19:07:09 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
+	Vinod Koul <vkoul@kernel.org>, Andy Shevchenko <andy@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Raul E Rangel <rrangel@chromium.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
+Message-ID: <2026120446-unmanaged-divinely-cd16@gregkh>
+References: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -59,21 +58,30 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
 
-> tty_insert_flip_string() can accept fewer bytes than requested when the
-> flip buffer cannot grow. The DMA receive path advances past the entire
-> range regardless, but does not record that some bytes were dropped.
->=20
-> Increment buf_overrun on a short insertion, as the PIO receive path
-> does for a failed character insertion. Keep rx accounting for bytes
-> received from hardware and do not retry data after the DMA buffer has
-> been released.
->=20
-> Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+<snip>
 
-Sashiko has reviewed this patch and found no issues.
+Wait, why are you sending multiple patches for 8250 that are NOT in a
+series?  What order are you expecting me to apply these in?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-ser=
-ial-8250-dma-rx-accounting-v1-v2-1-f84eb4abbb2d@gmail.com?part=3D1
+Here's how they look in my mbox:
+
+   1 N T Dec 04 James Hilliard  (2.4K) [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
+   6 N T Dec 04 James Hilliard  (3.5K) [PATCH v2] serial: 8250: release the transmit PM reference on shutdown
+   8 N T Dec 04 James Hilliard  (2.1K) [PATCH v3] serial: 8250: calculate TX length before preparing DMA flow control
+  10 N T Dec 04 James Hilliard  (1.6K) [PATCH v2] serial: 8250: account for partial receive DMA delivery to TTY
+  12 N T Dec 04 James Hilliard  (2.1K) [PATCH v2] serial: 8250: check DMA channel configuration errors
+  13 N T Dec 04 James Hilliard  (7.2K) [PATCH v2] serial: 8250: prevent DMA callbacks from restarting a closing port
+  15 N T Dec 04 James Hilliard  (2.7K) [PATCH v2] serial: 8250: clear RX trigger callbacks when removing a port
+  18 N T Dec 04 James Hilliard  (6.5K) [PATCH v5] serial: 8250_dw: preserve BUSY-safe fractional divisor programming
+
+What's the odds that's the correct order?  (hint, not likely....)
+
+Please send these as patch series.  Think about the reciever of your
+patches please.
+
+greg k-h
