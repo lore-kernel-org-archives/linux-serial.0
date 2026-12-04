@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380162;
-	b=xMcyybJXPh03EYJxR7KJDSs9ePblT9U5YUDkHTbzlwLtZxiWP+njwUv2lTqEqKK/zTRi
-	 l8iA/2Fbuzf13rnVNwsAGe6OdQtBJrz+HkzQvOz2Fa73V2b0em4rdNG33aKC4BUPln3Ex
-	 Su73ucNl/r+e6xh5e+XXTrZDDunMo0VWSvVlUqCBX2yGurWkmMY6vmVA7XBuMKxxEkj56
-	 C7g0aafF+AhUqHjWMjXlCq4ikYycGjNORfApuxIvGNYHPXV2XnduJR0x1ThQ3LMtDWH1b
-	 Ff0S/pgYLvwwlF8CqFfELswoUi8glK0/pQ6KqFz32oAJmlRfVFDkewoNcfnA2l2xkkg==
+	t=1796380224;
+	b=Z6lDt/rHjVY8Uveo6soh/4x1rFOIsEDW5dirqt9DYL7YTH7tNKMEtKz8ATiSXjRikhJc
+	 MDLRSf73Zh3To7if6AwB6kAJ+vcjSb0quihoXoih9jt1s7mC0/LBo0kj8osOB0D354OSH
+	 eP9UNCg1zLRJTFwcXfaxtZqNe883BaIXF7rH08ntb3yMbtmSO2DW75oCOLWVjTdJeZ3GH
+	 YlfzY56TwN5kdAncEFzXfhOQVXOi9MMoSeyrvBWk56KneNnsOqRxKBpfLu0yW6zfm60j/
+	 4FpmW9IrqexZNkb3KJuT3UmjsNnjZO3cx5LxIS8QvKkX7Cc/aSZSdGrcUpd3l2QHYrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380162;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=b9iM+6Y+Mu0g+e6w972qhOI7cq5MptWMdd6r3zlJgoQ=;
-	b=VZ7b0m/WODJ2Z5nfmIkVV9fwhhfti72hRVmWEzusgfcMVU8OaOfNOjDxt6Xu2UxFS10r
-	 KyI8hpEH+tBx7rk06eopa8ddsAR/UdOAvNP388A1lUNOgE15bhR/oipqaxqefjNjhyI5W
-	 NE7nU1xexjPjitAk7Dj86fOCK0AN0wvU1AH3rDEu7SnLGie0DKfqN7naiWculfF+x6WQv
-	 S42uhJ5oV85byq6ATyWk9fNvCPnV3ImBX9rPf9IY/P/Zjc84KxtkDYqmBw5eBwHEcDGCb
-	 XUPJ4ADQ6i0RGlsMLHRMwIJoyKhT6/7H96TRY3pB+dDN9XsSH66UADDUjJZOwrpBWrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380224;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Y1/M2WFMw1cPjbcPKLJvDsoCq5gUhk0dGt3wxqn+5v8=;
+	b=yngWhqwRX6BUOq6Cw2EaiFYP/mDCNvVFv8zhd8Dkp8ob+/W5u2cJVOYFjn74kl94y/ee
+	 A+KufJS4chbqdfcp4/dDvfBjPq1Hs0TSWXjFkzxjdClrvaeKb76w/yZYzUe2rMoriknTM
+	 6rCILMhgMyU8sXeX6lfQXap1pAjd9b+yK2yCbeBR4QfDWdd6Nmqg3bCsgV6bOukKtaO9V
+	 evQaHiLXHS05B8cN5Kqt6qITErcxrW5LT5fya8KhggQBpjMDazQfc8O6QiNdDPe//vrYO
+	 jjpdOcOR+o9nlIEZY2upvf/ppduDXuF80X8oKGPbST9g9EHK/xDUo9nhb0RdYpgrMMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyCu6aXH;
-	arc=none smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMTXNy2X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6983D60A263C
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 10:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6983D60A263C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48490606A32D;
+	Fri,  4 Dec 2026 10:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyCu6aXH
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-843b6f8e2c7so1159726a34.1
-        for <linux-serial@vger.kernel.org>; Fri, 04 Dec 2026 02:29:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796380161; x=1796984961; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b9iM+6Y+Mu0g+e6w972qhOI7cq5MptWMdd6r3zlJgoQ=;
-        b=QyCu6aXHclPWh0cNaI5dktER8EsaSLam4RjwDWEw2H5LmCk0tIZPFjlUhMVhRX9Oi/
-         e3//VvBASKSGBRdXoi+at13ru8e2c7w2YK7v5rWaVNxuN9g3OB5Iei12w9xa/nmsuXbo
-         wPrHYRUUkgbYKjIMHWh5a7aCOqt0sJY0XgzxOFavKM4aK7/uwyEd9TNieIRwixLtFi/+
-         KGGBQwwQwKaavRfLI+koi0y2anyRp4qP08CtcEuMWdNPSYRkHWDGt1GFgAuO7fXm/g9Y
-         wcXmhM1UZQYxpDWiP/hTwIZMpGKMBuCFJSQlP/jnvXVvXhya08DCcmPyImLuyM3EsSul
-         Y6WQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380161; x=1796984961;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b9iM+6Y+Mu0g+e6w972qhOI7cq5MptWMdd6r3zlJgoQ=;
-        b=0vU7qHfNTDgNfHxw2PmEzdEJShtxnsYAbfPeunCSOHh7mSY8O5DyIf0R02hVVth1bu
-         vvAXvhps6z1i/TE5Iu7y2cKVWYRxvlUhs8JGHVfWOXOxsYS3bkcKFOW5mnypnX+sb5ML
-         JUqcbYOOKOel41ewHATdh4UTNiyDbMV7FMvQPCw/RUebMbsmAxr+j+p30qzT7+JWJZa7
-         /HrGOrVs/gGmAV8bRiq4CqRpRnLx8VF+X2gXx3h10Jll9QDQkBk3XZZrZn+waVwapK+F
-         p6YdzyOf11SpkggrgQJMOJQDPLURff11MtRNjcX9L0KFVHMxOmbFf6tM8QdnZsa+3o3/
-         mw1w==
-X-Forwarded-Encrypted: i=1; AL+hErEg7VCsR/gexEuY4417hwJ0u2lFH3LJflIUB1quyZ+MgREajnFsrjVZB/3/8boevB0ARZBV3mXstcU9XKA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/2ieNmiIwvSd9qSMXi05XDe6gUsp3nfYnMFurN07HUiuvsgZLH
-	8t/vES603sw7ll0/t1hHrbOX/B8noT0o8aPsi42PAuY74lBWlCBI7GLk
-X-Gm-Gg: AZFdTZcnyxzaHyLLTyXbOsR+pJEnMV9jsUzqUzVYHxwtD3Q9pRdy6L87vKE50T/MNDJ
-	8i88aP/uUmHtVA3g2uusbplf8ZdE6RkrJL3BQbfsNwoB26MXMW+agvjGzkwcwxy/EhLW8dCQMHu
-	1izmIczgxkE7u+gbDSyR2MkIXpPD0TFZofVXJ2tNA0AuMpry0iihXLS9wtSc5FRkit6+uKuJZBG
-	rc9Gq474zdKKX/zMKB+j/XkCB+YRkEy14ivfhbPloao4k/dVUnEZVJQBT1+93yVjeV7lkEIklmn
-	U+7JbHbDrYWAnQaC11m1vC01xKGL8+xbyDfrK5ISFX5W/JgL2ASiYOSRwPLMLW+ubUbWKSmA09n
-	wQGnNlYUth9E69onE6wLIM8k+kKwirgWuT2A4CE+oOf/fU3iTCoRh0hEb7FcJWnAqU5Gm1OSF0u
-	HGHggZ/fhYD13DADfnig5GOC+UiN8wJWtcvQbXjuigcPktfUuZ36DNEE1h70mdCc+gYtPY1xBYr
-	zIptVa74NLO7uNM5evrShahut9JHsvJmJSGZnHm35XxmOe+DiY7RFtgZetGSoJ1sInaILTQkvVm
-	aGx5pWIdVbQPKs0QFWYt/VK2lbEWOL2A2/FTdb+qPnRV63njCtNNkGEo0VBguShFU0wKrlad+G0
-	iVUDMBBxtuPS6O7lvCWPUuOJvILqvp1xaV0FcB4MdYQqAs0yf7ovX7axW6SuqP5hSoEUkLAJ0gu
-	Zcu2xaeKvhCq/IMY495l8kD7NNctSmnkgsfEewh7+vTwCh58h5NseMyg==
-X-Received: by 2002:a05:6820:c608:10b0:71a:fcbf:2472 with SMTP id 006d021491bc7-71bf1ad714dmr894890eaf.13.1796380161514;
-        Fri, 04 Dec 2026 02:29:21 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fad14sm1747533a34.9.2026.12.04.02.29.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:29:21 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 03:28:56 -0700
-Subject: [PATCH v10 11/11] serial: 8250_dw: configure RX trigger thresholds
- for Octeon
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMTXNy2X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E42241F00934;
+	Fri,  4 Dec 2026 10:30:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796380224;
+	bh=Y1/M2WFMw1cPjbcPKLJvDsoCq5gUhk0dGt3wxqn+5v8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BMTXNy2XUjkBWwRsmwzCWhJcn3SrdOnC1BpIZFp2akDADekaOTLql4cWs8XepUl/i
+	 K2TEMQzmGwLHCQ/H9Pi1exooxrTV0V0WSfTg4Tv4go5z5nGAVY9mMQ25GjJe786EWC
+	 6EJs2rdBEaMhbPQQ4+HbMmrcFPaN5xhESSXzr6UUnPs5GmKQNSs/k/knxhlmkp1oSv
+	 pAUyqF2x1WY7ddnAJ+H+oLAigGhUgs1ri385BXHI9V4GEcy4jY+OfKDInZAhf8l2Vw
+	 YmE8NleN2Rwk79on0/JpeLFlSGusWUfcUB0yYQonwPXhPuClHPSBp3XUvcss3wDW6/
+	 qimkN/0UdgaBQ==
+Message-ID: <sashiko-outbox-249600@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v14 2/8] serial: serialize asynchronous write wakeups
+ with the port lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-2-b691fec8097d@gmail.com>
+References: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
+ <20261204-submit-serial-8250-dma-cancel-v1-v14-2-b691fec8097d@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 10:30:23 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -93,83 +60,176 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-h616-uart-fifo-v1-v10-11-1a9fb4f79635@gmail.com>
-References: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
-In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
 
-Octeon uses the DesignWare receive-trigger mapping with a 64-byte FIFO,
-giving thresholds of 1, 16, 32 and 62 bytes. Its setup bypasses
-dw8250_setup_port(), so it does not install the common trigger callbacks.
-PORT_OCTEON also has no static trigger table, so rx_trig_bytes is not
-exposed.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] serial: zs: deadlock from calling schedule_work() in
+  zs_console_write()
+- [Medium] serial: sb1250-duart: 20ms IRQ-off spin in sbd_set_termios()
+- [Medium] serial: atmel: IRQ-disabling lock held across full RX/TX
+  tasklet execution
+--
 
-Supply the fixed depth from platform data when firmware has not provided
-one and initialize the common trigger table before port registration.
-This makes rx_trig_bytes available while preserving the Octeon port type
-and register accessors.
+commit 99c0892280c906bd3d8025ef585adcd610824380
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-Select DMA before filling in the default depth, as before when the 8250
-core supplied that default during registration. Thus the new trigger
-setup preserves which ports attach DMA and their existing burst sizes.
+serial: serialize asynchronous write wakeups with the port lock
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+This commit adds UART port locking around asynchronous write wakeups,
+modem-status handling, and transmit paths across 20 serial drivers, and
+defers DECstation ZS transmit restarts after console output to a workqueue.
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 466fafa0bddb..3ca5567a707b 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -663,6 +663,21 @@ static int dw8250_setup(struct uart_port *p)
- 	return dw8250_setup_dma(p);
- }
- 
-+static int dw8250_octeon_setup(struct uart_port *p)
-+{
-+	struct dw8250_data *data = to_dw8250_data(p->private_data);
-+	int ret;
-+
-+	/* Preserve DMA selection before supplying the fixed FIFO depth */
-+	ret = dw8250_setup_dma(p);
-+	if (ret)
-+		return ret;
-+
-+	p->fifosize = p->fifosize ?: data->pdata->fifo_size;
-+
-+	return dw8250_setup_rxtrig(p);
-+}
-+
- static int dw8250_sunxi_setup(struct uart_port *p)
- {
- 	struct dw8250_data *data = to_dw8250_data(p->private_data);
-@@ -934,8 +949,9 @@ static const struct dw8250_platform_data dw8250_a523_data = {
- 
- static const struct dw8250_platform_data dw8250_octeon_3860_data = {
- 	.usr_reg = OCTEON_UART_USR,
-+	.fifo_size = 64,
- 	.quirks = DW_UART_QUIRK_OCTEON,
--	.setup = dw8250_setup_dma,
-+	.setup = dw8250_octeon_setup,
- };
- 
- static const struct dw8250_platform_data dw8250_armada_38x_data = {
+> diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel=
+_serial.c
+> index c3880259e3bce..4c3a6e10d92f2 100644
+> --- a/drivers/tty/serial/atmel_serial.c
+> +++ b/drivers/tty/serial/atmel_serial.c
 
--- 
-2.53.0
+[ ... ]
 
+> @@ -1702,10 +1704,9 @@ static void atmel_tasklet_rx_func(struct tasklet_s=
+truct *t)
+>  							  tasklet_rx);
+>  	struct uart_port *port =3D &atmel_port->uart;
+> =20
+> -	/* The interrupt handler does not take the lock */
+> -	uart_port_lock(port);
+> +	guard(uart_port_lock_irqsave)(port);
+> +
+>  	atmel_port->schedule_rx(port);
+> -	uart_port_unlock(port);
+>  }
+> =20
+>  static void atmel_tasklet_tx_func(struct tasklet_struct *t)
+> @@ -1714,10 +1715,9 @@ static void atmel_tasklet_tx_func(struct tasklet_s=
+truct *t)
+>  							  tasklet_tx);
+>  	struct uart_port *port =3D &atmel_port->uart;
+> =20
+> -	/* The interrupt handler does not take the lock */
+> -	uart_port_lock(port);
+> +	guard(uart_port_lock_irqsave)(port);
+> +
+>  	atmel_port->schedule_tx(port);
+> -	uart_port_unlock(port);
+>  }
+
+[Severity: Medium]
+Does holding uart_port_lock_irqsave() across the full schedule_rx() and
+schedule_tx() callbacks regress hardirq latency and risk RX overruns?
+
+Every RX and TX tasklet run now keeps local hardware interrupts disabled
+across expensive hot-path work.  In atmel_rx_from_dma(), dmaengine_tx_statu=
+s()
+busy-waits for the hardware FIFO flush in at_xdmac_tx_status(), followed by
+two 4KB non-coherent DMA cache syncs and tty_insert_flip_string().
+
+In PIO mode, atmel_rx_from_ring() drains up to 1024 buffered characters with
+local interrupts masked.  On single-core AT91/SAMA5 SoCs, that prevents
+hardirq atmel_rx_chars() from emptying the 1-byte RHR and risks hardware RX
+overruns.
+
+Narrowing the port lock inside the schedule_rx() and schedule_tx() paths so
+DMA status polling, cache syncs, and flip-buffer work run with interrupts
+enabled would avoid this regression.
+
+[ ... ]
+
+> diff --git a/drivers/tty/serial/sb1250-duart.c b/drivers/tty/serial/sb125=
+0-duart.c
+> index b4e1b90e59608..55179e5dcb51c 100644
+> --- a/drivers/tty/serial/sb1250-duart.c
+> +++ b/drivers/tty/serial/sb1250-duart.c
+
+[ ... ]
+
+> @@ -611,7 +617,7 @@ static void sbd_set_termios(struct uart_port *uport, =
+struct ktermios *termios,
+>  	else
+>  		aux &=3D ~M_DUART_CTS_CHNG_ENA;
+> =20
+> -	uart_port_lock(uport);
+> +	guard(uart_port_lock_irqsave)(uport);
+> =20
+>  	if (sport->tx_stopped)
+>  		command |=3D M_DUART_TX_DIS;
+> @@ -632,8 +638,6 @@ static void sbd_set_termios(struct uart_port *uport, =
+struct ktermios *termios,
+>  	write_sbdchn(sport, R_DUART_AUXCTL_X, aux | oldaux);
+> =20
+>  	write_sbdchn(sport, R_DUART_CMD, command);
+> -
+> -	uart_port_unlock(uport);
+>  }
+
+[Severity: Medium]
+Can switching sbd_set_termios() to uart_port_lock_irqsave() disable local
+hardware interrupts for over 20 ms?
+
+Inside this critical section, sbd_set_termios() calls sbd_line_drain() when
+!sport->tx_stopped.  sbd_line_drain() busy-waits with udelay(2) for up to
+10,000 iterations waiting for M_DUART_TX_EMT without dropping the lock or
+re-enabling interrupts.
+
+At low baud rates while the TX FIFO is draining, this stalls all local
+interrupts on the CPU, causing timer latency spikes and RX overruns on other
+ports.  Dropping and reacquiring the lock around udelay(2) in
+sbd_line_drain(), as zs_line_drain() does, would avoid the long IRQ-off spi=
+n.
+
+[ ... ]
+
+> diff --git a/drivers/tty/serial/zs.c b/drivers/tty/serial/zs.c
+> index 8f92b4129a385..6126dee0301d9 100644
+> --- a/drivers/tty/serial/zs.c
+> +++ b/drivers/tty/serial/zs.c
+
+[ ... ]
+
+> @@ -1161,9 +1204,12 @@ static void zs_console_write(struct console *co, c=
+onst char *s,
+>  		zport->regs[1] |=3D TxINT_ENAB;
+>  		write_zsreg(zport, R1, zport->regs[1]);
+> =20
+> -		/* Resume any transmission as the TxIP bit won't be set.  */
+> +		/*
+> +		 * TxIP won't be set. Defer the restart: console output may be
+> +		 * called with the port lock held, and TX must acquire it first.
+> +		 */
+>  		if (!zport->tx_stopped)
+> -			zs_raw_transmit_chars(zport);
+> +			schedule_work(&zport->tx_work);
+>  	}
+>  	spin_unlock_irqrestore(&scc->zlock, flags);
+>  }
+
+[Severity: High]
+Could calling schedule_work() from zs_console_write() deadlock the kernel?
+
+zs_console_write() is a legacy console->write callback invoked synchronously
+from printk(), WARN_ON(), and panic paths with interrupts disabled.  Calling
+schedule_work() acquires workqueue pool->lock and scheduler locks (p->pi_lo=
+ck
+and rq->__lock) while holding scc->zlock.
+
+If any warning, oops, or panic prints while pool->lock or a scheduler lock =
+is
+held, it recurses into zs_console_write() and deadlocks:
+
+destroy_workqueue()
+  raw_spin_lock_irq(&pwq->pool->lock)
+  WARN_ON(pwq_busy(pwq))
+    printk() -> console_emit_next_record() -> zs_console_write()
+      spin_lock_irqsave(&scc->zlock, flags)
+      schedule_work(&zport->tx_work)
+        __queue_work()
+          raw_spin_lock(&pool->lock)  <-- spins forever
+
+Since zs_tx_work() does not sleep, deferring the TX restart with lockless
+irq_work_queue() and synchronizing with irq_work_sync() (as in
+qcom_geni_serial.c) would avoid taking workqueue or scheduler locks from
+console output.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-ser=
+ial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com?part=3D2
