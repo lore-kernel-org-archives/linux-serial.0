@@ -1,58 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374919;
-	b=PskTJxDkY5xAAUvtGUj8yHyx/1Jt7vOKuW8Qwf+IbAA1nDCEURqBoVAqTICn4Pb4alQf
-	 YY+hFdCHfV6cjlkmu/b30HqF5G2LdrP3OUL8u7Nz4c+AFafwOnGwc8sok/MbkKJXP2yS2
-	 tHuKB+RPZ+KaVlWEAuDSWSVQFj/Qns7N8ddkwNZ5SLO5umoiraPCSr9U0iX90mDBPBOPz
-	 r3Zp5gc1V9mkXZB102WCUReusgpBWQkgVLHDOTygGwHTNw7n+VV80H8j6WVtEgTesMZpu
-	 ftq86GV/zLnw4Jjm679eUUmmNXSspZ8UKP8E6sReeUlbwQ/BDW1BnG2Dq0j1JfU+XcA==
+	t=1796374924;
+	b=Ucp0+qQCesRZUl8TsLu2rsJ3J/i5/WKvNLKGKwZTjRoHv+zHhmHGWmhL+4ye7MOFUwJv
+	 NsE4LPlgwSK90M/qW9UP9e5Y4CqpwLhteZ9qgntFxzgRVOPE7spO9CqHECteSfpBnimOs
+	 e62SYLqTRv1W48n2ro8okkV1d3/6/3M5aSd3SiNVdyU/zDqWEQBuY+7/Z4B3mkJJeXJDb
+	 4WjecpdWoZHFk8GKKxN2ijAp0Hl9+u4f8mOE8LaIb9g1TIXFB1HVGKi7gbwxC/ZVqkL83
+	 maCqNDnFW+Xh/I+QTZcvFSvn1akGbMQQKokmSs/3RuPGkKlN/zeLZM4GGet/huZVgCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374924;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QdlR/V55k9iUbLgW5estuCS+E+OKUBX60q9Xx9naDrw=;
-	b=vtCE3VSpggHRzAFuZOCgn1R+HTDah67EX63q1do5+ecNHDMDSVfiDD/mnMHv77ZjTem5
-	 zKX6fJFQ40Sgv1b6kQ0QMMX7t6p4yb5TSjE4uXK5ZeuAs6fP6DpbUM594xrrX5sgtbEdS
-	 6hoN9jp4ckA/a+3ZwrdD9yQG6BT8Jpv9ksCB3monJu7ieQC7i1vm40LYtCsGCundRFrbZ
-	 AVxsejyxvwqOaeh5ageNcqDzd9lz2NdMHfMkAUUxUFYRcvBvWwXm5Oq+iF2JKvauJdFa+
-	 Djy3Q/bYee/PgApDwrguudt7nM3RPotJaRB5YkJcir5eL0QGIXqFD6a2cwloVm2dKhQ==
+	bh=AD1i7Wsm+QSI6JidPY+HPNbQPBz82ht3TSmIaGLs5to=;
+	b=Vu5Zu2i1IqjEls1ugQWjubLlfUxyKbnOVsIKKqXvwStkKrHS/4avSIvpeSD7nuJgj/5E
+	 dASxomBfPoCnQc58qfKs93Sm148+AZ3pfglXTPeo469fUB62yeIoCj0ZoISipTHaoqoUy
+	 dU/Oc7xkPQ4hD4SFc87oT+1lTqfUpJSJTcfWMgWpGtmkPRrn+B53c14HRtPkRBwO8/u+a
+	 1jLsIhkua8Lv9cMa3JXNrYqDOfY9C5t6+XX9zrlMBZSFK9g5tgu+dPwpzf0NCX40LxhcP
+	 A44JU/U+cQwTxSXUNHKlJsdaEOHNnxIp2KnxB9FKwHseATt9hKKovZLl9Ap58COhTOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BD4Drcmy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hpTDKZIJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0038606A33A;
-	Fri,  4 Dec 2026 09:01:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1FA606A6AE;
+	Fri,  4 Dec 2026 09:02:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BD4Drcmy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E289B1F00A02;
-	Fri,  4 Dec 2026 09:01:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hpTDKZIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733EA1F00934;
+	Fri,  4 Dec 2026 09:02:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796374919;
-	bh=QdlR/V55k9iUbLgW5estuCS+E+OKUBX60q9Xx9naDrw=;
+	s=korg; t=1796374923;
+	bh=AD1i7Wsm+QSI6JidPY+HPNbQPBz82ht3TSmIaGLs5to=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BD4DrcmyUJ9fAcdQNJJFFZuXhX0g4+P6c2ZTrIkYejbWawEanP7w3LViwbQkBwJOJ
-	 NQIvf3x3BMeScCq/QFYYeCsx91HzQzJBWtVGTQ6p4HmwkGkhTrZo0ENu2riNDDZ38K
-	 OfRZtqqz5AbWEjQ6Z21ut1dE0vmJ+G98bHQV2ppA=
-Date: Fri, 4 Dec 2026 17:44:48 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v6 0/8] serial: 8250_dw: describe the Allwinner H616 and
- A523 UART configurations
-Message-ID: <2026120437-earlobe-pregnant-a99c@gregkh>
-References: <20261102-submit-h616-uart-fifo-v1-v6-0-25afcb346b0c@gmail.com>
+	b=hpTDKZIJlwSbscLCR3BmaRdFqxOeyVyzoA4MmOLuR3b6zkZqwNRsuBODP+6IHG6pk
+	 X09YTM1N9AV/fB4/wUKFE9Mz8i2go9xN6tLyDZlfecO1o17z6wD4p7rFT4vExeo/uQ
+	 VVpGSvtQx6FJuX+hnCiLyXJxZdoRG4ZV9eBXAIL4=
+Date: Fri, 4 Dec 2026 17:50:10 +0900
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Yingjie Wang <1075151112@qq.com>
+Cc: jirislaby@kernel.org, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250: Disallow runtime changes to nr_uarts
+Message-ID: <2026120435-emphatic-renovate-e3bd@gregkh>
+References: <tencent_23BFCCE74C508AD599E72011EAE5E409C006@qq.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -64,24 +55,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261102-submit-h616-uart-fifo-v1-v6-0-25afcb346b0c@gmail.com>
+In-Reply-To: <tencent_23BFCCE74C508AD599E72011EAE5E409C006@qq.com>
 
-On Mon, Nov 02, 2026 at 12:55:15PM -0700, James Hilliard wrote:
-> Allwinner UARTs use FIFO-relative receive thresholds and an optional
-> register layout that differs from the generic DesignWare integration.
-> Describe the H616 and A523 integrations through dedicated compatibles and
-> common sunxi setup helpers.
+On Sun, Oct 25, 2026 at 10:06:09AM +0800, Yingjie Wang wrote:
+> nr_uarts is clamped to UART_NR while the initial 8250 ports are
+> initialized, but it is also used as the iteration bound by the remove
+> path. serial8250_get_port() assumes that the index is within the
+> serial8250_ports array.
+> 
+> Allowing nr_uarts to be changed through sysfs can therefore make the
+> remove path access beyond the end of serial8250_ports. The value also
+> describes the number of initialized or dynamically registered ports, so
+> changing it after setup is not safe even when the new value is within the
+> array limit.
+> 
+> Make the nr_uarts module parameter read-only through sysfs. Boot-time and
+> module-load parameter parsing remain supported and still go through the
+> existing clamp.
+> 
+> Tested on x86-64 with CONFIG_KASAN=y under QEMU:
+> - 8250.nr_uarts=5 is honored at boot.
+> - Writes to /sys/module/8250/parameters/nr_uarts are rejected.
+> 
+> Signed-off-by: Yingjie Wang <1075151112@qq.com>
+> ---
+>  drivers/tty/serial/8250/8250_platform.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/tty/serial/8250/8250_platform.c b/drivers/tty/serial/8250/8250_platform.c
+> index 9d9dba4e0439a..2b07337407fd1 100644
+> --- a/drivers/tty/serial/8250/8250_platform.c
+> +++ b/drivers/tty/serial/8250/8250_platform.c
+> @@ -385,7 +385,7 @@ MODULE_DESCRIPTION("Generic 8250/16x50 serial platform driver");
+>  module_param_hw(share_irqs, bool, other, 0644);
+>  MODULE_PARM_DESC(share_irqs, "Share IRQs with other non-8250/16x50 devices (unsafe)");
+>  
+> -module_param(nr_uarts, uint, 0644);
+> +module_param(nr_uarts, uint, 0444);
+>  MODULE_PARM_DESC(nr_uarts, "Maximum number of UARTs supported. (1-" __MODULE_STRING(CONFIG_SERIAL_8250_NR_UARTS) ")");
+>  
+>  MODULE_ALIAS_CHARDEV_MAJOR(TTY_MAJOR);
+> 
+> base-commit: 1184f87e2790e8af9be3116f608d2e86b4792d7d
+> -- 
+> 2.43.0
+> 
 
-<snip>
+You are breaking an existing userspace api for no good reason other than
+"root did something that broke the system", right?
 
-Ok, I have _way_ too many patches from you in my review box, and no idea
-what is and is not the latest version anymore.
+Why not properly fix the issue instead of papering over it this way?
 
-So I'm going to just drop them all.  Can you resend all of your pending
-patches that have passed all of the most recent reviews (after gathering
-up the acks and reviewed-by from them)?  that way we can all start from
-a known-place and go from there.
-
-thanks,
+thanks.
 
 greg k-h
