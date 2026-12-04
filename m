@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380265;
-	b=d7qUZyiLRb5zRKYHLoEelHxMjYMsrAJ/xalMdMYOBBGOJIu33uq2C3W6gzBzMwAMYqwp
-	 iFPMYyqn6eDceChYuYlVX2uARY5VVLZvk8ndIw6itw0Ygub/wG9aqj6EiUfyivZPvA4B2
-	 T5oFOaUbbWRler1w8nTpYq7BbHkCpOkEawkO5a6N1yl/FdNpCKXEsvFvEGUmyR3AJ379R
-	 a+jEsOIeyzWeGLwej1e5QFpk6AXAonWGFQj6Mnor0C21Jst2evh4DsNAjmNQbduIsX9VV
-	 LGBGsHOKUADKk93oNqM3BtlNLoD2x/5w5m0M+V58npzVwJ02O1a5k6oYw8+0iIoM9FA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380265;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Fb4+Ijka0s7M7jXpSFBx6ZH8wg4DEVWIyiOMKYoB1qk=;
-	b=dmhvuHCt4WWVF+/Vf8iZ9RkD+HemXHJn5D4NM7ivAfNb2MtLjvCuvPMawF16zP3kHbKZ
-	 HyciR5jYsqf+53gcuTU4OLppS2rZcvqtZ/h2zjzS5zNVYZo4deB25lWicciC+i5c8tAc9
-	 oUl9fnF55cn/QQcpaTnXkeCorFQsrGrX1ftt93O4J+/WDds1NwE+CYmEshbSs2eJTRYRD
-	 7nQhfHuOuhSeIRXHDB+j/1Wr1yfAPyGZ27YFaYdgpe1iecj1xaJKg7EalR7Pxj6TQ+TBA
-	 6hgZjxBEE7mIa6wdIcbou7PV580a9iCv+FpTSuaQbI0DARYXIzo6G2pOW1RluRCgd/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SLpJ/i35";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796380595;
+	b=RcMIpB4XEFGz1YiPDweBYfVNQCnVoxqKFOmiLR/w1+dkOxcGrOM1CQQ/c0UFOlaki4SU
+	 Wvg8D/1Wh7LvlIWBoqo1q6GI2GGlljLxM7arKZ5ykeWjty792M/+UmkoYnYN6WKrgZu4g
+	 1KUP4o91o7E6vKlC89hotsAuyJDQbWuZ5Br0pRjEQYsBl5id3xTa7ZQ0SlOaVG/VYtwyq
+	 CBKdv8ejMhHflM/mPAP6j2oW7adofF1tY4LGDosbN1JKnBszGgZKSLbh7GELg+P98v4jI
+	 TG/vij/G2NrIJdK1k9u1Fn7Hy6WlZvDPfI4PpGkPAov60LkSKUrGFdT7ST6tc8kzH8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380595;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jml3rhZNjKoN20nPHL9p0jogOmQonrRxw/IRuvWC+Ek=;
+	b=SCSHWryvVklrkKF/A3CQy24CMioQSM+/FVGiOedGwbG+zO8m65Z0CDHN5I2ASQS7hgpj
+	 GhwGgbku0nPgkSx2d3J0HeNq9GorzadGiQe/ntNHmC38vcRRPqH0s+37NXPTYbOgDYAaX
+	 ZLDCtvjMqLMr4QDVWc5a1ta4smys7b2ymj5xDwbY3tS5FBDyWFuiAV2eacvP1InQ/jp33
+	 pElg1El6eMKPFOiCRNgQclYCvHdvK4M8HyN9/nYz4OBrUzFOwCcHJj9d1pF28WPDQyosb
+	 QFiarVM8JT0IwSre3l4tSrHq67RTlt4CrDN3vk+DxJYVuAS6z36VwJQE0O9ScTiTmYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kvFNZGJo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219D4606A322;
-	Fri,  4 Dec 2026 10:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F5F5606A339
+	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 10:36:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F5F5606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLpJ/i35
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6E941F00931;
-	Fri,  4 Dec 2026 10:31:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796380264;
-	bh=Fb4+Ijka0s7M7jXpSFBx6ZH8wg4DEVWIyiOMKYoB1qk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SLpJ/i35jhkvSbibgwR7ELtF/03ZYmD+SxudaSrNFBkkAct3HAk8cIp2qg53MFK7W
-	 RnwCrUODgCOaSbLw7o1dMYjXbiWCljlkkAFpLwwHZYjwW8FG3osplXk95HzZOQJ53o
-	 t+L5/tRhIszsS46T6iAE75K+xWJViVQ1sP3hMB6g167nYmSorDxz+HieWlcyNJBpRs
-	 AbxcwYHSeuIaccnLTQYjZz2vG0WXEQM9oJYQfY97KceC9brTS0EU9rFtWWN6wPI1d5
-	 JQSXCj7tKocXyQP+Y81hzunkyDy9ROjehEFOThrds2c/Z1xXkGs+xUfcN+ka/5v+Jx
-	 rUPfvi8NesKog==
-Message-ID: <sashiko-outbox-249601@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 6/8] serial: 8250: drain canceled TX DMA before
- reusing its buffer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-6-b691fec8097d@gmail.com>
-References: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
- <20261204-submit-serial-8250-dma-cancel-v1-v14-6-b691fec8097d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:31:01 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kvFNZGJo
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9213fddb596so10417256d6.2
+        for <linux-serial@vger.kernel.org>; Fri, 04 Dec 2026 02:36:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796380594; cv=none;
+        d=google.com; s=arc-20260327;
+        b=I92RdaK6obYIxUtwQ6Rppaqz+zVgQwiIgTzz9jonOmtEsPsWyU79Fy0otvLyVaMJmU
+         hz2tuJcGy0COl91ZQoXoea4jjVkCWEuLQw6oH30nxUlTCpnKmvCuqR83HffxjMA0xwpX
+         l//RncJ7Tsq0ykfN5eoh3k6ydz6nwcW8peqDM3Fp0vZ7230HisIFcKn8F4MdQNQEchDL
+         i7KYQfNgC2wZ/QSVlsF+/5HV3YXqzl3SBPYEiUvyboFvFcRhkjjbEzWnN/I5KYwPz2sI
+         xfdaCy+qBZOqIAK0TaHEb5PrdktUCieKdAelln7GXHQiOPRGyr1MBVlxSuaAcMcy9poT
+         o6Dw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jml3rhZNjKoN20nPHL9p0jogOmQonrRxw/IRuvWC+Ek=;
+        fh=VLRULiGIy8TVVTb6NY/jX8pKujgpshq4VKO+ma2Uo8k=;
+        b=cL7ERMl3uhl3RSXXHPRViyZU0gutflS12eLR1KtksBTvi1Zud23B8ZgcCNywZwLY74
+         1M63y9n0FPr6/tyJgkBglIFdbihbvFxXoZLJMkSNx7ScMzfzUxnrFa9E8jnp84v9JN3W
+         VZWEO01p4UqVS6yBin/mnjHo5ZzlUkDEZ8uQwqM/doikgsNcrltSKLdSBJwik4ErLwff
+         LPi0P8OPkc6iMlzYmSnpYve7tAquRCO7NZLfRBIn3i8t64DNzfPzgM8x+L037+44QeKs
+         dTH0dg91dV71hma1tomjprhrxDZhcMhmV0iNDeb1kS4hdtIphVljOZkXnHyJ4Vx5NiPb
+         dEFg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796380594; x=1796985394; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jml3rhZNjKoN20nPHL9p0jogOmQonrRxw/IRuvWC+Ek=;
+        b=kvFNZGJod9cQAgBKJurEltjc8LEVpB4v9JhGbhwY7zig/33P/5BhclMWy+586xH+FL
+         nLlp6PIn0tk8iompGPpiNG01UMH/f5+q6CdoUpWpyDxw0uMgQkw478nwbMZ/n5nYY2no
+         IoTj3P0Q5ur/vyqBo0SKW30vM51TaPFz5DCXAfojuDAtNWChUlC1FApjxgbYJeLYNs60
+         Qfs6RtGfkDw4REwRd38Cnwzj7anM966tFvvZTbCERfugYuPHcSlsqXlKuL/ouHz0AKdE
+         f7hn16fU5B3t1BMlsDFl/Q89qHlI8qBz5e3K9yqJQYz6/7ZItXtsrKaYdP5uOTbtduc7
+         +xuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796380594; x=1796985394;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jml3rhZNjKoN20nPHL9p0jogOmQonrRxw/IRuvWC+Ek=;
+        b=16rZxcZZed9YPmcwldhnyggKTUi0oHNPRfG6mmIQFmkbMx7KhsdcJLprGmYpYFfVkW
+         46Ua34gkHl0ETcGcBe0Kj0GFyHY+/pTdUNVofMs65rP98ias8M+TfoncQt4kfZ+vnOH0
+         yY6uZu5AB7e/ee/B1JpSfgx4VG1VDYDuHSp6gNwOOU1kxt6kw8X5JWh5MBQtyh7U1WL2
+         h+ybXWA8D9d8xsR/KjH2wVJmyUEBQPxv9xjpEv4slxsrnDrE74ZzcUtzUu3/lUZhDSl/
+         Qf0VnT9nyigBSni1UCU3AvUo6rMO6LOPmHYV1cLiCYE0VgaNix8d02dPcLiQlSYAmoOK
+         kXKw==
+X-Forwarded-Encrypted: i=1; AL+hErGCpu5S7ZUYzjSlv1NF0Q/lv1cI3MadNT+PS/7TczJZLR6iBKezrBlooHikxxcig1pZwvEaKdD/38lLOrs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+MHfPWwGAvLmVe2UBfKIfxXIVTwq0Ko6unbEW7si7KKO292SyK
+	FL/NKG2EdKjN/+q02wD9a6H5/K1lG8kf2NhS0enpjNLCyjWd5AGD1OygX3A5lSTg9QfMucUTVtt
+	ugWwsfGrrYLuh/uVogNiclSJGkuNcSypvvmiQdAdo
+X-Gm-Gg: AZFdTZfV1TEFjcKHFcEapRe88ohweLAAKcwV4Pm4vqrLgE5sgMoiv3zpjDir6xxZRbl
+	kBzgyHxb7xKe/VnIwa85w0K3lKsWSCywWzY52gjkzZ0XrAU/ffWYSYhP6B4kpUfCXi+wj+8Xrtz
+	G02oCtGmvG4FjGq0F7FcFnVoDpRFRu/R+C7co4+Bj5Kw39WnuqLlvOxrw+sxn7NiepB41b3S1Wj
+	MWyVpzlf268R0tcDWE/hw7nlGR7oMf1C3uKTXb8iHkTO4EN+Ywa201L7o7KRJbqQy+FcbUnPJfK
+	9JgE3/RBuxfH4p9xUIQYg67po/WWs56xWedMnAYmm71dI2URKIeXCsib7V89eevf6ZrQdxTFHwR
+	uoQsdtXkwmAKcJ9UAjuZaiMswUGG2K40tyJMTRHg4K6kKH4oqTyQb1mBFIrS2hG9zhRQP7KUHyN
+	+T2VqST7GU22hU0+QpXOMA818=
+X-Received: by 2002:a05:6214:27cb:b0:91f:355d:d7f4 with SMTP id
+ 6a1803df08f44-921e2449505mr22142806d6.18.1796380593728; Fri, 04 Dec 2026
+ 02:36:33 -0800 (PST)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,96 +104,53 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261202180854.4154340-1-zhangjiayi1014@gmail.com> <2026120429-sharper-approval-9326@gregkh>
+In-Reply-To: <2026120429-sharper-approval-9326@gregkh>
+From: Pimyn Girgis <pimyn@google.com>
+Date: Fri, 4 Dec 2026 11:36:22 +0100
+X-Gm-Features: Aa3M54p5bzwT3CiIiN4jbYo5y9_qCEmtVd7xPBocNo0xH4e6ObuINzXRSEhI8n8
+Message-ID: <CAJWNTGyQtA2JbMKwwrzY3aJx_WUUveiASbr5xFQT-Xeq9Xhs5Q@mail.gmail.com>
+Subject: Re: [PATCH] tty: n_tty: hold termios_rwsem in n_tty_lookahead_flow_ctrl()
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiayi Zhang <zhangjiayi1014@gmail.com>, Jiri Slaby <jirislaby@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, linux-serial@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com, 
+	syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] serial: 8250: duplicate uart_write_wakeup() on flushed TX DMA
-  completion
+On Fri, Dec 4, 2026 at 10:02=E2=80=AFAM 'Greg Kroah-Hartman' via
+syzkaller-bugs <syzkaller-bugs@googlegroups.com> wrote:
+> What changed to cause this to be needed now?  And why the "private"
+> syzbot reports?
+
+Hi Greg,
+
+Regarding your question about the "private" syzbot reports:
+
+They are actually public. All bugs that reached the
+syzkaller-upstream-moderation mailing list are visible on the
+dashboard (via the Closes: links); they just haven't been forwarded to
+the kernel subsystem lists yet.
+
+For KCSAN data-race reports specifically, most races turn out to be
+benign, so syzbot runs AI triage to classify them:
+- Non-benign KCSAN reports are automatically forwarded to the kernel
+subsystem lists.
+- Benign ones stay on syzkaller-upstream-moderation indefinitely until
+someone manually forwards them upstream with #syz upstream.
+
+Best,
+Pimyn
+
+
 --
-
-commit 51a77130997322f4f64bf1629b8c2f64b1ab9074
-Author: James Hilliard <james.hilliard1@gmail.com>
-
-serial: 8250: drain canceled TX DMA before reusing its buffer
-
-This commit reserves the flushed TX FIFO storage and defers clearing
-tx_running to a workqueue that synchronizes the terminated DMA channel befo=
-re
-completing the transfer and unblocking writers.
-
-> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
-/8250_dma.c
-> index 43c55cb991a52..739a8238e4dec 100644
-> --- a/drivers/tty/serial/8250/8250_dma.c
-> +++ b/drivers/tty/serial/8250/8250_dma.c
-> @@ -11,34 +11,79 @@
-> =20
->  #include "8250.h"
-> =20
-> -static void __dma_tx_complete(void *param)
-> +static void serial8250_tx_dma_complete(struct uart_8250_port *p)
->  {
-> -	struct uart_8250_port	*p =3D param;
->  	struct uart_8250_dma	*dma =3D p->dma;
-> -	unsigned long	flags;
->  	int		ret;
-> =20
-> -	uart_port_lock_irqsave(&p->port, &flags);
-> -	if (dma->shutting_down)
-> -		goto out;
-> -
->  	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_=
-addr,
->  				UART_XMIT_SIZE, DMA_TO_DEVICE);
-> =20
->  	dma->tx_running =3D 0;
-> =20
-> -	uart_xmit_advance(&p->port, dma->tx_size);
-> +	if (dma->tx_flushed) {
-> +		p->port.icount.tx +=3D dma->tx_size;
-> +		uart_xmit_unblock(&p->port);
-> +	} else {
-> +		uart_xmit_advance(&p->port, dma->tx_size);
-> +	}
-> =20
->  	uart_write_wakeup_if_needed(&p->port);
-
-[Severity: Medium]
-Does this invoke uart_write_wakeup() twice on every flushed TX DMA
-completion?
-
-uart_xmit_unblock() already calls uart_write_wakeup().  Because p->port.lock
-remains held and the flushed FIFO is empty, the following
-uart_write_wakeup_if_needed() always calls uart_write_wakeup() a second tim=
-e.
-
-On SMP, a writer woken by the first wakeup can re-arm TTY_DO_WRITE_WAKEUP
-before spinning on p->port.lock in uart_write(), letting the second wakeup
-consume that bit prematurely:
-
-CPU0                              CPU1
-serial8250_tx_dma_complete()
-  [holds p->port.lock]
-  uart_xmit_unblock(&p->port)
-    uart_write_wakeup()
-                                  ttyport_write_buf()
-                                    set_bit(TTY_DO_WRITE_WAKEUP, ...)
-                                    uart_write()
-                                      spin on p->port.lock
-  uart_write_wakeup_if_needed()
-    uart_write_wakeup()
-      ttyport_write_wakeup()
-        test_and_clear_bit(TTY_DO_WRITE_WAKEUP, ...)  <-- spurious wakeup
-
-The same pattern appears in omap_8250_tx_dma_complete(), where
-uart_xmit_unblock() also runs before omap8250_restore_regs(), waking writers
-to spin on p->port.lock during register restoration and widening the window
-between the two wakeups.
-
-Moving uart_write_wakeup_if_needed() into the else branch, and calling
-uart_xmit_unblock() after omap8250_restore_regs() on OMAP, would avoid both
-issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-ser=
-ial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com?part=3D6
+=E2=B2=A0=E2=B2=9F=E2=B2=93=E2=B2=99=E2=B2=8F=E2=B2=9B =E2=B2=84=E2=B2=89=
+=E2=B2=B1=E2=B2=A3=E2=B2=85=E2=B2=93=E2=B2=9F=E2=B2=A5 - Pimyn Girgis
+Software Engineer
+Kernel Dynamic Analysis
+pimyn@google.com
