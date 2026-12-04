@@ -1,111 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387210;
-	b=FJydsVu2MOcO081OOXgUCsc2uLt9qtcjtgBtHC2kjL6zd/W6WA1l5Zv4CHVmrpT7KJy2
-	 p3kvel251xSY6slk6JtOz4T7HmznPAj6FUe6D6WD+RSz99kqF0QiFkfHwvycCyBcI6tOJ
-	 rcWYXys0uA60eaD4DJ1MdlTCC7BurMd6nuozBIcm+G88cJqScg+usJwQuISZHQAVfXpO0
-	 Pv2eslzXn8FSSUq0pSkJtglD9h+f7aNO9dMeKru9lb3zqdw3DXeLXLE5Nmm6nckmBRXTX
-	 THbCe10Z27uISNc9HKMsiMlXeneLH3MC1xR6xNa5fHoUoZsPuFO6tb4uhf76rac3qrw==
+	t=1796387307;
+	b=LXL3zY1XBndrh8Sdl+705btTYqRyBU6chLqo6I73/l3ggTMY9dR0UzsWlebtoB8kLRu+
+	 21/2/vIGnWBN2PkAIXDofQE+IvPOWEElm9axulvb/ALZGU5Zu8nQET5fLtai8wDb8oo46
+	 oc6Fq8fUejwTl3MWAHCvhFzRyvWb8iE3galTdB0zkAodvWvz2mJ7Q8u+jSsHUTTPX5DbX
+	 udKJHHe6OmFygCozyB8kzpAkPgox8kIiVALfeh0j1YScoChwTRDKZhMEYBRITl2oXX7UX
+	 RpY6IivncZz6nQS+cpTtmeZD/nY7g7suBlIV6YKD3bDsajE95gRVNJzRfv7oBezV/fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387210;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=rdysbkYJQjy2mqvcQDzk8TkaaM+1pDxh9AH0MJiGdAw=;
-	b=aObfSUe8iqd80U4q1g5z27mj/rnjaXK2IHo0cct9Ex5qHr1kHPr68dYrkSEtspzHdvcP
-	 LaC5xo3RldCUi0r14l+nPnSEtwVPIHnmvON6PbF832E+A9gcUd8VsE3tByG/o7ZmWQQml
-	 Yl0b53278yjD3xom2u3P54Y64oN8UjxDgG4u5TCcxgHI9XnruYVrjIX7myRGbkPLNLVRf
-	 i6N4UcKR35kOmp45uT1jAYS13kC5EYzEftdl0auaejKRXLbplKZiAM5UaJ+Or8OKTr5MZ
-	 FCsBDJwReQIDEfnWINrQQ/wVsnbsvEEtRwsNBcSjRcI+7jMYDBJXy4XnwfNgz+fkUbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387307;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=74Z74eqp6j+2iyKjAB9e1QjmcGX9q57/2OY9vFrENBg=;
+	b=iRBmkow8Rb6ICxI7ZYtftp4rogKlpoYZqD8sdcdWlX6kTXprzMzXlcDaBKgrgiv5NhJm
+	 x8Ym4Q0k6ugSI0AA5t6i/sJpYtvtP0C7ZEgVSmzWsWKEjhq4VPhsD+q5F/S/nPRwC/1M7
+	 C0OhbzyTOQNq7yu0luFyXPyEhKNTaCcaQOP6HesUmU5e+Mk/T/yA9u7CncB3PLMzBVq8T
+	 5YRUBRQ02rZRZnMfjJVuRsJdOMsM/M0d/ZU81hSubXGnnlRmwmOHib0JOfXsL8FmyNfON
+	 8JOo4YAS5ZfmGXPEWOKbLUEyiRCvueob+ZF/WOd4BEKOqf5xc6uyJg8GbbsBv6dKyIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MEpLgFHZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SISAWV13;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c8MBWOg5;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0820606A32F
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 12:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0820606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E329606A330;
+	Fri,  4 Dec 2026 12:28:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E329606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MEpLgFHZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SISAWV13
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 1428B7A0043
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 07:26:48 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 07:26:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796387191;
-	 x=1796473591; bh=rdysbkYJQjy2mqvcQDzk8TkaaM+1pDxh9AH0MJiGdAw=; b=
-	MEpLgFHZcxojJCzUv8Fvtb7DfcM0GcpB6Y9BojS53xg3KVPRiobiRhmduQ0j9etY
-	egFr3FWF9DEOS8Nl0dSHFZapmTfDsoHUSDx3yhPe/sm8uKUJy5LodNvHfH5D/HDL
-	6YNxOu5yTcfZL4pnWlE+9yJw2Ll+vNz2xkpdINdjw7sNinCll8wB1biuDvwHTQvP
-	TF0fER/kkg5H0yXw39NXqiZ8+oemxhZIEF5lpBKjGDhKjkT9fpn6+96mGjO+G1nc
-	/qQ8OxN2Af9cbB0Vmp5U4EcJWIQsFVWXsOEVN6WT987pr/UHO4ewIYAX6JBJvi7i
-	vIFcI4Zp/fKQ2spY+hpgBw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796387191; x=
-	1796473591; bh=rdysbkYJQjy2mqvcQDzk8TkaaM+1pDxh9AH0MJiGdAw=; b=S
-	ISAWV13MdKZ5l1y1yPw6UVFZzmdFoTHdavl8VyurYN7dSzGbymxc2CPweZfEZJQh
-	yWALAT0GSFqgJWDXyn00xE8k0lLm8PfaOzc1OcZuF6tDIi7KU/mPQejmTx+iI0Hr
-	b0CKGdNp9CSyqb4Mg4GDBfXz1xKnmR0JQ5XDpbEpb8/GXqdzcsXMaFepMf/q/SC6
-	d/h2n2rjS9I/AwT3Qgqig9wNNHOVC1ZPJMsj019VRRjlbB9vQy++S1V++T0ct1xz
-	cYvUdWyzZ7tWP/8stMteiNVAZG/Bol0fWDN2qnBqYInQSBlTdxxy06C4wKARLMTd
-	FRs/sFICuKnkM0X5OgDgQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796387191; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Lizee2Jg9FRT2K+bZEp8JqMNtJ3IKj6pHOrtfX/EAFHzVR9
-	mi4sX7XO0tZuFN26fXTAAc1lJnPm3bAi6ogHf7CQj/plC2TVCvr5Yo2uaXSDzLdz
-	mnMFVA+LtaHnxlPrMyk18lLRqgPYRmqV5UQU0vD6GHqZrRIn//L3AU8Cs7Qo0ziw
-	Ap+DQsziiikhbR+UTkjwAb8kSutjZ4b+lwQFts8wnYFs5wr67UjKoBkqzHhDSkPo
-	v0gLKTFwzg1JCS50zrSCJjtXlufpKCKTfd1pp3sEDfotbF5WL/8R/4RaOyQAZOoz
-	w9vX3CqrW0q1qqLgXlRAure+5h+zn+jhHwmL7eA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:5DOzJ06CkLGuXaXqqj34kbpgf9s54hKA6xnTwlUVmR0=:As6LxwuKY3MQp44N9wkEYe57vIbByRKeNR00X7k5Bjw=;
-X-ME-Sender: <xms:brESa12cvnzr9t5dZxZOBpYk7RhRdu4pMRT6P4io5ayv9md2JnQ8jw>
-    <xme:brESa2717gRJ4hWdY6hWtP-P76iF-DIoRPQX4Y09OJ614U8LdJKoOgLPf_qGv44Fv
-    pPiS8o3FQb2Gzi4vR37aEMUZp5CGQTR_CQOWpi2E0FoyyLIffOjGEw>
-X-ME-Proxy-Cause: dmFkZTGkv8dvEJg5k224qnQQKjUPcnkKHV6XRrk6nTbBIDCjzRjt94e1wpnr/hH9bsGHwq
-    yreIQVv7w3OaY0g+sQykZ59JhGf5WitU+Un+G7fGnVdxul8rmWTz1euQGiMTW0nXY3PKOj
-    Q/p3LxgKxC6Yr/Llh8bFtFEh6znk+h2qPy+zfVj7gSrYiPXCES2S32SQ95MJJVxevlaraG
-    +LyTsccuNOGpiVUi82dJB4BLe3BmfAFLSmJ9Q9xL/ALBYWlNVyzFDRgV9iaKpsjPj+pGbB
-    av8NJdr0plzMBG+Cyx0YLy6WBkG2PFrl9RpOcqyk9ZWKmiIDlCn/Rz3qQGNdgvUzAX7aZ9
-    CY+AX0vzwoXIGHiK3lAe1VuRSj66Q+H8F0P0R2MbSTd/yU7mQtIvoxBdwqctfSMqd2X7Qi
-    7UQJxr+MNUSD4SSP86Qp90wCEynkjEpa12IgPJHFaqhyt+eCi61vGzObGOEp9ejiT7nuSc
-    weN2vM9TFIFczGUeFix5heVF9HpKT+hjn0ElGfywnwcL70jZxmoyKFc5NQ3fD2hcafv0bB
-    zJ+9wnHszI7ZVmZyLwLq6QHGe4IsZanAG59aQifYD43qvNdX2OvoEpe5ydJjbxxEZrsOzX
-    3/8XupQWLkiFpKoOZGdL7mNhZXEPCV0dQvmVP95hI/Htu3hcmOpQ4eu+JkgQ
-X-ME-Proxy: <xmx:crESayBt0a6sL_VUyYGOM626rUKQ7LOdCsvlrbI7OHDZlR3ADVQAMw>
-    <xmx:crESazc4SerDpX1uc3k8nr_p6-fV0F1bzt30-UYs0plYY3YabTNYAw>
-    <xmx:crESa8AEI5q-nux362jhjuOg9FTm-XrHP_qKQi59Hr-XQ-pFGeti5w>
-    <xmx:crESa_SOoDl2JsQ9jeBnLKJwFIf6Ecb70ucdXdWTQCPOGyvCVx0X8A>
-    <xmx:d7ESa-DQHNaMjqoMUbowRvyQM47qh3VS20CPF3n4a6rfzDVtAZctZAIf>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id DB45632A0099; Fri,  4 Dec 2026 07:26:22 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c8MBWOg5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796387307; x=1827923307;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=74Z74eqp6j+2iyKjAB9e1QjmcGX9q57/2OY9vFrENBg=;
+  b=c8MBWOg5bCJgNegrXpaXycWPfstX4iGN/PufL/yBsXgYNhdBdv+Shm5c
+   CD7Hpw99Uun/D53GbdBolPq/XvZR1NsSXBVS5cDj4//txz0YguXfpg8WP
+   G12bD0RnqQ1W49WyrUrPGoR4dP6EK4znx6VC6p2pmVy3Wg72UZ+3QQKZ+
+   2l4owPzvJwlU4bRrr/Q7UpKE3Q7u2PlXXRucLpBIpxLLGWl5B6okeJMhB
+   s/weDxYvBUmgMcuGfGJaD4EzmhSLaYcIhNE+kHIYOsbvI5a1teBnHpGox
+   ToLCE3h07ZmCZmcAMU4Fr2VC3q68tk1og9qEMQV5iWA2WcgtfdIe8A/VZ
+   Q==;
+X-CSE-ConnectionGUID: MTA/Wl6RSzi5xBiaXWiDWQ==
+X-CSE-MsgGUID: kCPKy3hgTdS8KBofgfQvVQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5378530"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5378530"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:28:26 -0800
+X-CSE-ConnectionGUID: HeMd2r2MRH2B4Cu3Ewbexg==
+X-CSE-MsgGUID: kUq8sxRcQX2w7+49DcO3eQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14548200"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 04:28:25 -0800
+Date: Fri, 4 Dec 2026 14:28:22 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Fuyao Kashizuku <fuyao@sjterm.com>
+Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-serial@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250_dwlib: Restore NOTEMT for em485
+Message-ID: <axKx5jLl2W0tD5wp@ashevche-desk.local>
+References: <awE7o4z1DMGb-YMg@debian.cyg>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -115,67 +80,57 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AU7bKarcy32Z
-Date: Fri, 04 Dec 2026 13:26:02 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-Cc: "Dave Hansen" <dave.hansen@intel.com>,
- "Krzysztof Kozlowski" <krzk@kernel.org>,
- "Daniel Golle" <daniel@makrotopia.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Kees Cook" <kees+treewide@kernel.org>, "John Crispin" <john@phrozen.org>,
- "Songjun Wu" <songjun.wu@linux.intel.com>, "Yi xin Zhu" <yzhu@maxlinear.com>,
- "Rahul Tanwar" <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org,
- "Sebastian Andrzej Siewior" <bigeasy@linutronix.de>
-Message-Id: <60eb2b90-8722-43f9-9b94-a9f6f9cdc54c@app.fastmail.com>
-In-Reply-To: <axKojnh5Pm33SbEh@ashevche-desk.local>
-References: <cover.1796234065.git.daniel@makrotopia.org>
- <5aaff514-3d8a-4b37-92a4-a1eddcdb2d32@kernel.org>
- <33fd9b3e-7b43-4361-a7a1-25c383aa627c@intel.com>
- <5446abf8-83e8-46e5-8916-fd193a72c611@kernel.org>
- <c106be31-44cc-43c6-a7fb-0941ca52f7f1@intel.com>
- <c4d4fa75-6b96-4240-aefc-afc16ccb5f14@app.fastmail.com>
- <axKoKL6pQkHmxc85@ashevche-desk.local> <axKojnh5Pm33SbEh@ashevche-desk.local>
-Subject: Re: [PATCH 0/6] x86: Initial support for MaxLinear Lightning Mountain
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awE7o4z1DMGb-YMg@debian.cyg>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 4, 2026, at 12:48, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 01:46:56PM +0200, Andy Shevchenko wrote:
->> On Fri, Dec 04, 2026 at 11:35:28AM +0100, Arnd Bergmann wrote:
->> 
->> There are few consumer electronic devices were available on the market based on
->> this SoC. I even have a device, but it uses some signed kernel and there is
->> some way to work it around, but I haven't had time to actually do something
->> about it. I have heard that there were platforms with easier way to run custom
->> kernels on it. If somebody finds a device, I would be ready to check what's
->> going on there.
+On Sat, Nov 21, 2026 at 02:35:15PM +0800, Fuyao Kashizuku wrote:
+> 
+> A DesignWare UART using software RS485 can transmit one byte and then
+> leave the next write queued indefinitely.
+> 
+> dw8250_setup_port() sets UART_CAP_NOTEMT because the UART does not
+> interrupt when the shift register becomes empty. If neither hardware
+> nor platform data supplies a component parameter register (CPR) value,
+> the driver leaves UPF_FIXED_TYPE clear. When autoconfig() identifies
+> a 16550A, it replaces the capabilities with the type defaults and drops
+> UART_CAP_NOTEMT.
+> 
+> If the TX FIFO empties while the shift register is still busy, __stop_tx()
+> then returns without arming the stop timer or clearing THRI. With no
+> further interrupt when the last bit leaves the wire, em485 can stay in
+> transmit mode and a subsequent write can remain queued.
+> 
+> Restore UART_CAP_NOTEMT in the DW software RS485 configuration callback.
+> This lets the existing em485 timer finish the transmission and release
+> RTS after the last character.
 
-Apparently there was a way to get around the signing on the Google TV
-I mentioned, but OTOH the upstream kernel does not seem to have a driver
-for the GMA500 variant in it, which in turn limits the usefulness as
-a TV appliance.
+...
 
-> Also note, it was not the single x86 with DT. There were OLPC and the most
-> recent one (from 2017?) SpreadTrum x86-based SoC.
+> +static int dw8250_em485_config(struct uart_port *p, struct ktermios *termios,
+> +			       struct serial_rs485 *rs485)
+> +{
+> +
+> +	struct uart_8250_port *up = up_to_u8250p(p);
+> +
+> +	/*
+> +	 * Without CPR, 8250 autoconfiguration can overwrite capabilities.
+> +	 * Restore NOTEMT before enabling emulation: DW has no TEMT interrupt.
 
-Neither of those use upstream dts files though: OLPC had actual Open Firmware,
-while the SoFIA was never anywhere close to upstreaming: the source code
-was old 32-bit arch/arm/ kernel code ported to x86 in a way that would
-would prevent using the same kernel across multiple machines, the Android
-never saw any updates, and both the Rockchip and Unisoc chips got discontinued
-a short time after the release.
+Hmm... The end of the phrase raises a Q: Is it true for *all* versions of
+the DW 8250 IP (there are differences between 4.x and older once which might
+be related)?
 
-    Arnd
+> +	 */
+> +	up->capabilities |= UART_CAP_NOTEMT;
+> +
+> +	return serial8250_em485_config(p, termios, rs485);
+> +}
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
