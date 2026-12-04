@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404879;
-	b=qRbAYIC/etjRrZnNwqewv8eWHUqG03MpXoH6ElQSTvDwuHpVNQL1GogLIimMY7fH1/3a
-	 6iDrwoNrP3MK2YeQAehQuRkcRFe13C+9ctgCPSu1movPYnhcPM8FSi65RWZfnLyvfqxHX
-	 QD5sB+i1f7Tc+4SJs9YecOlZT8LSWmIGZtVVSVY1D3gIvwM/pO7/3l7NaRSegMFbz7pXj
-	 g59bpdyUJ+Zp+gG9fB2eCZJGvxUq9GD8lREukNEOGA+yp3414G97XMlzHKoE7CeGdzT0J
-	 ipK7RSCMDqKe2WihGQz13xZyX2rIxDL7INmvZzJhEncBINUAmbrbD6O1hmtX6ry3U/Q==
+	t=1796404966;
+	b=bJVYfAUtoWsxPjIlm73BH24kUzPZ4rFayIj/xYyVE7dpNpfsC7AqUylMae0owmmE8YTE
+	 z/TrjuCiDvAkfoP1PNdxNJrZ0u86fH4kOJwIjpgpwF7p/5cyXUGM5eqOEqw9tGXOyzXVF
+	 plvZzjGOodo3n25Sr6of3wVTCKGDwC79f0uGRauTDAYGS9gA+fJG0TMMtVxZcy/6YWnk+
+	 3s5aXGvbUxnVf5EO8S7G8AKhKaptT3rBM3r41yd7vOt6P+vvRljCvni3yeOIp3c20nwZ8
+	 MwMwwur3RHbl9jJmxn9ZlA7HNFixKWST3k9KzgLh/psQfaZe+s9r42NggyZzKovmNCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404966;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6WidUV6Tm8ZoAc8c4+xEHbv5pFD87YoG3JfPsxU4FOE=;
-	b=d4Vi6YzANfoKg5/aNQZGcI6ahw5y7cIXgbmYEm3sAWA4R4+3VKF33FymazItlS9UpPln
-	 fiFtTmx/Lmz7Y52uNaJ68+Yt8KSy7lP5iZpvDP90TeH1Ei8M6ZIw4mSK5yGTYcr+SpiRo
-	 ZbTxBVSI6y+xiv4eoi1SH2XUB4wIoMQcg0Fl4rWBVLe+5fiTZ4gQqDs5mbeYvg+PXZsvv
-	 6gjOOIizdlr5lBu0LT3D6Hut8hmNDau0UjC3bWq1C9g6FJu/XxzdaM42UnxD20zEgk6ha
-	 Itfxvr8I4r54JNamlf3eXWl4yVi+96RD/CiwtjPNBLIBoAguo10zcfK+GGj1+MrvA7Q==
+	bh=ftTs+yBLDrj5t1GNTtJihgWQENW6OeJargVkwGzCk5E=;
+	b=D3yDXiTYf6EmHWD7Hn06mq0M0CsHzd3Ji8mg8fxxBeeUgHRKeeeuT2DvwD0JQ/WMIvFU
+	 FSJSMP5tdRmZhnXOj5pENbBaOdDj3a7Wte49O2a5FXAJjK6DhvVEk35s+8Iw6WRbTSnJo
+	 gGC9xbQfJTgotxdoOqksdkDXJMFRSaONDVkS4/hq2oeX4cGhP2riNOYU4ks+7+2W1ZL5Q
+	 QFeIWGAC+yF0qnjC9VvNkKssdPSTSwV+xzBICIpaj7XafhGg8cAOdxm3Hl9Dyp2oGvI/w
+	 vjZ+S+rcz7Y5f+e9xmHIae91IWSkKQhpwf2MdmyCDIpbeEUQo2keuLpaTrwzfL7Fk3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMPrwk+X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbyfIlM1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634BE606A334
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 17:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C9F606A32C
+	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 17:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMPrwk+X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D91F1F0093B;
-	Fri,  4 Dec 2026 17:21:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbyfIlM1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC1471F0093B;
+	Fri,  4 Dec 2026 17:22:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404879;
-	bh=6WidUV6Tm8ZoAc8c4+xEHbv5pFD87YoG3JfPsxU4FOE=;
+	s=k20260515; t=1796404965;
+	bh=ftTs+yBLDrj5t1GNTtJihgWQENW6OeJargVkwGzCk5E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VMPrwk+X4twminShVnjm25y3nbrWodwKTVZjzGkSN7lsDPtoGDOjYj6DTCVqrsLF1
-	 PgynwX6GiX+Mn+IsVtC2f73855mSL04vQi/zpXneKT0T4MUgQJFsdrQwqAcap76f5H
-	 WIwDv5GzkBrlvuuoBNtnUuJizQn6fyqhXed74Pde4XW+qhaqoSuq7I0Y55ld7j+Xdw
-	 vYW0yt+eaZ7udLM36b44oWb9fLGQ273DLx6OczYezjpHBCM9nOaL2DlTxKI+Tb0Fli
-	 OIjUBPF+pwuuWDFEx1Jouxlmg/NR+n1Z5M0DLc9+cqfs5aEqZmCTN/syygs+hkgCSX
-	 /KUT/jkcN+ndQ==
-Message-ID: <sashiko-outbox-250298@kernel.org>
+	b=GbyfIlM1MECkw1sDW4wzThsNQJ6X/yGwCW1fBRu+gIRJ1C4bIjgdWf8R9T6Bh5xNd
+	 pR/Gln5E5TWwlV8xQBcOvn+4uiZ81/mwr0INJd/PMJNMHE3d98IPrwzYAtQCbnd+BC
+	 GqnUxH1ceoPF69FuVW/ZywNUAJobey6mSXnGHPcWzXwL4gJPfF8TjlUIrYPz8kj3Im
+	 lHeNTHLxIt7VzCfGrGR2VG/3Ym+IwL9elX87d5LsZoI4iRKhfXIUM1V0gnzGUh/LUf
+	 8TkLEpg0qStAMY30ZgmtPxXweSeAr0IcXP82qP0my6LcfVl/K7RJEIQD5jWpJF+gmB
+	 iu+1u2//w5DzQ==
+Message-ID: <sashiko-outbox-250302@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v4] ACPI: SPCR: Support UART clock frequency
- field
+Subject: Re: [PATCH RESEND v6 1/4] tty: serdev: Add mutex lock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Markus Probst" <markus.probst@posteo.de>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261204-acpi_spcr-v4-1-5bba4dc3e9b7@posteo.de>
-References: <20261204-acpi_spcr-v4-1-5bba4dc3e9b7@posteo.de>
+Cc: linux-serial@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261204-rust_serdev_probe_refactor-v6-1-0e12b6e6853b@posteo.de>
+References: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
+ <20261204-rust_serdev_probe_refactor-v6-1-0e12b6e6853b@posteo.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:21:18 +0000
+Date: Fri, 04 Dec 2026 17:22:45 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,98 +60,188 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] ACPI: SPCR: missing length check for uart_clk_freq in
-  acpi_parse_spcr()
-- [Low] ACPI: SPCR: undocumented magic number 3 in acpi_parse_spcr()
-- [Low] serial: earlycon: missing __init on static inline
-  setup_earlycon()
+- [High] tty: serdev: returning -EALREADY in ttyport_open() breaks
+  hci_mrvl probe
+- [Medium] tty: serdev: fallback close runs after serdev free and misses
+  driver unbind
+- [Medium] tty: serdev: serdev_tty_port_register() calls mutex_init()
+  after client_ops
+- [Low] tty: serdev: data race from __test_and_clear_bit() in
+  ttyport_close()
+- [Low] tty: serdev: dev_WARN() used instead of dev_warn() in
+  serdev_device_remove()
 --
 
-commit 0e7844a447e5f6df6f024d1a47a751da8c370f1c
+commit 7655d9d3e9b00ecf625ad8092540311e1db4b89e
 Author: Markus Probst <markus.probst@posteo.de>
 
-ACPI: SPCR: Support UART clock frequency field
+tty: serdev: Add mutex lock
 
-This commit adds setup_earlycon_with_uartclk() to accept an explicit UART
-clock frequency and updates acpi_parse_spcr() to pass table->uart_clk_freq
-when the SPCR table header revision is at least 3.
+This commit adds mutexes to serdev-ttyport to serialize open, close, and
+receive paths, returns -EALREADY on duplicate open, makes close
+idempotent, and closes leaked devices in serdev_device_remove().
 
-Link: https://learn.microsoft.com/en-us/windows-hardware/drivers/serports/s=
-erial-port-console-redirection-table
-
-> diff --git a/drivers/acpi/spcr.c b/drivers/acpi/spcr.c
-> index 73cb933fdc89b..c79c809f49d46 100644
-> --- a/drivers/acpi/spcr.c
-> +++ b/drivers/acpi/spcr.c
-> @@ -228,7 +228,8 @@ int __init acpi_parse_spcr(bool enable_earlycon, bool=
- enable_console)
->  	pr_info("console: %s\n", opts);
+> diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
+> index 7500efcdfc218..86d9cf8215edc 100644
+> --- a/drivers/tty/serdev/core.c
+> +++ b/drivers/tty/serdev/core.c
+> @@ -142,6 +142,13 @@ void serdev_device_remove(struct serdev_device *serd=
+ev)
+>  	struct serdev_controller *ctrl =3D serdev->ctrl;
 > =20
->  	if (enable_earlycon)
-> -		setup_earlycon(opts);
-> +		setup_earlycon_with_uartclk(opts,
-> +					    table->header.revision >=3D 3 ? table->uart_clk_freq : 0);
-
-[Severity: Medium]
-Can reading table->uart_clk_freq perform an out-of-bounds read on a
-truncated SPCR table?
-
-ACPICA maps only table->header.length bytes via acpi_os_map_memory()
-(__early_ioremap() during early boot).  On a truncated table with revision
-3 or higher and length under 80 bytes, this reads past the mapping and can
-fault on an unmapped fixmap page or corrupt the earlycon clock rate.
-
-Checking table->header.length >=3D offsetofend(struct acpi_table_spcr,
-uart_clk_freq) alongside the revision check would prevent this.
+>  	device_unregister(&serdev->dev);
+> +
+> +	/* Warn if driver did not close the serial device. */
+> +	if (ctrl->ops->close && ctrl->ops->close(ctrl)) {
+> +		dev_WARN(&ctrl->dev, "Child driver did not close the serial device");
 
 [Severity: Low]
-As reported by Greg Kroah-Hartman on v3 [1], why is the bare magic number
-3 used here?  Adding a comment or named constant explaining that SPCR
-specification revision 1.08 corresponds to table header revision 3 (which
-introduced uart_clk_freq) would make this clearer.
+As reported by Greg Kroah-Hartman on v4 [1], should this use dev_warn()
+instead of dev_WARN()?  dev_WARN() expands to WARN(1, ...), which prints a
+backtrace and triggers panic_on_warn; dev_warn() (with a trailing newline)
+logs a normal warning.
+
+> +		pm_runtime_put(&ctrl->dev);
+> +	}
+> +
+>  	ctrl->serdev =3D NULL;
+>  }
+
+[Severity: Medium]
+Can this trigger a use-after-free on serdev when a child driver leaves the
+port open?
+
+For direct callers of serdev_device_remove() such as dell-uart-backlight,
+device_unregister(&serdev->dev) drops the last reference and frees serdev
+via serdev_device_release() before ctrl->ops->close(ctrl) clears
+SERPORT_ACTIVE and before ctrl->serdev is set to NULL:
+
+CPU0                              CPU1
+serdev_device_remove()
+  device_unregister(&serdev->dev)
+    device_del(&serdev->dev)
+    put_device(&serdev->dev)
+      kfree(serdev)
+                                  ttyport_receive_buf()
+                                    serdev_controller_receive_buf()
+                                      serdev->ops->receive_buf(...)
+                                      <-- use-after-free
+  ctrl->ops->close(ctrl)
+  ctrl->serdev =3D NULL
+
+Splitting device_unregister() into device_del(), the fallback close and
+ctrl->serdev =3D NULL, and finally put_device() keeps serdev alive until
+callbacks stop.
+
+Separately, driver unbind (such as sysfs unbind or rmmod) runs
+serdev_drv_remove() and device_unbind_cleanup() without calling
+serdev_device_remove(), so an unclosed port stays active and subsequent
+re-probes fail permanently with -EALREADY.  Handling the fallback on
+BUS_NOTIFY_UNBOUND_DRIVER would run after devres_release_all() on unbind
+as well.
 
 [ ... ]
 
-> diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
-> index bdc214386e4a5..9b2bcd4295a97 100644
-> --- a/include/linux/serial_core.h
-> +++ b/include/linux/serial_core.h
-> @@ -1099,11 +1099,18 @@ int of_setup_earlycon(const struct earlycon_id *m=
-atch, unsigned long node,
+> diff --git a/drivers/tty/serdev/serdev-ttyport.c b/drivers/tty/serdev/ser=
+dev-ttyport.c
+> index b6638f9f40d2d..17c18d4b0cb8f 100644
+> --- a/drivers/tty/serdev/serdev-ttyport.c
+> +++ b/drivers/tty/serdev/serdev-ttyport.c
+
+[ ... ]
+
+> @@ -99,14 +103,23 @@ static int ttyport_open(struct serdev_controller *ct=
+rl)
+>  	struct ktermios ktermios;
+>  	int ret;
 > =20
->  #ifdef CONFIG_SERIAL_EARLYCON
->  extern bool earlycon_acpi_spcr_enable __initdata;
-> -int setup_earlycon(char *buf);
-> +int setup_earlycon_with_uartclk(char *buf, unsigned int uart_clk_freq);
->  #else
->  static const bool earlycon_acpi_spcr_enable EARLYCON_USED_OR_UNUSED;
-> -static inline int setup_earlycon(char *buf) { return 0; }
-> +static inline int setup_earlycon_with_uartclk(char *buf, unsigned int ua=
-rt_clk_freq)
-> +{
-> +	return 0;
-> +}
->  #endif
-> +static inline int setup_earlycon(char *buf)
-> +{
-> +	return setup_earlycon_with_uartclk(buf, 0);
-> +}
+> +	mutex_lock(&serport->lock);
+> +
+> +	if (test_bit(SERPORT_ACTIVE, &serport->flags)) {
+> +		ret =3D -EALREADY;
+> +		goto err_flags_unlock;
+> +	}
+
+[Severity: High]
+Does returning -EALREADY here break probing of Marvell serdev Bluetooth
+devices in drivers/bluetooth/hci_mrvl.c?
+
+During mrvl_serdev_probe(), hci_uart_register_device_priv() calls
+serdev_device_open(hu->serdev) and then invokes mrvl_open(), which calls
+serdev_device_open(hu->serdev) a second time and fails probe on any error.
+hci_mrvl.c (including its duplicate close in mrvl_close()) would need to
+be updated before rejecting duplicate opens with -EALREADY.
+
+[ ... ]
+
+> -static void ttyport_close(struct serdev_controller *ctrl)
+> +static bool ttyport_close(struct serdev_controller *ctrl)
+>  {
+>  	struct serport *serport =3D serdev_controller_get_drvdata(ctrl);
+> -	struct tty_struct *tty =3D serport->tty;
+> +	struct tty_struct *tty;
+> +
+> +	guard(mutex)(&serport->lock);
+> =20
+> -	clear_bit(SERPORT_ACTIVE, &serport->flags);
+> +	tty =3D serport->tty;
+> +
+> +	scoped_guard(mutex, &serport->receive_lock)
+> +		if (!__test_and_clear_bit(SERPORT_ACTIVE, &serport->flags))
+> +			return false;
 
 [Severity: Low]
-Can this static inline setup_earlycon() wrapper trigger a modpost section
-mismatch?
+Does switching to non-atomic __test_and_clear_bit() introduce a data race
+on serport->flags?
 
-setup_earlycon_with_uartclk() is __init in drivers/tty/serial/earlycon.c,
-and inline does not expand to __always_inline.  If the compiler emits an
-out-of-line copy of setup_earlycon() in .text, modpost reports a section
-mismatch against .init.text.
+ttyport_close() clears SERPORT_ACTIVE before tty->ops->close() stops TX
+interrupts, while ttyport_write_wakeup() and ttyport_write_buf() read
+serport->flags with test_bit() without holding serport->lock or
+serport->receive_lock.  This triggers KCSAN data-race reports under
+CONFIG_KCSAN_STRICT=3Dy and performs a plain non-atomic write on
+architectures using generic non-atomic bitops.  Using test_and_clear_bit()
+avoids the race and matches set_bit() in ttyport_open().
 
-Marking setup_earlycon() as static inline int __init avoids this.
+[ ... ]
 
-[1] https://lore.kernel.org/r/2026071007-amaze-tartly-6282@gregkh
+> @@ -290,6 +317,9 @@ struct device *serdev_tty_port_register(struct tty_po=
+rt *port,
+>  	port->client_ops =3D &client_ops;
+>  	port->client_data =3D ctrl;
+> =20
+> +	mutex_init(&serport->lock);
+> +	mutex_init(&serport->receive_lock);
+
+[Severity: Medium]
+Can ttyport_receive_buf() lock serport->receive_lock before mutex_init()
+runs?
+
+UART drivers such as ip22zilog_probe() register their RX IRQ before
+uart_add_one_port(), and uart_configure_port() enables RX interrupts
+before serdev_tty_port_register() runs.  Incoming RX bytes schedule
+flush_to_ldisc(), which only holds buf->lock (not port->mutex) and enters
+ttyport_receive_buf() before SERPORT_ACTIVE is checked:
+
+CPU0                              CPU1
+serdev_tty_port_register()
+  port->client_ops =3D &client_ops
+  port->client_data =3D ctrl
+                                  flush_to_ldisc()
+                                    ttyport_receive_buf()
+                                      mutex_lock(&serport->receive_lock)
+                                      <-- uninitialized mutex
+  mutex_init(&serport->lock)
+  mutex_init(&serport->receive_lock)
+
+Locking an uninitialized mutex or racing with mutex_init() triggers
+lockdep/debug-mutex warnings and can corrupt mutex state.  Initializing
+both mutexes (and setting port->client_data) before assigning
+port->client_ops avoids the race.
+
+[1] https://lore.kernel.org/r/2026101758-confidant-comprised-e1c0@gregkh
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-acpi_spcr-=
-v4-1-5bba4dc3e9b7@posteo.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-rust_serde=
+v_probe_refactor-v6-0-0e12b6e6853b@posteo.de?part=3D1
