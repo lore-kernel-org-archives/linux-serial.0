@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403513;
-	b=rj9NrQUWcTtWaldbItLroQLWcA8GMG0fqhb2iAvk4Kb6gBeraL7DVFHlBQWm7PrJxFzR
-	 zbTgaMZGHPQBWfEiVIV9el0m98fCgTpVQJGbv3p4RDcQnXYLspxRN8A3djasKGvfXzKVg
-	 xxUnBzSPVU81Un6XFr1CvOoLZRQ55UjpwzZbDdDGZj2ZoVFk8SuMnR6UXxqTl5Kl7f36x
-	 fxol80x1oUq0zP1XX+SmsLemfORckqvezDwI8YWfMohbQD1TTZtl7rCYuvPv6PnoqH96q
-	 g4T3AcZz9ZzL66k1Cb0r0chtK8ZQNvoI+ASBVag5ZyWGzuJlNV7mkm62RFMZ5cYQsAQ==
+	t=1796403578;
+	b=Qfd2exKbtGaLztCDDt9gt+joMaqfVOTROnUETBOe3qdTmzPWma2WDfczpiwNlpU6R2MA
+	 1fBGyrmpAh+2PjnkHOKrJpbmZvtLoJ0L+mmUfn1oJvuGoXr5Tc3UC58O49py1fjmXvDKw
+	 yx6WMRtH+AziCTHpYDL3ewmY0siCx73BwwX8yjgAuEImDvRBfXYd4gsb5dh73a4zurEw3
+	 mZjDM+1FWSvK2D74pZ6evN/eV4mGkNIUxNqf0dJVfn2rUrBcj/67tqxShbqjx2YQsy39Q
+	 RbYR4d1ReZlcyXj+hAj0LGfYNrZYr0BwcatQ5b9Enmk6f4IUdQtT8Y1XvFGWbPSTQcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403578;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
-	 Autocrypt:OpenPGP;
-	bh=8t2w3X9gBxMSAWh3jCNyL8b6eRut0vhiqMUVvAbRK+c=;
-	b=PbFkYIiJLPG5Lz40dVyJW/RZT0JuTvEiPuzsuvkR5pn2OJcfMNIvGiTBjqINVjWPMroO
-	 Mze26hRMKHyxC63X8ra/Rsc1Ko/zaYBesscnVVXDqSThhCzG1ve9qrG3UTV65q16EEx3K
-	 jxEr9lekgF8KOw+t7ajyVVKhXEvtj/yAva5EFXm38e2zQJaDixG/BBJIY6HMI5U1ZhXCj
-	 U9Fp5R32amm1qoc97CcVYQ0/Az2hVMfabaZddDPTIY+Dhgr3cq+ueqNdP9YPyIyAzzziX
-	 GIfFNEvUk5wLS9Po82YOS68BWNDDkQHqGiI9DI/ReQ7SdBabv3hB+UDe90CcbyBufzQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:To:Cc:
+	 X-Developer-Signature:X-Developer-Key:Autocrypt:OpenPGP;
+	bh=4KZfnZZWUgpacNaNvWb37H6nYeezWlIgqRQQEVtr3Zc=;
+	b=YsF0MOlVjjHdVDdD91DW0LtFCsL3wzliC8V1UijIStRhYv9ZW3X0lpXLQ9b0DgNKO8xl
+	 rMMbhB53VRaAxXt/ihymDUOpbfh6ODE5DSiGesJK7tcfvgcyuXXPAXhGqTOzxtbnv/sco
+	 NZqVUBO7wjOuRZXAqWX+MEENEF+dsnvbuQ0mMwzOCUEX+uQ3puTLeJ5qRJMEHwvl121yh
+	 1ym2QI87Gk9rbRM1AS6K2YuItEnJumnqX5s5cP8c7whOKCzD4iwyDlGlYCIqn+NqKSpye
+	 p5A5+HXJy7nK87gVkYAZMlhj5ZFnZWb6c8MMqFZkCfSIFD6suFM3WbJSc91/eCXmA8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=FrW1cqQv;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Y1ZtKFhh;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF82606A6B5
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 16:58:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF82606A6B5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57758606A32D
+	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 16:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57758606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=FrW1cqQv
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Y1ZtKFhh
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id 2CD0A240027
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 17:58:30 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 93F8C240101
+	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 17:59:35 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796403510;
-	bh=8t2w3X9gBxMSAWh3jCNyL8b6eRut0vhiqMUVvAbRK+c=;
+	s=1984.8680eb; t=1796403575;
+	bh=4KZfnZZWUgpacNaNvWb37H6nYeezWlIgqRQQEVtr3Zc=;
 	h=From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=FrW1cqQvaOHEUrDlG+pH7G2cbesew5fvgKjO+rfe8UDM9tFM5yaA32SzD6dA2X+h1
-	 3wqQe0fLxnbkczSY7TRfDXLRKmlCsPCzgcfhZtHM3eD9HvMydz1cOosIS2zAobuESB
-	 yjOyQm8I1HNfsRk2ADtPNkiPoUhyn8twFL4E1EcAWdliXpLP38+37gBSiXRT3vYx6o
-	 gjAnw/qU6+WkavNEjcPur2HTY/cpK1s9xnnpjwR+LDhXWTvaGL5sJ6JWwg5dL+MDJV
-	 GWf7dRqFTDn17eD5VEkUyzEGz+gDB9obXmLAke0HOnKOiGMeLi4bQL3hqong7SeMT+
-	 22odD46vUDXsg==
+	b=Y1ZtKFhhn2jlL7hbaUIpSENbc1D3NiLjCGQp/kuXHtuXmiT9xLI9hNDM4+cIZCkp5
+	 enklC4IpguGbalsSaj1BBMDYgmIh7lqj4dgDqYs5Y+VUHL0hmODge8Jh8EJaivlfMd
+	 8KYjhzCd/kkzZYIseSkDv4dW5zanzglY0pMBhwV6Bg207BaFpuDugQJnjSKYbMX5a8
+	 84rgE9FIWQI5Xm6lOlcqWpRaSdUC2mvREtIFVFbXDKARqxmOmTYnOOk8FHfI2jCdth
+	 8jGNvEOlsHgdSfWFqI01JpS9uuoO/jRjDhtgvU3K5obDp3HyVrw3rfUtK3SrQvdFeZ
+	 LuY9autOf1PWQ==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgyPH11dxz6v4x;
-	Fri,  4 Dec 2026 17:58:27 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgyQZ5VnSz6v0g;
+	Fri,  4 Dec 2026 17:59:34 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 16:58:28 +0000
-Subject: [PATCH RESEND v6 4/4] rust: serdev: Simplify callbacks
+Date: Fri, 04 Dec 2026 16:59:35 +0000
+Subject: [PATCH RESEND v4] ACPI: SPCR: Support UART clock frequency field
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -65,44 +64,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-rust_serdev_probe_refactor-v6-4-0e12b6e6853b@posteo.de>
-References: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
-In-Reply-To: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
-To: Ayush Singh <ayush@beagleboard.org>, Johan Hovold <johan@kernel.org>, 
- Alex Elder <elder@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Eric Biggers <ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, 
- Jiri Slaby <jirislaby@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: greybus-dev@lists.linaro.org, linux-serial@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8488;
+Message-Id: <20261204-acpi_spcr-v4-1-5bba4dc3e9b7@posteo.de>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Len Brown <lenb@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-acpi@vger.kernel.org, Markus Probst <markus.probst@posteo.de>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6200;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=Lxt7UemlZgDFQ8kDDFDsmM1pi4/cF1J/vLHXf7YC+c0=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvEqCoCHIuMmenIydY7QPpeFyAmVjml2pj9Tc
- 7wZBcguACuJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxKhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9KlIxAAud2xX6E2Kemxc5SfvuqMM87FRICbeI1
- sXch4zHU4YDsxFa7mCSHcvg2D/kBkz9PdgXG09Uau2btldNLZnMrG1Ulfs078RqeEtLeL6hyLEs
- d0AFyL4VVHrfZmrnE7SSRNoB5izX6hvEcuVX/Z3G5/svL8Zbhq1TR75m1LWhlAm6sk1NYzYvNMr
- tecpSMyFaNkIS4ii1q6ZDyMNYzQCFBCy0Pqu4Di61aXREw4eZKy3WpbY7pVuiYOwLXftmaWMzKD
- KMPq7D3mrC4V2kCO5ts0xD9ppqG2K9P5TlwwOCvKqPokJCn7s5HMVoQv9L0Vri9+Z2YuzkgUVbi
- 7iC48xr4IZrErW9h15mRTz6WU3cyzgX1rfdRz4rZ3bj8ZZ1ax9wXbWhc2/Erf8RxNepN6rH2sah
- 1KgWxD1KDiHEjbfeHz/hRdlzqyrkhXiOnQUgz3Kx8nVilmM/oWvSsmF67zj6uaXYEOBxy2nuNU2
- WuIFe/L/Jn9MYTdkx6DUWpf/dHGIyt2HKLFgWYMGCjKYDqJvxNisq0plZZGScoTKZ6VewDXXpXJ
- qOpKEYYnuU6+kEkLHc0lv+jqlyoKBZXNrlZWT6lnmAPONyNgWOM0TLccRJ5abvLTemD7E8TEhbV
- iQfFEo2RkY7Pwf4O3Nle7VPHBSdX1nubaqaO9fGSt0rhft+FF8ak=
+ bh=GF3qJ28po4tzQKhOOmc1ZjYhXtmA/fVN39S6nEBHPRI=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvF29jpTy4usrkXuFPiOtAtfS4/u4S0zBFfiF
+ hB5Sm3FA4OJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxdhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9KzDBAArhxZVV2TqfA2y+dx5iAaRYSIl21ee5b
+ 62yctfy+wd/bmdMvEWWyxudS7UZNtx1kuoUkMEaD2sAHNmUvwzJK/J8gOhJO8JVFu0GQyzQ/bF7
+ jnUD4U6J7hfHaI0hWeGeDascHblV82pfxRCFV1SjzhAzaNQN6YvfDvOsksLwOY2LiCMni3nKJ0V
+ 6dQYEH1ZlJ5aFlQEVzwzZfUJomj53gxdyN577rMaCApgSt6M/Xo7NtplvTrZnb9RzVlCyy/KxR/
+ pm+4h0gjVN1aZte1qj0lDtSEpafyvVYu8V8IZmGRPk9enEvmwS735m5dI/lSfUBM+0vZ42y32x/
+ qANZfjKBR+PxKX6uenOA4WoB7HeMCzT+GWOPM53F7Mi/ohrN8YGLEcM8bF64UO4lQ5zEYtGpvN3
+ y43cmzo97Zu9NttSSierrnljOd6Yu5wIVN9nBRLqUMNMwYZlDtlBLsXQRHrINvG+qxer9VATk1j
+ Vvtqw8hh2SdEFuE/zZ8oUhpj1dZrxLaG0u707z2KE0Tm5c5//IIUPxKf7M1Ej8+46sO6y+xDLWt
+ G1AN+9FhI9Lg46bfBmyziBKKJ40oEkFgr7q7vyp0HG31/1IdTtAmcxaoyd/BMJhAR7M4oHzzi9I
+ Z0Jaj6VZv0wORZMG7E7wyihHf4Rzlo71XuAb3bDV/TSc5/9vH39o=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -148,212 +130,156 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-Initialize the driver's private data directly on `PrivateData`.
+Prior to this patch, we assume the uart clock frequency is 1843200 Hz in
+the early console. This behaviour results in garbage console output if the
+actual uart clock frequency differs.
 
-Introduce `OpenGuard` for resource cleanup.
+The UART Clock Frequency field was added in the Microsoft Serial Port
+Console Redirection (SPCR) specification revision 1.08. If present, use it
+to configure the serial port with the correct uart clock frequency.
+Fallback to old behaviour if missing.
 
+Add function `setup_earlycon_with_uartclk` to set uart clock frequency
+while still allowing to reuse the same console string with
+`add_preferred_console`.
+
+Link: https://learn.microsoft.com/en-us/windows-hardware/drivers/serports/serial-port-console-redirection-table
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
- rust/kernel/serdev.rs | 134 ++++++++++++++++++++------------------------------
- 1 file changed, 52 insertions(+), 82 deletions(-)
+Changes in v4:
+- merge patches together
+- rewrite commit message
+- Link to v3: https://patch.msgid.link/20260615-acpi_spcr-v3-0-9a59ebad74ea@posteo.de
 
-diff --git a/rust/kernel/serdev.rs b/rust/kernel/serdev.rs
-index 559d142ce557..3f9165e16776 100644
---- a/rust/kernel/serdev.rs
-+++ b/rust/kernel/serdev.rs
-@@ -17,16 +17,12 @@
-     prelude::*,
-     sync::aref::AlwaysRefCounted,
-     time::Jiffies,
--    types::{
--        Opaque,
--        ScopeGuard, //
--    }, //
-+    types::Opaque, //
- };
- 
- use core::{
--    cell::UnsafeCell,
-     marker::PhantomData,
--    mem::{offset_of, MaybeUninit},
-+    mem::offset_of,
-     ptr::NonNull, //
- };
- 
-@@ -92,24 +88,36 @@ unsafe fn unregister(sdrv: &Opaque<Self::DriverType>) {
-     }
- }
- 
-+struct OpenGuard<'bound> {
-+    sdev: &'bound Device<device::Bound>,
-+}
-+
-+impl Drop for OpenGuard<'_> {
-+    fn drop(&mut self) {
-+        // SAFETY:
-+        // - `self.sdev.as_raw()` is guaranteed to be a pointer to a valid
-+        //   `struct serdev_device`.
-+        // - The existence of self proves that the device is open.
-+        unsafe { bindings::serdev_device_close(self.sdev.as_raw()) };
-+    }
-+}
-+
- #[doc(hidden)]
--#[pin_data(PinnedDrop)]
-+#[pin_data]
- pub struct PrivateData<'bound, T: Driver> {
--    sdev: &'bound Device<device::Bound>,
-     #[pin]
--    driver: UnsafeCell<MaybeUninit<T::Data<'bound>>>,
--    open: UnsafeCell<bool>,
-+    driver: T::Data<'bound>,
-+    open: OpenGuard<'bound>,
- }
- 
--#[pinned_drop]
--impl<T: Driver> PinnedDrop for PrivateData<'_, T> {
--    fn drop(self: Pin<&mut Self>) {
--        // SAFETY: We have exclusive access to `self.open`.
--        if unsafe { *self.open.get() } {
--            // SAFETY: `self.sdev.as_raw()` is guaranteed to be a pointer to a valid
--            // `struct serdev_device`.
--            unsafe { bindings::serdev_device_close(self.sdev.as_raw()) };
--        }
-+impl<'bound, T: Driver> PrivateData<'bound, T> {
-+    #[inline]
-+    fn driver_data(self: Pin<&Self>) -> Pin<&T::Data<'bound>> {
-+        // SAFETY: We treat the result as pinned.
-+        let inner = unsafe { Pin::into_inner_unchecked(self) };
-+
-+        // SAFETY: `self.driver` is pinned.
-+        unsafe { Pin::new_unchecked(&inner.driver) }
-     }
- }
- 
-@@ -134,46 +142,30 @@ extern "C" fn probe_callback(sdev: *mut bindings::serdev_device) -> kernel::ffi:
- 
-         from_result(|| {
-             sdev.as_ref().set_drvdata(try_pin_init!(PrivateData::<T> {
--                sdev: &**sdev,
--                driver: MaybeUninit::<T::Data<'_>>::zeroed().into(),
--                open: false.into(),
-+                open: {
-+                    // SAFETY:
-+                    // - `sdev.as_raw()` is guaranteed to be a valid pointer to
-+                    //   `serdev_device`.
-+                    // - It is safe to call before open.
-+                    unsafe { bindings::serdev_device_set_client_ops(sdev.as_raw(), Self::OPS) };
-+
-+                    // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to
-+                    // `serdev_device`.
-+                    unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
-+
-+                    // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to
-+                    // `serdev_device`.
-+                    to_result(unsafe { bindings::serdev_device_open(sdev.as_raw()) })?;
-+
-+                    OpenGuard { sdev }
-+                },
-+                driver <- T::probe(sdev, info),
-             }))?;
--            // SAFETY: We just set drvdata to `PrivateData<'_, T>`.
--            let private_data = unsafe { sdev.as_ref().drvdata_borrow::<PrivateData<'_, T>>() };
--            let private_data = ScopeGuard::new_with_data(private_data, |_| {
--                // SAFETY: We just set drvdata to `PrivateData<'_, T>`.
--                drop(unsafe { sdev.as_ref().drvdata_obtain::<PrivateData<'_, T>>() });
--            });
--            // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
--            unsafe { bindings::serdev_device_set_client_ops(sdev.as_raw(), Self::OPS) };
- 
-             // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
--            unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
--
--            // SAFETY: The serial device bus only ever calls the probe callback with a valid pointer
--            // to a `serdev_device`.
--            to_result(unsafe { bindings::serdev_device_open(sdev.as_raw()) })?;
--
--            // SAFETY: We have exclusive access to `private_data.open`.
--            unsafe { *private_data.open.get() = true };
--
--            let data = T::probe(sdev, info);
-+            unsafe { bindings::serdev_device_resume_rx(sdev.as_raw()) };
- 
--            // SAFETY: We have exclusive access to `private_data.driver`.
--            let driver = unsafe { &mut *private_data.driver.get() };
--            // SAFETY:
--            // - `driver.as_mut_ptr()` is a valid pointer to uninitialized data.
--            // - `private_data.driver` is pinned.
--            let result = unsafe { pin_init::raw_try_init(driver.as_mut_ptr(), data) };
--
--            result.map(|()| {
--                private_data.dismiss();
--
--                // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
--                unsafe { bindings::serdev_device_resume_rx(sdev.as_raw()) };
--
--                0
--            })
-+            Ok(0)
-         })
-     }
- 
-@@ -189,24 +181,10 @@ extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
-         // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
-         let private_data = unsafe { sdev.as_ref().drvdata_borrow::<PrivateData<'_, T>>() };
- 
--        // SAFETY: No one has exclusive access to `private_data.driver`.
--        let data = unsafe { &*private_data.driver.get() };
--        // SAFETY:
--        // - `private_data.driver` is pinned.
--        // - `remove_callback` is only ever called after a successful call to `probe_callback`,
--        //   hence it's guaranteed that `private_data.driver` was initialized.
--        let data_pinned = unsafe { Pin::new_unchecked(data.assume_init_ref()) };
--
--        T::unbind(sdev, data_pinned);
-+        T::unbind(sdev, private_data.driver_data());
- 
-         // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
-         unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
--
--        // SAFETY: We have exclusive access to `private_data.driver`.
--        let data = unsafe { &mut *private_data.driver.get() };
--
--        // SAFETY: We already established that `data` is guaranteed to be initialized.
--        unsafe { data.assume_init_drop() };
-     }
- 
-     extern "C" fn receive_buf_callback(
-@@ -214,6 +192,9 @@ extern "C" fn receive_buf_callback(
-         buf: *const u8,
-         length: usize,
-     ) -> usize {
-+        // SAFETY: `buf` is guaranteed to be non-null and has the size of `length`.
-+        let buf = unsafe { core::slice::from_raw_parts(buf, length) };
-+
-         // SAFETY: The serial device bus only ever calls the receive buf callback with a valid
-         // pointer to a `struct serdev_device`.
-         //
-@@ -225,18 +206,7 @@ extern "C" fn receive_buf_callback(
-         // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
-         let private_data = unsafe { sdev.as_ref().drvdata_borrow::<PrivateData<'_, T>>() };
- 
--        // SAFETY: No one has exclusive access to `private_data.driver`.
--        let data = unsafe { &*private_data.driver.get() };
--        // SAFETY:
--        // - `private_data.driver` is pinned.
--        // - `receive_buf_callback` is only ever called after a successful call to `probe_callback`,
--        //   hence it's guaranteed that `private_data.driver` was initialized.
--        let data_pinned = unsafe { Pin::new_unchecked(data.assume_init_ref()) };
--
--        // SAFETY: `buf` is guaranteed to be non-null and has the size of `length`.
--        let buf = unsafe { core::slice::from_raw_parts(buf, length) };
--
--        T::receive(sdev, data_pinned, buf)
-+        T::receive(sdev, private_data.driver_data(), buf)
-     }
- }
- 
+Changes in v3:
+- add separate function for earlycon with uartclk
+- Link to v2: https://patch.msgid.link/20260525-acpi_spcr-v2-0-c042089d73ca@posteo.de
 
+Changes in v2:
+- fix uart_clk_freq possibly being interpreted as parity/bits/flow
+- Link to v1: https://patch.msgid.link/20260505-acpi_spcr-v1-1-fd4bc6f4eb53@posteo.de
+---
+ drivers/acpi/spcr.c           |  3 ++-
+ drivers/tty/serial/earlycon.c | 17 ++++++++++++-----
+ include/linux/serial_core.h   | 11 +++++++++--
+ 3 files changed, 23 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/acpi/spcr.c b/drivers/acpi/spcr.c
+index 73cb933fdc89..c79c809f49d4 100644
+--- a/drivers/acpi/spcr.c
++++ b/drivers/acpi/spcr.c
+@@ -228,7 +228,8 @@ int __init acpi_parse_spcr(bool enable_earlycon, bool enable_console)
+ 	pr_info("console: %s\n", opts);
+ 
+ 	if (enable_earlycon)
+-		setup_earlycon(opts);
++		setup_earlycon_with_uartclk(opts,
++					    table->header.revision >= 3 ? table->uart_clk_freq : 0);
+ 
+ 	if (enable_console)
+ 		err = add_preferred_console(uart, 0, opts + strlen(uart) + 1);
+diff --git a/drivers/tty/serial/earlycon.c b/drivers/tty/serial/earlycon.c
+index ab9af37f6cda..5a20fe9e3fb6 100644
+--- a/drivers/tty/serial/earlycon.c
++++ b/drivers/tty/serial/earlycon.c
+@@ -135,11 +135,14 @@ static int __init parse_options(struct earlycon_device *device, char *options)
+ 	return 0;
+ }
+ 
+-static int __init register_earlycon(char *buf, const struct earlycon_id *match)
++static int __init register_earlycon(char *buf, unsigned int uart_clk_freq,
++				    const struct earlycon_id *match)
+ {
+ 	int err;
+ 	struct uart_port *port = &early_console_dev.port;
+ 
++	port->uartclk = uart_clk_freq;
++
+ 	/* On parsing error, pass the options buf to the setup function */
+ 	if (buf && !parse_options(&early_console_dev, buf))
+ 		buf = NULL;
+@@ -163,8 +166,9 @@ static int __init register_earlycon(char *buf, const struct earlycon_id *match)
+ }
+ 
+ /**
+- *	setup_earlycon - match and register earlycon console
+- *	@buf:	earlycon param string
++ *	setup_earlycon_with_uartclk - match and register earlycon console
++ *	@buf:			      earlycon param string
++ *	@uart_clk_freq:		      uart clock frequency in Hz or 0 for BASE_BAUD*16
+  *
+  *	Registers the earlycon console matching the earlycon specified
+  *	in the param string @buf. Acceptable param strings are of the form
+@@ -177,10 +181,13 @@ static int __init register_earlycon(char *buf, const struct earlycon_id *match)
+  *	<options> string in the 'options' parameter; all other forms set
+  *	the parameter to NULL.
+  *
++ *	If the uart clock frequency is specified in the 'options' parameter,
++ *	the value of the param @uart_clk_freq will be ignored.
++ *
+  *	Returns 0 if an attempt to register the earlycon was made,
+  *	otherwise negative error code
+  */
+-int __init setup_earlycon(char *buf)
++int __init setup_earlycon_with_uartclk(char *buf, unsigned int uart_clk_freq)
+ {
+ 	const struct earlycon_id *match;
+ 	bool empty_compatible = true;
+@@ -209,7 +216,7 @@ int __init setup_earlycon(char *buf)
+ 		} else
+ 			buf = NULL;
+ 
+-		return register_earlycon(buf, match);
++		return register_earlycon(buf, uart_clk_freq, match);
+ 	}
+ 
+ 	if (empty_compatible) {
+diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+index bdc214386e4a..9b2bcd4295a9 100644
+--- a/include/linux/serial_core.h
++++ b/include/linux/serial_core.h
+@@ -1099,11 +1099,18 @@ int of_setup_earlycon(const struct earlycon_id *match, unsigned long node,
+ 
+ #ifdef CONFIG_SERIAL_EARLYCON
+ extern bool earlycon_acpi_spcr_enable __initdata;
+-int setup_earlycon(char *buf);
++int setup_earlycon_with_uartclk(char *buf, unsigned int uart_clk_freq);
+ #else
+ static const bool earlycon_acpi_spcr_enable EARLYCON_USED_OR_UNUSED;
+-static inline int setup_earlycon(char *buf) { return 0; }
++static inline int setup_earlycon_with_uartclk(char *buf, unsigned int uart_clk_freq)
++{
++	return 0;
++}
+ #endif
++static inline int setup_earlycon(char *buf)
++{
++	return setup_earlycon_with_uartclk(buf, 0);
++}
+ 
+ /* Variant of uart_console_registered() when the console_list_lock is held. */
+ static inline bool uart_console_registered_locked(struct uart_port *port)
+
+---
+base-commit: 237a1c39e8dfd3e1c6f1f023eea37a48ec04cc63
+change-id: 20260430-acpi_spcr-61902fd923f2
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmqOIQQbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSt08QALWMim65nIIS428BheYg
+aq6BqxDGGqORhlf7aCFGTtNaeNDsu1Tny7sNTe+TEXpKl+AwoFTJ+4+bxl50AYyp
+8Niod0JGjEoxkQKsU/aScvCvEvMuPXOABfUGFtzieNpfswU2n6LHjywy+RP1mTEn
+aPP1arQGGGhe5b5lvolREN0VbGvymtiLr6P+qOhs76ib/dkOegq2/njBX7UlQ7Fy
+dIQo1A/NayUn5F7VWQKUz6ZHLX9bVZYSe2gstKpl5C8Ybwfaj/HgeT1TAdMoQ2K/
+KG0HgcWwIyoIaIms+yED6WSQKJwexx4zn/t2w/Qi2eSVF6WSqNdY3rrHf3sY3luj
+g5wYs2AvNnGjQU6iNGs7DLwwasHgqwZcOwRIdTvY8z3UP5Wpj5y01a+dJJG378zR
+cZhEQUmDn21jBlJvpqSKUoNRZc1L/8uNfQLbnOMVBNOUBXIQ9Z29j2IkqGsYeTG8
+uUndjyA/2SlEU29w2G6/MnJykNiW4oMxryXabXvh8dXc+SPQkUIM71ivo4y2/HgM
+3XGz9l+cgJk61F0oAHtzie7MorsEGVLMA2n4TpibkUCLRIjK3e5QvEBDHZILWHPA
+k2b8dkF2cdu8Q4nbI3PzXUFzuq/rsBpncSvYd/zDQrEMxzhNUVmuX7B9Ws7I0P36
+VKkGQqUFJNNx7LLynD7XaJ7l
+=nupY
+-----END PGP SIGNATURE-----
 -- 
-2.56.1
+Markus Probst <markus.probst@posteo.de>
 
