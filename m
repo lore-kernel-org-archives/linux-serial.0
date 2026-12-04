@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381574;
-	b=i+djp568ZNnlNHONxFGf0HMmT3LTcatys+86HQt8qeWgtcp7DFHIwQwz3rp2wzu7z06N
-	 HH3/IpwrSnLq/wq+ZxJZtnVimomvHcsFK/nLGbjXFApM41c3QNikLsVAq+2P3KBezrfUI
-	 Hj+Thj2IW7zwBhJP43EZA6sQDklS/WAR+70RQ5yAvVtCYQIcHmmk4pMPbUg8wCuiGQfAa
-	 XPY74k4w2nECBvab7s76EDJS8L53LzzzmDEZlCZEt1nN540eBp5JnL7Xho68CMjNFPI8r
-	 8JU9A5BFamNNPr3U81DlbslYYzspHlArrIGodBaKeOX3VPv82znLaJ0vL5Xd680bt7Q==
+	t=1796381580;
+	b=dLVjqRL/gq7RDSkWlnEBQoBMElyqQwN2iZwaQDd6e1ZsK+zaRymDM42ac2AEToa0itha
+	 xE+x8+s+oeZ4u7xdLkfRu0eB8AB1vKuo/Wl6KPlfCKDHtAWG4qNYJDfKGmMN54bwXvGUb
+	 NV5r5B7uEiNr0OmTg+ykYZE35+3IZP8T36K9IF0Om+lYct1pAyOTErbl11UAdXluikaY3
+	 rO6PRV8Vv0LgrZfh3Yg+eQbuT0Ld/WRv1C/jRlt+CAST+6ydcqVxhGqLFQ4PfPDP69tE9
+	 woa8+Rk9Z5c8DA+DthOlK2DHzaunAVSol+LhpQUogTPRbfM09Z3yn9EDJEZNKWpWzdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381580;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fty7FWXqPDD9Y2ZogYbYW4I8lJXXEH4Et7bURFZQ6rE=;
-	b=c/9ozgFpVQQjwpHu5Asnz39tTYGwTHxyHOdY5eCoG1dgf3r/eQEIGC+xEXPwWOoxW3WN
-	 wR3nX1LvW4uNgFWuiNCTM8RxQ921TTyfXR1PDZ4BVB/Sog8wavcyQ3WyL8u3rdwhEgGWt
-	 JazUxPjE6C6SsHCN1+TBqRSJVluUPFeWuig00XE0NKY3Mo6V4eQ2IlJVT9oGFo9JiLk1M
-	 pdjhxBRHpnHrsMvhL6HNB4+DwbPgWnh+U8f4uBFiDWAwabdbUIb0O7MiaG4vAKTEy54s4
-	 7Zak5ilDh9nwFP/xYKa0Uu15Qb79AioEfARtDXXOuNmGHGWtEyrcyq/ZbLiOsLLE67A==
+	bh=2A21Ou51Y0LXta3f+zJmsLX4muyaC4TfLNEjmlWYs2s=;
+	b=nCnBlKgDLp0OkKDjQrHg7eaxVrj+XRL/7zp+usYGbLZ6uuaKjflxE+f0Fne6GryvZebm
+	 D2cyReS1rfqycKjvCUFV1NIvAfLhFXlmyq84/uVVwCPqtP+51X7KQKet2YXOkeBDMv/4N
+	 Eq7MnI5PM+mOLRHXMN7DUuZDM1LWnKnfkAyVZr9b7bIhHekJN0zKghV3kCtzguazy3Zq3
+	 dKAO3G7ZaltyT3CHIZSskdZnobg6sQRaZeca3ZxA3OXOakkQW/Xqk7ZBI1O9BntCFPVkO
+	 +tqfzWxk8mQ+qs8Gf1uO7ECMIyK92OTDX02cfnjduD2BzA2jqGySURDIed0NmSUhYUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEX1wF3B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFH8ER0x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92152606A322;
-	Fri,  4 Dec 2026 10:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3177E606A32D
+	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 10:53:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEX1wF3B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240911F000C2;
-	Fri,  4 Dec 2026 10:52:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFH8ER0x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96A71F00935;
+	Fri,  4 Dec 2026 10:52:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381574;
-	bh=fty7FWXqPDD9Y2ZogYbYW4I8lJXXEH4Et7bURFZQ6rE=;
+	s=k20260515; t=1796381580;
+	bh=2A21Ou51Y0LXta3f+zJmsLX4muyaC4TfLNEjmlWYs2s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aEX1wF3BSLSp/dZlSqxdD/zZTFN6za8wM96QLsJkQhAbGsXP4UsD58ogfdPdfUCwK
-	 A+Ve4K+Zkc1awtbjOt7gD8m7OmxjoMsCmB8gmxZe+6WvBhrdUzSXcftBW76ID3DYA2
-	 o1hyIk5KeXA5z1bcajmFUeLBMBhbinAWPB9CwLW2vfarSBv1Cp9i/oEFn6DlfG4aWx
-	 7L7LE/Aqs+w3nD+sj74UTNaXdxiXYXSlALfEcgd4TPylrDH+HIJh+RJjVbw0/ks1UZ
-	 Jmhhah/vi4X5y4u1y4j0Wrgw4WzR0/orylkQIWQYhOgakHq/ej0BYyZmxWYqGGQAGZ
-	 bwzo0qqeBTKLA==
-Message-ID: <sashiko-outbox-249637@kernel.org>
+	b=IFH8ER0x8iLkq9Aqh9V2gJlwe/aL6MP/ilyKWjF0rvp9bzIGjqY30nP6VNzXXw8jN
+	 AERD1ck8Y7M72izxBzJYCt33TLVJS6a+VqoKXWEj4ym+bGgJCYOGgwOe9cli2ddLFo
+	 R/r7BzXigzRb5EvZqM6QFRnvZdBMdW7i47C1ZGH/DavbAHBP8ghj+QE4macmzh1z5+
+	 mCrbedCxAwByRqmn0BBRM+1GnQ8HMjnpfnMyKUkjhpqNsbWNkRRSNN9ZChc+pVYtmb
+	 RBDeEZ3OE/9VlHySjCNcsevwaUHYpkG3P85PcX0VSGtQqTbSQZf2uMaTLXgJEFM1xi
+	 LQq+TDQU3JvMQ==
+Message-ID: <sashiko-outbox-249638@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 06/11] serial: 8250_dw: derive RX trigger thresholds
- from the FIFO depth
+Subject: Re: [PATCH v10 00/11] serial: 8250_dw: share RX trigger setup and
+ describe Allwinner UARTs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-6-1a9fb4f79635@gmail.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
 References: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
- <20261204-submit-h616-uart-fifo-v1-v10-6-1a9fb4f79635@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:52:53 +0000
+Date: Fri, 04 Dec 2026 10:52:59 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -61,92 +60,19 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] serial: 8250_dw: PM_RUNTIME_ACQUIRE_IF_ENABLED() fails in
-  dw8250_probe()
---
+Sashiko has finished reviewing this 11-patch series:
 
-commit 145c679556b4e6a2b08dcfe78019d88beee1eeb1
-Author: James Hilliard <james.hilliard1@gmail.com>
+- Patches 1, 2, 4, 5, 7, and 9-11: no issues found.
+- Patch 3 ("serial: 8250: widen RX trigger byte counts to 16 bits"): 1
+  potential issue (1 Low)
+- Patch 6 ("serial: 8250_dw: derive RX trigger thresholds from t..."): 1
+  potential issue (1 Medium)
+- Patch 8 ("serial: 8250_dw: configure the Allwinner H616 UART"): 1
+  potential issue (1 Low)
 
-serial: 8250_dw: derive RX trigger thresholds from the FIFO depth
-
-This commit derives per-port RX trigger threshold tables from the
-discovered FIFO depth in 8250_dwlib and installs get_rxtrig/set_rxtrig
-callbacks for CPR-described FIFOs.
-
-> diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/82=
-50/8250_dwlib.c
-> index 4a06dec6e263b..6cfb7674ac119 100644
-> --- a/drivers/tty/serial/8250/8250_dwlib.c
-> +++ b/drivers/tty/serial/8250/8250_dwlib.c
-
-[ ... ]
-
-> +static int dw8250_set_rxtrig(struct uart_port *p, u16 bytes)
-> +{
-> +	struct dw8250_port_data *pd =3D p->private_data;
-> +	struct uart_8250_port *up =3D up_to_u8250p(p);
-> +	int fcr, ret;
-> +
-> +	fcr =3D serial8250_bytes_to_fcr(pd->rxtrig_bytes, bytes);
-> +	if (fcr < 0)
-> +		return fcr;
-> +
-> +	guard(mutex)(&p->state->port.mutex);
-> +
-> +	PM_RUNTIME_ACQUIRE_IF_ENABLED(p->dev, pm);
-> +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Can PM_RUNTIME_ACQUIRE_IF_ENABLED() fail with -EACCES during initial
-dw8250_probe()?
-
-In dw8250_probe(), pm_runtime_set_active() updates runtime_status to
-RPM_ACTIVE while disable_depth stays 1 and last_status remains
-RPM_INVALID.  The probe path then registers the port and publishes the
-rx_trig_bytes sysfs attribute before calling pm_runtime_enable().
-
-CPU0                              CPU1
-dw8250_probe()
-  pm_runtime_set_active(dev)
-    (disable_depth=3D1,
-     last_status=3DRPM_INVALID)
-  serial8250_register_8250_port()
-    ... (publishes rx_trig_bytes)
-                                  rx_trig_bytes_store()
-                                    dw8250_set_rxtrig()
-                                      PM_RUNTIME_ACQUIRE_IF_ENABLED()
-                                        rpm_resume()  <-- -EACCES
-  pm_runtime_enable(dev)
-
-Because PM_RUNTIME_ACQUIRE_IF_ENABLED() does not set RPM_TRANSPARENT,
-rpm_resume() rejects the call while disable_depth > 0 and last_status is
-not RPM_ACTIVE:
-
-drivers/base/power/runtime.c:rpm_resume() {
-    ...
-	} else if (dev->power.disable_depth > 0) {
-		if (dev->power.runtime_status =3D=3D RPM_ACTIVE &&
-		    dev->power.last_status =3D=3D RPM_ACTIVE)
-			retval =3D 1;
-		else if (rpmflags & RPM_TRANSPARENT)
-			goto out;
-		else
-			retval =3D -EACCES;
-	}
-    ...
-}
-
-A udev rule or userspace write to rx_trig_bytes reacting to the KOBJ_ADD
-uevent in that window fails with -EACCES even though the UART is already
-active and clocked, leaving the trigger threshold unconfigured.  Using
-PM_RUNTIME_ACQUIRE(p->dev, pm) instead passes RPM_TRANSPARENT while still
-holding a usage reference until runtime PM is enabled.
+Detailed reviews have been sent as separate replies to patches 3, 6, and
+8.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-h61=
-6-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com?part=3D6
+6-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com
