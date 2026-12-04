@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796377960;
-	b=IcXNX64pejkj5G/vxyHg75lhGz3Wn5xETjPaj2jf0EnoWm7Q2XX+eVMF6l3Z7YmQjdoN
-	 rx2Iyd0WN1NsWcjopNMDoi4kavhG8tz7ymHeNdwyVO2zKK+XExja4TW72hnKRH2dk+Tyi
-	 x/zurMqbwwG4JJS/J7zX2sewbJ3mqvjdU/7itJFHQWHpJ8nvJCJZMxDpPmlI5y7fpyt/7
-	 0uLCJR4NsAKgP0YCxAEv8nvLpOrBmGkUVvtCwq7xxSHY65xO4vGEFQcUfBi5w4nUOlKjR
-	 anyiC0N8h+2uUBaRiuf6f+lu8wenPVEE2hS6njgIrJ+eKXYvKEdFdtw/Jbhb+RnuX4Q==
+	t=1796378081;
+	b=gHlj/GG2oMAVLldSuTnk9htmsRwBqRzYB89lwblsIo7C6VAnkhrgUoYVMEOQBvZUoPsF
+	 8G7UrPTrKxKLLHY5R+yrgYrIyjQ91fUzoEOHKKmlwrLooMnASevk0Rk668tx/wcNwYV8/
+	 NFrG+miNMPM9tasDme9ZGxGdXfW5CRAYttX22zp8YZKk/3+VA+4Tx3nQ47pJJOwPrSKYO
+	 3MKSaCsZY5Mcg51m/wlFvkZefPJJJXfMPDy9W+MTtbGpn08554tK035SuguBpuyovzV10
+	 o75SJcOlYZD1QTXAeMzp4H5DpoqxK2flOzIoqwXf/kq5tYW1lDl7H8u/iXOjm4Kldvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378081;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=TQv+Vpnb6180RySOMr5oQQb4UWLH9emnpD4XnUl56kE=;
-	b=WnZwsmg8/Uo9jUT3Pwh57+nCe+KZ/DLoq/PRauSiHFukA/wb9pP0vGDyWbBtEJH1OsCi
-	 oavUnOp8P69vA43efH5kJwy0R/8oFq52sOgdbDfildqrpD6xgdYVtqUtSFgiZ6le56aCI
-	 UIjfnTo/jFMlAsI+5i1UQXRLj0xJt4EMDoJWN+GE+3h4RnCDb0UEiHlhEP8hHPFhsW6aL
-	 JJtAGePVzE2SwF3eIPlMKU0UxBc8h37l1bXQk7kPJ8sv8WUEQDRr6nY/7eS0GeAsYLau9
-	 GEnkLExW4yVYqtx6EB3+yAOK7sVkJNRLmF/tA8cYDPEmMGKSn6T1itSsBqW6SzfRV8g==
+	bh=BCRRs1+rogQ/7DCOQmoG2A2JJYhIfKd9s39UDoIcVn0=;
+	b=j7X/c1I8Au0TyildK0+BLKM9UWtAs4kGw2Dg3k26fyK2mGddlGKSH83EO9p2jzXXJcbk
+	 xSV+h6A2rZ/Hxodsj/hpQA3cguVtlZYDdD+VkD7/bZIV4Y0TA8jXcgBgnZ1p1IeOqaxIL
+	 ouXNR0aIWXtu75mUGtBsjdGK8NJMFwXddKuDSrCumI87PmcaZ90XvoJXdtHbqLhkzdasq
+	 QSFlcati7/WIWR/bWxaOPUpVMQq5AioGl0t3dWe1CUkJsDeNx5+lx3Zm9Y1mFmayyXhvM
+	 wKZVwe7sFdZw9Ivpd4zHQi7M8RDPj8AChJr7xu/GjwANKJZxw0VRZB3+FL3dEewBYCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOmaXFtC;
-	arc=none smtp.remote-ip=209.85.161.45
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KmJ8QadX;
+	arc=none smtp.remote-ip=209.85.167.170
+Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EF1606A322
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 09:52:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45EF1606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16126606A322
+	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 09:54:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16126606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOmaXFtC
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71ad099391dso352008eaf.3
-        for <linux-serial@vger.kernel.org>; Fri, 04 Dec 2026 01:52:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KmJ8QadX
+Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-57ed36fe5eeso412394b6e.3
+        for <linux-serial@vger.kernel.org>; Fri, 04 Dec 2026 01:54:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796377959; x=1796982759; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796378080; x=1796982880; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=TQv+Vpnb6180RySOMr5oQQb4UWLH9emnpD4XnUl56kE=;
-        b=UOmaXFtCM4Lb9WotL6rh0U81RtQWlweQnANGwX7xOMyKJ2WBOZ92tY4xraD7wP+git
-         ajv33OmuvAxyOTi5Md7GHby2JaIL70q1kJbjhocJJYX68AmnervMQUNsNftA3+aQCAJB
-         BEfmBgSXuA7elp2EZRqlcEpyTTDUYpTnzTghHRauabvtdVN7d+fGKeCXCWOnfHv/V8Qm
-         r6ZzCNkGxq38NenPk0ILr80d5f98ZVVlWXUeSidkqD/Dlw9MKLcsY7MER6sqmKTu1Q3j
-         CJX3Y3DsiZJ9VksIaFH8sKfwLodhzNLQlF7rD9ZtoQJwk7+LmM2+5Ee+fFU1l8oQfEgp
-         7ZBA==
+        bh=BCRRs1+rogQ/7DCOQmoG2A2JJYhIfKd9s39UDoIcVn0=;
+        b=KmJ8QadXpwz+TO9vfNXf1XNonFR8KnxibbxKnLl/L8qGDxbOC/bhfCDqhzk/X9J2I/
+         fTwXt9XYO1rgEjJ4kRxZIlbMUhiNiQ/PcXTW8MMoamF60uOdW9uU3J4n65KRCit7+6HO
+         c5IofFSkjXmKBvWSCmMurXOR2hRFKmara3q/0GRECYYXHvJFa0ArZ/pyQ5OimGnv0TW4
+         hGTTWYLLm6Lqw/PkO5FkGqOs3JrK7K++It7pUQhgFx0InKR9d6j/1BMCWXkuB1Myh/Cd
+         iJhnVwvfBp/a6182Ft6fcpAu7mgza4nP2UULEIyvap65UHqaMcLdTmdvKfm7bdrPS0LN
+         F08g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796377959; x=1796982759;
+        d=1e100.net; s=20260707; t=1796378080; x=1796982880;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=TQv+Vpnb6180RySOMr5oQQb4UWLH9emnpD4XnUl56kE=;
-        b=CZu5VOZCjINzAXIIQpXvszjkwFOirHy/eZrvhh3FZ47RwPQgQvvslUquf6tv6Vb9y6
-         QUhGOmPJ51gzA9jc6GgvWPVLg6dylnSTLbfxZAlH4e1HpGkWIWmtFnw27zmodkbAoQzF
-         MlGz8ifekiD1ZKGTwfkb7Li5S3eB2udoY9K22UiKa+jn/xoa3SKv31DL6tIBQWlCVkCj
-         H8TlKJJ4EKIeyjAMXeRJl4luc3TPnTy9NWBFBWJUvRGlVSGFwFKso7IZJUIIv2osswz5
-         jDHXNwaOp0QhwWwdSzIR88TUgUxg8zS+AQcsS8FRhg2PQ9U/cWcNCQp7957yLsDh/wa0
-         iQZw==
-X-Forwarded-Encrypted: i=1; AL+hErGUvFOP0KTzhyAVIlJ3W6I7FzmWbrUPAHrSYyMLbVIWEwmPgB2azCILX73Gjmc4nPEXtNmJBvuS+A6UY0k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9g8WCN3TmKN9OQTY601nRri9PA+zrhFovPKquR8GKf+uo/dsx1
-	+WZ9v8Vc+7ZiSFl1gSKcajI26AyxNSeK1xtWlpxeRekdmfWrMrh6OZkaHdU9KzSmWzo=
-X-Gm-Gg: AZFdTZds3hozY1hQ+mfHxBcdQLjnrK/km7o4n/WUosSLX7d04mvk38XnY/x5AcDcA4P
-	72rzoJ9yev8/L3/i5Y9BqkLHKcTZvemk2qFeIrA2Ias/u01n3zGUGTcyjsNphI6Rqi35q8MVT+r
-	/scyY1xeR2yIYdziRA7ggsF/qK4nT9B9ycWl5cdYkYVOMAcMfShafEtsteZF626a07C1PtzU832
-	tpxK8ixL00sMM6HmEQefRrcJqdWlm0CFGBnOv3Qm956NSNthhQX53hTZY+UE+wXJfrOGNxRwRT5
-	YUDP+NGyQ03NcHTWhnmcZjWpbA4fUMkVqE2jRASxVNNsDNoB83hSM60Flx87gReUbRLVzBYE1YF
-	Y9gzu05mbjqE156en388yz4vZHM1TV9lQdo3nGKwWaYvEtPJwsspUVV02p6RfzMGCWuGxEUTmnw
-	YaPXhzA0hgyGzTbS9DuZEU8l+RQSGICAgbUPQIid1VAsoq4OjopNXrf2pTPjdpZADdcMhqxwKpw
-	JsyyKnKV0HeqG/M8Hp3WaDmqJEwsHwXlEB3oLD7ITGahRtXmdCpo5fFAthHrNiPzXjwOyM6VFau
-	PQNpmWjlZwGAOPLsYT274ZQ0DsGFkLEDmOxgMc7ZMZ3R3mBQ4Td8ddwWpEER66GaDwxM2dSl1VI
-	uSk9pdr2dIAw8exe3I6tKeo+yjsWCncoD2bNXEAz0pjHOGtf4wC6WvMAxqB25b5LUYDsxWUZAjf
-	QGK2NEOV+fDRGJXaPSHHCraIileAqY4in79+g68dlDbeEHX1/hHKbhspwBxfxH4+iEVJvxp0Tmw
-	XbKvA==
-X-Received: by 2002:a05:6820:c752:b0:71b:50a:711e with SMTP id 006d021491bc7-71bf209fd43mr898964eaf.44.1796377959135;
-        Fri, 04 Dec 2026 01:52:39 -0800 (PST)
+        bh=BCRRs1+rogQ/7DCOQmoG2A2JJYhIfKd9s39UDoIcVn0=;
+        b=VcYCXsBHfHQaCX4BmxWVVMptmHlukUzFUHKg9i8auK5M+pzt5343Hh1WBmOjbbKy4A
+         z8qgPRzCqsIedf3nCSwpfC5mt5USr+wlL114FmMYcLc1aVpXjUHSKjWZGWh+rRj7XDg+
+         lxRgS8NOmHtSJXgNBlwigrEhCRrJf8cRqDvOfcwPtcPow3XCZdo1uSizSY1kbW8oUMNX
+         +Z8fS4JGxEq3sUrluR7Wbe7NmiFiH05L8CHaEH6NKsmj6DuukRwwerhiIMZ6kITA42aI
+         i44db7jadCc1C6G5G2v5uSdkdXe3jMosrIA0cFf7MbrQ9iiD+tD1eHJjOZi+09qNhGCp
+         oLXg==
+X-Forwarded-Encrypted: i=1; AL+hErFdlpSRNuE/oQiPvuChCTvxo5zIpJF0F0nIEEXdz56Sj/4O7Uqxp1BFVIha4ziY8i8NLa5r+Cm/a80f7KY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Tv/nrcqpTJM1U3arj9MJtVKWxhJIaYENDtzZkH1R8MkKoH4TF
+	30Q8lx+ORb7ReT/Fr9AkChSTpXDWmQB2a6TKqxNP2Tx6iryNANVL8a4B8FRtlTvji5M=
+X-Gm-Gg: AZFdTZfBGzoL7ti6KpgC/iRbalrAYFbqGB3sGhkrf2WFJlMqRcMPuxolDvdlOycyh6S
+	oS4G0/nV//5oIHSdyxiVFwhi8+Zz0OTST43KEQ3BqoUhFA48IllhEnG0VCWwhAcnfdzK5X1HGB+
+	4OEC+tbTaL3pMfd7XYEhjhYSUkQrO3krZCYKJkgEE3GTTspX6h025OiB2KxO11UFg9AfalKBDSc
+	OCBTOrit41z672dNJHJu8T6uzVtSxR2bygujo6jwfSudPjV+yni3IZ+EJquigufX3NSUQvocanx
+	G8c1BItVfIl58ttvFCWL5+z1zIimh4T+SGHK+lBWtzmpidsFqlcjVVfSFmJCSb0Mhn36eYAK6R5
+	Gl0Wzr/XmEc2YM9IKl+jEOt8wW3v/lAwukP0Tab1mWIc/t/RXHbQHWbBk7oE8wBf6OmazYtUayQ
+	MP/GDVKVzVHnVeu5jhbjHKwe4W6K/meU1sJGFNTRkGkcwTQbH0vt0HDh0/ZTEEc2CduH5yUSEfu
+	Hn1M3jsKuH9TCq3OFa/krzl3qAydlzUIiqx7yfsBqF3D2VK1YuEeuX7rBavhGkXzSgkUodCzOWf
+	doh5hc77Zg9GokmuoCbKY9k0ESJVsVQLi+292XpotT1Lp5/h7o7qw5M+m5KfmJDj90COS3UU68O
+	4wqhIdGyuJ+lRZ+NG9SMwnr0FYDpxNv+U/34dmCfwjuwUyoRTJjPyFcOoVdN0QIipJKZY3IZGtc
+	fmoPrGyT+mNFKqL6dFyiFGqseDtRn2mpl/6cDXikXZbJotYiBXlZ5IbXI=
+X-Received: by 2002:a05:6808:4488:b0:4f8:4a95:9b3b with SMTP id 5614622812f47-57f209338bfmr1243519b6e.68.1796378079953;
+        Fri, 04 Dec 2026 01:54:39 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81e67dbsm1724462a34.7.2026.12.04.01.52.38
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f16740bsm1292955b6e.0.2026.12.04.01.54.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:52:38 -0800 (PST)
+        Fri, 04 Dec 2026 01:54:39 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 04 Dec 2026 02:52:30 -0700
-Subject: [PATCH v2] serial: 8250: check DMA channel configuration errors
+Date: Fri, 04 Dec 2026 02:54:32 -0700
+Subject: [PATCH v2] serial: 8250: account for partial receive DMA delivery
+ to TTY
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -95,13 +95,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-submit-serial-8250-dma-config-errors-v1-v2-1-fbfbd59a41bc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WQTY6EIBCFr2JYD/LT0e5x1feYuEAskWkFp0Bjp
- +PdB9pk9pPA4lUVr77HiwRAC4E0xYsgbDZY75KQHwXRo3IGqO2TJpLLWnApaFi72Uaan6mJ3mT
- FaT8rqr0brKGA6DHQTdC+utT1hQ9cf/YkuS0Ig93fm77aUyerb9Ax2+eJTgWgHSqnx1yK8cnSp
- Q72mNujDdHj8026iWzzf6h0BNW8vla3ay9gkHczKzuV2s+kPU4qhJ81fUM8UU+qiABNMca4hIY
- xY2P5AHQwlR4NW9aOBT2zybp1Z2cjzzCDYB5jDlEmWfyFaY/jF26OBDl4AQAA
-X-Change-ID: 20261021-submit-serial-8250-dma-config-errors-v1-d536630f0c9d
+Message-Id: <20261204-submit-serial-8250-dma-rx-accounting-v1-v2-1-f84eb4abbb2d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WQwW6EIBCGX8Vw7ogQt62e9j2aPQBOka6ihdG42
+ fjuBW16bwKHf5j5/n94sojBYWRt8WQBVxfd5JOQLwUzvfIWwXVJM1nJV1FJAXHRoyPIY2qAd3m
+ poBsVhA2UMdPiyXkLq4BaSGka0WGnkSXaHPDTbYfTx+3UCfWFhjI+d2gVEXRQ3vS5RPTg6YLHj
+ X4BAb+XlJBOyjlAAbEteqI5tpxbR+Udg8ehnILl86J5NCMfnF82fj7kHm4D2nuf+WWSxZ9PTta
+ 7SFN4HF+yisPp39unI8AI8dZcGlErXV/tqNxQmmlkt33ffwD6fmPWeAEAAA==
+X-Change-ID: 20261021-submit-serial-8250-dma-rx-accounting-v1-4122c91dedbe
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>, 
  Heikki Krogerus <heikki.krogerus@linux.intel.com>
@@ -109,58 +109,44 @@ Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-serial8250_request_dma() checks channel capabilities but ignores the
-result of configuring either channel. Those checks do not establish
-that the provider accepted the requested slave configuration. If it
-rejects the configuration, startup still selects DMA and later attempts
-transfers on a channel that was not configured successfully.
+tty_insert_flip_string() can accept fewer bytes than requested when the
+flip buffer cannot grow. The DMA receive path advances past the entire
+range regardless, but does not record that some bytes were dropped.
 
-Return the configuration error after releasing the channels acquired so
-far. Both the common and OMAP startup paths already fall back to PIO when
-requesting DMA fails. Check configuration before allocating the receive
-buffer or mapping the transmit buffer, using the existing unwind paths.
+Increment buf_overrun on a short insertion, as the PIO receive path
+does for a failed character insertion. Keep rx accounting for bytes
+received from hardware and do not retry data after the DMA buffer has
+been released.
 
 Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
 Changes in v2:
 - Rebase on current tty-next for resubmission.
-- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-config-errors-v1-v1-1-c067587d1ef2@gmail.com
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-rx-accounting-v1-v1-1-c11795914ab4@gmail.com
 ---
- drivers/tty/serial/8250/8250_dma.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/tty/serial/8250/8250_dma.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 1da605cc8601..d6cda9a121c2 100644
+index 1da605cc8601..46fe4ebbf451 100644
 --- a/drivers/tty/serial/8250/8250_dma.c
 +++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -262,7 +262,9 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 		goto release_rx;
- 	}
+@@ -57,7 +57,8 @@ static void __dma_rx_complete(struct uart_8250_port *p)
  
--	dmaengine_slave_config(dma->rxchan, &dma->rxconf);
-+	ret = dmaengine_slave_config(dma->rxchan, &dma->rxconf);
-+	if (ret)
-+		goto release_rx;
+ 	count = dma->rx_size - state.residue;
  
- 	/* Get a channel for TX */
- 	dma->txchan = dma_request_slave_channel_compat(mask,
-@@ -282,7 +284,9 @@ int serial8250_request_dma(struct uart_8250_port *p)
- 		goto err;
- 	}
+-	tty_insert_flip_string(tty_port, dma->rx_buf, count);
++	if (tty_insert_flip_string(tty_port, dma->rx_buf, count) != count)
++		p->port.icount.buf_overrun++;
+ 	p->port.icount.rx += count;
+ 	dma->rx_running = 0;
  
--	dmaengine_slave_config(dma->txchan, &dma->txconf);
-+	ret = dmaengine_slave_config(dma->txchan, &dma->txconf);
-+	if (ret)
-+		goto err;
- 
- 	rx_dev = dmaengine_get_dma_device(dma->rxchan);
- 	tx_dev = dmaengine_get_dma_device(dma->txchan);
 
 ---
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-change-id: 20261021-submit-serial-8250-dma-config-errors-v1-d536630f0c9d
+change-id: 20261021-submit-serial-8250-dma-rx-accounting-v1-4122c91dedbe
 
 Best regards,
 --  
