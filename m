@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403511;
-	b=Xf2FVEMw5Ypcu9WAxdnqGM29cEaatPAAC5dJxWoOW5EaCeglX0ZALY8ymaobPgyYjyLe
-	 hSkYvfYie+Xb3C1oXPQ+yU6LgmZEGJ8VcsIuvG2JySJs/QzDCRsTbukeUEtWUGgyttqvg
-	 08KVZk5WrqfrGbtR9Es+dyHg1ZA98K160nsbvEoIw4l/4HJKxjzknegouvg8QpzOrKJvL
-	 xz2MzuLd7p+ehQwYjlhfia8ZpQUaJGevhUWGLuqfoKtYwntc4ZKgXDLhcNm6fJIl+3tfd
-	 w/OavNdrrF92Zj27HkhTU69/Wv6PayKCFTiIIIhtFtLLz1JR+4APbqLRfaqU/FnTD9Q==
+	t=1796403513;
+	b=rj9NrQUWcTtWaldbItLroQLWcA8GMG0fqhb2iAvk4Kb6gBeraL7DVFHlBQWm7PrJxFzR
+	 zbTgaMZGHPQBWfEiVIV9el0m98fCgTpVQJGbv3p4RDcQnXYLspxRN8A3djasKGvfXzKVg
+	 xxUnBzSPVU81Un6XFr1CvOoLZRQ55UjpwzZbDdDGZj2ZoVFk8SuMnR6UXxqTl5Kl7f36x
+	 fxol80x1oUq0zP1XX+SmsLemfORckqvezDwI8YWfMohbQD1TTZtl7rCYuvPv6PnoqH96q
+	 g4T3AcZz9ZzL66k1Cb0r0chtK8ZQNvoI+ASBVag5ZyWGzuJlNV7mkm62RFMZ5cYQsAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403513;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
 	 Autocrypt:OpenPGP;
-	bh=4vCDq9k0q+x+v9e6cvOrU+eOcZALpKUpoEMbKDEPbk4=;
-	b=VZ11m/P3PUmzaDw4G70LIxdpvZFfL6ZHBYYzaWaxvSAtzYv7O7yLHL4pfd6kLSTtR5uP
-	 x1e/n1QRrDPoe1Lt92t/62J4gpyJpGGD1o25CnzlCov7zC94HCExDHapApwzvo4b3DSC2
-	 qkCjbj3VBFF5jQoj4OtH2LFLo67PP1WsOvUhGz2vBZEZnhGaN31g9bwM8Xyf0Il6FiZxi
-	 QrSWgIyZDLRKMeyabJAJb/IN6T+bVf7eMMOgh8A8rK2D20fU74Vwot5vmd5amK2dPlqu1
-	 Nj/W/YBmxjuA/N8nTpGnvF3BFSoDcSOR22ayUjj93pKgzYoLbVzXvgUvvGaYsqUvnVg==
+	bh=8t2w3X9gBxMSAWh3jCNyL8b6eRut0vhiqMUVvAbRK+c=;
+	b=PbFkYIiJLPG5Lz40dVyJW/RZT0JuTvEiPuzsuvkR5pn2OJcfMNIvGiTBjqINVjWPMroO
+	 Mze26hRMKHyxC63X8ra/Rsc1Ko/zaYBesscnVVXDqSThhCzG1ve9qrG3UTV65q16EEx3K
+	 jxEr9lekgF8KOw+t7ajyVVKhXEvtj/yAva5EFXm38e2zQJaDixG/BBJIY6HMI5U1ZhXCj
+	 U9Fp5R32amm1qoc97CcVYQ0/Az2hVMfabaZddDPTIY+Dhgr3cq+ueqNdP9YPyIyAzzziX
+	 GIfFNEvUk5wLS9Po82YOS68BWNDDkQHqGiI9DI/ReQ7SdBabv3hB+UDe90CcbyBufzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=EEfUi1x6;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=FrW1cqQv;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085CE606A6A3
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 16:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 085CE606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF82606A6B5
+	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 16:58:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF82606A6B5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=EEfUi1x6
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=FrW1cqQv
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 73C98240106
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 17:58:28 +0100 (CET)
+	by mout01.posteo.de (Postfix) with ESMTPS id 2CD0A240027
+	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 17:58:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796403508;
-	bh=4vCDq9k0q+x+v9e6cvOrU+eOcZALpKUpoEMbKDEPbk4=;
+	s=1984.8680eb; t=1796403510;
+	bh=8t2w3X9gBxMSAWh3jCNyL8b6eRut0vhiqMUVvAbRK+c=;
 	h=From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=EEfUi1x6SV2ixilrpXjggTaXBd/i2rE9K9VyQO6NnEyCkEMyK0DMzFDgwZLYqOQ8s
-	 r8GWRhPXHkbyo0v+ePDnHZvcVU622UYQPkMVJs4bl0qWavaq6Bh+xnmaVH3/hWoEX5
-	 PokKcedniFtA6V1b9O1UfHDMTPTZZaO0sKBfgH2wL6g2rfr9dckuuiNUT6meJuO2nd
-	 X6SqpmQaFgYIFBq1UvG+qwn36ayO+gRx+ipy3Lbml/c9XeV1YCw+olzS2RqgE5Wjju
-	 GupdFq1PG6mG0oROzjviqnbufKlz6P/otR7pb2S6Atf08vVZm6RucwYw9gUJGuNK9t
-	 syoJWtEsgSxjQ==
+	b=FrW1cqQvaOHEUrDlG+pH7G2cbesew5fvgKjO+rfe8UDM9tFM5yaA32SzD6dA2X+h1
+	 3wqQe0fLxnbkczSY7TRfDXLRKmlCsPCzgcfhZtHM3eD9HvMydz1cOosIS2zAobuESB
+	 yjOyQm8I1HNfsRk2ADtPNkiPoUhyn8twFL4E1EcAWdliXpLP38+37gBSiXRT3vYx6o
+	 gjAnw/qU6+WkavNEjcPur2HTY/cpK1s9xnnpjwR+LDhXWTvaGL5sJ6JWwg5dL+MDJV
+	 GWf7dRqFTDn17eD5VEkUyzEGz+gDB9obXmLAke0HOnKOiGMeLi4bQL3hqong7SeMT+
+	 22odD46vUDXsg==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgyPF1zZ0z6twP;
-	Fri,  4 Dec 2026 17:58:25 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgyPH11dxz6v4x;
+	Fri,  4 Dec 2026 17:58:27 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 16:58:27 +0000
-Subject: [PATCH RESEND v6 3/4] rust: serdev: Replace `active` mutex with
- receive pause
+Date: Fri, 04 Dec 2026 16:58:28 +0000
+Subject: [PATCH RESEND v6 4/4] rust: serdev: Simplify callbacks
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-rust_serdev_probe_refactor-v6-3-0e12b6e6853b@posteo.de>
+Message-Id: <20261204-rust_serdev_probe_refactor-v6-4-0e12b6e6853b@posteo.de>
 References: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
 In-Reply-To: <20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
 To: Ayush Singh <ayush@beagleboard.org>, Johan Hovold <johan@kernel.org>, 
@@ -88,23 +87,22 @@ To: Ayush Singh <ayush@beagleboard.org>, Johan Hovold <johan@kernel.org>,
  Jiri Slaby <jirislaby@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>
 Cc: greybus-dev@lists.linaro.org, linux-serial@vger.kernel.org, 
  rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>, 
- Sashiko Bot <sashiko-bot@kernel.org>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6639;
+ driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8488;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=GxJ6N8YswjY2fvcRNNwGrAOUIWnEc7KjW7fVBPvhNHk=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvEqlDt60aLLlB402C+hG8CdpZdnoTCQeEntr
- ZyDXmirNyWJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxKhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9I2UxAAg598vKCPWj2xwrHROtL7dVZQ6X0z/D0
- yv+pQVWKjIBxTkbrWsxWEowPKi4iGBXiWF32D6NYyeYxHRMRdcfaJnDDSw1a/IQNzs38OMudOWb
- YDXmjgU7DSKy0KIYIiA8RMV9k3ftRs/LcUd0JQESjePzMPbPSEaYp2AqehL2fFn219aM85Zqn8Z
- IMsXw/1R8hRQwFWXQTsYyJwe2QOsX5IdSCdtBCuDJoO3nXOz0kupM8GbPplkQPK2bS6hPCxSopy
- UEyzQvdCX6PoCCtvPNrc2Y5GLY+dWgoCo1RrvNd7M63U7VWKhAHftcW2ZWKlk1QYeVb1uta4amq
- skNOvEPF2Mi2mAOsNFMef1I6y3ynVWqtkvSP4ME1+yRTXFIbHpC62KPREa+4s2Pa1axIrYOSW3J
- W+jyATjudXeFQAlZeWXtelgFcVqfqjeG2MaO+aNYTpklZGMtFzZNv4fTdI5ywWw5oLi4c1M5bsX
- bqw+p2/+gJrnotCE9MyW5h2/q1XH9ZV+21L0ZlI9/qoM+GkwDehpH2op0Lv6TFSSEoMEnnB4Zsw
- OXCCOobV61S0vYTjdhbbmsXrCASQMTWi/3P8udh30tm31uPbH3pLQiveO1Ozelbaa2vOuEJxOr7
- hj2juTkIDHG4DE7Bs1ikueKNULyYmk9MkzA/ZaGvXp1fCf0xdxjY=
+ bh=Lxt7UemlZgDFQ8kDDFDsmM1pi4/cF1J/vLHXf7YC+c0=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEvEqCoCHIuMmenIydY7QPpeFyAmVjml2pj9Tc
+ 7wZBcguACuJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxLxKhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9KlIxAAud2xX6E2Kemxc5SfvuqMM87FRICbeI1
+ sXch4zHU4YDsxFa7mCSHcvg2D/kBkz9PdgXG09Uau2btldNLZnMrG1Ulfs078RqeEtLeL6hyLEs
+ d0AFyL4VVHrfZmrnE7SSRNoB5izX6hvEcuVX/Z3G5/svL8Zbhq1TR75m1LWhlAm6sk1NYzYvNMr
+ tecpSMyFaNkIS4ii1q6ZDyMNYzQCFBCy0Pqu4Di61aXREw4eZKy3WpbY7pVuiYOwLXftmaWMzKD
+ KMPq7D3mrC4V2kCO5ts0xD9ppqG2K9P5TlwwOCvKqPokJCn7s5HMVoQv9L0Vri9+Z2YuzkgUVbi
+ 7iC48xr4IZrErW9h15mRTz6WU3cyzgX1rfdRz4rZ3bj8ZZ1ax9wXbWhc2/Erf8RxNepN6rH2sah
+ 1KgWxD1KDiHEjbfeHz/hRdlzqyrkhXiOnQUgz3Kx8nVilmM/oWvSsmF67zj6uaXYEOBxy2nuNU2
+ WuIFe/L/Jn9MYTdkx6DUWpf/dHGIyt2HKLFgWYMGCjKYDqJvxNisq0plZZGScoTKZ6VewDXXpXJ
+ qOpKEYYnuU6+kEkLHc0lv+jqlyoKBZXNrlZWT6lnmAPONyNgWOM0TLccRJ5abvLTemD7E8TEhbV
+ iQfFEo2RkY7Pwf4O3Nle7VPHBSdX1nubaqaO9fGSt0rhft+FF8ak=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -150,154 +148,211 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-There are currently 2 race conditions:
-- in probe if `Driver::probe` returns Err
-- in unbind
-. In those cases the driver data will be set to NULL before the serdev
-device was closed. If data is received while the driver data is dropped,
-the `receive_buf_callback` might try to access the `active` mutex on a
-null pointer.
+Initialize the driver's private data directly on `PrivateData`.
 
-Removing the need for `receive_buf_callback` to lock the `active` mutex
-fixes these.
+Introduce `OpenGuard` for resource cleanup.
 
-Fixes: 99f59aa82341 ("rust: add basic serial device bus abstractions")
-Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-serial/20260905000836.C8FC91F00A3D@smtp.kernel.org/
-Closes: https://lore.kernel.org/linux-serial/20260903222159.70A911F000E9@smtp.kernel.org/
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
- rust/kernel/serdev.rs | 63 ++++++++++++++-------------------------------------
- 1 file changed, 17 insertions(+), 46 deletions(-)
+ rust/kernel/serdev.rs | 134 ++++++++++++++++++++------------------------------
+ 1 file changed, 52 insertions(+), 82 deletions(-)
 
 diff --git a/rust/kernel/serdev.rs b/rust/kernel/serdev.rs
-index 17ca504b7f8d..559d142ce557 100644
+index 559d142ce557..3f9165e16776 100644
 --- a/rust/kernel/serdev.rs
 +++ b/rust/kernel/serdev.rs
-@@ -13,13 +13,9 @@
-         to_result,
-         VTABLE_DEFAULT_ERROR, //
-     },
--    new_mutex,
-     of,
+@@ -17,16 +17,12 @@
      prelude::*,
--    sync::{
--        aref::AlwaysRefCounted,
--        Mutex, //
--    },
-+    sync::aref::AlwaysRefCounted,
+     sync::aref::AlwaysRefCounted,
      time::Jiffies,
-     types::{
-         Opaque,
-@@ -103,40 +99,11 @@ pub struct PrivateData<'bound, T: Driver> {
-     #[pin]
-     driver: UnsafeCell<MaybeUninit<T::Data<'bound>>>,
-     open: UnsafeCell<bool>,
--    /// Whether `receive_buf_callback` is allowed to call `Driver::receive`.
--    ///
--    /// If locked, the receive_buf_callback will be blocked on data reception.
--    /// This is the case while the driver is being probed or while [`PrivateData`] is being dropped.
--    /// This is necessary, because we need to open the serdev device before the driver has been
--    /// probed in order to allow it to be configured, which allows `receive_buf_callback` to be
--    /// called. Thus we need to block data until probe completes and the driver data becomes
--    /// initialized.
--    ///
--    /// If unlocked and true, the receive_buf_callback will forward the data to
--    /// `Driver::receive`. This is the normal state of operation.
--    ///
--    /// If unlocked and false, the receive_buf_callback will throw away the data.
--    /// This is only the case, if the serdev device is open and
--    /// - the driver returned an error in probe
--    /// or
--    /// - the driver data already has been dropped, because it was unbound.
--    #[pin]
--    active: Mutex<bool>,
+-    types::{
+-        Opaque,
+-        ScopeGuard, //
+-    }, //
++    types::Opaque, //
+ };
+ 
+ use core::{
+-    cell::UnsafeCell,
+     marker::PhantomData,
+-    mem::{offset_of, MaybeUninit},
++    mem::offset_of,
+     ptr::NonNull, //
+ };
+ 
+@@ -92,24 +88,36 @@ unsafe fn unregister(sdrv: &Opaque<Self::DriverType>) {
+     }
  }
  
- #[pinned_drop]
- impl<T: Driver> PinnedDrop for PrivateData<'_, T> {
-     fn drop(self: Pin<&mut Self>) {
--        let mut active = self.active.lock();
--        if *active {
--            // SAFETY:
--            // - We have exclusive access to `self.driver`.
--            // - `self.driver` is guaranteed to be initialized.
--            unsafe { (*self.driver.get()).assume_init_drop() };
--            *active = false;
++struct OpenGuard<'bound> {
++    sdev: &'bound Device<device::Bound>,
++}
++
++impl Drop for OpenGuard<'_> {
++    fn drop(&mut self) {
++        // SAFETY:
++        // - `self.sdev.as_raw()` is guaranteed to be a pointer to a valid
++        //   `struct serdev_device`.
++        // - The existence of self proves that the device is open.
++        unsafe { bindings::serdev_device_close(self.sdev.as_raw()) };
++    }
++}
++
+ #[doc(hidden)]
+-#[pin_data(PinnedDrop)]
++#[pin_data]
+ pub struct PrivateData<'bound, T: Driver> {
+-    sdev: &'bound Device<device::Bound>,
+     #[pin]
+-    driver: UnsafeCell<MaybeUninit<T::Data<'bound>>>,
+-    open: UnsafeCell<bool>,
++    driver: T::Data<'bound>,
++    open: OpenGuard<'bound>,
+ }
+ 
+-#[pinned_drop]
+-impl<T: Driver> PinnedDrop for PrivateData<'_, T> {
+-    fn drop(self: Pin<&mut Self>) {
+-        // SAFETY: We have exclusive access to `self.open`.
+-        if unsafe { *self.open.get() } {
+-            // SAFETY: `self.sdev.as_raw()` is guaranteed to be a pointer to a valid
+-            // `struct serdev_device`.
+-            unsafe { bindings::serdev_device_close(self.sdev.as_raw()) };
 -        }
--        drop(active);
--
-         // SAFETY: We have exclusive access to `self.open`.
-         if unsafe { *self.open.get() } {
-             // SAFETY: `self.sdev.as_raw()` is guaranteed to be a pointer to a valid
-@@ -170,7 +137,6 @@ extern "C" fn probe_callback(sdev: *mut bindings::serdev_device) -> kernel::ffi:
-                 sdev: &**sdev,
-                 driver: MaybeUninit::<T::Data<'_>>::zeroed().into(),
-                 open: false.into(),
--                active <- new_mutex!(false),
++impl<'bound, T: Driver> PrivateData<'bound, T> {
++    #[inline]
++    fn driver_data(self: Pin<&Self>) -> Pin<&T::Data<'bound>> {
++        // SAFETY: We treat the result as pinned.
++        let inner = unsafe { Pin::into_inner_unchecked(self) };
++
++        // SAFETY: `self.driver` is pinned.
++        unsafe { Pin::new_unchecked(&inner.driver) }
+     }
+ }
+ 
+@@ -134,46 +142,30 @@ extern "C" fn probe_callback(sdev: *mut bindings::serdev_device) -> kernel::ffi:
+ 
+         from_result(|| {
+             sdev.as_ref().set_drvdata(try_pin_init!(PrivateData::<T> {
+-                sdev: &**sdev,
+-                driver: MaybeUninit::<T::Data<'_>>::zeroed().into(),
+-                open: false.into(),
++                open: {
++                    // SAFETY:
++                    // - `sdev.as_raw()` is guaranteed to be a valid pointer to
++                    //   `serdev_device`.
++                    // - It is safe to call before open.
++                    unsafe { bindings::serdev_device_set_client_ops(sdev.as_raw(), Self::OPS) };
++
++                    // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to
++                    // `serdev_device`.
++                    unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
++
++                    // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to
++                    // `serdev_device`.
++                    to_result(unsafe { bindings::serdev_device_open(sdev.as_raw()) })?;
++
++                    OpenGuard { sdev }
++                },
++                driver <- T::probe(sdev, info),
              }))?;
-             // SAFETY: We just set drvdata to `PrivateData<'_, T>`.
-             let private_data = unsafe { sdev.as_ref().drvdata_borrow::<PrivateData<'_, T>>() };
-@@ -178,11 +144,12 @@ extern "C" fn probe_callback(sdev: *mut bindings::serdev_device) -> kernel::ffi:
-                 // SAFETY: We just set drvdata to `PrivateData<'_, T>`.
-                 drop(unsafe { sdev.as_ref().drvdata_obtain::<PrivateData<'_, T>>() });
-             });
--            let mut active = private_data.active.lock();
--
+-            // SAFETY: We just set drvdata to `PrivateData<'_, T>`.
+-            let private_data = unsafe { sdev.as_ref().drvdata_borrow::<PrivateData<'_, T>>() };
+-            let private_data = ScopeGuard::new_with_data(private_data, |_| {
+-                // SAFETY: We just set drvdata to `PrivateData<'_, T>`.
+-                drop(unsafe { sdev.as_ref().drvdata_obtain::<PrivateData<'_, T>>() });
+-            });
+-            // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
+-            unsafe { bindings::serdev_device_set_client_ops(sdev.as_raw(), Self::OPS) };
+ 
              // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
-             unsafe { bindings::serdev_device_set_client_ops(sdev.as_raw(), Self::OPS) };
- 
-+            // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
-+            unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
-+
-             // SAFETY: The serial device bus only ever calls the probe callback with a valid pointer
-             // to a `serdev_device`.
-             to_result(unsafe { bindings::serdev_device_open(sdev.as_raw()) })?;
-@@ -199,12 +166,12 @@ extern "C" fn probe_callback(sdev: *mut bindings::serdev_device) -> kernel::ffi:
-             // - `private_data.driver` is pinned.
-             let result = unsafe { pin_init::raw_try_init(driver.as_mut_ptr(), data) };
- 
--            *active = result.is_ok();
+-            unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
 -
--            drop(active);
+-            // SAFETY: The serial device bus only ever calls the probe callback with a valid pointer
+-            // to a `serdev_device`.
+-            to_result(unsafe { bindings::serdev_device_open(sdev.as_raw()) })?;
 -
-             result.map(|()| {
-                 private_data.dismiss();
-+
-+                // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
-+                unsafe { bindings::serdev_device_resume_rx(sdev.as_raw()) };
-+
-                 0
-             })
+-            // SAFETY: We have exclusive access to `private_data.open`.
+-            unsafe { *private_data.open.get() = true };
+-
+-            let data = T::probe(sdev, info);
++            unsafe { bindings::serdev_device_resume_rx(sdev.as_raw()) };
+ 
+-            // SAFETY: We have exclusive access to `private_data.driver`.
+-            let driver = unsafe { &mut *private_data.driver.get() };
+-            // SAFETY:
+-            // - `driver.as_mut_ptr()` is a valid pointer to uninitialized data.
+-            // - `private_data.driver` is pinned.
+-            let result = unsafe { pin_init::raw_try_init(driver.as_mut_ptr(), data) };
+-
+-            result.map(|()| {
+-                private_data.dismiss();
+-
+-                // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
+-                unsafe { bindings::serdev_device_resume_rx(sdev.as_raw()) };
+-
+-                0
+-            })
++            Ok(0)
          })
-@@ -231,6 +198,15 @@ extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
-         let data_pinned = unsafe { Pin::new_unchecked(data.assume_init_ref()) };
+     }
  
-         T::unbind(sdev, data_pinned);
-+
-+        // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
-+        unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
-+
-+        // SAFETY: We have exclusive access to `private_data.driver`.
-+        let data = unsafe { &mut *private_data.driver.get() };
-+
-+        // SAFETY: We already established that `data` is guaranteed to be initialized.
-+        unsafe { data.assume_init_drop() };
+@@ -189,24 +181,10 @@ extern "C" fn remove_callback(sdev: *mut bindings::serdev_device) {
+         // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
+         let private_data = unsafe { sdev.as_ref().drvdata_borrow::<PrivateData<'_, T>>() };
+ 
+-        // SAFETY: No one has exclusive access to `private_data.driver`.
+-        let data = unsafe { &*private_data.driver.get() };
+-        // SAFETY:
+-        // - `private_data.driver` is pinned.
+-        // - `remove_callback` is only ever called after a successful call to `probe_callback`,
+-        //   hence it's guaranteed that `private_data.driver` was initialized.
+-        let data_pinned = unsafe { Pin::new_unchecked(data.assume_init_ref()) };
+-
+-        T::unbind(sdev, data_pinned);
++        T::unbind(sdev, private_data.driver_data());
+ 
+         // SAFETY: `sdev.as_raw()` is guaranteed to be a valid pointer to `serdev_device`.
+         unsafe { bindings::serdev_device_pause_rx(sdev.as_raw()) };
+-
+-        // SAFETY: We have exclusive access to `private_data.driver`.
+-        let data = unsafe { &mut *private_data.driver.get() };
+-
+-        // SAFETY: We already established that `data` is guaranteed to be initialized.
+-        unsafe { data.assume_init_drop() };
      }
  
      extern "C" fn receive_buf_callback(
-@@ -248,11 +224,6 @@ extern "C" fn receive_buf_callback(
-         // `probe_callback`, hence it's guaranteed that `Device::set_drvdata()` has been called
+@@ -214,6 +192,9 @@ extern "C" fn receive_buf_callback(
+         buf: *const u8,
+         length: usize,
+     ) -> usize {
++        // SAFETY: `buf` is guaranteed to be non-null and has the size of `length`.
++        let buf = unsafe { core::slice::from_raw_parts(buf, length) };
++
+         // SAFETY: The serial device bus only ever calls the receive buf callback with a valid
+         // pointer to a `struct serdev_device`.
+         //
+@@ -225,18 +206,7 @@ extern "C" fn receive_buf_callback(
          // and stored a `Pin<KBox<PrivateData<'_, T>>>`.
          let private_data = unsafe { sdev.as_ref().drvdata_borrow::<PrivateData<'_, T>>() };
--        let active = private_data.active.lock();
--
--        if !*active {
--            return length;
--        }
  
-         // SAFETY: No one has exclusive access to `private_data.driver`.
-         let data = unsafe { &*private_data.driver.get() };
+-        // SAFETY: No one has exclusive access to `private_data.driver`.
+-        let data = unsafe { &*private_data.driver.get() };
+-        // SAFETY:
+-        // - `private_data.driver` is pinned.
+-        // - `receive_buf_callback` is only ever called after a successful call to `probe_callback`,
+-        //   hence it's guaranteed that `private_data.driver` was initialized.
+-        let data_pinned = unsafe { Pin::new_unchecked(data.assume_init_ref()) };
+-
+-        // SAFETY: `buf` is guaranteed to be non-null and has the size of `length`.
+-        let buf = unsafe { core::slice::from_raw_parts(buf, length) };
+-
+-        T::receive(sdev, data_pinned, buf)
++        T::receive(sdev, private_data.driver_data(), buf)
+     }
+ }
+ 
 
 -- 
 2.56.1
