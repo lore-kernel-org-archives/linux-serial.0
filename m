@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379526;
-	b=Qg8lNpV6R3Cci4MjJiHZSSenr/kACm1+ZXsbuucnhDGjXWUgTAhFDpauLgXmQxbWSRHD
-	 3tu1ZFoUZnpFcFuX5fZmwqkBpFbMZDf2GOPPxx9tU6t6v+mc+HcXGKTHdigAFEmLf+yp6
-	 xlttUmpDo8CfjorrXWBVIosdqPzAyYroyVPGiyoYAy57XpzgaYPutNGS3iR+u7GOYbyZo
-	 nqkgpVpdEo/QX0Dds3+S/QfLTkuZQq2iu28H73CPAhnbpRhpR3S2g2bNMT+CBjT13EPq0
-	 6OsL0oAm8FrOXf8pb8sCQqSMUheZWq1Ep8AYnW6zUItKF3F3aE2ai5ZiISJvFz6oYxQ==
+	t=1796379647;
+	b=m8W1RZeSOdjf9ch9c4vkVw1e+RgRVrTdV7nS2ksiqa3JUy5ogxC6VV3Ha4kHDTQohoTc
+	 zE8yXhWFLh/Vz1KfNdmM1gTxyED/8fgxyULCBSJcx9pag15U4iyPsuxNvtYsssyD1rlBA
+	 Bbhb0oMR7PHLJIqLyYqfPBPbktFdktHPy4l5tgDIKpmIhb9p/YBQou18ZePBXiS0b77EX
+	 aCfbAWN8J6FocO6ei5+8YlaZZPWJe+RCE/mDVxjT+1GIYdyyuZ/EPUY2ZFXjM9IsINd96
+	 sINwEWY+kTtSftsDkajUdBsQG40L65fvr3iQzPAxbVL8ThcIChD6bbXt2GXZ/Ezkwbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379647;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0yfU+na4g4FqMZUVnCUCYaZi++6uNbZVJBtmYCyg8rs=;
-	b=vdu3HZJedFvMIVG/+U9bes61WalvzfnI8mW5KWOwfWxZIEC0MFzQKJZJCy8kEADnjrlQ
-	 F2dZqzV6V2BniED0QbXWVpNUVN2fjU/tueksq/2oqVuhGWe2aRLJNQCXjbH/vfIbxGIMs
-	 StNGiHx9QcYUCCJH4EKMt6UEaJyRYLUmNWYuQpS4urS30KCtWsD5d3xnXT1YVeHZoR3Ug
-	 l9KvAVNILlyKpJojpaQnf+d3Q3qqOyeT1K7+h9QU2V1iMyZ9QvN/BoYmkIPhNvM/vU0ph
-	 MmInCfq2V75NJV3JeUUWFjrS26wcYWxBsg6iBmqleV+uq/Y7asLgCC/PDYuV3zd8A4w==
+	bh=jabbkVa29RHboUkJdFsIrYX+KX7CFmeql6Re+9GALwE=;
+	b=cibM/V0but9kijoo0+Rj9qSsN+JSaiCL1NVf9Ut1wmaUkcxuooZDeV1SZw1KuFQzVevU
+	 xnhdqXlyxrRnjlPkwX37qwn5/IU0g1qkqVyvZqSmtL5stKciMzFoWZmWA1+PPuZxqLgsD
+	 NK9/kR6dWS62Cx1+hXgT3BwLNWXpKavQhQ2TCFmhJCgbPg5MUm+8jvLYZzrrZPgNrn3uj
+	 B96oZ7mgUNt7IIwAeJjIbNKriFHzFyMlUaj3E2lCkIoZ+VYSYfbQAMmFDiC9LDoPBHul6
+	 ycuboUc4ySpMfD5Ie8goBt61Cl8B+gtrVfmP52pIgecZ3YD5fqlFHs2pDpMsDDo9vPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD73Plpm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDO9KWYC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F5F606A322;
-	Fri,  4 Dec 2026 10:18:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08579606A322;
+	Fri,  4 Dec 2026 10:20:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD73Plpm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205061F000C2;
-	Fri,  4 Dec 2026 10:18:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDO9KWYC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708DB1F000CE;
+	Fri,  4 Dec 2026 10:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796379526;
-	bh=0yfU+na4g4FqMZUVnCUCYaZi++6uNbZVJBtmYCyg8rs=;
+	s=k20260515; t=1796379646;
+	bh=jabbkVa29RHboUkJdFsIrYX+KX7CFmeql6Re+9GALwE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AD73Plpmv17uDjgF8USmPab3H8BsyTRuiUesuxSONN140EflsqWp/xABp04BMompe
-	 K3uWa6c9DL3mtMLM7xUpdF4WOACIOFocBQclTq7944WBLzA/zTjOD9D4YHO9av6KWn
-	 Ppj1k0w0bXOxRdsZJV0R2pQrO5g+Dj18aP1wbDOplQ/79aPicKqWmgrBBCVAxk/z0w
-	 rbNBpgb9ezqSFqw5whqvFvGCHvXwn+Tu0WYjZIn7fZU1nNhUeEpfmd5I7VYN0vUAPn
-	 UVMp6bi4uc1Vruy97RSw6dfTkyaIOlMiFIP4c7DT9jRJnIvnXn4ks/gwOnSab3UR6j
-	 bTu4+ICUIx3yQ==
-Message-ID: <sashiko-outbox-249585@kernel.org>
+	b=NDO9KWYCaViQgNUoThCRr7s2U+bJYof4a3A1MN+Hl62+ArqpmYxSm6dSNuWdEpZaY
+	 syXRfFUcCdcfxmQ5fc6jsXKdLiPOCg2MsdAkhWplpB6cJun/OtUyno1O7i8TfMYYvK
+	 nSAMTy6kLS5QeMb4hqmdicx3eRHZ8XW/TbLzbEyuNUFl1dEBNg/fkj43NJdPXe9T8U
+	 XzKslbOKa84/SN8s/klszZfegO+BRh6Z807U7IkAV8CyAvC/9UGcjU3NXIvhlYBRXD
+	 3fuUWY89e4+3Q+8zseCv3uHNm8FE8p3EVNmsagzW5va3Ux5bQRMvyH86leSKsYqx81
+	 9hWp1nKQpbvWw==
+Message-ID: <sashiko-outbox-249590@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 1/8] serial: 8250_omap: separate locked TX DMA
- completion processing
+Subject: Re: [PATCH v14 3/8] serial: 8250_omap: serialize RX DMA completion
+ and flushing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-1-b691fec8097d@gmail.com>
+In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-3-b691fec8097d@gmail.com>
 References: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
- <20261204-submit-serial-8250-dma-cancel-v1-v14-1-b691fec8097d@gmail.com>
+ <20261204-submit-serial-8250-dma-cancel-v1-v14-3-b691fec8097d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:18:45 +0000
+Date: Fri, 04 Dec 2026 10:20:46 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -63,97 +63,99 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] serial: 8250_omap: commit message omits why TX DMA helper is
-  split
-- [Low] serial: 8250_omap: confusing TX DMA completion naming and
-  missing lock assert
+- [High] serial: 8250_omap: AB-BA deadlock on port lock in
+  omap8250_runtime_suspend()
+- [Low] serial: 8250_omap: redundant priv->rx_dma_lock under port lock
+  in RX DMA
 --
 
-commit bf5c2c6d6a0451f17f908969e422608e25f2e9a0
+commit b087c1c0ef62420632ac4cbef6f88f28c80c857c
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-> serial: 8250_omap: separate locked TX DMA completion processing
->
-> Separate the port-locked completion processing from the DMA callback
-> wrapper. Keep the shutdown check and locking in the callback, and retain
-> the existing FIFO accounting, delayed register restore and THRI handling
-> in the helper.
->
-> Reviewed-by: Raul E Rangel <rrangel@chromium.org>
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+serial: 8250_omap: serialize RX DMA completion and flushing
 
-[Severity: Low]
-Could the commit message explain why this split is needed?  As written it
-only describes what was moved, leaving omap_8250_tx_dma_complete() with a
-single caller and no context for why the dma->shutting_down check stays
-outside the helper.
+This commit takes priv->rx_dma_lock under the port lock in
+__dma_rx_complete(), acquires the port lock around omap_8250_rx_dma_flush()
+during shutdown and runtime suspend, and adds lockdep assertions to the RX
+DMA completion and flush helpers.
 
 > diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/825=
 0/8250_omap.c
-> index 4f672b0371022..d18dca27a4c22 100644
+> index d18dca27a4c22..5e8a5aafdb6dc 100644
 > --- a/drivers/tty/serial/8250/8250_omap.c
 > +++ b/drivers/tty/serial/8250/8250_omap.c
-> @@ -1080,18 +1080,13 @@ static int omap_8250_rx_dma(struct uart_8250_port=
- *p)
+
+[ ... ]
+
+> @@ -977,7 +982,8 @@ static void __dma_rx_complete(void *param)
+>  	if (dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state) !=3D DMA_C=
+OMPLETE)
+>  		return;
 > =20
->  static int omap_8250_tx_dma(struct uart_8250_port *p);
-> =20
-> -static void omap_8250_dma_tx_complete(void *param)
-> +static void omap_8250_tx_dma_complete(struct uart_8250_port *p)
->  {
-> -	struct uart_8250_port	*p =3D param;
->  	struct uart_8250_dma	*dma =3D p->dma;
->  	struct tty_port		*tport =3D &p->port.state->port;
->  	bool			en_thri =3D false;
->  	struct omap8250_priv	*priv =3D p->port.private_data;
-> =20
-> -	guard(uart_port_lock_irqsave)(&p->port);
-> -	if (dma->shutting_down)
-> -		return;
-> -
->  	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_=
-addr,
->  				UART_XMIT_SIZE, DMA_TO_DEVICE);
-> =20
-> @@ -1123,6 +1118,18 @@ static void omap_8250_dma_tx_complete(void *param)
->  	}
->  }
-> =20
-> +static void omap_8250_dma_tx_complete(void *param)
-> +{
-> +	struct uart_8250_port *p =3D param;
-> +	struct uart_8250_dma *dma =3D p->dma;
-> +
-> +	guard(uart_port_lock_irqsave)(&p->port);
-> +
-> +	if (dma->shutting_down)
-> +		return;
-> +	omap_8250_tx_dma_complete(p);
-> +}
-> +
->  static int omap_8250_tx_dma(struct uart_8250_port *p)
->  {
->  	struct uart_8250_dma		*dma =3D p->dma;
+> -	__dma_rx_do_complete(p);
+> +	scoped_guard(spinlock, &priv->rx_dma_lock)
+> +		__dma_rx_do_complete(p);
+>  	if (priv->throttled)
+>  		return;
 
 [Severity: Low]
-Can the adjacent names omap_8250_tx_dma_complete() and
-omap_8250_dma_tx_complete() be made more distinct, and should
-omap_8250_tx_dma_complete() assert p->port.lock?
+Is priv->rx_dma_lock still needed once every RX DMA path holds p->port.lock?
 
-These two functions sit side by side with opposite locking contracts yet
-differ only by swapping tx and dma.  Because struct uart_8250_port *
-implicitly converts to void *, calling the unlocked callback wrapper
-while holding p->port.lock compiles without warning and self-deadlocks.
+With this change, all three sites that acquire priv->rx_dma_lock
+(__dma_rx_complete(), omap_8250_rx_dma_flush(), and omap_8250_rx_dma())
+always hold p->port.lock, so priv->rx_dma_lock provides no extra mutual
+exclusion.
 
-Unlike other port-locked helpers in this file such as omap_8250_rx_dma(),
-omap_8250_tx_dma_complete() omits lockdep_assert_held_once(&p->port.lock),
-and not all paths through it reach a callee that asserts the lock.
+Taking it here adds an uncontended spinlock acquire/release on every RX DMA
+completion, right before omap_8250_rx_dma() takes it again under the same
+port lock.  If the runtime PM lock-ordering issue below allows keeping RX D=
+MA
+serialized by p->port.lock, removing priv->rx_dma_lock would simplify the
+locking and avoid the extra overhead.
 
-Renaming the static callback wrapper (for example to
-omap_8250_tx_dma_complete_cb()) and adding
-lockdep_assert_held_once(&p->port.lock) would make the locking contract
-clear and lockdep-enforced.
+[ ... ]
+
+> @@ -1811,8 +1819,10 @@ static int omap8250_runtime_suspend(struct device =
+*dev)
+>  		}
+>  	}
+> =20
+> -	if (up && up->dma && up->dma->rxchan)
+> +	if (up && up->dma && up->dma->rxchan) {
+> +		guard(uart_port_lock_irqsave)(&up->port);
+>  		omap_8250_rx_dma_flush(up);
+> +	}
+> =20
+>  	priv->latency =3D PM_QOS_CPU_LATENCY_DEFAULT_VALUE;
+>  	schedule_work(&priv->qos_work);
+
+[Severity: High]
+Can acquiring &up->port.lock in omap8250_runtime_suspend() cause an ABBA
+deadlock with runtime PM?
+
+8250_omap sets UART_CAP_RPM without pm_runtime_irq_safe(), and several
+serial_core and 8250_port paths call pm_runtime_resume_and_get() or
+pm_runtime_get_sync() while holding port->lock with interrupts disabled,
+such as uart_update_mctrl() -> omap8250_set_mctrl().
+
+CPU0                              CPU1
+----                              ----
+omap8250_runtime_suspend()
+  [status =3D RPM_SUSPENDING]
+                                  uart_update_mctrl()
+                                    guard(uart_port_lock_irqsave)(port)
+                                    omap8250_set_mctrl()
+                                      pm_runtime_resume_and_get()
+                                        rpm_resume()
+                                          wait for RPM_SUSPENDING
+                                            <-- sleeps holding port->lock
+  guard(uart_port_lock_irqsave)
+    <-- spins forever on port->lock
+
+CPU1 sleeps in TASK_UNINTERRUPTIBLE inside rpm_resume() waiting for
+RPM_SUSPENDING to finish while holding port->lock, while CPU0 cannot leave
+RPM_SUSPENDING until CPU1 releases port->lock, deadlocking both CPUs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-ser=
-ial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com?part=3D1
+ial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com?part=3D3
