@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381097;
-	b=og98vcYFDDSirUlXXO9hEiCBLE89GZH4MvtNOlweytpfjl/XfyiVg74MVIIBNWVtt5O0
-	 aC0mWepvPxe0bOs/K6vqoSAsXx0UQ0ALigScETt7EnqAEe22DH0gQz8CrVe8a9HmXaNc/
-	 GBY6d7SvU8iQMxv+r339lyMnTlQRGQ3L2jOmicMXE+/d84WDOYrr81+58oPh74j/BHC31
-	 MtyYC8MhMn7UkO3hT1ODwFPu163fEUc/CT1OgspqJKvszW/IGOWx4WBmHtmlTNTNqlMeB
-	 FE0TUhPehaQhKgmpDZuIpF3VThCIlrVugJM1zShLwC+q2AOdvZh9Ogr33dfXU274YtA==
+	t=1796381180;
+	b=QYGnHtP9HwtxJ8a/gi/9+46teidRjeKCYyyf3HQuBiCprcDcfMbM0C4Wb2LL/7p/DRMT
+	 VObm3QQieR77bC9HpOuLn3Trpw7RekfEN18omUFOxNAeS6+wbTggIRCXPEbjGrYz1kSab
+	 Els/pl/D1gP4T4zqB1yG8L4/27fA/zHzC5naDuKN15OKriqi5omFDwJMkHx7uIHLleVWH
+	 2+DXDniK7pFP6w/VUbZPQlY8K4EHpXi00/0c7Gz6HU5/aynanaiUFDtZfMRJLH3ltNnbV
+	 bN/g2y41Py4v8DMy42PUA739Xcq6VzSAmWKK6eDbn/AJQyq4zl4l3+qJfwZFNoQ0+fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381180;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=G+gcOvl565BBKIZ2ahfA2864+aar8/MrZfk/44cS5vM=;
-	b=j7aTx75fOKCZNkj9tDhXTS4iDSJsaPGFK9BKK+jHnSaPab5TjWMyEEOTh8mzw/DymZH7
-	 cKXJWXBpfknqwVtve78PSi4lr8/LT4pO9YKh5NGhZFeLe7KZGGTay39S/UaQ8W1BU/LVA
-	 xrQWxptQPoO1y1RweZ60nIsduegJ4GmnfIN1+kDl9tlaaipr2nJs8oyAiLg45mneOXsX3
-	 j+2BOgfbo0ap9dp6P+FOHzaS8lYdVz8fjLfjLkw+s7wRGaZ8DpHcxFUgu/rZTGTtLbbkM
-	 V6I8JuNowtW0Q9OEDbxu4EgLUwdkOcsuZZXP9jfnGWQmNs7+/2xYX5RhlrkxOTViMxA==
+	bh=W1vy2WrNJQ0al8Dq26toF796WXaYPh4iGlJS2orXxck=;
+	b=OsocaT+Xe0Zy4FWQdjjUakTr/T+nUWbYUAzVOKAiy5zTyvTHPFxpwuGM+vbcoAlV7h1c
+	 YAxSjLW6k2leVoldyMOIdZdTMlzk997kWnui+F1BPDQl6SvhBmHTP6XZNPgDTgh2jFDrv
+	 Yrpnaw7dX4l2Z/iu4XVndtm5pPTmGie0/Gr92Ss/sGTiw2TYJ0NWtNQNCguf11zRpX3G5
+	 7ZtWUM5FtQvVfQ+mqHHHB0nRROUIl0cev5cf7KUtEkaLyZFPFeylnCoYo4chDoV1EPSid
+	 qsqxCUrWQRru19/8xIxkbo8C+ebITLRkjHnDn/Y4JukxAASQ8oteeS5x3ie4TcG9NQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m/ENVK1U";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCKgRGUO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A34606A330
-	for <linux-serial@vger.kernel.org>; Fri,  4 Dec 2026 10:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2A5606A333;
+	Fri,  4 Dec 2026 10:46:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m/ENVK1U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0781F000CE;
-	Fri,  4 Dec 2026 10:44:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCKgRGUO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA5481F000C2;
+	Fri,  4 Dec 2026 10:46:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381097;
-	bh=G+gcOvl565BBKIZ2ahfA2864+aar8/MrZfk/44cS5vM=;
+	s=k20260515; t=1796381180;
+	bh=W1vy2WrNJQ0al8Dq26toF796WXaYPh4iGlJS2orXxck=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m/ENVK1UluzqEWLugt66HRsmyegEh9o/tA1SADHHylIh7yeQPp1mPBanwqfxZGTm2
-	 +nDQzrNoub3YjMQE1LU+Ikq09WX86aobUSbQ+fciID/CitLz2WX7yquiaPBrGG7oz5
-	 rACtH8LXPbi5njgFbZ4PPKOJPUqVbYYJB1IkGQccjLW9hfqaL+f1M3XI1sDi4vK3+L
-	 BTzUxtVhqmdPLYhQ4UeM/vflxIz0LGHzKqFsOaYpWwMnbPFdJZWHLZxebH4LCuqUvO
-	 QUdUdqIQVfGC91Oe1BRbwv4f1aqMDLuaxX0RB/CU3OOGFMGw82zTLkMhxN+xyxaOvK
-	 KxQXXJ977NRww==
-Message-ID: <sashiko-outbox-249621@kernel.org>
+	b=YCKgRGUOqkZf45kMYQomBSkrh4zO4B+BUFVD2e1zH/40yVe9cVVyTPYCj88TxA/gO
+	 cKDh1KpQSVPbhZMtzUSXq1AGGr+Qgj7IFY9hJVuQKRx1yELmALyb+00sU++nRxdkfG
+	 CvHIEoqCZUcZJD6UPoP2RvpA+p3FjXy+VUqmaCD6AkjSnz3YWz2wvvEl3uKSgd5Hch
+	 qgoEpyvJHI6Qt5le8uSOWo2Ysd2S5rGuug6+SyMNdKXj+s2I9Yu7tOsedT8Zt+Hz71
+	 7YTcj1oXYAYhyRElm+JHFirlbdRksOG+MqaJX4BqybaPxWCtjP8h8zg0yQe8F5MJ/4
+	 Y3aiKLwObG32Q==
+Message-ID: <sashiko-outbox-249626@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 0/8] serial: 8250: serialize DMA cancellation with
- buffer reuse
+Subject: Re: [PATCH v10 03/11] serial: 8250: widen RX trigger byte counts to
+ 16 bits
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
-References: <20261204-submit-serial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-3-1a9fb4f79635@gmail.com>
+References: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
+ <20261204-submit-h616-uart-fifo-v1-v10-3-1a9fb4f79635@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:44:56 +0000
+Date: Fri, 04 Dec 2026 10:46:18 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,25 +61,54 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 
-Sashiko has finished reviewing this 8-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] serial: 8250_mxpcie: u16-to-u8 truncation in
+  mxpcie8250_set_rxtrig()
+--
 
-- Patches 4 and 8: no issues found.
-- Patch 1 ("serial: 8250_omap: separate locked TX DMA completion..."): 2
-  potential issues (2 Low)
-- Patch 2 ("serial: serialize asynchronous write wakeups with th..."): 3
-  potential issues (1 High, 2 Medium)
-- Patch 3 ("serial: 8250_omap: serialize RX DMA completion and f..."): 2
-  potential issues (1 High, 1 Low)
-- Patch 5 ("serial: core: allow drivers to reserve flushed trans..."): 2
-  potential issues (2 Medium)
-- Patch 6 ("serial: 8250: drain canceled TX DMA before reusing i..."): 1
-  potential issue (1 Medium)
-- Patch 7 ("serial: 8250: retire canceled RX DMA before reusing..."): 2
-  potential issues (2 Medium)
+commit c0bd87c22f5fd195b99868bf224819efdd25bf4c
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-Detailed reviews have been sent as separate replies to patches 1-3 and
-5-7.
+serial: 8250: widen RX trigger byte counts to 16 bits
+
+This commit widens the 8250 RX trigger threshold tables, sysfs parser,
+and uart_port set_rxtrig callback from unsigned char to u16 to support
+UARTs with larger FIFOs.
+
+> diff --git a/drivers/tty/serial/8250/8250_mxpcie.c b/drivers/tty/serial/8=
+250/8250_mxpcie.c
+> index 0a3fb63991c1c..eff1643396110 100644
+> --- a/drivers/tty/serial/8250/8250_mxpcie.c
+> +++ b/drivers/tty/serial/8250/8250_mxpcie.c
+> @@ -257,7 +257,7 @@ static int mxpcie8250_get_rxtrig(struct uart_port *po=
+rt)
+>  	return serial_port_in(port, MOXA_PUART_RTL);
+>  }
+> =20
+> -static int mxpcie8250_set_rxtrig(struct uart_port *port, unsigned char b=
+ytes)
+> +static int mxpcie8250_set_rxtrig(struct uart_port *port, u16 bytes)
+>  {
+>  	struct mxpcie8250 *priv =3D dev_get_drvdata(port->dev);
+
+[Severity: Low]
+Can mxpcie8250_set_rxtrig() silently truncate bytes when writing
+MOXA_PUART_RTL and rx_trig_level?
+
+mxpcie8250_set_rxtrig() only checks bytes > port->fifosize, but
+TIOCSSERIAL allows CAP_SYS_ADMIN to overwrite uport->fifosize via
+uart_set_info() without serial8250_verify_port() validating
+xmit_fifo_size, even with UPF_FIXED_TYPE set.
+
+With rx_trig_bytes_store() now using kstrtou16(), values above 255 can
+pass the fifosize check and get truncated modulo 256 when written to the
+8-bit MOXA_PUART_RTL register and stored in u8 rx_trig_level (e.g.
+writing 256 programs 0) while returning success.
+
+Bounding bytes against U8_MAX (or the hardware 128-byte FIFO limit) in
+mxpcie8250_set_rxtrig() would avoid the truncation.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-ser=
-ial-8250-dma-cancel-v1-v14-0-b691fec8097d@gmail.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-h61=
+6-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com?part=3D3
