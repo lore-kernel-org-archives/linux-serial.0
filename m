@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452551;
-	b=Fog9g3IAwifWXQ1MaG8rj+J7aswgBhh5gDqPBC6lv9d6/dCvRgt2A3WMB4ixFMYf0xMO
-	 Gew4a42CH+SDxojkjeDuNXGwWl3IQST0TbsgChktB84xZ0ynWtFghu+0/Vuowh261Nx1A
-	 zX12QqnU9LDCERLNt4TRqnVNf4kXQzlL0xijzBO0cKt+5JQfOCCwHFYyVzgfzBo4VRWmd
-	 fKvh5Clb2ODFtbtfjEqIOWPiQjLVnyekbPUquieafniwDPmTaIHZ1PLVBIDvB6L95IXir
-	 +u5kicjhEq1t+xRJ4l3ncUlFGy+DR70MjEAvOCBkWukxElpKR4YQipT+FrnMJHlxwQQ==
+	t=1796453594;
+	b=qBOMih66gnO/YyatDwzvFDht1rqC0gsvDgHVMfJPbEyZjouPhEdl758++ZLJxufW774r
+	 tjao2SujJ+XRv/ujC1YB1Dt+5eahGsujrqvJ7ywExqb/cFzI629R5FM2hnMeujhyM4MqK
+	 xhMdUfwysucd4lPh01E7mO0ZKvdtFpG3M0pZr5Qy6/Zt1h2BBBCEEQiNcCNnx8j9E4Oih
+	 FIHJNSLK/VPdjanvR3JN8QiG77K3N+rCly1cjF7TVXv1Sti0YPXG8yzcSsTkSUf45VtHo
+	 iUDhCPdw/ddLPWBEn89fNw9Uvxm2cqgsuEqhOPuivyOM3bRKbJ/LOIKVQHek2YwXAFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452551;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZPqLyOyf6IybguwqJzHSMxQRQxNgkrcKM+chLv7PnFU=;
-	b=o/D5AbEADHQV1NxwEPI04dEl2kWbDeylVUfm/83srPx9yOpeFnTgMwBW3WxyGCgMUoFG
-	 mdufwaD0WTvSJHEtc3o7PBXlTu54ThvKsfZC1ulQG22c28+Dh9XroDwYMrMXEfjJTghHA
-	 EYW/Mztko2g9VTMWPg4qBPOuZh5hvrGBm4GYC93Jvms9bQN0hZLiy2hNm7wECkhtGdUur
-	 WuUL1/8LgZP//nsFkMSBZfOpT3DX5Aj4Pu5PsZFVXopFD7AdMgkV9FqTGy2FibMIBRgEy
-	 pecRa+I6NVUOtvygJ2tO47z7HskmxZGG1hjFm7eOeUXaFpbsd3pqw9Rg479t1X5wEyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453594;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=E+G45mFWnje052JdwqdysuiI5Qvio8KIBlxcOHhpOEo=;
+	b=JJFnwnGQ4bggybA3dkV0IUb2dCtE7EY0+8uaQ06yZarjqJmH3B6E9Xe3oODUb29Zan/0
+	 sk++bg+3xu3lUsfNpK9BcYEyKlyBCGAsjHZ/R2Hx+hzkrc+s+4t+A+ETaJQH58uFeqn/F
+	 139BdSLWY2y3NqbvsqVRHO5dmtot9AFbCgLoIvdPmT0U15RDFomxuVwnEaMQEKPam0ogZ
+	 cvbzpNpQuo4PRVxcEEhlvw7/6KCJ2ieBzQ41O1Ax5tMh2ToMcd4Uqmp5r8QfmOIi2tdpk
+	 Gkj0dwHYXxwfkOIU39WcY9/6/d+sKoFucaHtLk2Q7bCY7Bl2mC3TkN4UkF6vedQWtVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMzPz4pQ;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4HyZbDp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43957606A6A5
-	for <linux-serial@vger.kernel.org>; Sat,  5 Dec 2026 06:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43957606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B40606A322
+	for <linux-serial@vger.kernel.org>; Sat,  5 Dec 2026 06:53:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMzPz4pQ
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386c336eab8so3476157eec.0
-        for <linux-serial@vger.kernel.org>; Fri, 04 Dec 2026 22:35:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452550; x=1797057350; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZPqLyOyf6IybguwqJzHSMxQRQxNgkrcKM+chLv7PnFU=;
-        b=rMzPz4pQ19tN1kvlAZJUCLxmnihi6upilCH9C2c2MNjz8hOFyx4q7KSioJw0TRQiu6
-         KF93STG8wM2uxsy+p0VQ2sxeeBfgRmQWzdxGLAXaNl31QQ/S0zakb87Tmy+pq4WPSuu6
-         3Sxv8XSlTnwjwozVYnUhEasL5/O6fws5UgcdORTMHQLyKl/JN6Ap96aTeLsvjCfTDQp6
-         gAVO9hQW1nYQuO7rtGsLE8pJl3dpOviLr+9lH8jmyADnrMZQFz/F72/bcY6vGYq9nMWA
-         y3qvugaVSse7QOSowxtQgrFlE3I1+6ScXCvjV/ofwEpgzAlIID0E+iCrs/SbMU/clJYp
-         PP9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452550; x=1797057350;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZPqLyOyf6IybguwqJzHSMxQRQxNgkrcKM+chLv7PnFU=;
-        b=W05GA5S1oHmt5yJl/yBZ9xcbe/eaPakuMOBkFy9lwr7ZoVdaW0d7/uji9zF3OPwTRO
-         LJW2vxW1A4CJKQvHnmY6Vh/isHgf42nOnDuRfTM1k0H2aUEnGg59vHVdWetSk5sKHYOv
-         50hzV5uBf5zLmUbe0Krdj71H/eGfX1eIF/TA+GDSaMOIaCOVz444MFmy/GhQCnwBYaKe
-         fTHhqqcEn5C52bVTVrND1XSMFn1xT29TUFQ86Ae+wNoBIfVNf0C2WKwOZ2SLMvj2xue1
-         RKRq4BFNuYbH5E3aPBfKvEM1ZrfQu3Z+hB4HqftD2/Dql/0kkoHd8e8SVRCOTxLsUjA9
-         PBHA==
-X-Forwarded-Encrypted: i=1; AL+hErGoilvjzFfmJOeAWsoVePrd20JWLdysp7n+zWyDIwk8L9d+mD5TmXvFWREgaRJMKjCQRKS6zWcpueJASng=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYD3UHvLzdygPgq+vEHkaweZE8vGCfyDsaJGXooAtrJYvSaP8C
-	UXUmg9APhAc0GCkZyw5J2cOq3kvhQuTci6HF9J0tN6P8EULi90EmDgb/
-X-Gm-Gg: AZFdTZfSjXvNzlN9j+Zw9I3uAXmsMeAhSeoADBy/MGjVIIsyHCYFzQLtDcVxHcfc0It
-	Ie503Lp457Jv1CL9t2Ncu59CXP4HwYgss8/6qmZ+BjnlGIz10Yr9vNcvha4mLBQXro0t+TPOZMJ
-	QQeYafjyHCPdOxP1xqvhIWC4W8YIM6/pmHZ2ijBEsBkZ04oZ1p4PyiJg4ndE1kcHbEekfuJqYBE
-	hUtxgeh8J6m5axq+2MAfoQfISHt9bL9eWU2PkxNvwNSXyXsPGIt9OvgSRjU2/X/8HXA0CiiYu6h
-	BCIx6Cx1ylQ5pR0k8w7nJPsEuaudlF7lYu4ehzhYG3+f3jl0S42RBb9kHoQJOztDK66bfFSr8I/
-	QobJt97Bh4lb7niPzFWaamBpw6ThbwK5AEKUC/RCgQ146zhicMPg8tm5/cF7D1LH63JKrc5EPim
-	JOYe/rxOteiDG3rLTDK5+lhsaP89F9h6KU2fd3TjfeGT46214fsq816HcVhN0nFsHPxgBUrse/F
-	aihknXmMUltalqW08GQSKz05/+OneacSBXN5EmxP4d+9oLGmj8jCSpd8nLOEKVnVY93+f5hge5v
-	UXg+SvsNQnFuh5CImrTIEwkfebeWfWWHWwk6OlXI4FrNJZeB84AV/p5Xbcy/v54SARc=
-X-Received: by 2002:a05:7301:4d02:b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38742cf7cfdmr6769679eec.5.1796452550298;
-        Fri, 04 Dec 2026 22:35:50 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm20884183eec.7.2026.12.04.22.35.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:35:49 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Jiri Slaby <jirislaby@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH 4/4] mxser: take termios_rwsem in mxser_set_serial_info()
-Date: Fri,  4 Dec 2026 22:35:36 -0800
-Message-Id: <20261205063536.2519566-5-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261205063536.2519566-1-praneethb2002@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4HyZbDp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA79B1F0092B;
+	Sat,  5 Dec 2026 06:53:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453594;
+	bh=E+G45mFWnje052JdwqdysuiI5Qvio8KIBlxcOHhpOEo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=m4HyZbDpNS2G9j7V0q1XBfvy+chSo83faYXmr0anKjqbB2yYprReE1SIf8ek1bumt
+	 zJwhRyyw4jfB8EuZidyWYb24wKj4XD+oi/1IDeH/E5yEKOEXd8dghU9G7I1Dts/vBf
+	 fM8SMkiBrOaJCq2b2zxUMS+MIiUqEtW7hr8CRs6k0XSzaHd6B2Zl3rj5hEKvubsTeN
+	 HLsXwSylAC75s3FWWiwXPJuQAdBcBQce4g58pDeXWtBTBY3l+NWv49VpjfR4uG85jc
+	 HlLLNsBu6UnrFVL8ol+71/8VHqfvjd28UPvzBkvtOToIRWMMi7RJUZWtZmtocpXZCT
+	 /wE5RhF/qenCg==
+Message-ID: <sashiko-outbox-251156@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] tty: hvsi: fix stack overread in
+ hvsi_version_respond()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261205063536.2519566-2-praneethb2002@gmail.com>
 References: <20261205063536.2519566-1-praneethb2002@gmail.com>
+ <20261205063536.2519566-2-praneethb2002@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 06:53:13 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -104,58 +60,65 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-mxser_set_serial_info() updates the termios without holding
-tty->termios_rwsem. It calls tty_encode_baud_rate() which writes c_ispeed
-and c_ospeed and rewrites the CBAUD bits of c_cflag. It also reads the
-termios in mxser_change_speed() and mxser_activate().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tty: hvsi: incomplete fix leaves stack overreads in
+  hvc_put_chars() callers
+--
 
-A concurrent TCSETS or TCSETS2 on the same tty stores the whole termios
-under termios_rwsem in tty_set_termios(). The TIOCSSERIAL path takes no
-termios_rwsem. The two writers can interleave. The whole-struct store can
-land between the speed stores and leave c_cflag, c_ispeed and c_ospeed
-disagreeing with each other.
+commit b74704ec7a06e3ab6946c94e8953559355686fee
+Author: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-Take termios_rwsem for write at the top of mxser_set_serial_info().
-Take it before port->mutex. serial_core takes termios_rwsem before
-port->mutex in uart_set_info_user() and both lock classes are global. The
-same order here avoids a lockdep inversion. Nothing inside the critical
-section takes termios_rwsem itself.
+tty: hvsi: fix stack overread in hvsi_version_respond()
 
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
+This commit copies the 12-byte struct hvsi_query_response packet in
+hvsi_version_respond() into a zeroed, aligned 16-byte stack buffer before
+passing it to hvc_put_chars().
 
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
+> diff --git a/drivers/tty/hvc/hvsi.c b/drivers/tty/hvc/hvsi.c
+> index a94068bce76f3..ec91ee42ad8c0 100644
+> --- a/drivers/tty/hvc/hvsi.c
+> +++ b/drivers/tty/hvc/hvsi.c
+> @@ -279,7 +279,9 @@ static void hvsi_recv_response(struct hvsi_struct *hp=
+, uint8_t *packet)
+>  /* respond to service processor's version query */
+>  static int hvsi_version_respond(struct hvsi_struct *hp, uint16_t query_s=
+eqno)
+>  {
+> -	struct hvsi_query_response packet __ALIGNED__;
+> +	struct hvsi_query_response packet;
+> +	/* hvc_put_chars() reads 16 bytes even if count is smaller. */
+> +	uint8_t buf[16] __ALIGNED__ =3D {};
+>  	int wrote;
+> =20
+>  	packet.hdr.type =3D VS_QUERY_RESPONSE_PACKET_HEADER;
+> @@ -292,7 +294,8 @@ static int hvsi_version_respond(struct hvsi_struct *h=
+p, uint8_t *packet)
+>  	pr_debug("%s: sending %i bytes\n", __func__, packet.hdr.len);
+>  	dbg_dump_hex((uint8_t*)&packet, packet.hdr.len);
+> =20
+> -	wrote =3D hvc_put_chars(hp->vtermno, (char *)&packet, packet.hdr.len);
+> +	memcpy(buf, &packet, sizeof(packet));
+> +	wrote =3D hvc_put_chars(hp->vtermno, buf, packet.hdr.len);
 
-Notes:
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3,
-    then checked against the source and partly rewritten with Claude Opus
-    5.5. I reviewed the patch and take responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
+[Severity: Medium]
+Should this be fixed in hvc_put_chars() instead of working around it in
+hvsi_version_respond() alone?
 
- drivers/tty/mxser.c | 1 +
- 1 file changed, 1 insertion(+)
+Patching only this call site leaves the same stack out-of-bounds read in
+other callers of hvc_put_chars(): hvsi_query() (6 bytes), hvsi_set_mctrl()
+and hvsi_close_protocol() (14 bytes) in this file, hvsi_send_packet() in
+drivers/tty/hvc/hvsi_lib.c, and hvc_poll_put_char() (1 byte).
 
-diff --git a/drivers/tty/mxser.c b/drivers/tty/mxser.c
-index 281c599a12f2..a761dd9f3c71 100644
---- a/drivers/tty/mxser.c
-+++ b/drivers/tty/mxser.c
-@@ -982,6 +982,7 @@ static int mxser_set_serial_info(struct tty_struct *tty,
- 	if (tty_io_error(tty))
- 		return -EIO;
- 
-+	guard(rwsem_write)(&tty->termios_rwsem);
- 	guard(mutex)(&port->mutex);
- 
- 	if (ss->irq != info->board->irq || ss->port != info->ioaddr)
--- 
-2.25.1
+On every HVSI handshake, hvsi_query() still triggers a 10-byte stack
+overread, causing KASAN stack-out-of-bounds reports and loading adjacent
+stack bytes into H_PUT_TERM_CHAR hypercall registers.
 
+Copying count bytes (clamped to MAX_VIO_PUT_CHARS) into a zeroed, aligned
+16-byte local buffer in hvc_put_chars() in
+arch/powerpc/platforms/pseries/hvconsole.c would fix all callers at once.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063536.2519=
+566-1-praneethb2002@gmail.com?part=3D1
