@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452550;
-	b=bS7xZaxuF6b8Smez3cATIMc0GRYdMYGRmBV8cyakVPBNgBmuVKULUc3Tqt52ulhucuJc
-	 1430VMCq4N9TW25dVUzbXHADT+ieheCOB4QP/d1oPI6hoSQDJCxG01TMFUzUec0RNjQCB
-	 lakiWJDb/6AtPkPWyXDypMmYWQCWpyF7SuglDJcBdCx1m1KygccLNgp+yVWL12ZcuqMeK
-	 QDnQDY26ExlqIiaYRsgD6BGiU9+vmeQr/3NLQC4k5+5bbU4SUGtzdmq1XZ8EuSBS6WnCT
-	 IMqDYopms0b/ny8QPsLGpo891u2Q4yT4uRbQ0SSfOReR74YpoJAI2RvVUWDHtfGkYAA==
+	t=1796452551;
+	b=Fog9g3IAwifWXQ1MaG8rj+J7aswgBhh5gDqPBC6lv9d6/dCvRgt2A3WMB4ixFMYf0xMO
+	 Gew4a42CH+SDxojkjeDuNXGwWl3IQST0TbsgChktB84xZ0ynWtFghu+0/Vuowh261Nx1A
+	 zX12QqnU9LDCERLNt4TRqnVNf4kXQzlL0xijzBO0cKt+5JQfOCCwHFYyVzgfzBo4VRWmd
+	 fKvh5Clb2ODFtbtfjEqIOWPiQjLVnyekbPUquieafniwDPmTaIHZ1PLVBIDvB6L95IXir
+	 +u5kicjhEq1t+xRJ4l3ncUlFGy+DR70MjEAvOCBkWukxElpKR4YQipT+FrnMJHlxwQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452551;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2qUgm3mLqogWOOXE6EFh4JUZ2Lpbw+wSILMCe/Sj0ek=;
-	b=mkKP/KVtEG7RDwHgOU9mXOIhUkXzla+V6VSenQYzeUR0iDIOhacN8TBg6vn2aCkK8mL+
-	 O2MXeBi/kVVoSAfeeRo03LVxHg0+WIrQ/fwqe9vQ0XvtN9ZGY8oX4IG/VXSCL9H3X9JmB
-	 LtLxqEC2ecOJoeAymtezLgIfoUn0863Z1vmv8CJO85He3U6tkQjfW8exqjklQ4Tk4Zcgd
-	 +7r7auGM31oX+XZ+gbwcxE5biZ8Dm+NpjMBMoAZXmjFYMXiSldE9ZNhUbb9uCsQ78HHuX
-	 fet0jFzbHjAb2OEJf0E5JFwkfEE67Gx9nAb03yMu2JBC4VzfJOYtn3bhxMwzaVcDOFA==
+	bh=ZPqLyOyf6IybguwqJzHSMxQRQxNgkrcKM+chLv7PnFU=;
+	b=o/D5AbEADHQV1NxwEPI04dEl2kWbDeylVUfm/83srPx9yOpeFnTgMwBW3WxyGCgMUoFG
+	 mdufwaD0WTvSJHEtc3o7PBXlTu54ThvKsfZC1ulQG22c28+Dh9XroDwYMrMXEfjJTghHA
+	 EYW/Mztko2g9VTMWPg4qBPOuZh5hvrGBm4GYC93Jvms9bQN0hZLiy2hNm7wECkhtGdUur
+	 WuUL1/8LgZP//nsFkMSBZfOpT3DX5Aj4Pu5PsZFVXopFD7AdMgkV9FqTGy2FibMIBRgEy
+	 pecRa+I6NVUOtvygJ2tO47z7HskmxZGG1hjFm7eOeUXaFpbsd3pqw9Rg479t1X5wEyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbKn7m7P;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMzPz4pQ;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 690E4606A693
-	for <linux-serial@vger.kernel.org>; Sat,  5 Dec 2026 06:35:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 690E4606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43957606A6A5
+	for <linux-serial@vger.kernel.org>; Sat,  5 Dec 2026 06:35:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43957606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xbKn7m7P
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1a2af4c8d00so10622c88.0
-        for <linux-serial@vger.kernel.org>; Fri, 04 Dec 2026 22:35:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMzPz4pQ
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386c336eab8so3476157eec.0
+        for <linux-serial@vger.kernel.org>; Fri, 04 Dec 2026 22:35:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452549; x=1797057349; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796452550; x=1797057350; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2qUgm3mLqogWOOXE6EFh4JUZ2Lpbw+wSILMCe/Sj0ek=;
-        b=xbKn7m7P37RQp+riPw7BBw9AUPJnjXcijmX02azEEGZvLEYkgGTbX1FYHHw9UT8DSz
-         MSg9wuskNKq+WSoPEH1UNnky53zjRZRXCmgBrNbMrsLvonO2BNuo2rI/1JY1aDmx0UB0
-         VMyppNJmIMR7pY+TrmPtjQg9F9NF9txcsJHfMw0RSnPTyDyXK5UK0hT4YFvQOKlPLknM
-         4+NZYhZHb4NbfwkQ7aBnvdc5McFkS2skXJmsJV3cRAQVrC0FtJh+/pRJt8G8tW+nJP9l
-         L7sb9qw+JMOfkkH3E/v402BS5rXMMk7/y6WysExm1NyIHQn8qW68o98rhiJNVDLOmnf/
-         ZI6Q==
+        bh=ZPqLyOyf6IybguwqJzHSMxQRQxNgkrcKM+chLv7PnFU=;
+        b=rMzPz4pQ19tN1kvlAZJUCLxmnihi6upilCH9C2c2MNjz8hOFyx4q7KSioJw0TRQiu6
+         KF93STG8wM2uxsy+p0VQ2sxeeBfgRmQWzdxGLAXaNl31QQ/S0zakb87Tmy+pq4WPSuu6
+         3Sxv8XSlTnwjwozVYnUhEasL5/O6fws5UgcdORTMHQLyKl/JN6Ap96aTeLsvjCfTDQp6
+         gAVO9hQW1nYQuO7rtGsLE8pJl3dpOviLr+9lH8jmyADnrMZQFz/F72/bcY6vGYq9nMWA
+         y3qvugaVSse7QOSowxtQgrFlE3I1+6ScXCvjV/ofwEpgzAlIID0E+iCrs/SbMU/clJYp
+         PP9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452549; x=1797057349;
+        d=1e100.net; s=20260707; t=1796452550; x=1797057350;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2qUgm3mLqogWOOXE6EFh4JUZ2Lpbw+wSILMCe/Sj0ek=;
-        b=m0PFn8VsFYr6khn47SZ6vKxw0Ytm9LekFU02Ee9hODedlpz7QLQlvsM5kGBFsTtFpW
-         z4OxzDbD8nbQGPhwDqA8CA4jQVmDaj7bG3/25l5GxLamQE1+lNCIc5Yjabi7vTKncU6l
-         fKbFjorS9cl7QDR1UW8u+kNve0ZKnOUouXltvoYtJyEqqQA0QD1PUJte0cZyE7zqUCms
-         V1EzEX/8lZj0TCZ5y1/SrRI0e+QnsJvCsEFxkvqGZXwSEuOg0mYjNpBAqDwBXSKYmeFO
-         Ea7TrqJLXU7VlDoM7ljtlN9E4T3810BEPae/E4Zmgt/6IveY1+0ALk7HzlgEuzUXryN6
-         Td5g==
-X-Forwarded-Encrypted: i=1; AL+hErHa3k+yYUBNyKmBPaSDREuQsWs8263zMPdz1xIrwNyN+xFp45FEdXZ6bypfY8Bhfbc8PvEcfwGS9yi4crU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFeK9/8uUqoWgeg19stZwmcMDIwoonFiskG2VcGHWNKCv3HZ+TQ
-	zLFX7Izl+uLPkfzpZ+j7kXmcVGGyTZX3iZv2ZK2OefGBWB3XtB8TS6NR
-X-Gm-Gg: AZFdTZelDeaDMvmh4q/rZmGtctEswwjJUdUx37NvQQ19ylrfnxCEFieMtVHCAQ1ZVON
-	fUTYpGlGD84qJjHofpE1RHN0s9LmL53EFyPCsN+zCMnLivskZAtycQ7D6x8cP2bF/FUXKSCC/9P
-	+xvzlgYQ+f13UN/o+SXbozi/9qbEACpbJAaTio9KGt1YzEoqIGasP8r5zuadeToE2Qkp10GmvPK
-	ZuYFRMIXUEmjvXw88+1QJKSlX6+pb5Gq5vP0xAy+FY5YwrPUWltUg14gAQDSQ/qZ78htAQz95T6
-	woF8YytGoYPd6GhLX95v/KL4QRhJfFNsmBDMfZOKnPXMpo7EoAcoEj7Vn62spK2BHRImiQQsLhN
-	GcLHj1G6OXqGqZsDLOln44V/55CSTTZVSOqdWZdgBRm/87erXYcp1QM6rSxmAm0F86k9yJqAdht
-	yMpkrexwDnFkQB56IBpwz6+0aGl1J5xc/TrxH419YQ0cEYzgUHzHX3AFw/CpyZouOvAE5r+hjt3
-	W9NZi67JTVdSlIAsbP/KYsJ8d+vvbvi1BULUgKyRTY4+z/B9IRJCIM8GSOJMMOkeNACSJvNS0Wo
-	aHRVvwU4b+5rZn2L+ddG4H3/lt89JbmHtj3xddJO3I6oxRvKbWvo/Xpj+GQEEztNB/A=
-X-Received: by 2002:a05:7300:33a8:b0:386:cf0c:8482 with SMTP id 5a478bee46e88-387521448d8mr4072244eec.24.1796452549507;
-        Fri, 04 Dec 2026 22:35:49 -0800 (PST)
+        bh=ZPqLyOyf6IybguwqJzHSMxQRQxNgkrcKM+chLv7PnFU=;
+        b=W05GA5S1oHmt5yJl/yBZ9xcbe/eaPakuMOBkFy9lwr7ZoVdaW0d7/uji9zF3OPwTRO
+         LJW2vxW1A4CJKQvHnmY6Vh/isHgf42nOnDuRfTM1k0H2aUEnGg59vHVdWetSk5sKHYOv
+         50hzV5uBf5zLmUbe0Krdj71H/eGfX1eIF/TA+GDSaMOIaCOVz444MFmy/GhQCnwBYaKe
+         fTHhqqcEn5C52bVTVrND1XSMFn1xT29TUFQ86Ae+wNoBIfVNf0C2WKwOZ2SLMvj2xue1
+         RKRq4BFNuYbH5E3aPBfKvEM1ZrfQu3Z+hB4HqftD2/Dql/0kkoHd8e8SVRCOTxLsUjA9
+         PBHA==
+X-Forwarded-Encrypted: i=1; AL+hErGoilvjzFfmJOeAWsoVePrd20JWLdysp7n+zWyDIwk8L9d+mD5TmXvFWREgaRJMKjCQRKS6zWcpueJASng=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYD3UHvLzdygPgq+vEHkaweZE8vGCfyDsaJGXooAtrJYvSaP8C
+	UXUmg9APhAc0GCkZyw5J2cOq3kvhQuTci6HF9J0tN6P8EULi90EmDgb/
+X-Gm-Gg: AZFdTZfSjXvNzlN9j+Zw9I3uAXmsMeAhSeoADBy/MGjVIIsyHCYFzQLtDcVxHcfc0It
+	Ie503Lp457Jv1CL9t2Ncu59CXP4HwYgss8/6qmZ+BjnlGIz10Yr9vNcvha4mLBQXro0t+TPOZMJ
+	QQeYafjyHCPdOxP1xqvhIWC4W8YIM6/pmHZ2ijBEsBkZ04oZ1p4PyiJg4ndE1kcHbEekfuJqYBE
+	hUtxgeh8J6m5axq+2MAfoQfISHt9bL9eWU2PkxNvwNSXyXsPGIt9OvgSRjU2/X/8HXA0CiiYu6h
+	BCIx6Cx1ylQ5pR0k8w7nJPsEuaudlF7lYu4ehzhYG3+f3jl0S42RBb9kHoQJOztDK66bfFSr8I/
+	QobJt97Bh4lb7niPzFWaamBpw6ThbwK5AEKUC/RCgQ146zhicMPg8tm5/cF7D1LH63JKrc5EPim
+	JOYe/rxOteiDG3rLTDK5+lhsaP89F9h6KU2fd3TjfeGT46214fsq816HcVhN0nFsHPxgBUrse/F
+	aihknXmMUltalqW08GQSKz05/+OneacSBXN5EmxP4d+9oLGmj8jCSpd8nLOEKVnVY93+f5hge5v
+	UXg+SvsNQnFuh5CImrTIEwkfebeWfWWHWwk6OlXI4FrNJZeB84AV/p5Xbcy/v54SARc=
+X-Received: by 2002:a05:7301:4d02:b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38742cf7cfdmr6769679eec.5.1796452550298;
+        Fri, 04 Dec 2026 22:35:50 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm20884183eec.7.2026.12.04.22.35.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm20884183eec.7.2026.12.04.22.35.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 04 Dec 2026 22:35:49 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Richard Genoud <richard.genoud@bootlin.com>,
+To: Jiri Slaby <jirislaby@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
 Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	linux-serial@vger.kernel.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH 3/4] tty: atmel_serial: take the port lock in console write
-Date: Fri,  4 Dec 2026 22:35:35 -0800
-Message-Id: <20261205063536.2519566-4-praneethb2002@gmail.com>
+Subject: [PATCH 4/4] mxser: take termios_rwsem in mxser_set_serial_info()
+Date: Fri,  4 Dec 2026 22:35:36 -0800
+Message-Id: <20261205063536.2519566-5-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261205063536.2519566-1-praneethb2002@gmail.com>
 References: <20261205063536.2519566-1-praneethb2002@gmail.com>
@@ -107,30 +107,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-atmel_console_write() touches the PDC and USART TX control registers and
-the tx_stopped flag without holding the port lock. atmel_stop_tx() and
-atmel_start_tx() run under the lock. So the console can race with a
-TCXONC ioctl or another path that stops the transmitter. The comment
-that says interrupts are disabled on entry does not hold on PREEMPT_RT.
-There legacy consoles are printed from a kthread, and con->write runs in
-task context with interrupts enabled.
+mxser_set_serial_info() updates the termios without holding
+tty->termios_rwsem. It calls tty_encode_baud_rate() which writes c_ispeed
+and c_ospeed and rewrites the CBAUD bits of c_cflag. It also reads the
+termios in mxser_change_speed() and mxser_activate().
 
-If atmel_stop_tx() runs while the console is between its PDC_TXTEN
-snapshot and the TXTEN restore, the console re-enables a transmitter that
-was just stopped and writes back a stale PDC_TXTEN value. The port ends up
-in an inconsistent state and serial output can stall.
+A concurrent TCSETS or TCSETS2 on the same tty stores the whole termios
+under termios_rwsem in tty_set_termios(). The TIOCSSERIAL path takes no
+termios_rwsem. The two writers can interleave. The whole-struct store can
+land between the speed stores and leave c_cflag, c_ispeed and c_ospeed
+disagreeing with each other.
 
-Take the port lock for the whole callback so the register accesses are
-serialized against the other paths. Drop the stale comment. Follow the
-pl011 pattern: skip the lock when a sysrq is being handled on the port,
-since atmel_rx_chars() calls uart_handle_sysrq_char() under the port lock,
-and use a trylock when an oops is in progress.
+Take termios_rwsem for write at the top of mxser_set_serial_info().
+Take it before port->mutex. serial_core takes termios_rwsem before
+port->mutex in uart_set_info_user() and both lock classes are global. The
+same order here avoids a lockdep inversion. Nothing inside the critical
+section takes termios_rwsem itself.
 
 This was found by an LLM-based audit that checks code against the rules
 stated in kernel comments.
 
-Fixes: 39d4c922b596 ("atmel_serial: fix uart/console concurrent access")
-Cc: stable@vger.kernel.org
 Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 ---
 
@@ -144,53 +140,22 @@ Notes:
     Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
     clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
     reproducer. I do not have this hardware.
-    
-    James Hilliard's serial port lock series (v14, 2026-12-04) changes other
-    functions in atmel_serial.c, not atmel_console_write(). The two may need
-    a rebase against each other.
 
- drivers/tty/serial/atmel_serial.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ drivers/tty/mxser.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel_serial.c
-index c3880259e3bc..7446c956262a 100644
---- a/drivers/tty/serial/atmel_serial.c
-+++ b/drivers/tty/serial/atmel_serial.c
-@@ -2560,15 +2560,21 @@ static void atmel_console_putchar(struct uart_port *port, unsigned char ch)
- 	atmel_uart_write_char(port, ch);
- }
+diff --git a/drivers/tty/mxser.c b/drivers/tty/mxser.c
+index 281c599a12f2..a761dd9f3c71 100644
+--- a/drivers/tty/mxser.c
++++ b/drivers/tty/mxser.c
+@@ -982,6 +982,7 @@ static int mxser_set_serial_info(struct tty_struct *tty,
+ 	if (tty_io_error(tty))
+ 		return -EIO;
  
--/*
-- * Interrupts are disabled on entering
-- */
- static void atmel_console_write(struct console *co, const char *s, u_int count)
- {
- 	struct uart_port *port = &atmel_ports[co->index].uart;
- 	struct atmel_uart_port *atmel_port = to_atmel_uart_port(port);
- 	unsigned int status, imr;
- 	unsigned int pdc_tx;
-+	unsigned long flags;
-+	int locked = 1;
-+
-+	if (port->sysrq)
-+		locked = 0;
-+	else if (oops_in_progress)
-+		locked = uart_port_trylock_irqsave(port, &flags);
-+	else
-+		uart_port_lock_irqsave(port, &flags);
++	guard(rwsem_write)(&tty->termios_rwsem);
+ 	guard(mutex)(&port->mutex);
  
- 	/*
- 	 * First, save IMR and then disable interrupts
-@@ -2601,6 +2607,9 @@ static void atmel_console_write(struct console *co, const char *s, u_int count)
- 
- 	/* set interrupts back the way they were */
- 	atmel_uart_writel(port, ATMEL_US_IER, imr);
-+
-+	if (locked)
-+		uart_port_unlock_irqrestore(port, flags);
- }
- 
- /*
+ 	if (ss->irq != info->board->irq || ss->port != info->ioaddr)
 -- 
 2.25.1
 
