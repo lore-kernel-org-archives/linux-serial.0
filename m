@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.130
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.91
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796547058;
-	b=jpF3wuELgA4wBkGp7I4+57YRuz29fHSzte3T2OKM85BPaLXtf+Y+Bcz9f9RrzcX+Vdp1
-	 bihqVXnRJo6sGyHRROzJaUBr+/hk0j1ReQn1gCTRL1KhyMmhZbJ8JVyktDtKagcciu3qa
-	 k79wGAfTLgp5G9jjsKNsMV4xDFxZ1Na2S/iK+8X1JjFX1+W+DW0L3p1H2VtH05ItFa6Gj
-	 S9LcrOV5Jugf2YO6qbHBOa/FVuTzkpTMTZHI1t6mSggDeY5JuBaSvlASdBLhxGQpP2dhT
-	 lL8mIM+Ukc2Zbo6M0jKmRdbt/AmIA257bejSWcfkvTUsVK7qxk38YgSW3CcnsIXmLzA==
+	b=3Dp88215HMDv4mA2qpz6SNuwiYHCSTzyUbtG1PNBZJ5nXnDNAjMu7scpHO7XTCEozshn
+	 OUaqPZM/bDwMd791E/KiZMdVaZSv0QbQDe+yGPwnN3fjgtsmAUQiBUPvxPHXQxLVC8dws
+	 2vGZ8pCKHjMOjKq167ErhqAzyp/NhBUAc7zesGPn2IBrEAK6d3RCACU31DrkTHoO/4Izk
+	 X/XLTOY2Yx3LZBumaDClXWeDSE4uH7qXcaVI7BA76tCHeUQfn8FZJTQCq2L0lVYOWrA83
+	 uI9kfnmRSrH7dGARZ5CQPztKSxKCr2rcvjq2O2drBRk1lJsCEiV5yWwYDcikYzor6JQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796547058;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
@@ -25,59 +25,59 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DF+kec1b3UwADrZqzFt+9LW+3EiuvDJ7ZEU7kF4oXrA=;
-	b=GwzxG0g94HlJk52SIOG3MbRC3bUEPo0ovV4nTnP4wtG9w4/YPmaoGufkSkV+pzOC1z0T
-	 fiCQIWRvYBMKAIXjV/N1lvgCi6OkVqvIgRzRA8H7ScenmCiqC4pf1xmOZPMCog2/dgAAS
-	 xl1RVZQph8h82IMeuFZsPpjgm4I60nouQ2M088Y2JWYZaQp+y8/pmKAuJWnDsIsLa2Wyt
-	 QPXIWfftDKP2MDevXweG22K3YDg/jML2XDVWIoaNIvaC2Y7U+HOL5JM1durIWNyuWgoVl
-	 clqQR1a8Cc6YNJBcGnClYkI9FHrQ1gGx818wOzWJN8S9D2LHdLFoeDmXf5M/zjrmIMg==
+	bh=VLD3S1pvnvayU8UANz6NSPgC30d38FpHHSTHX9Ku/j8=;
+	b=zXxGWSPUnECi4TW36ga8P4bhHxafJTW1NDcnAfWPMDbUceCMb4LsFIB3hCwoHmKeI0jb
+	 +0m0CqpQ6x0kTZv2ORZOjJckJTaPAICPZwo7B1sk3AQLsgU62SbhHvNNtkhXyJTFVwS1D
+	 3xK0x3XBZqGM1xuU1kOd3F2pc3DVpW+bQ88fn/kvvBRrvx1OuuvShKrMy6ZWYsc3Zycl/
+	 ciON9V+kwmeRlmw8mAWLJP1JR+5TUIV7RP/PxVfEJhMN5SdEB2khdZerDP6+MdUd+vInP
+	 nNBPL+/b5zf6z6yX+Dn5P53IPLDZh6Gg/8M/6J/1McxCApLMigs06xDmKGoThC8SAcw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=vaisala.com;
 	spf=pass smtp.mailfrom=vaisala.com;
-	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=dh+WHljI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.130
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11020130.outbound.protection.outlook.com [52.101.84.130])
+	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=PsLckbQK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.91
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11020091.outbound.protection.outlook.com [52.101.69.91])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5896606A33E;
-	Sun,  6 Dec 2026 08:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5896606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43095606A681;
+	Sun,  6 Dec 2026 08:50:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43095606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vaisala.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=dh+WHljI
+	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=PsLckbQK
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VX6eyoSaBs0ZXeEMUJurdv7J1kmaaaPIZ3L6RRTjV7zC+fohHW6Kluakq3PMe92nQGaY9jPl91N+FQvQo8q6vGaSo4hMr54CmIl+XtJmQUFzAqBR6APTo5Mtstb9BKjOZin6/5vPzE0uAoGbgIiNgR5t5WI1pxuQbB7KNgbPu/WNwcoavLECpEsAtmZFO9UpzBkBqNfTIVGxjEZZjyUn7tb/graxe/RH5QnZCzvyfC2eXEUG0aDFF5VtkzgJqmgHkEsmPnhlFB2plHF/U9Eszy8hRoZ1qKCZNjUvGOhtesDa3Kh3d0mz9zIcVy5/HP+Vk9wcvgBVHqfzT3iqjhyjIQ==
+ b=rxiGESL33oQ6GiZt1MaQ3egwzBuQlsWI0ip6bw8tKBRKXNdjUDJmZECuV4KAJpvKPwHBANjVfwRlbIhtty1W0K2yhIf/R4yhXvSzfn7IEC/pOKqDU/WpyEN9JqWDOp6YQzuOGZXr1vjsewRpkcEwYAeCUpNtxG4lvACfdycIvrJ+t+PJx7mdKX+kg6bYsEv5O38Q6y9JSqipuZC+1YP1ijAvoI5MUepoWY4/qZn2dY8OTRxYAnYruBXo+TrK8RhRgOGQ+Be+mTuC43rxhnLzY9SXy6sm7u1b0eZ6ryv80AT4Nwlm3TMBTQbexsCKZU4F2CCoqUdB69T0kKrpDi/jOw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DF+kec1b3UwADrZqzFt+9LW+3EiuvDJ7ZEU7kF4oXrA=;
- b=h1P96UHX6C74L8k8R1UZfa+6wjwerM2WRxOMK1EdQDffaboAzU4iBmrLc8wjjGMZAuPpoIRl9W5HdaN+ygL+nddo0EZ8zVXR6NpfS/Ok5q7J9J27wSjs4eKpxJB0CSNOqE3OV5j3t9g69vAbmUjAp6pMRvUT0lx1yKMU8MZsZxjCqmlJy88Mji+bDVI0BBejbZYDCZVgSz6aV+VdPbb7hXwlYR6GBs0K6ZZMUdGI8yMo3cL7Nek8O3PVGQbX9JRRZfA9NgTnzXvly3vhOCBdnU9DGTCBaHXBkXM4m9NKD9zk+w8H+8isjR9w4JV3u7RrjNVNqfc7Yw/GQYfmM/7e0A==
+ bh=VLD3S1pvnvayU8UANz6NSPgC30d38FpHHSTHX9Ku/j8=;
+ b=Q+8H030iD2L9L0ZFiyqEyP+ZaedCWT+AXq4j0DQUsm4FWT7JKTP/CHhxUsHoz/x7MJjAz1l8eBGnSr2S2Wi4UJjHBmPfCjFW//s+6iHAAddW4VcRgcpC+mOWw3c3VH+XnWtxAq9p0KZNjzAmHm6WqWylC9HfwrDpCXtGa9CneRyVrgjfN4fAR+d+8zhqOlnYCidj1m03e1nqc8qO5it1w7DKBC2yVyTZ5hvCbeSznJ0QKoP0J5dObimXJaoikbZzuJoW+Ln7ouAkwGtBatvuF3DtHKov0qhfeXaBrtmii6g2JyFAWuBugbCfbkg/cMS4RMZlPeey2riCrRfLlvzmjg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
  dkim=pass header.d=vaisala.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DF+kec1b3UwADrZqzFt+9LW+3EiuvDJ7ZEU7kF4oXrA=;
- b=dh+WHljIWQ9RyZn2JJcuMgdediqg5sFHZN5vGjanuAcwIdzT7xD4vjfm5iCSXpqdYPjpcfNSVryTdQnQ6s3O8A/iDS6yUkkUL6OG3apzN3VldRD6heU7stGCUhz7a8n+ulhFGPod4KU4zFmSYccL7Qa2r15XZnn+QLDNvS3QgIv8vEZa3wfwSs+3y0/9W9+4+fEOMBoGWJV/QnehwlaTMXn/FqcHabYtgJiAJmpxQBHYE/9oX/YgSxeOkHLuXKOMP/3OyQTZ7GWzuxIrp5m6ZyigAIWTbjkoK4bJ8xT67mOLvTlGs1Fc8YFFI1qRVr7CuMD3AU/aCtZ+fPQCuOFlgw==
+ bh=VLD3S1pvnvayU8UANz6NSPgC30d38FpHHSTHX9Ku/j8=;
+ b=PsLckbQKjxZkJ/9tLMLZ5q4oj4vBvxfJOGys6uEkD8A6HFc6zAgzVWemeptpLIclA+3p0uLyGe1iG7yv5oxeTvQuNwAQ9IwRMrj97d0KJFF+kbfIDt3oF3cLlY3oql71pjiLv3FtrMqx8sldcx8KyJCwhz+fSrOt016jTmPOUaDOd6ZhNtkKtdohKWRhZUO5AdjAIz3rO2oM5AdM8W6cg3pAXU7mHs0p31LshfTwGmI+CQlQSGCcvpKU0Krk3r9UF6hEU+kfiu2Nl5v/XJxvUpBSnYcMbWv6vt4ocxg/nEFbO6Eir79g5koYdNYgeA7jpTb96DVUBXNuIwVRYLcthw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=vaisala.com;
 Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
- (2603:10a6:20b:819::9) by VI0PR06MB9771.eurprd06.prod.outlook.com with HTTP
- via P2P; Sun, 6 Dec 2026 08:50:48 +0000
+ (2603:10a6:20b:819::9) by FR8PR06MB10836.eurprd06.prod.outlook.com with HTTP
+ via P2P; Sun, 6 Dec 2026 08:50:49 +0000
 Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
  ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
  ([fe80::6a5e:f07c:3763:6583%5]) with mapi id 15.21.0662.004; Sun, 6 Dec 2026
- 08:50:48 +0000
+ 08:50:49 +0000
 From: Tapio Reijonen <tapio.reijonen@vaisala.com>
-Date: Sun, 06 Dec 2026 08:50:36 +0000
-Subject: [PATCH RESEND v2 1/3] serial: core: Forget the RS485 GPIO
- descriptors when a port is removed
+Date: Sun, 06 Dec 2026 08:50:38 +0000
+Subject: [PATCH RESEND v2 3/3] serial: core: Drive the transceiver
+ interface select GPIO
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-serial-rs485-mode-gpio-v2-1-b9ea0dc2af3a@vaisala.com>
+Message-Id: <20261206-serial-rs485-mode-gpio-v2-3-b9ea0dc2af3a@vaisala.com>
 References: <20261206-serial-rs485-mode-gpio-v2-0-b9ea0dc2af3a@vaisala.com>
 In-Reply-To: <20261206-serial-rs485-mode-gpio-v2-0-b9ea0dc2af3a@vaisala.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -92,11 +92,11 @@ Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
  Hugo Villeneuve <hugo@hugovil.com>, 
  Tapio Reijonen <tapio.reijonen@vaisala.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796547046; l=3847;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796547046; l=7233;
  i=tapio.reijonen@vaisala.com; s=20250903; h=from:subject:message-id;
- bh=m65HZntko/Jblu/aGm35WDF7WZnC1nDspD1nI4o0o4M=;
- b=JyuFGfK6On3JUgrOct8I7JOWVTPB8KPo+knkJldPslb+/s6HfX13ocEFZlfXaxOXss3EzpSAA
- 0bxpGsKWbhgAo7u2Way64wrv2jhdj2XmEKh/2gp93AVyieJkUoPSGPd
+ bh=G98c9yvhGNxj1XRhzOKqtGzSNZC9fllfwRQJFQqG6T8=;
+ b=aPAN0VSjokVeqhF5hfp1u5lFZhmYZQOWvd7D9WGrc/DXsYw6WEuwuCUznB+X/GR2FbmGhsaBQ
+ dQ+MViCDcKoAf3z/cuEVDvi49771Gr/2DKood5gJOw4Oa6nnkpDj++D
 X-Developer-Key: i=tapio.reijonen@vaisala.com; a=ed25519;
  pk=jWBz3VD84WbWgfEgIqB5iFFiyVIHZr52zVBPOm7qiGo=
 X-ClientProxiedBy: GV3PEPF0001DBAD.SWEP280.PROD.OUTLOOK.COM
@@ -111,162 +111,239 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|VI0PR06MB9771:EE_
+X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|FR8PR06MB10836:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: c7c584cf-cd87-4cc5-a5ff-43046fc7784f
-request-id: b165df90-5257-4a12-2e4a-08df537605ef
-X-MS-Office365-Filtering-Correlation-Id: b165df90-5257-4a12-2e4a-08df537605ef
+client-request-id: d8ce584b-6de7-4cf6-885f-acf1cfcac25f
+request-id: 13744278-0011-4bd7-1338-08df537606cb
+X-MS-Office365-Filtering-Correlation-Id: 13744278-0011-4bd7-1338-08df537606cb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|1800799024|52116014|7416014|23010399003|38350700014|10067099003|56012099006|261022075727099003|261021121427099003|261022105027099003|261021123027099003|261009221227099003|261009223027099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|22082099003|18002099003|5023799004|11063799006;
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|52116014|23010399003|38350700014|10067099003|56012099006|261102130727099003|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	cWrgu9DWvZymuP16iEvBwb6ATa4rrPibtAwrGkdGn+7DLBZOccqFVungXi6jP2nRdSU6rtuq7RMGoSSrfNro2fB5nPq1LFuvD1wSnWhehP+r9XJIB3u+fym4N9cBfo5fEVw2syjfhSuGfwkopKlWhBJiZKf+W28FgLON4Cd4uv8PmN64HZ92PC4GnAX+bGt5AcbZxBCCgm2Wln39WnVekPSikKnqnU26ROBqTwvTtCBHwMduzdzXpUdt1qEVNkB3Ya4WUNGlsm4GSy5JmrqWC0T+OPwRP0tXb2Kk3+44QlOUXIIFJ7WGIT4DMyOgLtyCgI3N/aW/CfXqotdOxmWdxLHrqGYZtR1sU1yWLC38omvOjAvZsiQC30KsEc+1QjlovnwgZH4ZnUrODy0VTjH5vrVks0HO7z89JWdsEaWF3rOitZXiL7xS5SP8mYhqBOFJApUj/A4acw4dtUmQGoiS56BhQWV1jHFW9IUp13u7TckE657Rjd2D/093pAqYjGdph+fDdVXAC3Boh1T8oHCQ/8KRas8GKMpWVrz8/lkKuTgEGGCOqg8ftGwuWz5l4ZVT1CWG/Oc9jBOld9z+qmoWzcC9d0RAvszzxgBWb0plTsx1lLXIp8ddSL6q+eYkm5vNPnlLPkSyTgtGftP7Cfa8j/gZEU7nqiAh/IOjvLD2AdVMMSthOd7k+SblO4+Y/QKLMi55ow6u0y2t7p5l0hG73l3qozNIURPv3ZsuZUZCp2M=
+	tQ7iIjPEFTLcNe4snM/m7motJbzbWfXUccnensGkWsRAhTfXLXpsYUKkWkGEbxhjolLfBd9zQszcCt9uBcd2+UxhABHd5+sp27JLljIvQNiMO77IJpeMZLS8YtOaJf4KByswvYFgy/MLDUTQqwnlYZ/vpwK05Op6Dzk/nLCEUgcGOwr7RY1X4EB+jJBD80xOMS/ZIbsMORnCLh6EFBxPsIVwb7c554wR9waXo6YmpZq/JZdS9WDpekhOYzUOdbf4xHI0Z/85kZdA59rvp4goaKpjAmMxV9oVYWfLWYKY5EQ2S6QEMTnYyypd998GYuJ8am8z9pFrNwNNERQf4codP2fY6vlVJ8kpEtzIzboMTMN8NfSe+ZGkfhks9lkosPh0aYO3TTfCYDZ0d0vN+2d5aouQmm2+eKL+sKC0kH8EDvygmrk94V+DBVeLjcGajQM7WRR9zQXdUKKZ04tNHB3cUP5RvgDahY3BfKeWXFSvsPlzDmMCRDEymE+NcsrbQzStdOQDr914+oPuAhKi7onhjpDZM3yW5p4wz3o0obFEtnoX8thEPLljdY3pWCvFtIiH1I8QQyKqgLMJQbWiD/AkcNJzUJmdFezsqMk5FIb/AejCek7nmRSiq671WDXhMdJXgCq8HwA1KEJuQy2l8Jt/tU5EqOX004tOwIh5XQBtrq3kgZ1cEwBYqlaTMBt+XMh2+zk3r9ePOLdOxxIm/vjyoFrZQHHfyac0K2YxiwQXM8w=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(52116014)(7416014)(23010399003)(38350700014)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261022105027099003)(261021123027099003)(261009221227099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003)(5023799004)(11063799006);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(52116014)(23010399003)(38350700014)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?L2d5bGM3NlNGVFZldGV5YVF5UWI1WHVLR2kyWVJVaUhJbVg1L2daV1owZ1Qx?=
- =?utf-8?B?SG9rejdnQkZ5K2F3TGVUVHdiTzB5NnEyVVR0SnFSY3RCMEZHZ2dMZnBCaExm?=
- =?utf-8?B?bk8vQ1ZJUWVsS3RBS2F2M00wN0dKc0pVNlFzWGlXZUd1dUx5dWRhWTc2cHYr?=
- =?utf-8?B?RGMvUzJmQWVaalFTenVleWdYNEhnTWh0UkNKYmpwVFgxRUM4VzQ4YlRJeGFr?=
- =?utf-8?B?QllkeldUMzJVQkJxdkdXL0UxcS9Vbjl0eHROMTVrUUthZ05rQmhhUVMzL0x6?=
- =?utf-8?B?RmlVTGh5WmNKUy9WNnh5M3RGVFlRK0ZmMmR5UktkemRjRWRmRjZ4bldLT3Rq?=
- =?utf-8?B?dUxzdmlCZXdoWlZWVmhsN0JoUDBYd2J2bFg5YXJCN01JbEJGZm9sNUFxQWlV?=
- =?utf-8?B?K2tkN3JoaEIxNVdEOUxiaTU5dzlqWFlhSitPTzNkQXBTZTBhTWxTQW1wZzdI?=
- =?utf-8?B?RnhSdFFkelRhK1pDbnlLd2lUS0pVWU5TNGdqZTNLVC9nRnlaWjVGamlHa1lN?=
- =?utf-8?B?R3Q5TkxSUXhLQ0F4UnRvUkFzMTFwRnhZM2R4Sll1Y1ptYmR0U25BZmFlMk84?=
- =?utf-8?B?blczdkZaY25DRHdJNDJBdXEyMjUxMHpEQzdxR3p1a2F1QTBPKzhaeGxlUHoy?=
- =?utf-8?B?Ny9HVyt6ZWNISnA1NzdVMzVNL0FJelFBVDA0VHdiNlFocnl5OWUraitmM2F6?=
- =?utf-8?B?TFNadmhGN0hqdy82bFZzVndSSXNyYmZTQzc5UkxYa0lmTWdvREdpZjRYRzFP?=
- =?utf-8?B?M3B4OVFMQ2YwUG4xdVFQdWJPSHZacnFmQnNXVG5UQTJML3VLNWVKUXdYL2F3?=
- =?utf-8?B?cm1sOWtJVUFJZW5LaGszeG5zWi8vSHNpVmZsQW9WYVVxQXNtMFNVUXFYM29r?=
- =?utf-8?B?SUt4TGVqdStJWXZHMEZreldBdkwveVQzYVdxQStkaW9VZE1ZWmZHVHRKbkUx?=
- =?utf-8?B?SGU1bkhGYnZrRGlhMHhMK1ZaL0Y0NittZ3JHRS8rOThzcys4cGR2dFEyZERD?=
- =?utf-8?B?NVRMUjVGSmVseFVSNG1UeUhoVC9GcVlGUko2dURtTHFycFlYL01TVkxrM3lp?=
- =?utf-8?B?NEVMM2dHSHNYa2NZV3N4YlhTUG5tQzFDdVBBc0RZTDk3ZUJXdU40OEpBUjJt?=
- =?utf-8?B?NHMxcUpHTG5EbU02eTVSQ1JvclozS2hXUjZxWWxyek5tOFZ6TFc1eXlaa0lt?=
- =?utf-8?B?UE1DaytxbE1iSW9WeXNJZkJ0bWlFVVg1VlpDaTBFUzRNTHE4Q204Qk9Ed3o5?=
- =?utf-8?B?bUpRTDZWT0k5WVBiRmdVdjhEYlN1Q1Axb1BxaStPd3N6VzlVQ0dwSjVQQ3dJ?=
- =?utf-8?B?NWs1WVh5b0JQZTZHc0RZSG9kUzl1NjJuOXB1TzNQN0dtU3dUNjdEeDdVUDR3?=
- =?utf-8?B?WitRQjdqMTFHWHVFSWN2M2FoYVZXQXJ1MXNPYXRuRGhGTjZIVEg5Zk5iWE1r?=
- =?utf-8?B?eG1UdHdVVGU5NVNzOHQ5MVFQNUFlMDc5ZEZnMHBxN2xEemlDbWYzL2VHU1Bm?=
- =?utf-8?B?TThBYVcwR3RDaTROWmh2bWhONjV3U3h5Q0RkL0JXaFo4SGN0cmc2MFpHeTFl?=
- =?utf-8?B?ODJBZTJDdmFuM3M2VkZQQnVZakdSaEFzY1dDbVNPT2d5YkwzRUptRE5aRUgz?=
- =?utf-8?B?VTVEc0tBdmUwMk95Q2liZWI0QUsyV0hJS0ZUQmJkU0RaQW1RTHBSM2ltcWFo?=
- =?utf-8?B?UEJsRnNndXppajZqbjM5dXlGL1hsRHl2dkZDbFNtd0ZGbU0xMnFRR1RQaGhQ?=
- =?utf-8?B?TmVvN1prWDV4ME9Vd1RXZWw2ZzN0UGxWc2p2MC9zTE84cGpYZTdiQlJ6Rlli?=
- =?utf-8?B?LzhEWnRmRDFEMFRpaEo1dEdZRVZLM1pLMkhYUW52RkRaOGJJQ2JpQzBtL2F6?=
- =?utf-8?B?ei9haTNFMjdEY0FvOWpJWGlBcnhjSmlEbVArbDFtdkFpdXlJR2szeFY4bmNI?=
- =?utf-8?B?b1RLY0NJWEtKQzMrY0FjVGl3MnFnc0lkekIwMUh1UU16WUJoWGlrelZTeXJE?=
- =?utf-8?B?QUs4b25TckxGUXhRYWNNWGo5VjB1TExQUGVCdnNMUmF0Q3JOSzk2UXl1eUlp?=
- =?utf-8?B?Z2VaYzhGem9HN0FlODg3aVNDMzI4cmx4elhOSnUrWU9peDBsM0JiUnk2WS9v?=
- =?utf-8?B?WkRDVStqT2pha2tKWW0waDk4SUVBYStWUVFncmd0c2FUVWpEVGJaTHI3c1g5?=
- =?utf-8?B?WHJVRVpWRE92WHlsdm9tNUhXYlYxTm9BNE9uZ3V4VU96T3QvdGN2S1hOd08w?=
- =?utf-8?B?cHRRWDRqdWVNQXlmQm1Wd3hETXlqSm5wd2RUMGNwWkYwWDRBanRwTFo0TUhy?=
- =?utf-8?B?L3I3WTB4S3ZMcTMrZ0x2M3dRSEY5ZURMZGY2TVlNekoyQmgySjdUQTZsTXl5?=
- =?utf-8?Q?d2hP7jTA8aWAWDJs=3D?=
+	=?utf-8?B?d0s2ZVlEZStza2gwU0haTkR6SmNQZll1a1MrbUdIOXRYOW5Lb0ZYTHprZzN2?=
+ =?utf-8?B?T0R3R016SVhSZU5EeGZkYzRyS2VKSHROUTJDbkQ5eCszZ0J6Nkd4S3FYRHU1?=
+ =?utf-8?B?L1ZsdFQ3Q1MvK3J4aTA0OXo4aDRsTk9WOGJlQ252UFluY05qVWRkOUVnUjUw?=
+ =?utf-8?B?YTJaOFBFYmNHR0dGaWYva3F0RmdsTm45SlF2VE1oRjU3M1lwT25DYnNCS004?=
+ =?utf-8?B?dDBSWGNLbFhXQVpva3VnclZYMjY3UGhBelp5VTNCOUxGVXY2bExFUmNWRnFO?=
+ =?utf-8?B?ZU9ZU2xmenRnQUR2Uzh0Q0ZBWjcyaXlqbzI0VHYyWTR5ZGNMeS9wQXdUMllL?=
+ =?utf-8?B?RGEyNTlGZTRLWXo1ZWM5UXNpS1NqSEQzQXdsWHRtYldhUEJQc0p5UFZJWVRG?=
+ =?utf-8?B?QzZZVEpoWlJJYkdxRlN0blYra1V3dzNIWVFyYzNXLzlqWmFEb0lrK1B1L3dh?=
+ =?utf-8?B?c3hiTGhHMXJCNXB1aFdIeWtZcmszZU41ZmFmeVA3UHNNZ0RPTk1rM1ZjcFpr?=
+ =?utf-8?B?RThnZ0hsOEZ4UWFVMXdXampJcUhyczNNencvWWRJMVdOc1N5eEwxTEdyWUtq?=
+ =?utf-8?B?T3pVZDJ3UGZnZTVnU2twNjB1KzV6YTV0M1k4amF3enphNytQZ3MzUUpDWGV2?=
+ =?utf-8?B?VEMrMjQzbEJpUXBIYkI5cmp2WUxUNHpvYmdzR3NiYzBBR3pISmJXeEtuVkw2?=
+ =?utf-8?B?YjhFUm9MZ3ZMMmpKbDBTbE5SSEJpQXNCNTh4b0c5RUIyakJ0K0VGdjloaFJL?=
+ =?utf-8?B?MjJ3bHVxUmt0QVVGNmNZR0lwZ0pyZG9rYkhmM0tUd0JGTjR4VWVuamJDdW1O?=
+ =?utf-8?B?bnI0bzNzNCtUbjZBb1N4QWpoRzM2QlNuSk95UysvS2lqTEJIZTA5VTQxbjBG?=
+ =?utf-8?B?QWVYUVRYcWZXc2NRNmY5cHRBWTEwNFBJRGNxaU5SVjNHeXpNeDdIMmhEV2pv?=
+ =?utf-8?B?dm8vTFdQTnJVY3l1ZmJvNytvK2lXbzBHRzg5YVNBVlRlZTEzMTNHTUtUQkEv?=
+ =?utf-8?B?ZWllK1QyYzRuZDMzenZ6ZVdvaFlVSHlyK2ZmVUF5VHE2bjhqcmEwNklTamZK?=
+ =?utf-8?B?ajNYTzI4MUxLWTFqM2phaitQUHRBc0NVeHVabTg5OW1JRXQ0cjZiNnROMVYy?=
+ =?utf-8?B?OFpoZHp4emFEbndEZzRBWGpRWElCNlVHWTNWUzBzNXV2ZGMzSGVKUmZtdjlX?=
+ =?utf-8?B?aXJ1a2hkaGJtR000WGd2UEdpY0IwSkxEMEhhWThCVEovOVZ3SFZBV0ttSXBo?=
+ =?utf-8?B?Z3lxelVRL3g1eGY4UHpQZzFaZG1rb3Q1SGQreUxHMitaZS9Wc2VsSkN3NHNH?=
+ =?utf-8?B?K1RPdmhYcUttRVg5ZmtZR1VmaDZUSHZ0cU5PejRaL3craE42aTFkNTByT2J3?=
+ =?utf-8?B?dzMvcTlhdTd3Y0JKWlFTWjc5TVdJUENvOEF2SGgveFFEYjJWQlROWTQzempG?=
+ =?utf-8?B?bHBRWHZEUjIxcTg2UXJSbWp3ZlgwVjNFSVQ3cWNlZ3I3RmFMZHVvTlhiQzVP?=
+ =?utf-8?B?SGNYblJOcU9rYlpkbDNSVFRTczBRbG5lV3hKUjFWUEM0ckhwc3M3TXBpdnNq?=
+ =?utf-8?B?b0lLMHE2dTlVbE14K0QzcHBlZTEzcXRlTnkyQVFHV1Rjclplb09SSmZHcHd6?=
+ =?utf-8?B?eXdIVlI2TnNnSjRZM1JUSnliSFpZbWNUL2p0WWhrUU56QTFhU1RhSHRhRjJ1?=
+ =?utf-8?B?RWRvTlhERW5MZHI4NzduVTZaaGQrYk9yVFR6QjJxV0dBMHc3MFl6dVkzM1hK?=
+ =?utf-8?B?cDNoVUJ6LzRtRnFKZStDVXdEKy9tSUQyZElQNVU2T0JzNGUwc3pZc1JVYnND?=
+ =?utf-8?B?aFJpV2ZXRXd1WXRDaldIRVdJMTRwYWZmN2FwTUpjbHdyQVRUaWNuM1pxQnFn?=
+ =?utf-8?B?S0UyMk1wWUl0dnh0d3lMcVYxcXEyMElPQkZqMU5TT3J3NFNhM2JWMitlYld3?=
+ =?utf-8?B?aC9DMDVxSUxxUlZ4WW9NQXI4Y1FobklvNy9TejZCbEV0d3ZUT09kdDM0bXl1?=
+ =?utf-8?B?L1lnUG43ZnlWSW5xUE5NN3R5NzlxMWN4K3hhYjFqMyttdDZaT0t4cHV5cUlE?=
+ =?utf-8?B?bW5hSUpWZ2d6Zmt0b0ZhendseUQ2L2txTGV5WTN1dlErOVdLN3FLYlRaR3dB?=
+ =?utf-8?B?M1JTTnBvVndBbXd6dFE2dkhibmNabXYwSVZqNUtvU0c4a2ttZDlQb0pLa1dZ?=
+ =?utf-8?B?SXhuR1FteUNSNkpubDVXK1hmTUxMM0trc2lraWI5UE9iQTZxbUptYy9DRHV1?=
+ =?utf-8?B?Zi9sRU1USVEyZHVVYWhnWmU0L2lFRDBFbnVrUGNPZ0NBWURnMXdhZ2kvdnhV?=
+ =?utf-8?B?MW42ZUYyTHkyRnV5ZkpERE9UT3lNS1hOTWY5SlYvR0s4SVYvdkJ0cTM3bHUx?=
+ =?utf-8?Q?MeTWdwlSwpBtVedQ=3D?=
 X-OriginatorOrg: vaisala.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b165df90-5257-4a12-2e4a-08df537605ef
+X-MS-Exchange-CrossTenant-Network-Message-Id: 13744278-0011-4bd7-1338-08df537606cb
 X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 08:50:48.1202
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 08:50:49.5625
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pvvQcC0nGUPA2z9wNytnkmpyZdrvGsNuIP92p4TMCUJ/5mNDhAiCD8LqFoxBC4PKBSSdH9fawNZ6g6h5nWNfAd7sad2thYH4tMY5m4xmvcQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR06MB9771
+X-MS-Exchange-CrossTenant-UserPrincipalName: 50XJAct7jxJAG0p7PEixofToibqVLM0Y4swGBYscGpbY0Ea3mQ+YyTdOLhXFRK9TxjNQSDcuATccN9JMD+g3paQTZAIK9lB5ffsZkzbWfWo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FR8PR06MB10836
 
-The RS485 termination and RX-during-TX GPIO descriptors are acquired
-with devm on behalf of the port's device in uart_get_rs485_mode() and
-stored in struct uart_port, but nothing ever clears them. A uart_port
-can outlive the device it was registered with: the 8250 core keeps its
-ports in a static array, re-adds an unregistered entry as a placeholder
-and hands it to the next device that claims the slot. If that device
-has no RS485 support or no firmware node, uart_get_rs485_mode() returns
-before acquiring anything and the stale descriptors stay in place,
-pointing at lines that devres has already released. Enabling RS485 on
-such a port then drives GPIO lines the port no longer owns. The same
-happens when uart_get_rs485_mode() itself fails after the first
-descriptor was acquired.
+Multiprotocol transceivers such as the LTC2873 provide both an RS232
+and an RS485 interface on the same bus pins and choose between them
+with an interface select input. There is no generic way to drive that
+input today, so a port wired to such a transceiver is stuck in
+whichever interface the pin is strapped to.
 
-Forget the descriptors when a port is removed, on entry to
-uart_get_rs485_mode() and on its error paths, so a port only ever
-carries descriptors acquired for its current device.
+Add the optional rs485-select-gpios property to the GPIOs acquired by
+uart_get_rs485_mode() and drive it from the RS485 configuration state:
+the GPIO is active while RS485 is enabled, which selects the RS485
+interface, and inactive otherwise, which selects the alternative
+interface, typically RS232. RS422 is a mode of SER_RS485_ENABLED and
+therefore selects the RS485 interface as well.
+
+The state is applied in uart_rs485_config() for the boot-time and
+resume paths and in uart_set_rs485_config() for the ioctl path. Unlike
+the termination and RX-during-TX GPIOs, which only matter while RS485
+is enabled, this GPIO must also be driven when RS485 is disabled to
+return the transceiver to its alternative interface. It is deasserted
+when the driver rejects the boot-time configuration, restored to the
+previous setting when the driver rejects an ioctl, and forgotten with
+the other RS485 descriptors on failure and port removal.
+
+Unlike the termination and RX-during-TX lines, whose level is harmless
+before the port is configured, the select line decides which driver sits
+on the bus pins. Driving it to the configured state at request time is
+wrong either way: a port strapped for RS485 would present the
+alternative interface during probe, and a port strapped for the
+alternative interface would select RS485 while probe code such as the
+8250 autoconfig still toggles RTS, the driver enable in RS485 mode.
+Request the GPIO without changing its state and make it an output at the
+level it already has, so the transceiver keeps the interface it was
+strapped for until uart_rs485_config() runs after the driver has placed
+RTS at its RS485 idle level. A line that cannot be read back, as on
+output-only GPIO controllers, starts at the inactive level instead of
+failing the probe. A port that boots with RS485 disabled is switched to
+the alternative interface by uart_rs485_config() as well, after the
+modem-control lines have been deasserted and without involving the
+driver callback.
+
+In RS485 mode RTS is the driver enable of the transceiver. The GPIO is
+therefore driven after the driver callback when RS485 is enabled, so
+RTS already sits at its RS485 idle level when the transceiver switches
+over, and before the driver callback when RS485 is disabled, so the
+transceiver has left RS485 mode before RTS reverts to modem control.
+
+Drivers calling uart_get_rs485_mode() need no change to support such
+transceivers.
 
 Signed-off-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
 ---
- drivers/tty/serial/serial_core.c | 28 ++++++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ drivers/tty/serial/serial_core.c | 45 +++++++++++++++++++++++++++++++++++++++-
+ include/linux/serial_core.h      |  1 +
+ 2 files changed, 45 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index c0deec0e6af41db10de15ccca4169c603d9cebf6..9516f50a72139c73d70826f4bb0627aed2d3d310 100644
+index 9516f50a72139c73d70826f4bb0627aed2d3d310..6c0a6d9dcb851b6db0acd91143e651bcb33ce5ae 100644
 --- a/drivers/tty/serial/serial_core.c
 +++ b/drivers/tty/serial/serial_core.c
-@@ -1415,6 +1415,17 @@ static void uart_sanitize_serial_rs485(struct uart_port *port, struct serial_rs4
- 	memset(rs485->padding1, 0, sizeof(rs485->padding1));
+@@ -1424,6 +1424,7 @@ static void uart_forget_rs485_gpios(struct uart_port *port)
+ {
+ 	port->rs485_term_gpio = NULL;
+ 	port->rs485_rx_during_tx_gpio = NULL;
++	port->rs485_select_gpio = NULL;
  }
  
-+/*
-+ * Drop the port's references to the RS485 GPIOs. Do not touch the
-+ * descriptors themselves: they are devres-managed and may already have
-+ * been released if the port struct outlived the device it was set up for.
-+ */
-+static void uart_forget_rs485_gpios(struct uart_port *port)
+ static void uart_set_rs485_termination(struct uart_port *port,
+@@ -1446,13 +1447,22 @@ static void uart_set_rs485_rx_during_tx(struct uart_port *port,
+ 				 !!(rs485->flags & SER_RS485_RX_DURING_TX));
+ }
+ 
++static void uart_set_rs485_select_gpio(struct uart_port *port,
++				       const struct serial_rs485 *rs485)
 +{
-+	port->rs485_term_gpio = NULL;
-+	port->rs485_rx_during_tx_gpio = NULL;
++	gpiod_set_value_cansleep(port->rs485_select_gpio,
++				 !!(rs485->flags & SER_RS485_ENABLED));
 +}
 +
- static void uart_set_rs485_termination(struct uart_port *port,
- 				       const struct serial_rs485 *rs485)
+ static int uart_rs485_config(struct uart_port *port)
  {
-@@ -3265,6 +3276,7 @@ static void serial_core_remove_one_port(struct uart_driver *drv,
- 	 */
- 	uport->type = PORT_UNKNOWN;
- 	uport->port_dev = NULL;
-+	uart_forget_rs485_gpios(uport);
- 
- 	guard(mutex)(&port->mutex);
- 	WARN_ON(atomic_dec_return(&state->refcount) < 0);
-@@ -3579,6 +3591,8 @@ int uart_get_rs485_mode(struct uart_port *port)
- 	u32 rs485_delay[2];
+ 	struct serial_rs485 *rs485 = &port->rs485;
  	int ret;
  
-+	uart_forget_rs485_gpios(port);
-+
- 	if (!(port->rs485_supported.flags & SER_RS485_ENABLED))
+-	if (!(rs485->flags & SER_RS485_ENABLED))
++	if (!(rs485->flags & SER_RS485_ENABLED)) {
++		uart_set_rs485_select_gpio(port, rs485);
  		return 0;
++	}
  
-@@ -3628,8 +3642,11 @@ int uart_get_rs485_mode(struct uart_port *port)
- 	 * Works fine for short cables and users may enable for longer cables.
- 	 */
- 	desc = devm_gpiod_get_optional(dev, "rs485-term", GPIOD_OUT_LOW);
--	if (IS_ERR(desc))
--		return dev_err_probe(dev, PTR_ERR(desc), "Cannot get rs485-term-gpios\n");
-+	if (IS_ERR(desc)) {
-+		uart_forget_rs485_gpios(port);
-+		return dev_err_probe(dev, PTR_ERR(desc),
-+				     "Cannot get rs485-term-gpios\n");
-+	}
- 	port->rs485_term_gpio = desc;
- 	if (port->rs485_term_gpio)
- 		port->rs485_supported.flags |= SER_RS485_TERMINATE_BUS;
-@@ -3637,8 +3654,11 @@ int uart_get_rs485_mode(struct uart_port *port)
- 	dflags = (rs485conf->flags & SER_RS485_RX_DURING_TX) ?
- 		 GPIOD_OUT_HIGH : GPIOD_OUT_LOW;
- 	desc = devm_gpiod_get_optional(dev, "rs485-rx-during-tx", dflags);
--	if (IS_ERR(desc))
--		return dev_err_probe(dev, PTR_ERR(desc), "Cannot get rs485-rx-during-tx-gpios\n");
-+	if (IS_ERR(desc)) {
-+		uart_forget_rs485_gpios(port);
-+		return dev_err_probe(dev, PTR_ERR(desc),
-+				     "Cannot get rs485-rx-during-tx-gpios\n");
-+	}
- 	port->rs485_rx_during_tx_gpio = desc;
+ 	uart_sanitize_serial_rs485(port, rs485);
+ 	uart_set_rs485_termination(port, rs485);
+@@ -1467,6 +1477,8 @@ static int uart_rs485_config(struct uart_port *port)
+ 		gpiod_set_value_cansleep(port->rs485_rx_during_tx_gpio, 0);
+ 	}
+ 
++	uart_set_rs485_select_gpio(port, rs485);
++
+ 	return ret;
+ }
+ 
+@@ -1503,6 +1515,10 @@ static int uart_set_rs485_config(struct tty_struct *tty, struct uart_port *port,
+ 	uart_set_rs485_termination(port, &rs485);
+ 	uart_set_rs485_rx_during_tx(port, &rs485);
+ 
++	/* Leave RS485 before RTS reverts to modem control below */
++	if (!(rs485.flags & SER_RS485_ENABLED))
++		uart_set_rs485_select_gpio(port, &rs485);
++
+ 	scoped_guard(uart_port_lock_irqsave, port) {
+ 		ret = port->rs485_config(port, &tty->termios, &rs485);
+ 		if (!ret) {
+@@ -1519,9 +1535,14 @@ static int uart_set_rs485_config(struct tty_struct *tty, struct uart_port *port,
+ 			!!(port->rs485.flags & SER_RS485_TERMINATE_BUS));
+ 		gpiod_set_value_cansleep(port->rs485_rx_during_tx_gpio,
+ 			!!(port->rs485.flags & SER_RS485_RX_DURING_TX));
++		uart_set_rs485_select_gpio(port, &port->rs485);
+ 		return ret;
+ 	}
+ 
++	/* Enter RS485 only once the driver has parked RTS */
++	if (rs485.flags & SER_RS485_ENABLED)
++		uart_set_rs485_select_gpio(port, &rs485);
++
+ 	if (copy_to_user(rs485_user, &port->rs485, sizeof(port->rs485)))
+ 		return -EFAULT;
+ 
+@@ -3663,6 +3684,28 @@ int uart_get_rs485_mode(struct uart_port *port)
  	if (port->rs485_rx_during_tx_gpio)
  		port->rs485_supported.flags |= SER_RS485_RX_DURING_TX;
+ 
++	/*
++	 * Keep the strap level until the port has been configured. A line
++	 * that cannot be read back, as on output-only GPIO controllers,
++	 * starts on the alternative interface.
++	 */
++	desc = devm_gpiod_get_optional(dev, "rs485-select", GPIOD_ASIS);
++	if (IS_ERR(desc)) {
++		uart_forget_rs485_gpios(port);
++		return dev_err_probe(dev, PTR_ERR(desc),
++				     "Cannot get rs485-select-gpios\n");
++	}
++	if (desc) {
++		ret = gpiod_get_value_cansleep(desc);
++		ret = gpiod_direction_output(desc, ret > 0);
++		if (ret) {
++			uart_forget_rs485_gpios(port);
++			return dev_err_probe(dev, ret,
++					     "Cannot drive rs485-select-gpios\n");
++		}
++	}
++	port->rs485_select_gpio = desc;
++
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(uart_get_rs485_mode);
+diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+index 4eeb8253752aa08b27829e80a259c7db65728e8e..fe90a8aada98cacf5a80f20ec2a91e249c92d0ed 100644
+--- a/include/linux/serial_core.h
++++ b/include/linux/serial_core.h
+@@ -600,6 +600,7 @@ struct uart_port {
+ 	struct serial_rs485	rs485_supported;	/* Supported mask for serial_rs485 */
+ 	struct gpio_desc	*rs485_term_gpio;	/* enable RS485 bus termination */
+ 	struct gpio_desc	*rs485_rx_during_tx_gpio; /* Output GPIO that sets the state of RS485 RX during TX */
++	struct gpio_desc	*rs485_select_gpio;	/* select the RS485 interface */
+ 	struct serial_iso7816   iso7816;
+ 	void			*private_data;		/* generic platform data pointer */
+ };
 
 -- 
 2.47.3
