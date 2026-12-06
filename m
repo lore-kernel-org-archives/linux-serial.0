@@ -1,74 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796542454;
-	b=gIjwETT/DwJT9rMYg5UOaFOXQHEE6B3z0/YduYEJN8K0GAvUse8tyn1MHZ1z+HB7S3vX
-	 r9x1TJih6EkuCW78ZLpth4Xhr84aVvrb5sdvniUhRhkDXuo37EKS6gyhczazK97u4G0cw
-	 ocx/lkeTQ+dyzC7HU+9j5WKT/d5oAl0XiFI92HG8EhgeyOX5XwWk28/Ey0FAZDwOuTAGv
-	 OUjl/Z1OnaM3hOIw5izN6kgbbhZ5T+o2Js8aabsWffVIA+C75XJ9Jy0tpwVdzSdaN2O/o
-	 bc6Ho5bV8HWGznj1jCg193LHczIf7EEbLaDQY0zOigcUSijNVOUDWazZqoaL/ACxXxg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796542454;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=AB93HV01bWGHFS9LvBlIKjKWpIeOyDVtUW3BVkiFUOQ=;
-	b=QPyeaEwqyqqmfMlwnlsdYvbxUzA2pEMa1KbBZZjGnt7QotzqhP5ChZHl1gQnR1UVWG0j
-	 IU9/TilLlt5tbvvcXhTbxsH5pOmQCe1Fwj7bemWAeUBI3Li7+e74fAwu8nlptP70hTgfo
-	 c/d2OahgXB5x79Nb+FcnLyPbLxM3cll3wZ+NwuqCMv0CK6dv98Fse/3bpsqLbRiRekVgy
-	 3dC8Yxg9BLjftXoKqCNF/+8QUfRxTOIWHdAc8SeEk8FCZR5GubJzog2lOukqL3pLFKwdD
-	 5s25yDYWa3uURHfpE9LZ33JQGoMv1+lWLoepEMtla0SjCG2dkgoV2Yxd0sQHdnkRI8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PQ8+qyh0;
-	arc=none smtp.remote-ip=162.62.57.87
-Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.96
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796542809;
+	b=F5NJ4Cl7U1JixatqSHFOM/sXvlCbq5pPmzGvCpVuaIH79ijWgxzPdMr8RX22oOCsGCN+
+	 /FRY2Ny/6g+DWgqewK4zJe17THImOASXpK/2DMiXHJdc5vO/eOsszlMNxWLNf51Pcm1JD
+	 A3GaJibNtV79jC+WYFxxwP8myqqts8jK4mQtmYTvcqBUuFtB9pV2zYqpr9YfhUjquW8h8
+	 FGDF6FTSh1D3cdihy4mHDU5SDQDN57IUD88TYVgEh2cffpI2TyRMR+NBLpF28DXhswWhp
+	 o50sR/qMibBUU3Yb8dHkUtgU9pdgIk47qP8Rh3HQ0QgVQunvhU4+BRVbV5Imrn3Jx0w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796542809;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=AkoZglglKfwH6fgSOxSn/KZov7oc2pcn70QB4N112tI=;
+	b=hsa/6kxPz8UL3VLeW6Ew0sbyRL5ayi5AkwLeLX7XlnihOsjGGu6pQYuTyYG1+pw5nh0j
+	 kE2FOJxe5B/giBFMvsQJmU+Z3+IzCXWTSlLky616ZbGa5De0RhM1SrBqNKjkAjTGxLW6Q
+	 FI7TgKE6oG1IlP9MhBEBwFrnm3S7xkJxqIRDlpsbS9QW2lOt+MVq9BqxXBnDMXiX9YXoH
+	 QXARnDhgcpFRV6osMtEAj+8uyUt4OJnUGSSgeW9aNy3w50m+iTvTLSaa5jpCSWwhV3yh/
+	 CEFVtajmbTi9rtKCQPbt6IwRKNRw1yROKgSZY4ema9lxcYZsBNTmfVH513Enmve/pug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vaisala.com;
+	spf=pass smtp.mailfrom=vaisala.com;
+	dkim=pass header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=tgFS3sJG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.96
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11022096.outbound.protection.outlook.com [52.101.66.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 855A5606A31F;
-	Sun,  6 Dec 2026 07:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 855A5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EBDB606A31F;
+	Sun,  6 Dec 2026 07:40:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EBDB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vaisala.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vaisala.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PQ8+qyh0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796542440; bh=AB93HV01bWGHFS9LvBlIKjKWpIeOyDVtUW3BVkiFUOQ=;
-	h=From:To:Cc:Subject:Date;
-	b=PQ8+qyh0S5/OM8sS/SueYAaZ34VaKlhfeSqOwOcGkoSA+aW2jPEXu76H+Z1yREDTp
-	 UguYA8zHMM9dE4MCR/y3LMIVutCmmJn/eg+jAOnIFpaz4EHymB9DyRKilyGl1CdviR
-	 7S9C0zZz48m9hU7b5oIgWr/bEGzmijw5zChGLTKI=
-Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 87298E10; Sun, 06 Dec 2026 15:33:50 +0800
-X-QQ-mid: xmsmtpt1796542430tr1d81dpc
-Message-ID: <tencent_E59F5D41E556C99EC4443B971E2734FFCA08@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499uZCnHBytvXJczlP1f3z8XCUuPu1LRakGwNDiitmMIxCLAosOA+H
-	 cPfxNXpTNC80kXudsK5VijyhwdoxVp/PZ3fAZfMvSPjIBdmVT/2sa7g5wh5KPfZ9YTZzTJcesbcC
-	 sniVBg28D9ngcF32/nNgO3Dgl1Zwjmm5Ql6xWc1BmWVTvZfejUOduRs3TupIb/NkNzFFrzDL0AFf
-	 Q74NQIH9cQTUzUKKrD7nNx80LQmdHUwB5EkOf7ckaTzjW7ADHExnvyE1NPqdUfTuox7Hucge66cK
-	 rL+q3b8yzlq4rrzBe10XKrPq3laXahEdlsa9tEb0/cOopFqEahGd18JKh0N7mJeWXPwshI+zBGz3
-	 zIVqhN1Ccf6UEphhDzsAiqz8gDHWHreOwTzI1P1Sa57VxTQmwpy0wThnY6yrtX3oyN8IZvr2ON+B
-	 75ZMT1nygm6/RS6l88ZGUiX2MKOj3Y/93PGNKIWB+bK4a3DDe39vGSjmEN2yV6prL+/FtVnVwZBs
-	 QCHAz/3wiyQ81kYx2d4d1LHhuKzdVZwWioX9GIluPdzq6BLuYmwTfWuE+EonIeQPB03T5PXoO4bT
-	 ltyWVmC7ntOdPV7V5ZqZbtUVfagxGEgjyOz9xlkFw1sWziT9c2ZPf4Z0kgVkYzrhAOgUur6eO97c
-	 BKckWZbke7MbkkVUSAXUq0L/dqmdEaraGnHDvZFUBbcNz2j9Y33BDblGNDiVtOlvJaxuwd9b3tX2
-	 0e8qnmcm0ODxvFjrf7w61fLVq7K+4UL/Oox+vfNcjHSQwjd67E/z7F7MtUyf9/2s2//3RyOmTQMA
-	 vbk380SUytTqQU4O47FoHqnLfRKBbwAPODzvmKrpfP7iwyIubT1SEdNedb8cDIvNHIICZTqObqbC
-	 hguAIQ+gSazfyUwva86fOfDBKXu2phmr4GlyWG510aozfXFcExAj67Mu/l0+omTT93wfRPjrQJqB
-	 3tgdEZsq465G/sTnD+jUf6TSUGhdku5V5dP9E+Gexg1mZAi8g2JVLI4sT9kDs0LuAu+MNIxJAoHh
-	 eA3qNO7mG+Z5TZbJejGE1U6cyypE4=
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Yingjie Wang <1075151112@qq.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] serial: 8250: Keep the nr_uarts parameter separate from the port count
-Date: Sun,  6 Dec 2026 15:33:48 +0800
-X-OQ-MSGID: <20261206073348.2790959-1-1075151112@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=vaisala.com header.i=@vaisala.com header.a=rsa-sha256 header.s=selector1 header.b=tgFS3sJG
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TDuwMyAo/szsVynbBWVZgnjpcrUdmmKk8EUoLgE8ErjgKZQ6e764Z3ISAwDaQp+lamNRjYsSptRXa8BygYuzWhFCHsLgW0dltyZSF9ylbZ0m5NnxVa+twGW4a0EcH3G/XaBp1cky9SnLoaJI4z1Din5JJPlI/6z5JSfVQwLMHW5oNJbfqf2KO6vtrKt8tndvSHVrSb83O+OesuEzVRv7nVOOUUNcC3r5plnirxbQRtY6xH9HXLxeMCkenkiEHsb3jrnbHbclYkl/WYNQZPQUKy0Ay8ltslEkJClU+2eCXXZs22ILDfy+UZmAEruIFGVmaSMRk/zRqnPNQc1s5WKRrw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AkoZglglKfwH6fgSOxSn/KZov7oc2pcn70QB4N112tI=;
+ b=YVey90AiemTpHyBFF2npngetLp8dvJoHcJ1vmnV/agGGcA0kbF0qnWGHfBffkD7eIBJmqA9NrX0DeNPBGeRRYbj638L515rYTXTKcUmplG2dOvZGLNOCWSPMJ++YuToxXXdMmCKTtfQuxIM4cAXY8D1GsFddMzyzwLzeztzp/lUWsb9643RSl3fkrFf0v/269zxYYiag9QFcvMr2aL5Luoi0F7++7+1FkL0jKz9ZjZ23MxvOEbPjnb1pvUm5IKRPNEOdboCdIV4SsH56MnEm5Cw5BawAriwjzWFHMRx1nEVWdXAet2RX5mXuirImu7Jnvaqiu/osCpCbqzVrHkpeqw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vaisala.com; dmarc=pass action=none header.from=vaisala.com;
+ dkim=pass header.d=vaisala.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vaisala.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=AkoZglglKfwH6fgSOxSn/KZov7oc2pcn70QB4N112tI=;
+ b=tgFS3sJGeJH4BkGhPxMvETB1GSBp+82IZ6dUPhNC6bOGNcaAGHWVFWbiHA8XZYtYWXG64fbURKQVBoIf91i0ehJOmLAIMNJMU2aoArFj+BGxPIM1omaUlJ7miLVaDp1guhN6bxL81T5BRGC+XXUQ9nNxMDcSn2dPw4WJgoSUrn7Es4JRKxGMS3KyqamVvetOB7AxPkyvZJNokpaTYOnGzrxZzlG031EpqX1YdXX1441amuVWcXzZ2m3sZwXeQhgmbJmso1OvIGeUHUzQpdFKz1NYGJh2KVHO4P1bg/mVgl4cBU1MAqqcXVIaSzTXApWx/ki5mp75x3pQc9itQtCyMQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vaisala.com;
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9) by PR3PR06MB6681.eurprd06.prod.outlook.com with HTTP
+ via P2P; Sun, 6 Dec 2026 07:40:00 +0000
+Received: from AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583]) by AMBPR06MB107719.eurprd06.prod.outlook.com
+ ([fe80::6a5e:f07c:3763:6583%5]) with mapi id 15.21.0662.004; Sun, 6 Dec 2026
+ 07:40:00 +0000
+Message-ID: <d26bb148-d1ee-478d-bd30-e8e5c1cd51f2@vaisala.com>
+Date: Sun, 6 Dec 2026 09:39:59 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] serial: max310x: simplify clock management with
+ devm_clk_get_optional_enabled()
+To: Hugo Villeneuve <hugo@hugovil.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+References: <20261202162824.34779-1-hugo@hugovil.com>
+Content-Language: en-US
+From: Tapio Reijonen <tapio.reijonen@vaisala.com>
+In-Reply-To: <20261202162824.34779-1-hugo@hugovil.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: GVYP280CA0001.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:150:fa::20) To AMBPR06MB107719.eurprd06.prod.outlook.com
+ (2603:10a6:20b:819::9)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -78,148 +98,113 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AMBPR06MB107719:EE_|PR3PR06MB6681:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: efec3c2d-7d17-49d2-aebb-da61ea5f0813
+request-id: ceacaa5e-d17a-4d85-91b7-08df536c222d
+X-MS-Office365-Filtering-Correlation-Id: ceacaa5e-d17a-4d85-91b7-08df536c222d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|11063799006|261009223027099003|18002099003|22082099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	wePIvbstPD4LgUcU5DophdXMTzx+ASqSiMA9DT+T0SWSvXiIxwOUhf7q/Ur9A1dYem7c94iejgI5hKH/BvYo+IZlF0s1uqyp+haQwrx+8Y+fgp6KFHEhtTdvgBXSkIEFz1gMx4yvc/rQbpulDWD6sUxgPXYNpP9r+tEh1Q1gt9iMPturUvCMxer6VREVgzExjLrHcHyW7pLTxApwjV2rOMftCvYAX/N88Vsan+4Kk7dsst3NJaxHhXuR8Kj7EJjQvmicKqezvGIjt84YBtHdpBjeoSGFk4rdChECRS3yY7syVpX5aigTu4+M7uOGNDhg5wfY+0A7t6pIEdm+FvNwWK1m/lpIk+UxlYVsj+Dy0484UwmsrF013Bmjl9ZchEMKs6WfABt/xYExT352iv0Qz1OOTjztHrfvuq7lRf8HghSDrquRhbrqeQ5bQUSXUKbAvyFpzH4sKL3E5BcUrX2wNP5UvacHewyl7TmapvQvqg7yZOggO2vxRTPlYwTKEcfZLFMgTYKdLiGL2HFHQ+Ul1HQ0Qb8an+H+9UOQWVA7PbXPv6Z7Cqcl3r6i+kMT6C5nioXhWo6Kk6hNX7sflS72QXR2bb2ZcdXxs79163vx3sEpovrD0hAjQfjyp0nJzLQASx+u0CZj5buD+YI9MyHa3BTYkbxrYqLmD5BaqIfXjoQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NDVuaWc3NytzRmdGYUM2SWpxZnJxRDVoeGxKWUlHaVMzRzY2YlQ3c21XNHJT?=
+ =?utf-8?B?U0RvOWpaQnJUa3FhL2MzS2JvdHlUVlNyeWhCbUNCcGZEQVMreVdJZFBzc09v?=
+ =?utf-8?B?SThsTTd2ckNma2NmMjNLWGtiSVdLUW1yZ3o5SUloWlllVmpRUFQ5Uzd6NnF0?=
+ =?utf-8?B?V2hLTGtvMmhOMEpxWHdua1dGY0ZLcExOb3hjWXdYcGFobUdpc1dETnVZNG9Z?=
+ =?utf-8?B?Sk1PT0QwN21vcnlURmgxaTBta0Z0NVFQemNMVU5tc3lucXlFOFBQVC9IQU16?=
+ =?utf-8?B?dDJ4YnRBR3ZYOEhTOWYyV2JzcllBMUsvK3doQnJhdndWTDRhWXJIaVdpSlkz?=
+ =?utf-8?B?UnRxN1kwWWdxYTJWdW1rVS9UV2h1NDlJc1dkM3BOOGxaWTZldmx1aVh5VTJ4?=
+ =?utf-8?B?MWtxWFJNY0puKzh5aUgwbzFOTkJtUFZSc0VrS0VQMTRsc2l4dThiRWlVVDFx?=
+ =?utf-8?B?NkNPN2o5eXpLMGh3T0hSaEdhU29ZV2VkWkNjbEVla2UzNjVUSkxYd0Zsb2FQ?=
+ =?utf-8?B?dGxvZnk3WEh6a0wxNW05L1BDZFpDclpPc3lnczREeHd6bE0xaWFyZWt2c25Q?=
+ =?utf-8?B?MHRNQTRGdTlNMkZSZFcxTlpUNjBOUzhON0FFNXpWRmZDODA1RnYrRkdZam9V?=
+ =?utf-8?B?SEFuQ3ZIZC9hYUUvdlh5SmZ6SWxBNUczNU82MTRjcmp6cjErUU1ZcC9PM1Vj?=
+ =?utf-8?B?U3pPRjBhNGRsa1hDV2RTRW8wYkNpT3NJY0RyZ2tudFBJTldUdUJJK3UxZGpH?=
+ =?utf-8?B?MGlFMGNuUG53R2VjVS84OGV1UnFjREh3bTJYUkJsQUcybmlJVnRoc0ZpUGhU?=
+ =?utf-8?B?NzN1UEVPSWVRQVNKM3NIdHJnMWRLQ0xZU0h5Z1dtU2JTRkZkUjhaS3dKQllG?=
+ =?utf-8?B?MzYxMmg0TkVtQjMyb29vVHRjVDJkd1lPUW02YWNvQlRETE54L1V5U2t1QWJi?=
+ =?utf-8?B?d0JCREM4a3J5elB4TkFmY2pwV0FvcHNHZlN5NUpob0F1dXRhbnhYbVMvanV5?=
+ =?utf-8?B?RENsVzZqOUVUYmFIWnJVbFI0RE40KzFxR0hCQnZGZzMzVUNkTFBQaVZ2dWhH?=
+ =?utf-8?B?WnRiL2VaUjFrT1l5a3FJWmRkMVZlcE9uNHkxck8vdXFta1ZhalU2SkRSKzZk?=
+ =?utf-8?B?Mlh0aElwNG42RG1DM01kVnVVYkJJT0VDQThzaVZUekg4OWc3QVVqcDcvdG9a?=
+ =?utf-8?B?ZU1wK2xiejkwenlQTUNOcXdmdzQwRmhyZ2dXVndFcElHVUl6eTNXOEs5RGV1?=
+ =?utf-8?B?dElPM1pIbVozU21WaWc3UnJhSnFDMlNXY2EzczdaTldOTFArbnRNKzdkMDBO?=
+ =?utf-8?B?dkwrR1JTaFM5eHNhY0p6dlZxaGhNM1hkeTRrWklWTjRucFl0SmgxOTNBczRW?=
+ =?utf-8?B?b2ZrN3o5dVB4UnNGMU5kT3M1Tk00Uis5QkdRNTZYWm4vdUh4RTRQSy9KZUpw?=
+ =?utf-8?B?NmtYMGZrUWlYMmVZS090cXRQUjBBNzU2VHRuRml4b1hjYWhHaUZWazVJMzJm?=
+ =?utf-8?B?NjhqeHQ4VmI1bjFMQWxrQWgxa0E3U3V5K1ZFeFNoSUtyc1p5RmNPc1dpT21D?=
+ =?utf-8?B?QVJaS2xqdXVlRzg3WmdSSjh3RmJ3Q2d5akZleElhTDJjVWpiSEgrRCtaaUlt?=
+ =?utf-8?B?aERCSDRJcUp4ajVBSXY2eWJGcU41NytPaWZMbHVnWGRpWGhERS9JZ2RrZVQ2?=
+ =?utf-8?B?YUdsUWhYcDRibkpjV3ZDazM2S3NmWTdleGVsVytqYVJBR29sMzlYMkV5Tms3?=
+ =?utf-8?B?M2NxL21CelBBTjRXWkIwbG9MUFRId3JVMGUvUGVUUXRLVDJUUE44aE53WVhW?=
+ =?utf-8?B?Skg5eXQxVU84REM3WEhYSlgzSFQyYjFFZXRHa204NjRtbzhCbUtjZDVvMXRP?=
+ =?utf-8?B?RDF5U3dOS2VOaTRvZ1FONTQwN2pXbGxRaFRHK21jRnUvV2EzNUNMeHRWVWpW?=
+ =?utf-8?B?c2l5TzZuT3Z3dHFxaUJTVm1PMnpYcldFajJBWW1oODUydUF6dHZkYVhwZUta?=
+ =?utf-8?B?YkZhaWNXUW10MzQrWnJqaFdDNDc2Z2I2QmpFWGljdTJlcEVFZ1lQNDYxVytr?=
+ =?utf-8?B?MDZEcDRNcXZIQ2srSXJRL0Z6SFhsOEpVK1hCQVgwTkZoRnhzWm9NVktxbm5X?=
+ =?utf-8?B?UnRXQlFqMlNaTW91L3B2WkFGQjU2T3pYbTZRQTVsRk9nWmh2M01kd0tacVU1?=
+ =?utf-8?B?Skc1dEdkanFrb3VRVUtJQzZuVlg1RDFJUXlyVnFBMmNXUmp6amQwOVVtWHFp?=
+ =?utf-8?B?SElaUThqb0h6VmpwVTVrRHFYME5WS3k0QWNwSVlhMkhnaEY4bkloeUVRaHZR?=
+ =?utf-8?B?bjExdFA5QVZlQ0NQTWF4TTE5K2MvcTcyRldYZEpKbGFoeENhZ2RKdEsraTlq?=
+ =?utf-8?Q?wT3b/bBCptJKrIDw=3D?=
+X-OriginatorOrg: vaisala.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ceacaa5e-d17a-4d85-91b7-08df536c222d
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR06MB107719.eurprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 07:40:00.5753
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 6d7393e0-41f5-4c2e-9b12-4c2be5da5c57
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Bkk7m3lxj4vRIpdcmbgCtpLktPdLE1jN2WEpCJ0kOxzZcXEbBlm0pdXOnO2MGyYFyrCNFsFu2WHSnaCfp+kfHJDigRY97wz2m/5UhCer8UE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR06MB6681
 
-nr_uarts is the nr_uarts module parameter, and since commit 9d86719f8769
-("serial: 8250: Allow using ports higher than SERIAL_8250_RUNTIME_UARTS")
-it is also the number of serial8250_ports[] entries that have been set
-up: registering a port when none of them is free sets up the next entry
-and increments nr_uarts.  The parameter is writable through sysfs, so a
-write changes that count behind the driver's back.
+On 12/2/26 18:28, Hugo Villeneuve wrote:
+> -out_clk:
+> -	clk_disable_unprepare(s->clk);
+> -
+>  	return ret;
+>  }
 
-A value above UART_NR makes the loops over the ports index past the end
-of serial8250_ports[].  With KASAN, writing 33 to
-/sys/module/8250/parameters/nr_uarts and unbinding the serial8250
-platform device reports a global-out-of-bounds read in
-serial8250_remove().  A smaller value makes serial8250_remove() skip
-ports that are still registered, and the next registration that finds
-no free entry sets up an entry that is in use again: after writing 1,
-rebinding a PCI serial port in a QEMU guest made it take over ttyS1
-from 8250_pnp, with an "ida_free called for id=1 which is not
-allocated" warning.  A larger value lets a registration use an entry
-that was never set up.
+Hi Hugo,
 
-Keep the parameter in a variable of its own and only use it when the
-initial ports are set up, where it is still clamped to UART_NR.
-nr_uarts then only counts the entries that have been set up.
-The parameter can still be written, but that no longer affects the
-ports, and reading it returns the configured value instead of the
-current number of entries, as it did before the commit above.
+This overlaps with patches of mine that are on the list, so two notes.
 
-Signed-off-by: Yingjie Wang <1075151112@qq.com>
----
-v2: keep the parameter writable and stop it from changing the port
-count, instead of making it read-only (Greg).
+The use-after-free in max310x_remove() that the Sashiko reply to this
+patch points at is what patch 1/3 of this series fixes:
 
-Tested on tty-next db526cdf196e in x86_64 QEMU guests with KASAN, with
-and without this patch:
- - writing 33 and unbinding serial8250: a global-out-of-bounds read in
-   serial8250_remove() without the patch, no report with it.  The same
-   after booting with 8250.nr_uarts=5, which still sets up five ports
-   and reads back as 5, and with 8250.nr_uarts=100, which still gives
-   32 ports and reads back as 32;
- - with pnpacpi=off, so that the legacy ports belong to serial8250,
-   writing 1 and unbinding: without the patch ttyS1 stays a 16550A while
-   ttyS0 is reset to PORT_UNKNOWN; with it, both are reset;
- - writing 1 and rebinding a QEMU pci-serial device: without the patch
-   it takes over ttyS1 with the ida_free() warning, with it the device
-   gets ttyS2 back;
- - 8250 built as a module and loaded with nr_uarts=6: six ports; writing
-   33, unbinding and unloading give no report.
+  [PATCH 0/3] serial: max310x: teardown ordering and CTS locking fixes
+  <20261120-max310x-teardown-fixes-v1-0-eb52c8b612df@vaisala.com>
 
-v1: https://lore.kernel.org/r/tencent_23BFCCE74C508AD599E72011EAE5E409C006@qq.com
+Patches 1/3 and 2/3 of it change the same lines as this patch: the end
+of max310x_remove() and the error exits of max310x_probe(), where 2/3
+sends the exits that come before any port is registered to out_clk.
+Patch 1/7 of
 
- drivers/tty/serial/8250/8250.h          |  3 +++
- drivers/tty/serial/8250/8250_core.c     |  4 ++--
- drivers/tty/serial/8250/8250_platform.c | 14 +++++++++++---
- 3 files changed, 16 insertions(+), 5 deletions(-)
+  [PATCH 0/7] serial: core: Power the line transceiver with the port
+  <20261111-serial-transceiver-supply-v1-0-40bad0f912f2@vaisala.com>
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 6225027ed7b4..1989bc632c82 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -102,6 +102,9 @@ enum uart_port_type {
- /* Module parameters */
- #define UART_NR	CONFIG_SERIAL_8250_NR_UARTS
- 
-+extern unsigned int nr_uarts_param;
-+
-+/* Number of serial8250_ports[] entries that have been set up */
- extern unsigned int nr_uarts;
- 
- #define SERIAL8250_PORT_FLAGS(_base, _irq, _flags)		\
-diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-index b9ce22948389..4c27bb5ffe08 100644
---- a/drivers/tty/serial/8250/8250_core.c
-+++ b/drivers/tty/serial/8250/8250_core.c
-@@ -527,7 +527,7 @@ static struct console univ8250_console = {
- 
- static int __init univ8250_console_init(void)
- {
--	if (nr_uarts == 0)
-+	if (nr_uarts_param == 0)
- 		return -ENODEV;
- 
- 	serial8250_isa_init_ports();
-@@ -560,7 +560,7 @@ int __init early_serial_setup(struct uart_port *port)
- {
- 	struct uart_port *p;
- 
--	if (port->line >= ARRAY_SIZE(serial8250_ports) || nr_uarts == 0)
-+	if (port->line >= ARRAY_SIZE(serial8250_ports) || nr_uarts_param == 0)
- 		return -ENODEV;
- 
- 	serial8250_isa_init_ports();
-diff --git a/drivers/tty/serial/8250/8250_platform.c b/drivers/tty/serial/8250/8250_platform.c
-index 1a41a4ac25f8..145765281676 100644
---- a/drivers/tty/serial/8250/8250_platform.c
-+++ b/drivers/tty/serial/8250/8250_platform.c
-@@ -34,7 +34,13 @@
-  */
- static bool share_irqs = IS_ENABLED(CONFIG_SERIAL_8250_SHARE_IRQ);
- 
--unsigned int nr_uarts = CONFIG_SERIAL_8250_RUNTIME_UARTS;
-+/*
-+ * nr_uarts_param is the nr_uarts module parameter.  It is only used when the
-+ * initial ports are set up.  nr_uarts is the number of serial8250_ports[]
-+ * entries that have been set up, which grows when more ports are registered.
-+ */
-+unsigned int nr_uarts_param = CONFIG_SERIAL_8250_RUNTIME_UARTS;
-+unsigned int nr_uarts;
- 
- #include <asm/serial.h>
- 
-@@ -62,8 +68,10 @@ static void __init __serial8250_isa_init_ports(void)
- {
- 	int i;
- 
-+	nr_uarts = nr_uarts_param;
- 	if (nr_uarts > UART_NR)
- 		nr_uarts = UART_NR;
-+	nr_uarts_param = nr_uarts;
- 
- 	/*
- 	 * Set up initial ISA ports based on nr_uart module param, or else
-@@ -290,7 +298,7 @@ static int __init serial8250_init(void)
- {
- 	int ret;
- 
--	if (nr_uarts == 0)
-+	if (nr_uarts_param == 0)
- 		return -ENODEV;
- 
- 	serial8250_isa_init_ports();
-@@ -373,7 +381,7 @@ MODULE_DESCRIPTION("Generic 8250/16x50 serial platform driver");
- module_param_hw(share_irqs, bool, other, 0644);
- MODULE_PARM_DESC(share_irqs, "Share IRQs with other non-8250/16x50 devices (unsafe)");
- 
--module_param(nr_uarts, uint, 0644);
-+module_param_named(nr_uarts, nr_uarts_param, uint, 0644);
- MODULE_PARM_DESC(nr_uarts, "Maximum number of UARTs supported. (1-" __stringify(CONFIG_SERIAL_8250_NR_UARTS) ")");
- 
- MODULE_ALIAS_CHARDEV_MAJOR(TTY_MAJOR);
+adds two more jumps to out_clk. It applies on top of this patch, but
+does not build then, as the label is gone.
 
-base-commit: db526cdf196e184b39089ac5e7418d2bcf2e7868
--- 
-2.43.0
+With the clock managed by devm those jumps become plain returns, so
+the rebase is small in either order. If this patch is applied first I
+rebase both series on it.
 
+The change itself looks right to me: the clock is now released by
+devres after remove() has returned, and after the gpiochip and the
+interrupt, which were requested later in probe.
+
+Reviewed-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
+
+If you have time to look at the teardown series, a review would be
+very welcome.
+
+Best regards,
+Tapio
