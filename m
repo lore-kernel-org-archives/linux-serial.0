@@ -1,105 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796535913;
-	b=e9b9kKcuG1/wPY6f2yHYjU8WebhjeKl8LDSH3tnndJ5BsYWSkT8OAf4wUGkewZ23uK/J
-	 myXPzIEcJMqVXXrgIrv8YY6xZKPrFnHO4xPbgfw5c3xbu4IvQa0GTlXJK3abf+VAzkn6q
-	 jaT00uBQuHNYUHuWVHJn86vUv4GXkNXfeUSDY26KqXwuofRByCxUZbBBRxnlSp+KinGAq
-	 S4briG0qJk/IiwBRjwRXaB529gXMqpr+O6yApVZNWA5mZvhYspgLeNbhQ72gN+53DZ2U+
-	 kibDagSGgD/Z7fktUaISac4VRAEuWZS+RiqJeGeec0y/r3hrwFmK6v5FkKF/4Keb9uw==
+	t=1796542454;
+	b=gIjwETT/DwJT9rMYg5UOaFOXQHEE6B3z0/YduYEJN8K0GAvUse8tyn1MHZ1z+HB7S3vX
+	 r9x1TJih6EkuCW78ZLpth4Xhr84aVvrb5sdvniUhRhkDXuo37EKS6gyhczazK97u4G0cw
+	 ocx/lkeTQ+dyzC7HU+9j5WKT/d5oAl0XiFI92HG8EhgeyOX5XwWk28/Ey0FAZDwOuTAGv
+	 OUjl/Z1OnaM3hOIw5izN6kgbbhZ5T+o2Js8aabsWffVIA+C75XJ9Jy0tpwVdzSdaN2O/o
+	 bc6Ho5bV8HWGznj1jCg193LHczIf7EEbLaDQY0zOigcUSijNVOUDWazZqoaL/ACxXxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796535913;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MTobsMFQt9KxmOfK9IIh3kcDkLFzw/1z+gkLR6cSWl8=;
-	b=2MZ/YbqwtAva3UZCDlj4WTN+Vr/j4GQiQJZfx8W7lmn2PpUwwPadSFPEE0Im2oP1XdxL
-	 ZzrTRavRUtGhQIzh6clae1hmXto+vZ08xnzWjYLS7fJt2dYem45uZ6cjZ2dGDdLjdhx3a
-	 4v+IbC3NqsyMRUhMeb9fRSd+9euHURgJL4+JUE865L1AuuY0j501r5kyViZSyhPR8ti3W
-	 QcVWvG3wySFHs4oaYnv7bWNfZ8R2XENXWt1Few9DG/p8OhGLA2UJC/VhfcN1Z9nfC3RGg
-	 lRdL/wVQiu0MOoL/dTBFZCU9PTevM4+dkpZpHjpERv2mHaCr3EOq7FW29t6Sg3thQFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796542454;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AB93HV01bWGHFS9LvBlIKjKWpIeOyDVtUW3BVkiFUOQ=;
+	b=QPyeaEwqyqqmfMlwnlsdYvbxUzA2pEMa1KbBZZjGnt7QotzqhP5ChZHl1gQnR1UVWG0j
+	 IU9/TilLlt5tbvvcXhTbxsH5pOmQCe1Fwj7bemWAeUBI3Li7+e74fAwu8nlptP70hTgfo
+	 c/d2OahgXB5x79Nb+FcnLyPbLxM3cll3wZ+NwuqCMv0CK6dv98Fse/3bpsqLbRiRekVgy
+	 3dC8Yxg9BLjftXoKqCNF/+8QUfRxTOIWHdAc8SeEk8FCZR5GubJzog2lOukqL3pLFKwdD
+	 5s25yDYWa3uURHfpE9LZ33JQGoMv1+lWLoepEMtla0SjCG2dkgoV2Yxd0sQHdnkRI8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hz2KyFvW;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PQ8+qyh0;
+	arc=none smtp.remote-ip=162.62.57.87
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27957606A321
-	for <linux-serial@vger.kernel.org>; Sun,  6 Dec 2026 05:45:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27957606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 855A5606A31F;
+	Sun,  6 Dec 2026 07:34:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 855A5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hz2KyFvW
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b59dfe466bso3004533c88.1
-        for <linux-serial@vger.kernel.org>; Sat, 05 Dec 2026 21:45:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796535912; x=1797140712; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MTobsMFQt9KxmOfK9IIh3kcDkLFzw/1z+gkLR6cSWl8=;
-        b=hz2KyFvWPtvznS73v+M1tt5XW7Z8sG1AfLzAdLbGxjpz3c4G5abKLWBjbeIwlfXKX5
-         7EXBEi2uGsRhw+weEMRSmr0W0zyPYzzgiiA411RTxR20uCSuIQX9BEPUdejVTO3N8GP9
-         V4i7dTaAU6pTSSw2zjPimLQHsGM/V40lFollhgOJYlsjHdOMMKVOuE4qCCf7XgBeaZHr
-         SYWByd0Obo31YoFMXW+LceFqSuNClQEMrSSfb82jsymGFKN/rfIgJEm0ucO8GeOl9GNR
-         FEv2IG4X/vrZMPefdNIrRT58BQUNemO/8detmqghHbynvqggp7eBe20NoSvZiRFrR99f
-         UA3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796535912; x=1797140712;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MTobsMFQt9KxmOfK9IIh3kcDkLFzw/1z+gkLR6cSWl8=;
-        b=HdgrDkZT7M52uKt2fbl4lLah14vFocIqqxm1q4e4qB75QO5CuCReT9PW0v/5cGXUuN
-         G0DJmrwrfPhgw+YOUoeIvVoll0arlgCy7mVSrgL58A+LKgA1k8sf4szRWGBpGsHc/yub
-         nOCx2o4MOQixVjTLSZm+s9/nxisze26u6qNuCIuVTq6jeFodSYc+5E0OlsC5hAKq8/N4
-         C3kYtzTIRjtESYO/BAe0ghLUaPgr1wY8RFqJcvRuaBw+jwpLaBCYsdSXJ7d6GiXW9LsP
-         YQOfFRNlYuOL73J8nWBDxOf4WoepMpxx2bFtK+NW2/UD6e1FNqoiOll3Bq9pxEmyhTG3
-         3T1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHGPgsHuzsKE95TpczIK6Ez5uNWzO6Z+Ssj6keLe6QQOmBO90pni7EPtBdrV3W76qiNleLfmEzHuAOhbDs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HBTJ0OeawKgLPk7v5z6fYulU6C7+PpB7yltnopMzrUlel0fDi
-	b7BnHhyMOssxh4P/9dl2ypoIHxAiASfWBlYogi5INGbLuWYH2WitHbvy
-X-Gm-Gg: AZFdTZfRI7nSljfo5M7PvTkatdzp2l+mOmTLFoWqu3eNnmLRMEVBQ9gZMCCSbn2NByU
-	cAAovLxCGmsxdjz8PizbH+WTOP/77U6tdhfD0XwsaaV3FM0j8fp/ewE7kxrkxTLlN+yWhXiH6Aq
-	W1UfpW0V5I7fARXMCecvjdUiqzJhGYVk4MAoU49Y6EBQByaflqhKzuvwx2PPnoyM+0j6alORKrM
-	cRtgyZXtVmdSjaBma7JS8PKLNUV58tIHKluuJ8tJxuL4BuyvmMNCn7KJyB4ePlI/5oYG2R+MD6g
-	JnijSNaUL2G4Zmn8NA7APhIgVnp/ra06/fELf0iWf25rNIZK1V5FkvdP0tdB40kRbhqFl/lL20Q
-	m7/PzJikC2270Q4p2IPKtU8GhuneWDw5/tgwsFuWEjs30cp8yYQ6Nuv1jKoMabdFF9NoLfOW5rD
-	BXApfwvNibGF/KkXcrKUZd6I9TeJ17fHex2A0MjxCEBNRaGbMJNEjF95kfcdnwuBSo8wIbw+f7u
-	IL3ILfI8Qp+kB8WD27+8Pqw8jxEPHPI9qjG1sR2YuZCCQi6YdulHKw/C2zLJ6oigPddEBAobCeE
-	Wm/DofwMVgnueqCAbaPhFXcv5TY87VKotdKTZS8ZUZco6vANaKty8gkWxdmJXMCBbY0=
-X-Received: by 2002:a05:7022:e80d:b0:1b2:41af:c21c with SMTP id a92af1059eb24-1b5d711b4d7mr8911924c88.39.1796535912267;
-        Sat, 05 Dec 2026 21:45:12 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6480265sm23377865c88.14.2026.12.05.21.45.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 21:45:11 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PQ8+qyh0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796542440; bh=AB93HV01bWGHFS9LvBlIKjKWpIeOyDVtUW3BVkiFUOQ=;
+	h=From:To:Cc:Subject:Date;
+	b=PQ8+qyh0S5/OM8sS/SueYAaZ34VaKlhfeSqOwOcGkoSA+aW2jPEXu76H+Z1yREDTp
+	 UguYA8zHMM9dE4MCR/y3LMIVutCmmJn/eg+jAOnIFpaz4EHymB9DyRKilyGl1CdviR
+	 7S9C0zZz48m9hU7b5oIgWr/bEGzmijw5zChGLTKI=
+Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 87298E10; Sun, 06 Dec 2026 15:33:50 +0800
+X-QQ-mid: xmsmtpt1796542430tr1d81dpc
+Message-ID: <tencent_E59F5D41E556C99EC4443B971E2734FFCA08@qq.com>
+X-QQ-XMAILINFO: OATpkVjS499uZCnHBytvXJczlP1f3z8XCUuPu1LRakGwNDiitmMIxCLAosOA+H
+	 cPfxNXpTNC80kXudsK5VijyhwdoxVp/PZ3fAZfMvSPjIBdmVT/2sa7g5wh5KPfZ9YTZzTJcesbcC
+	 sniVBg28D9ngcF32/nNgO3Dgl1Zwjmm5Ql6xWc1BmWVTvZfejUOduRs3TupIb/NkNzFFrzDL0AFf
+	 Q74NQIH9cQTUzUKKrD7nNx80LQmdHUwB5EkOf7ckaTzjW7ADHExnvyE1NPqdUfTuox7Hucge66cK
+	 rL+q3b8yzlq4rrzBe10XKrPq3laXahEdlsa9tEb0/cOopFqEahGd18JKh0N7mJeWXPwshI+zBGz3
+	 zIVqhN1Ccf6UEphhDzsAiqz8gDHWHreOwTzI1P1Sa57VxTQmwpy0wThnY6yrtX3oyN8IZvr2ON+B
+	 75ZMT1nygm6/RS6l88ZGUiX2MKOj3Y/93PGNKIWB+bK4a3DDe39vGSjmEN2yV6prL+/FtVnVwZBs
+	 QCHAz/3wiyQ81kYx2d4d1LHhuKzdVZwWioX9GIluPdzq6BLuYmwTfWuE+EonIeQPB03T5PXoO4bT
+	 ltyWVmC7ntOdPV7V5ZqZbtUVfagxGEgjyOz9xlkFw1sWziT9c2ZPf4Z0kgVkYzrhAOgUur6eO97c
+	 BKckWZbke7MbkkVUSAXUq0L/dqmdEaraGnHDvZFUBbcNz2j9Y33BDblGNDiVtOlvJaxuwd9b3tX2
+	 0e8qnmcm0ODxvFjrf7w61fLVq7K+4UL/Oox+vfNcjHSQwjd67E/z7F7MtUyf9/2s2//3RyOmTQMA
+	 vbk380SUytTqQU4O47FoHqnLfRKBbwAPODzvmKrpfP7iwyIubT1SEdNedb8cDIvNHIICZTqObqbC
+	 hguAIQ+gSazfyUwva86fOfDBKXu2phmr4GlyWG510aozfXFcExAj67Mu/l0+omTT93wfRPjrQJqB
+	 3tgdEZsq465G/sTnD+jUf6TSUGhdku5V5dP9E+Gexg1mZAi8g2JVLI4sT9kDs0LuAu+MNIxJAoHh
+	 eA3qNO7mG+Z5TZbJejGE1U6cyypE4=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Yingjie Wang <1075151112@qq.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Richard Genoud <richard.genoud@bootlin.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
+	Tony Lindgren <tony@atomide.com>,
 	linux-serial@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	imx@lists.linux.dev
-Subject: Re: [PATCH 0/4] tty: fix a stack overread and missing locking in serial drivers
-Date: Sat,  5 Dec 2026 21:44:53 -0800
-Message-Id: <20261206054454.2995902-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <2026120538-morbidly-rocket-6fc9@gregkh>
-References: <20261205063536.2519566-1-praneethb2002@gmail.com> <2026120538-morbidly-rocket-6fc9@gregkh>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] serial: 8250: Keep the nr_uarts parameter separate from the port count
+Date: Sun,  6 Dec 2026 15:33:48 +0800
+X-OQ-MSGID: <20261206073348.2790959-1-1075151112@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -111,13 +80,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 09:21:55PM +0900, Greg Kroah-Hartman wrote:
-> Your tool needs a lot of work, please be more careful.  I'm dropping all
-> of these...
+nr_uarts is the nr_uarts module parameter, and since commit 9d86719f8769
+("serial: 8250: Allow using ports higher than SERIAL_8250_RUNTIME_UARTS")
+it is also the number of serial8250_ports[] entries that have been set
+up: registering a port when none of them is free sets up the next entry
+and increments nr_uarts.  The parameter is writable through sysfs, so a
+write changes that count behind the driver's back.
 
-Understood. Please do not apply any patch of this series. The same goes
-for "powerpc/pseries/hvconsole: Do not read past count in
-hvc_put_chars()", which I sent today to replace patch 1.
+A value above UART_NR makes the loops over the ports index past the end
+of serial8250_ports[].  With KASAN, writing 33 to
+/sys/module/8250/parameters/nr_uarts and unbinding the serial8250
+platform device reports a global-out-of-bounds read in
+serial8250_remove().  A smaller value makes serial8250_remove() skip
+ports that are still registered, and the next registration that finds
+no free entry sets up an entry that is in use again: after writing 1,
+rebinding a PCI serial port in a QEMU guest made it take over ttyS1
+from 8250_pnp, with an "ida_free called for id=1 which is not
+allocated" warning.  A larger value lets a registration use an entry
+that was never set up.
 
-I will be more careful, and start again with one patch that is tested
-on real hardware.
+Keep the parameter in a variable of its own and only use it when the
+initial ports are set up, where it is still clamped to UART_NR.
+nr_uarts then only counts the entries that have been set up.
+The parameter can still be written, but that no longer affects the
+ports, and reading it returns the configured value instead of the
+current number of entries, as it did before the commit above.
+
+Signed-off-by: Yingjie Wang <1075151112@qq.com>
+---
+v2: keep the parameter writable and stop it from changing the port
+count, instead of making it read-only (Greg).
+
+Tested on tty-next db526cdf196e in x86_64 QEMU guests with KASAN, with
+and without this patch:
+ - writing 33 and unbinding serial8250: a global-out-of-bounds read in
+   serial8250_remove() without the patch, no report with it.  The same
+   after booting with 8250.nr_uarts=5, which still sets up five ports
+   and reads back as 5, and with 8250.nr_uarts=100, which still gives
+   32 ports and reads back as 32;
+ - with pnpacpi=off, so that the legacy ports belong to serial8250,
+   writing 1 and unbinding: without the patch ttyS1 stays a 16550A while
+   ttyS0 is reset to PORT_UNKNOWN; with it, both are reset;
+ - writing 1 and rebinding a QEMU pci-serial device: without the patch
+   it takes over ttyS1 with the ida_free() warning, with it the device
+   gets ttyS2 back;
+ - 8250 built as a module and loaded with nr_uarts=6: six ports; writing
+   33, unbinding and unloading give no report.
+
+v1: https://lore.kernel.org/r/tencent_23BFCCE74C508AD599E72011EAE5E409C006@qq.com
+
+ drivers/tty/serial/8250/8250.h          |  3 +++
+ drivers/tty/serial/8250/8250_core.c     |  4 ++--
+ drivers/tty/serial/8250/8250_platform.c | 14 +++++++++++---
+ 3 files changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
+index 6225027ed7b4..1989bc632c82 100644
+--- a/drivers/tty/serial/8250/8250.h
++++ b/drivers/tty/serial/8250/8250.h
+@@ -102,6 +102,9 @@ enum uart_port_type {
+ /* Module parameters */
+ #define UART_NR	CONFIG_SERIAL_8250_NR_UARTS
+ 
++extern unsigned int nr_uarts_param;
++
++/* Number of serial8250_ports[] entries that have been set up */
+ extern unsigned int nr_uarts;
+ 
+ #define SERIAL8250_PORT_FLAGS(_base, _irq, _flags)		\
+diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
+index b9ce22948389..4c27bb5ffe08 100644
+--- a/drivers/tty/serial/8250/8250_core.c
++++ b/drivers/tty/serial/8250/8250_core.c
+@@ -527,7 +527,7 @@ static struct console univ8250_console = {
+ 
+ static int __init univ8250_console_init(void)
+ {
+-	if (nr_uarts == 0)
++	if (nr_uarts_param == 0)
+ 		return -ENODEV;
+ 
+ 	serial8250_isa_init_ports();
+@@ -560,7 +560,7 @@ int __init early_serial_setup(struct uart_port *port)
+ {
+ 	struct uart_port *p;
+ 
+-	if (port->line >= ARRAY_SIZE(serial8250_ports) || nr_uarts == 0)
++	if (port->line >= ARRAY_SIZE(serial8250_ports) || nr_uarts_param == 0)
+ 		return -ENODEV;
+ 
+ 	serial8250_isa_init_ports();
+diff --git a/drivers/tty/serial/8250/8250_platform.c b/drivers/tty/serial/8250/8250_platform.c
+index 1a41a4ac25f8..145765281676 100644
+--- a/drivers/tty/serial/8250/8250_platform.c
++++ b/drivers/tty/serial/8250/8250_platform.c
+@@ -34,7 +34,13 @@
+  */
+ static bool share_irqs = IS_ENABLED(CONFIG_SERIAL_8250_SHARE_IRQ);
+ 
+-unsigned int nr_uarts = CONFIG_SERIAL_8250_RUNTIME_UARTS;
++/*
++ * nr_uarts_param is the nr_uarts module parameter.  It is only used when the
++ * initial ports are set up.  nr_uarts is the number of serial8250_ports[]
++ * entries that have been set up, which grows when more ports are registered.
++ */
++unsigned int nr_uarts_param = CONFIG_SERIAL_8250_RUNTIME_UARTS;
++unsigned int nr_uarts;
+ 
+ #include <asm/serial.h>
+ 
+@@ -62,8 +68,10 @@ static void __init __serial8250_isa_init_ports(void)
+ {
+ 	int i;
+ 
++	nr_uarts = nr_uarts_param;
+ 	if (nr_uarts > UART_NR)
+ 		nr_uarts = UART_NR;
++	nr_uarts_param = nr_uarts;
+ 
+ 	/*
+ 	 * Set up initial ISA ports based on nr_uart module param, or else
+@@ -290,7 +298,7 @@ static int __init serial8250_init(void)
+ {
+ 	int ret;
+ 
+-	if (nr_uarts == 0)
++	if (nr_uarts_param == 0)
+ 		return -ENODEV;
+ 
+ 	serial8250_isa_init_ports();
+@@ -373,7 +381,7 @@ MODULE_DESCRIPTION("Generic 8250/16x50 serial platform driver");
+ module_param_hw(share_irqs, bool, other, 0644);
+ MODULE_PARM_DESC(share_irqs, "Share IRQs with other non-8250/16x50 devices (unsafe)");
+ 
+-module_param(nr_uarts, uint, 0644);
++module_param_named(nr_uarts, nr_uarts_param, uint, 0644);
+ MODULE_PARM_DESC(nr_uarts, "Maximum number of UARTs supported. (1-" __stringify(CONFIG_SERIAL_8250_NR_UARTS) ")");
+ 
+ MODULE_ALIAS_CHARDEV_MAJOR(TTY_MAJOR);
+
+base-commit: db526cdf196e184b39089ac5e7418d2bcf2e7868
+-- 
+2.43.0
+
