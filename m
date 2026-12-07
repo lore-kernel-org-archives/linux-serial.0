@@ -1,69 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667439;
-	b=479AFCNq1zrkWMUOP6ydGnkw7KRz3/TFQOOGL47X9b86enWdXLV20kpaEeLFL0ehYBbu
-	 CpQ0luJT5Y5COveqBr5t+7Ogi5xGn0kR8xbxYJ7B0KwF+lv1b6fBXByb8tGPgKXLX/BAG
-	 v6Fbvu7/MwrzGtUzKMT5PeU+EVCkqmBzotUKXRRbiFuwxKWqTZuZ8GHiam4DHPUaEPDwk
-	 0I1BLn9Ky7MT+JyyQhqG589xM+lhFpUiZj/sZVXMy4rELCSVxWm38b171/uO9QZGLdFvO
-	 ktih5/xo5eGSkJDatn+UI3ZZzIkOdnShagWO5d2C0mPKokwBorocnp99ujmiAqfTCOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667439;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WA9oydOk6apEjXp4DrB6l2uPFzlt+JGr3RZczIn8Aro=;
-	b=qaqo+lQQIdjWEPpU+jlV51mtXyUh4VFzlA9C+QvomwkvsSn+tTBuZrOdeKU+jZgOYAWt
-	 lpBWEh/Gf0FueTCAzr8cPCgMyQIxwh8r/9vrls55UpjQXqtwj/NSbmmBBZY+xSz6ryttx
-	 poghRFRz5BmKFL16Uk7hDRRXcqGoTUQ7Ue/nP3+ESr2FUOfKoEzbgFX6AndTOPdSKOq+2
-	 1RsccLSTXA1vbAh+KcsGDrgIjSTNOoANZYk5l36O4fibT60NV2fnh9vWzFIORZB6ilqdl
-	 LX1LnAeyBvU0dGMqRBkxVrM0RSQGsO1yhg+xCmuXl55iMD+AP8UHAY68fhHBUuVtnEQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HyA3Rtu8;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796667847;
+	b=muGE4Uhx5In0gCbI8cO1Tf6JqQSHSKO7/M1Vs+JrFyloZwQRtfrKMlNbeQrNwDZiYX7u
+	 3APS/LV2mryfa8G3nBMhC0JMeWO5yRNaS7r5MBmjTGtGCOPj7IPqLhvPS6nrwirMwNyGm
+	 4NogLQ95FsQz03CTO9xNQ1rHVladwMxgDo7XerjM6qd15OwxcuyyNrTqJZIlb9u2gOORp
+	 +bQyNrsz0IH1JxSWtGT3W2TvRKbCZprWXALp1uF7H8p4xDTumnSyV6StmWTXNTzU+JaXo
+	 PdJyaIqmTxMkfgetffzKKm3rEWR25ezAw/XneQsbzQBm1hxVV3zDsvee4IGDQMa7jXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=e7IeovZeiXgTbGpL6T/PAaZYKaa5CkY+g2LxQuvzKhg=;
+	b=C3Brprl5HD91yqxlXofSp2Vu6NsmL9asl4y08O1hnZh+f/GV9uRkoVOJKfzWXUKMZNt/
+	 HVr9PBH0BdYEyrzijbOFHu97NdBwWldWZn3Bwi5Y4CGoSPxB/bMjdPRwcvc5jcJM4Gafr
+	 anbUpaCwvafyMYqqqDpMb9wE1NjBWCQc1G8+ZRGihUMc/JHjv+ACpweenDmFGEcaW0bA7
+	 qI7UoCWCsJvrteM3DKUB14a+zDMcoVsROWM8lkjI97D3YmlCkpmeKVvilivpm42anUgWz
+	 9Zt7bDafsw7lh1ssfELCbtq1ZGYFBM/eC7m38Iwnf3mR8UygsqbiUQ1RGIf4UOoYGNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHQcNsqZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.53
+Received: from mail-vs1-f53.google.com (mail-vs1-f53.google.com [209.85.217.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42385606A31D;
-	Mon,  7 Dec 2026 18:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42385606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB9D606A687
+	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 18:24:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB9D606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HyA3Rtu8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHQcNsqZ
+Received: by mail-vs1-f53.google.com with SMTP id ada2fe7eead31-7cc91ddf447so1126626137.2
+        for <linux-serial@vger.kernel.org>; Mon, 07 Dec 2026 10:24:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796667846; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BSG3N41GdjOseIU78SnC4RP/vKKWA7uoIiq/2Z3c8SNvHEX2yrgmYEUlROF7cZaoeZ
+         mkGgVeigyUxzVdYylqVQmCPRI6lxNLkIaxg4MUqcgZOlRsiqFrk3fikD7T/8kutjo3EJ
+         NOrnq/y7URzgOm+L0y329Fpx2E7Talr/vvhSUqgCEL07lrnc0mxHeK6JT9wTTFit7Uzs
+         nPYzxDJljSRK6nVuAP0830v8Uop62SgHnr2nlGAqgjqrNal2nQ7kPT7qHIwWD6fvXOUZ
+         Y4KGEMjCqDoPJN/wLv2akllpJacjBzXAayjlFtrMz4iBo7tsebWNCv9wxEPjBAaZdeE/
+         FsPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=e7IeovZeiXgTbGpL6T/PAaZYKaa5CkY+g2LxQuvzKhg=;
+        fh=CehHGLCjcO0kM/vUdry3Rc5DOi88Q8p0g4oK6cXGECE=;
+        b=oU2DAPjHKEX06zsbukp6kyHLxaaPl6cJ4v5ovp43ikgJZBdYVv2TmebXLhShQIebpz
+         luYZP4Mx3LpUzbwGSC2LAuv/nSO75uY4wHVmzmL5bkEI6cA2VzSNL5kOEGzPm6j3vUxh
+         3HLqy0GJBiyraJSo5Mx4FuoXYWM7qMV5loPdJFoxwXD3yQbQbIRQDMVc5/rSlLhOeeCW
+         dppwVhGHUFOS1zQvDQWgLLKLjeZ8+GAjb1s5Ba5bpzuoFixkuprq2Sd3V2CiSobo58A3
+         C4dnaqAFnDSKSJaZV0DqM2OTgpUesJU3xwzW5qEVeqLRdqCFIKg1QWJqP2b0ylQasQgT
+         ZyOg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796667440; x=1828203440;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=WA9oydOk6apEjXp4DrB6l2uPFzlt+JGr3RZczIn8Aro=;
-  b=HyA3Rtu8a53EjS5gOlW0qKZh3PLxd5bqGT0CUc6rMsIdkrTt9FVJNfuU
-   j6M97JFrNTmFBduMmcyw4ftBr0BSEdts6A32ERsxpVPJgt6Tfz6CPd9IH
-   F3LySutWjlm6/bCeCfTYnXV+8EvndwWqsghdxLbs9S9D3NqTopQsOit0F
-   qj1pRdSARpxaTgGYw7j97Gp99O+p+XWziN59xUvesUAanFdGZypffXAUZ
-   meJFTR3IGWk1TLKXXXkD9ZgjFLFoZ9xDVb/SQhHn/YGPzSxYQ9ySF4l2i
-   iN69jLdHOiWphxeIBCX/Ri+5xdU8ydS8eBToXEPT3IL9hYm3d1RHVWD4c
-   w==;
-X-CSE-ConnectionGUID: b1DwYGgiRFigN8y0JHTQKg==
-X-CSE-MsgGUID: 8K6k80l2SyazIXtCZkvcxA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5491533"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5491533"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:17:19 -0800
-X-CSE-ConnectionGUID: vXO2FG01TZKLORNqlyY7mw==
-X-CSE-MsgGUID: 0mMbhIPPQ3quNFHTCSVzsw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14909382"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.109]) ([10.125.108.109])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:17:10 -0800
-Message-ID: <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
-Date: Mon, 7 Dec 2026 10:17:09 -0800
+        d=gmail.com; s=20260707; t=1796667846; x=1797272646; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e7IeovZeiXgTbGpL6T/PAaZYKaa5CkY+g2LxQuvzKhg=;
+        b=lHQcNsqZSP1YRg8Zgk2mQogqT6V/1gLtZZjuST/o07iUM8CNKUHjoVtDojpAWZC9ib
+         cb4FC1hxAs0xtuHzZFBbmI4fjd4+PQ6O6CxlwXRBMl2pPGQM64xi4WOSPJW2ij37bQRz
+         RBWpWzobIrf24omzLzLq6eGS5NdlDAkZq/oWKjZCmzJ3TGEauOR2fZY7D/Ahx3ajxvPd
+         BtoiArWLuaLCx9F6sAWMu45PhUmhOS9WfPqgyorogL1YZoIdT55rF6Zrgd5/6d9PtRu7
+         ROi63cn0mcCMjDFvWUpNDsfgA/PJIiW7ecPQuQI9uPbdS4UjITYC1pcorB28KzNAEvH8
+         vbtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796667846; x=1797272646;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e7IeovZeiXgTbGpL6T/PAaZYKaa5CkY+g2LxQuvzKhg=;
+        b=YtrE8SK1KYiWSS68HfabXkUJs8c3cQ7XAhltyfxVhphh92fPVDbdmpgHhptNss6q6t
+         LhMqtqk4ju2rKSiOnz8PjJW30JEvLvvMqDeE9NKJawbdAVWZOQHPvvVUx/68yxH/bb3O
+         9asDC0aL6CMw5YQz7nvXqpITjOmE2h+FJI8AxorctUb+QPmHUe5As9rvmM+QdSCxPMni
+         EwWTv+ki7m4MwrL11Nk0c1zfDBMf1f/QUJSf3IOphfh+H/D6Qm0wc2xSCCYbQWKHgPbe
+         ARP9Nakvt6XM+mnpxoiHXav2Vg/gXY6OgAGiAnKLVWeI0sUAqn3KO55h/Po/B84EalO4
+         N5Fg==
+X-Forwarded-Encrypted: i=1; AL+hErET9LZpN+plcekWaM3B/wykopo2JCPHSidPVrVnX1v0GR0+S76TFMaf7PPm671MhAwgI4vDQAl/lbw73SY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1XMKZRAijvccTIErIScOV9+BMvOirm/Fnh8KUqSSAdoFkgC3Y
+	4eIGZGzmx9bDyXqh8I/KTKhkkB4jSlMws8BtvLuPeYEt6KtV/4m3kWvAIt2RzJeb8OP2dJSprnr
+	R4fBab2gwx9K6FMw9dItsZ9dA7IblCYo=
+X-Gm-Gg: AZFdTZfuLyTvBoIA5rNZPhcbAOodf88vy44oxSeiuZ/LmvYIS28HdM6SwXyTworbQzL
+	TQatByxxJCJxV+nqdLN6IM94StAIuJuGG8oxon3Eo+2h4pAKZmEqkL8GYMeSASX6mlUjkxhJjDA
+	wV16/cV/ir7YWbvYPl/YDHZRTfGHM5YzcYnomHc5jg2lLlI0UkFX0UFVTzRh/dZSqbToUao3JMS
+	iIt+rnu1IaEJCI3l3l5VHrIi8orLkHmu+HxjbVPPibHhmq/55qyt3CXrrQvuMPIXWf1T9icFr87
+	LS2m3VI7AvlWxm0WjEP5MOGcOppQR6sjBta+dLEh8qjowWsYj0hi1VvXSzpB2Jm3ciUlh+yxVN2
+	+qeq+sVUv2NeSRj+F82zVxoV0B64HtN19N3Lsldr8k3Dp0IA3WS2JCRWp1hT22YZ7YWibROFMCg
+	JLNQnhbKDQwrlvGvbBUFPLJ8VWzmV1IJdYFHNnaQTChhh2HTUwth/AOAUQLPsVLq9NFuQL5wrSC
+	SoGVmic4ZT6v4KjaA9YuKzWLX3gy2A=
+X-Received: by 2002:a05:6102:94c:b0:7d6:5e38:3418 with SMTP id
+ ada2fe7eead31-7daec570ea4mr11633168137.1.1796667845971; Mon, 07 Dec 2026
+ 10:24:05 -0800 (PST)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -73,91 +106,95 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/5] x86/platform: Add MaxLinear Lightning Mountain SoC
- option
-To: Daniel Golle <daniel@makrotopia.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- John Crispin <john@phrozen.org>, Songjun Wu <songjun.wu@linux.intel.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- devicetree@vger.kernel.org
-Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-References: <cover.1796654085.git.daniel@makrotopia.org>
- <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com>
+ <2026120446-unmanaged-divinely-cd16@gregkh> <CADvTj4o4CRQBqARWaJXT6GeDXzUSeZ4z3VUgXSHNTYsPrm-W5g@mail.gmail.com>
+In-Reply-To: <CADvTj4o4CRQBqARWaJXT6GeDXzUSeZ4z3VUgXSHNTYsPrm-W5g@mail.gmail.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Mon, 7 Dec 2026 11:23:54 -0700
+X-Gm-Features: Aa3M54owDnKuOcGHz97bGij56Be024OMpqmIeUAO24z_jpTpo5jCXs8uvoW4z_M
+Message-ID: <CADvTj4ocX0HKCQP8BRHGw37s7xCQsiVYF2SLBCrPG8F7tQK=MA@mail.gmail.com>
+Subject: Re: [PATCH v2] serial: 8250_mid: lock RX DMA timeout flushing
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, Vinod Koul <vkoul@kernel.org>, 
+	Andy Shevchenko <andy@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Raul E Rangel <rrangel@chromium.org>, 
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/7/26 06:50, Daniel Golle wrote:
-> +	help
-> +	  Select for the x86 based MaxLinear (formerly Intel) Lightning
-> +	  Mountain network processor SoC family, such as the URX641. These
-> +	  SoCs have no ACPI, their boot loader describes the hardware to
-> +	  the kernel with a device tree.
+On Fri, Dec 4, 2026 at 1:12=E2=80=AFPM James Hilliard <james.hilliard1@gmai=
+l.com> wrote:
+>
+> On Fri, Dec 4, 2026 at 3:07=E2=80=AFAM Greg Kroah-Hartman
+> <gregkh@linuxfoundation.org> wrote:
+> >
+> > <snip>
+> >
+> > Wait, why are you sending multiple patches for 8250 that are NOT in a
+> > series?  What order are you expecting me to apply these in?
+>
+> I posted them separately because the two series that build on them
+> need different fixes. These independent patches actually do not
+> depend on each other and can be applied in any order.
+>
+> The series that depend on them however do require their listed
+> dependencies to be applied first.
+>
+> >
+> > Here's how they look in my mbox:
+> >
+> >    1 N T Dec 04 James Hilliard  (2.4K) [PATCH v2] serial: 8250_mid: loc=
+k RX DMA timeout flushing
+> >    6 N T Dec 04 James Hilliard  (3.5K) [PATCH v2] serial: 8250: release=
+ the transmit PM reference on shutdown
+> >    8 N T Dec 04 James Hilliard  (2.1K) [PATCH v3] serial: 8250: calcula=
+te TX length before preparing DMA flow control
+> >   10 N T Dec 04 James Hilliard  (1.6K) [PATCH v2] serial: 8250: account=
+ for partial receive DMA delivery to TTY
+> >   12 N T Dec 04 James Hilliard  (2.1K) [PATCH v2] serial: 8250: check D=
+MA channel configuration errors
+> >   13 N T Dec 04 James Hilliard  (7.2K) [PATCH v2] serial: 8250: prevent=
+ DMA callbacks from restarting a closing port
+> >   15 N T Dec 04 James Hilliard  (2.7K) [PATCH v2] serial: 8250: clear R=
+X trigger callbacks when removing a port
+> >   18 N T Dec 04 James Hilliard  (6.5K) [PATCH v5] serial: 8250_dw: pres=
+erve BUSY-safe fractional divisor programming
+> >
+> > What's the odds that's the correct order?  (hint, not likely....)
+>
+> The order in your mbox works. I checked the posted patches against
+> tty-next, and any order gives the same result. It's the two later
+> series that need some of these fixes first: DMA cancellation [0] uses
+> six of them, and H616/A523 [1] uses the DW divisor and RX trigger
+> callback fixes.
+>
+> [0] https://lore.kernel.org/r/20261204-submit-serial-8250-dma-cancel-v1-v=
+14-0-b691fec8097d@gmail.com/
+> [1] https://lore.kernel.org/r/20261204-submit-h616-uart-fifo-v1-v10-0-1a9=
+fb4f79635@gmail.com/
+>
+> > Please send these as patch series.  Think about the reciever of your
+> > patches please.
+>
+> I didn't think the individual patches needed an ordering note, since
+> none of the eight conflicts with or depends on another.
+>
+> In general when I'm sending patches where there are dependencies
+> or ordering requirements those will appear in the b4 metadata as
+> prerequisites and/or in a cover letter or patch notes.
+>
+> I didn't put the 8 patches in a series because I didn't want to imply
+> that they depended on each other or imply that they needed to be
+> reviewed/applied together or in a specific order.
 
-Could we put some stronger language in here, please?
+Let me know if you still want me to combine these into a series even
+though they should apply just fine in any order individually.
 
-Basically we can tell everyone that's there's virtually no reason anyone
-would want to turn this on, no? Will these things run normal distros? Or
-are they embedded somewhere and running some yocto build?
-
-Second, could you please put a date of some kind in here? Just so
-someone looking at this knows what decade these came from, perhaps.
-Something as simple as:
-
-	Theses were manufactured from 2026 onward.
-
-would be handy.
+>
+> The two series that do depend on the independent patches
+> explicitly list their requirements.
+>
+> >
+> > greg k-h
