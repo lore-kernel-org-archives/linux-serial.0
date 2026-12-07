@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796664411;
-	b=YOcPz8EOZEA6D/THaotTcXsrX+2jWbaoTn71uozBhBkW0RsnPRB3fOleaDRrjTy5EIWQ
-	 uptfaihg3xFnXFQiSDt3c1dMgjcv1f/Yql/DXAvZNtemFZOCedzbfP5q35sGIXuM6F9+A
-	 ry+WLIhycvYE/O8r2cVWvmdg+O971hwgybyJQMh5YLEANCMY2c4yCJDJRKw8RtKb0kYUm
-	 x4Yf7QbE4m1GSjzzq4NjH2fLloNiGTCqazHki+CTXDoN3bbDYkT+gvZ3LPGis6jZMrFOt
-	 x+L90kMhMr4H2S0AdqC5Jt1PgMAKZ36L4e0LGnL41h5tH6bPTgTf1x2y+KR8MFHKliQ==
+	t=1796664412;
+	b=2Gynh60kz4g9JMVB0Ev5F+H9p8WPX5YpBpO9X9GcR9HgCU2P+mwMiufX4QduNdxzCcNQ
+	 J6+vuh+pk9fE4OHZgA9vR4uB4N4r2O95p9ammRooknGFjWZ67/QJFCXpwD/SON1v4afWK
+	 iMcbuChNXXb71k/JIw9g/atGS4N/+a9ds0ZrJorjQ0AZjg0y2+G7RpQAdzsXBVJfAlFw8
+	 xrlThRVM+xBJjdf1GYytfOTykNt4DjkXiXAMLaVn3oMhguQUkVvNRDl1+kQQ2UkIGc9hI
+	 lN+1nQATxw3eJ7H+B/2WY7R4rubajD9D3jf9dViC/gJZnPSd/X2NlI+0pMOFO/oUIRQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796664411;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g8T7v8HRfPXhJv/WfZPvaNcrsqAxzZAaxEjWZVEX6AQ=;
-	b=tqvmrA5M3dTJppjEG1IDG2WdaQ5/C5I6bHhG2XVZ/EexCbwhpCpuOADWoLYh6MpCtJpm
-	 2xaKXgnlE2jExrTYd9ws8/+c/l6jU592O/M1UU0fvy8yKckDZ4rcJicQVFna9qV/zND1G
-	 XjXcMQEc5YuVflbjvrngLqnMLdaxTHDmhqxOQ88w8XHi9o2S8Xsshzkpi2CrsMraXo8ho
-	 dwE7FI9sgPONhPFd4FdBS8KImDnXLKT7epPLB3YO75b7oQWoVeI6vSk/qpx1t+rPfdIzV
-	 JuJctwQRl9LfiXG9zOOqgAEKfx6n+huLu0J/4VL1RJ7UitptreX5b5c2ktWCnYVjCgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664412;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=N1uotbYRTjoge169BOJ7QZAuoKziey3IGocnrD8TMh4=;
+	b=E4tAMsSFVW4I1/EjQ1cbyuUbEmG4vo8rmmNswsctkzE89vdAXDLsVJvCJUP5Guq3tubG
+	 wRwL1QsR6aurxQklVUUR7uwG8QjwQIA7RwubUc1PbqwoDaWaoTRtOASnKr1QCv8Y4anF6
+	 cGmx1F1y6Sg6YlR77Kh7rW2G0z5t/7r7g9g2Pwpan3+jD/lMe6FwlAq77QTlGc+/JlJK9
+	 0+lZf6dVh2IXaJswBORQlOBGS2L1tcwYnYkNvHWWVWDhZWRJH/Ay0+d0uEDoLxEn7nf+U
+	 bImJpNQ+TDNcA7BdkC4fsWGVFxIoJqUbcvcGVM6HUFOJtYaMZVL1gCiVws0g+06Xq5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/hz0x0A";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEeEgQ3f;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14EC606A31D;
-	Mon,  7 Dec 2026 17:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF98606A32F;
+	Mon,  7 Dec 2026 17:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/hz0x0A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEeEgQ3f
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796664411;
-	b=rknZ5h3uGyDHIys69WHSCy2JIhGczONoo5GeCnd/YGomOUzvCvS9c/DowHwt/T9y1fuG
-	 C9pqfYp8Kvo6TPXC3De/v3WxVTurDyN2D8xYmjulq28SRI4GHNOfKmhu59g+BCFYGiT2K
-	 EJoyfRIzQn0qhg3SEto6rgs8HAD6ZeY+uv/lzaLa9I9X9DeDWIUwVO9lGFMAy2SP+gtoS
-	 nCSvqjUWofmcV1/w70HIkCGcC62xS9tqJf/mO3DCMHF6Q5ADLmEd24knbA/3ISjk1+YaM
-	 qve9LdAHim7JT2o9OYWOzgGJslTRThUfXMrNprx7TW0tM2U/nHMu7+iUtoxEu5ewpLA==
+	t=1796664412;
+	b=kdM+Rkazfwcp21ms0+7v5al80BIvcgdKNBQyXaow5Z3HVqdgFRcwotb6YBvXg1Bqq2AV
+	 kPuacaE8zguiL9lErmnc9+seY5gxrkWGyof6s6AFsUqQS/923EXd2qP40mIfhxNfokZEP
+	 pHEZTJTtkcZGZcfxINAy4MLZo2hXa/92+wudOAPRcGcEfLJ+jOWS6s1tJTHUME5EU+Bj8
+	 OdZpInT4xDuf14BKNiWh0/12LdpVTe+FN5Q5zzsx7kBTM/Ajtv6RdBpmZ9h3MA+jHIfD6
+	 C6jPlT6/aRdwgEGIQUmMWpNI8zVIN5pb6tiifI4GmwyKMcfJf9GPHkybC896CzYZhQg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796664411;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g8T7v8HRfPXhJv/WfZPvaNcrsqAxzZAaxEjWZVEX6AQ=;
-	b=1WF4UwkoyIXUOYTJHnx2KS9nfn7FuNXrF7wR0pjXY4ZYhV9m0OIP25Rsvfiz0RoCzG1D
-	 NqMBbzSzP5hZVUkuc3KCezdSb355H0ONN3xioBXtgGqL7PNF+foB9Ku7lkq0p5YD0bWYG
-	 AtTQWQhgBFeNnH0lZeUm/R7MJXvegSiLyS998w8b67Z4MdAzX3CrO1XaQPevYuFouhh97
-	 K1kNBzeYmhyLFPtDJDaIIofuBg+gq1qxMxtfAB9aQFJ3mj0v7G+DM3pHpqsX8xY5I7gTa
-	 G3NlTYU5LPp70a+LkQ7TTXjQ+Sk+lbmnBmLPYx4MtobjzR1p8YJKkGPT2Gv2tWoILUA==
+	c=relaxed/relaxed; t=1796664412;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=N1uotbYRTjoge169BOJ7QZAuoKziey3IGocnrD8TMh4=;
+	b=nVMZGWR8nDYgGpjUrAevC+7SEMK3a8fRFmsK72S+I/p9jSfuEOOMULFJ2OS7Z7fP4+Kd
+	 VTW9SijdFCQNOx2sqf12j3rEsOkuoXbNfAGhyLy6CStbvVe1kF2AH02be6TkweRxLFh68
+	 bJStcn5Wof9Qp+J5Zww0AfemTyqVf2PqD6Y/rnYkNxbUeGmF+QC3CsE0jHpdLlnYJ6O1+
+	 JlGBrrLffvSM/ZNHI7JKcAQAN/e1eT9jCPBL3UpGzBqy8eeh+49iI0dLkdMqKfr5n3hwu
+	 l2qJCG3y+Vv71VN37jwNUWC0CH+hMipdHLCX9taE9TH/CkUG6iP+bHbRydmXRGGr20A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D6E8F1F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id D29021F00936;
 	Mon,  7 Dec 2026 17:26:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796664411;
-	bh=g8T7v8HRfPXhJv/WfZPvaNcrsqAxzZAaxEjWZVEX6AQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=H/hz0x0A6PB3NVRyg/24Ct2Pnl2xvfHIwbF/u/bQY4yh0ThaleLkuF1O2cdGU07aq
-	 J6QWX+qn6WYVVo6MX1iBL/Tx70voJHlKvHNVHfIauzDBGJYJZ+kJcLzg7HCB5vh2g7
-	 HY6gT7ClAXIEcEfVc3WeqXkfk7CYY3TXnoMuz4JhkawMFXPOAcmcTeMGKJFExwacda
-	 xBQYQ1gepDwPX7tu6gjTvhNKDxYSDvNaF0qs+OJGNw7Gy2qifuCJfq3rFf44QDq49i
-	 alJ9NSokRdEETazz6Rp/6ZjgGTkdoRZQxr3vHRm66z3y5IT8Xg4uv2zF9oegtxGNd3
-	 Fo7ux7MqTWYvQ==
+	s=k20260515; t=1796664412;
+	bh=N1uotbYRTjoge169BOJ7QZAuoKziey3IGocnrD8TMh4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=iEeEgQ3fqYJBLAWNmmWTIkORI1VXMj7OA3lGBuJeNfDfLhpiclCxAnSbVbRbnoOCN
+	 0eYVbJBW213S8laJ8L0b7Dlb2j3e5FQaJCyHKYuOODnYUci6CWm5tAXqzy6+EeM/ed
+	 a+978GSDd0wv6F020UtPx0zdu+jisblBrDzrSfo3c/mTByTAcRv6coDkgMEk06NZ9j
+	 6gty4dv+IweV9IErGfNDDLfCPwcvITljzz/GxTZKm4kyd3DpDRzgPyV1QT4egrNe2D
+	 3rT4+FVwnRJUxlPh7cUMmcSJCo2In47h/PX/SvgJtSlFbD0LdyiQ2YN+HtFqKz3YmC
+	 MpmQFSexywJ/w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 65CAD50E50;
+	by lkml.kernel.org (Postfix) with ESMTP id 34E2450E54;
 	Mon,  7 Dec 2026 17:26:50 +0000 (UTC)
 From: Austin Schlegel via B4 Relay <devnull+schlegelas.outlook.com@kernel.org>
-Date: Mon, 07 Dec 2026 12:25:41 -0500
-Subject: [PATCH v4 1/3] serial: tegra: fix RX DMA descriptor use-after-free
+Subject: [PATCH v4 0/3] serial: tegra: fix DMA descriptor use-after-free
+ and stale completions
+Date: Mon, 07 Dec 2026 12:25:40 -0500
+Message-Id: <20261207-serial-tegra-dma-uaf-v4-0-4fdb99d96117@outlook.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -83,9 +85,12 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-serial-tegra-dma-uaf-v4-1-4fdb99d96117@outlook.com>
-References: <20261207-serial-tegra-dma-uaf-v4-0-4fdb99d96117@outlook.com>
-In-Reply-To: <20261207-serial-tegra-dma-uaf-v4-0-4fdb99d96117@outlook.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNwQ7CIAyA4VdZOFsDZYHMk+9hPMAAR9yGgY1ol
+ r27bCdjYjz+Tft1IclGbxM5VQuJNvvkw1iiPlSk7dR4s+BNaYIUBaOshm1f9TDZW1RgBgWzcsA
+ bawRKypQWpJw+onX+ubOXa+nOpynE1/4l4zb9A2YECprVqDnTQlp+DvPUh3A/tmEgG5n5B4P4g
+ +GFYdg4YYR0Qn4x67q+ASeEkGwBAQAA
+X-Change-ID: 20261014-serial-tegra-dma-uaf-39ed62701ab6
 To: Laxman Dewangan <ldewangan@nvidia.com>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>, 
@@ -97,121 +102,98 @@ Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
  Austin Schlegel <schlegelas@outlook.com>, stable@vger.kernel.org, 
  Karl Mehltretter <kmehltretter@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796664409; l=4083;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796664409; l=3739;
  i=schlegelas@outlook.com; s=20261001; h=from:subject:message-id;
- bh=uhqZxiyHhoasV0kmpW00rQikaNCgy2jfxKN4LB/7/xI=;
- b=/1bNOKwPmaomXJnG2wheUm6Q8eb2S2/Qr5sXu5o0pD/7yPi59NBuhm28mKOM7w7cjL8ou7FU3
- f7X4OOHrWLkAzLhjW0oJ9GKVAj/IKDyRg5HSbSzcptjTs1nGdc3hhP+
+ bh=/eOE7JBgr1NAjEzJVsKxXG9HAXEVhRH38iDLpbXCyXE=;
+ b=MLUyin49SCY7UNEbTlTs0ncYYiicNCXJInayId7oJ/QlVujhyf51RFuPOnYryC44RtjVR5smo
+ SY7J3tI2k4ABxSQEbMm+cY1ZuFpjYApQQqTclgIZeqOUHXMmBLrYVKR
 X-Developer-Key: i=schlegelas@outlook.com; a=ed25519;
  pk=ddgmH7VQaSWderjJFy4hDyq+P7hdHupPxQvwnGRBzCs=
 X-Endpoint-Received: by B4 Relay for schlegelas@outlook.com/20261001 with
  auth_id=1098
 X-Original-From: Austin Schlegel <schlegelas@outlook.com>
 Reply-To: schlegelas@outlook.com
-Content-Transfer-Encoding: 7bit
 
-From: Austin Schlegel <schlegelas@outlook.com>
+Patches 1 and 2 fix the same bug pattern in
+drivers/tty/serial/serial-tegra.c: async_tx_ack() is called on a DMA
+descriptor after dmaengine_terminate_all() has terminated it. With the
+GPC DMA driver (tegra186-gpc-dma.c, used on Tegra186 and later),
+terminating a channel frees the active descriptor synchronously via
+vchan_dma_desc_free_list(), so the ack touches freed memory. dmaengine
+clients are not allowed to touch a descriptor once it has been
+terminated.
 
-tegra_uart_terminate_rx_dma() calls dmaengine_terminate_all() and then
-tegra_uart_rx_buffer_push(), which calls async_tx_ack(tup->rx_dma_desc)
-on the just-terminated descriptor. With the GPC DMA driver,
-dmaengine_terminate_all() frees the active descriptor immediately, so
-the subsequent async_tx_ack() touches freed memory. dmaengine clients
-are not allowed to touch a descriptor once it has been terminated.
+Patch 1 (RX) was found via a KFENCE use-after-free report on a Jetson
+AGX Orin (Tegra234) under UART loopback traffic. It keeps the
+descriptor-leak fix from commit b31245b94207 ("serial: tegra: ack the
+rx dma desc after transfer terminated") intact: the ack still happens
+for every terminated RX transfer, just before the descriptor is freed
+instead of after.
 
-Move the ack into the two call sites that still own a live descriptor:
-tegra_uart_rx_dma_complete() (before the completion callback hands the
-descriptor back) and tegra_uart_terminate_rx_dma() (before terminating),
-and drop it from tegra_uart_rx_buffer_push() itself, since that function
-no longer has a descriptor it's safe to ack.
+Patch 2 (TX) fixes the same ordering bug in tegra_uart_stop_tx().
+It also fixes tegra_uart_flush_buffer(), which terminated the TX
+channel without clearing tx_in_progress, so a later
+tegra_uart_stop_tx() acked the freed descriptor.
 
-The ack was originally added in commit b31245b94207 ("serial: tegra:
-ack the rx dma desc after transfer terminated") to avoid a descriptor
-leak with the Tegra20 APB DMA driver. Keep that fix intact: the ack
-still happens for every terminated RX transfer, just before the
-descriptor is freed instead of after.
+Patch 3 is new in v3. It makes the TX and RX DMA completion callbacks
+return early when the transfer they were raised for has already been
+stopped, flushed or terminated, instead of accounting for it a second
+time.
 
-KFENCE reports the use-after-free on a Jetson AGX Orin (Tegra234) under
-UART loopback traffic:
+The bugs fixed by patches 2 and 3 were found in review (Sashiko, on v2).
+In a 10-minute loopback test with KFENCE sampling every 1 ms, which
+also stops and flushes TX during DMA, the unfixed kernel produced 1635
+use-after-free KFENCE errors, all from RX. With this patch series
+applied there were none.
 
-BUG: KFENCE: use-after-free read in tegra_uart_rx_buffer_push+0x38/0x168
- tegra_uart_rx_buffer_push+0x38/0x168
- tegra_uart_terminate_rx_dma+0x88/0xf8
- tegra_uart_isr+0x380/0x470
+Testing was done on Tegra234 (Jetson AGX Orin) with GPC DMA. Karl
+Mehltretter tested v3 on Tegra210 (Jetson Nano) with APB DMA [1]. His
+unpatched run reproduced the stale tx_in_progress after TCOFLUSH that
+patch 2 fixes: later writes never started TX. With the series applied,
+TX resumed after the flush.
 
-allocated by task 0 on cpu 0 (~9 ms earlier):
- tegra_dma_prep_slave_sg+0x134/0x3c0
- tegra_uart_start_rx_dma.isra.0+0xc4/0x138
- tegra_uart_isr+0x340/0x470
+[1] https://lore.kernel.org/all/20261027065239.95915-1-kmehltretter@gmail.com/
 
-freed by task 0 on cpu 0:
- tegra_dma_desc_free+0x1c/0x30
- vchan_dma_desc_free_list+0x10c/0x160
- tegra_dma_terminate_all+0x21c/0x290
- tegra_uart_terminate_rx_dma+0x7c/0xf8
-
-Soak tested on Tegra234 (Jetson AGX Orin) for 24+ hours with
-kfence.sample_interval=1 and continuous UART loopback traffic: zero
-KFENCE reports, tx/rx byte counts in /proc/tty/driver/tegra_hsuart
-remained equal throughout with no framing or break errors.
-
-Fixes: b31245b94207 ("serial: tegra: ack the rx dma desc after transfer terminated")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
 Signed-off-by: Austin Schlegel <schlegelas@outlook.com>
 ---
-v4:
- - No code changes.
- - Added Tested-by from Karl Mehltretter (Tegra210, APB DMA).
+Changes in v4:
+- Added Tested-by from Karl Mehltretter (Tegra210, APB DMA).
+- Cover letter: noted the Tegra210 testing and hardware reproduction.
+- No code changes.
+- Link to v3: https://lore.kernel.org/r/20261022-serial-tegra-dma-uaf-v3-0-129f6d67f673@outlook.com
 
-v3:
- - No code changes.
- - Re-tested the series: in the same 10-minute UART loopback test with
-   KFENCE sampling every 1 ms, the unfixed kernel gave 1635 KFENCE
-   use-after-free error reports, and none with the series applied.
+Changes in v3:
+- Patch 2: also fix tegra_uart_flush_buffer(), which left
+  tx_in_progress set after terminating TX DMA (Sashiko review).
+- New patch 3: ignore TX/RX DMA completion callbacks for transfers that
+  were already stopped or terminated (Sashiko review).
+- Patch 1: no code changes.
+- Link to v2: https://lore.kernel.org/r/20261014-serial-tegra-dma-uaf-v2-0-b142b31b67e3@outlook.com
 
-v2:
- - Reworded commit: Removed inaccurate statement claiming the freed-descriptor
-   is accessed in tegra_uart_rx_dma_complete().
- - Reworded commit: Soak test ran for 24+ hours, so updated from 13 to 24.
- - Switched to personal email (v1 sent from austin.schlegel@arthrex.com)
+Changes in v2:
+- Commit message updates only; no code changes.
+- Patch 1: removed an inaccurate statement that the freed descriptor
+  is accessed in tegra_uart_rx_dma_complete(); updated the soak test
+  duration to 24+ hours.
+- Patch 2: removed an inaccurate flush example; added Fixes: tag.
+- Switched to my personal email address (v1 was sent from
+  austin.schlegel@arthrex.com).
+- Link to v1: https://lore.kernel.org/r/20261001-tty-linus-v1-0-ecb8576c802d@arthrex.com
 
-v1: https://lore.kernel.org/all/20261001-tty-linus-v1-1-ecb8576c802d@arthrex.com/
 ---
- drivers/tty/serial/serial-tegra.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Austin Schlegel (3):
+      serial: tegra: fix RX DMA descriptor use-after-free
+      serial: tegra: fix TX DMA descriptor use-after-free
+      serial: tegra: ignore stale DMA completion callbacks
 
-diff --git a/drivers/tty/serial/serial-tegra.c b/drivers/tty/serial/serial-tegra.c
-index b0fc4ae3686f..a23a92cebe0d 100644
---- a/drivers/tty/serial/serial-tegra.c
-+++ b/drivers/tty/serial/serial-tegra.c
-@@ -730,7 +730,6 @@ static void tegra_uart_rx_buffer_push(struct tegra_uart_port *tup,
- 	struct tty_port *port = &tup->uport.state->port;
- 	unsigned int count;
- 
--	async_tx_ack(tup->rx_dma_desc);
- 	count = tup->rx_bytes_requested - residue;
- 
- 	/* If we are here, DMA is stopped */
-@@ -761,6 +760,7 @@ static void tegra_uart_rx_dma_complete(void *args)
- 		set_rts(tup, false);
- 
- 	tup->rx_dma_active = false;
-+	async_tx_ack(tup->rx_dma_desc);
- 	tegra_uart_rx_buffer_push(tup, 0);
- 	tegra_uart_start_rx_dma(tup);
- 
-@@ -783,6 +783,7 @@ static void tegra_uart_terminate_rx_dma(struct tegra_uart_port *tup)
- 
- 	dmaengine_pause(tup->rx_dma_chan);
- 	dmaengine_tx_status(tup->rx_dma_chan, tup->rx_cookie, &state);
-+	async_tx_ack(tup->rx_dma_desc);
- 	dmaengine_terminate_all(tup->rx_dma_chan);
- 
- 	tegra_uart_rx_buffer_push(tup, state.residue);
+ drivers/tty/serial/serial-tegra.c | 56 +++++++++++++++++++++++++++++++++++----
+ 1 file changed, 51 insertions(+), 5 deletions(-)
+---
+base-commit: 457bbff1bba6fced8c9cf8dc0de780c74ea6ea99
+change-id: 20261014-serial-tegra-dma-uaf-39ed62701ab6
 
+Best regards,
 -- 
-2.53.0
+Austin Schlegel <schlegelas@outlook.com>
 
 
