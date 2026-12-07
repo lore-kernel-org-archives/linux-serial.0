@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662822;
-	b=Veir9eeBCaSAEWhIVddT3IV2AAD5obCOD/5i4GuqpaNqhngUuQESK2c/SHh59nYaqEaq
-	 ijHLqBvkdjsgC9OZwcffpC5BkoPfvxHZ2/Acj3D2sxOFLIWMjOIgHdvHvYOw69nqu3/s/
-	 Di6BPcddh+/IqGGTPPEKZv0TioQRnL6B0IDLuto8KHP2pjt/+YlnfJVTxT8RonYPt/RSn
-	 Sn23SetmjIRgw11aVXW5kCKVX3LRp+g2enpEqY/OSYhnbDpcyB7omUXNTSSGyrAlGZA/P
-	 AdY+2ITcA2NrVjwkubUXr8QjIGOCo1vqxD3cYr2lgzhSFDDIYJyt2bapatgdk6iPhjw==
+	t=1796662829;
+	b=ZDIebRk3AvFcP/NcFLwwpTXXc518+DRHFJFWLERC7KGEZRAYVTlNDGbNJSGqu0eRGObp
+	 4LzkF/YZAu4cTwXx5fKZ8CrLCeHGvn8JdZoW4Yo3KpVkwo8BCtIb4kjq34TsdKDOf0tI0
+	 uBAJ3Ux+2FOmz8wGyVpMNizT2HCKyzW1Ucg9rEHK/9SKgIzAq5Kx2yXWy1EaSMkNdGSHo
+	 DOOTCqPd3zE/RR2/4DNoXjh5MzHfv0gF5pDZNCyDpTwlMHz2sPVCDtz8Yiq+Ks0fszlA8
+	 a0ftjwljjxmPMp5UgGC0QUBRLYQmO3eDEetPEHZMHQgloTSlUpXC05TwDYfKSY6SnZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662829;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8BgfmkK37lDWckzHfwem6vimHmIdtM2Su5Yb1vNQQKI=;
-	b=cGURxZ6/MSlU0OL9vi2fUbcvRKoDUsE3wcc71ViWG1nhabx2aJ/Y2MCJgBONA61a8jNT
-	 VaRHlP3baB6e29tmGiLBL1S6CIUcr9OpXaY6hSy/sFPZ2qIawGtgoRGeBYZ+hQ0eN51DR
-	 EIUfGlI2mgXP4e6X3c1MaGBb+aQCUqH5FcGmB5m+ZUmKHmlukWndNitPE/JaWcSjWxqjS
-	 iFVVJUKEGWX3g3G3MVBvPzOaZfA6PdwMlhelqQz6OEBSkPdzFKTTu7nykTZGKSj2fYsmH
-	 10Rif8bXZi1BBEHLFfb6FKkXkRT1UtwAxARnOVZKVbxn+IsMP5rfMyPU1ctwMuYBprw==
+	bh=T2vti2reg7w+CnI9BPFHPX0w6Ly4lheuWcEdstNrJkY=;
+	b=J8NYFlA4cy2k4h2MVt3hLk3F9BEDrLQ/h3B1TesIRuQeihPetbh/EJ1c1EnJFenOHLJm
+	 4FofX/tkczTeZJ4f1yEzXXVV3AkzZfazbwD64ZWWR6pjL9H54+nnd+msJyKU/y/mXMUTv
+	 xvyDHNJRR/od/n66ArzKyUWynLsqugEaZ6J9CI+s2p/DB1OgDLsnTW7biV9Ps1rh2aQ7q
+	 oI28WJ8NJznHV6m67Zki2vCbS4VReFsVGrqHGJzIWg3I7ICMP0sKOHntks/R02ctzOgD/
+	 B0gEovWPdSTN9crsmJWAP1iS6Qnuu4ShWsTL3wzk2WRnlillM3S0ZFq7KYZU54bj0/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KygKI+vL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gm7pnQt/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD95606A31F;
-	Mon,  7 Dec 2026 17:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80AE9606A31F;
+	Mon,  7 Dec 2026 17:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KygKI+vL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1764C1F0093B;
-	Mon,  7 Dec 2026 17:00:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gm7pnQt/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 498181F0093B;
+	Mon,  7 Dec 2026 17:00:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662821;
-	bh=8BgfmkK37lDWckzHfwem6vimHmIdtM2Su5Yb1vNQQKI=;
+	s=k20260515; t=1796662829;
+	bh=T2vti2reg7w+CnI9BPFHPX0w6Ly4lheuWcEdstNrJkY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KygKI+vL5tc7i3ZxuiUS/BQrUdA4bafUGjeQ4ZYNqNw++x60i0rvj0QJOoeLZSnso
-	 FfphPOl39v/+u14HSI1Dq7fhAlcXip+gOwnmScf93SOwe/xieX5pHUWym6BLSbIS6A
-	 8I2b/AETR2OS1djnnZd49PAq7WmLKsY4YuKzKOKJcp6BziVxW8SDKZC1lql4e//+Oy
-	 rTYruCUW8VND7D+SoML4UxQQjLyaYaBEleLbAJPSY4w2Fkzhb3TrlwuayVXd2g1RuF
-	 GdtQfXO8TbACyX1a1VSe5wdoT6vZcm37mt5PmyfTLKAQF8Gqj7rJn9Tzt1Rwr8kDuG
-	 cUWMCfffwumSQ==
+	b=gm7pnQt/dY0OtgfEU28TeBPRhTAFGmcpxuVXkfWgOxC+mhehOnq2IgFR+ZnGo8FAS
+	 SnX0CaNJqllwdWdltp5l57LoX3rx5/CIsAyY0j6KXLYOYTfXDhEnwhhVeJV/lzzPlu
+	 UWqAvPMeeayzUi3qu0UzR0XbUTM7MvYafGZ/dx50FPv6Kwqo80CVQQqfdwB1e7XQAX
+	 E8WXo8ORBagoz9dXZTsDwuiejnyapFkeYsyKUaKF4Ry9ofc+mtbuSr4DSIbPSCH0Wb
+	 Ztk3we85ZBGgKxxSATkA0CFSrQlZQXLslTTTpn4V8l3ViEuEs5o3RmB3usGPCavhdH
+	 RAJeR1sZ3zFcw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Vineet Gupta <vgupta@kernel.org>,
@@ -51,9 +51,9 @@ To: lee@kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-serial@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 09/10] serial: arc_uart: Implement remove callback and clear membase on failure
-Date: Mon,  7 Dec 2026 16:58:26 +0000
-Message-ID: <20261207165913.619240-10-lee@kernel.org>
+Subject: [PATCH 10/10] serial: arc_uart: Avoid storing ERR_PTR in port->membase
+Date: Mon,  7 Dec 2026 16:58:27 +0000
+Message-ID: <20261207165913.619240-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261207165913.619240-1-lee@kernel.org>
 References: <20261207165913.619240-1-lee@kernel.org>
@@ -68,79 +68,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-arc_platform_driver registers a UART port in arc_serial_probe() using
-devm_platform_ioremap_resource(), but does not provide a .remove
-callback and leaves port->membase populated if uart_add_one_port()
-fails.  Unbinding the device or unloading the driver therefore leaves a
-live tty port pointing at unmapped I/O memory and freed devres state.
+arc_serial_probe() assigns the return value of
+devm_platform_ioremap_resource() directly to port->membase before
+checking IS_ERR().  If mapping fails, the static arc_uart_ports entry
+retains an ERR_PTR value that console code tests only against NULL,
+resulting in an invalid pointer dereference.
 
-Implement arc_serial_remove() to call uart_remove_one_port() and clear
-port->membase, clear port->membase if uart_add_one_port() fails, and
-require port->type != PORT_UNKNOWN in arc_serial_console_setup() so a
-concurrent probe of another port cannot re-register the shared console
-during teardown or before uart_configure_port() configures the port.
+Validate the mapped pointer in a local variable before storing it in
+port->membase.
 
 Fixes: 8ab5fc55d7f6 ("serial: arc_uart: fix of_iomap leak in `arc_serial_probe`")
-Closes: https://sashiko.dev/#/bug/linux-7d7dec2a-1e35-4937-b0ff-4dbeeb3017fc
+Closes: https://sashiko.dev/#/bug/linux-f8b0383b-3b62-4e9f-a7b2-9aa2f5cb1340
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/tty/serial/arc_uart.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ drivers/tty/serial/arc_uart.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/tty/serial/arc_uart.c b/drivers/tty/serial/arc_uart.c
-index 3988e5958896..ca07c11844de 100644
+index ca07c11844de..55526de22e4a 100644
 --- a/drivers/tty/serial/arc_uart.c
 +++ b/drivers/tty/serial/arc_uart.c
-@@ -489,7 +489,7 @@ static int arc_serial_console_setup(struct console *co, char *options)
- 	 * init yet. If so, defer the console setup to after the port.
- 	 */
- 	port = &arc_uart_ports[co->index].port;
--	if (!port->membase)
-+	if (port->type == PORT_UNKNOWN || !port->membase)
- 		return -ENODEV;
- 
- 	if (options)
-@@ -570,7 +570,7 @@ static int arc_serial_probe(struct platform_device *pdev)
+@@ -570,6 +570,7 @@ static int arc_serial_probe(struct platform_device *pdev)
  	struct device_node *np = pdev->dev.of_node;
  	struct arc_uart_port *uart;
  	struct uart_port *port;
--	int dev_id;
-+	int dev_id, ret;
++	void __iomem *membase;
+ 	int dev_id, ret;
  	u32 val;
  
- 	/* no device tree device */
-@@ -624,7 +624,21 @@ static int arc_serial_probe(struct platform_device *pdev)
- 	 */
- 	port->ignore_status_mask = 0;
+@@ -601,11 +602,12 @@ static int arc_serial_probe(struct platform_device *pdev)
+ 	}
+ 	uart->baud = val;
  
--	return uart_add_one_port(&arc_uart_driver, &arc_uart_ports[dev_id].port);
-+	platform_set_drvdata(pdev, port);
-+
-+	ret = uart_add_one_port(&arc_uart_driver, port);
-+	if (ret)
-+		port->membase = NULL;
-+
-+	return ret;
-+}
-+
-+static void arc_serial_remove(struct platform_device *pdev)
-+{
-+	struct uart_port *port = platform_get_drvdata(pdev);
-+
-+	uart_remove_one_port(&arc_uart_driver, port);
-+	port->membase = NULL;
- }
+-	port->membase = devm_platform_ioremap_resource(pdev, 0);
+-	if (IS_ERR(port->membase)) {
++	membase = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(membase)) {
+ 		/* No point of dev_err since UART itself is hosed here */
+-		return PTR_ERR(port->membase);
++		return PTR_ERR(membase);
+ 	}
++	port->membase = membase;
  
- static const struct of_device_id arc_uart_dt_ids[] = {
-@@ -635,6 +649,7 @@ MODULE_DEVICE_TABLE(of, arc_uart_dt_ids);
+ 	port->irq = irq_of_parse_and_map(np, 0);
  
- static struct platform_driver arc_platform_driver = {
- 	.probe = arc_serial_probe,
-+	.remove = arc_serial_remove,
- 	.driver = {
- 		.name = DRIVER_NAME,
- 		.of_match_table  = arc_uart_dt_ids,
 -- 
 2.56.1.915.g69d5ec7298-goog
 
