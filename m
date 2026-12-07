@@ -1,63 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670218;
-	b=dSholQVc0puZI0WPc3wF3IbdTEZiOO9oR8BatuWp3xIXFPVe+t1j0kzvA9eSGrF7XuHt
-	 EtbiySKEdg0xzH3BglB2ygwpAaAb+vUbb9YZMZfshcDNQ5Wk8xWon3etGnVwvSTk0t5v2
-	 L++qv/mhcAPRaY0JfOChuZjtnffdBs42NDdERzxjZUTlkSwslJnurYC6uD4EXDOu2Shl/
-	 92fyiRm+xcGLe3GWcI1gN2BBJSOAqbcwyqaKyfF+s1N4jrRGo0U+btsMdgVNYzggBdWLo
-	 QBRXB+aEj+HYRLMjoLlqxzjzQPJ1wSH0WyVlNASDBNDdl76zaHusbDe8rOWTGgBFDnA==
+	t=1796670519;
+	b=sJqkLgSdXEGVJo6WLDkyYbpUIfzWpFjuokPK03GxVY0Cqn2GG9oMU725jAilBT6p2Ldg
+	 p8dBS7vuzMxEqEuGZCcTcIheWCtn/XR5FuKONBQdguA7Av8VTujqmKijwhr9+rGdAyi0k
+	 uIzaBg7AlHMvYK7WJMUjp0UaaBq6/9cbRVr+QNRFp+LRKyWuiP1GMwlDqLtNDECKNNiGI
+	 GuRNYTWWux9ODRZElLdTObRbRlvI6nIkLv6ynPm0SJcRKI5HyVSbXqjjXgDHjl4103njK
+	 9Be9J5NHlm2yncmaDuxdlECxCxH4y4slKMOd+g/kgl+X6pBME1oPjAX0yVYtzcA7Nyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670218;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=77tZ7kTNvWg6yPRpDVBCdp63xOTKm9TheKCLZY6AN/M=;
-	b=UAQUG8fysDVDIM20JlbpLFtTzrSkAWu/tEu+WH5sB0Bt5bBbCeZRvo1sZQ6VEsMxXVgJ
-	 RdNTt1eSfKuzJ3tGnWz5MjBNUA9jf1JzZg9QsD93If1wEnBii78E+oeLE3S3f2EzOnCXa
-	 IflehseQkVIjLFMbD9TSk1RN5Wa4qKlDiRCVJh7wt73cc1qK3J+YPMqYsaaMYQJnJc4yY
-	 jc4eZGCXbv22VGiUOdWnGszPCDFC4l6MftNEzWhseNOBaULB/4wsXoJ/xZKIkUnPB1TcP
-	 /k8dG4wVfo/ueBTohSqoyc+DhQjIQT2lWoixV+vdnRtJmb7NqZGvemIZaTEh7gyV2/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670519;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=L4z7SSECPdZXZX23+EXVvAixLzjzTCMXRAWTvJwNxL0=;
+	b=fgt8spjA8SUfOfVGgzTmTFca/ZLaqCvOga4bbPufZxjGt728EQeYhceTtUpW6kqRUh+t
+	 P4idnpSI0MOV/Sw1uXcX/nkR70ipHv71V1o/lwU3nAzgD2jXshf/E5tY3GtFfWxMhBxQm
+	 rRLmgy+wGdl8RMbazNYc14EIciF+WvRhrLLizVAKHrVmzNcLhFjUf1oUa+0W9LKfnAtEQ
+	 r7LZHhBCdLOfhkcWuQnFEVCaCqwJZIR1681O5ZKHttHXD1S8n3fmSFKO47jrk5OZpaA2l
+	 D7505QOURg1Aq7g62UqRZPOJP8bPxxI7MftjMY2VbvCXao51wbGWbIzPb0EPNw6cGTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/sUAlg8";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H9NLQBBR;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9EE606A31D;
-	Mon,  7 Dec 2026 19:03:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B834606A31D;
+	Mon,  7 Dec 2026 19:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B834606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/sUAlg8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148DD1F00936;
-	Mon,  7 Dec 2026 19:03:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796670218;
-	bh=77tZ7kTNvWg6yPRpDVBCdp63xOTKm9TheKCLZY6AN/M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a/sUAlg8+iprU46dxdXL9pbIwTzZFtIJ0YhkVlUNwcBzYALcU9JwC71Cz418CrMk1
-	 DuEKvv37f6DPMJOERQXM/7mBrioCeuxRJk/jcYr1Im1KDj2FUZI8u+nP7dOwMxJz/v
-	 2wBtP0FQfiZBshoHIrhZ1+9A0nKTX8UTXGJjizpKCwBB1Au42OiWRSem/tsZTUFxTR
-	 df/XggogCb9+nO7pVBISSljtSnbkZBGnLPiZjDXV68oCuLwl4vBw2xDZ2xzRYRnbH/
-	 kZx1eDmd5MkBoEIncSwI4g628s/k+TzG5kcVIQOpMmdTkUWUG/ecLFHibwFUzx8L4h
-	 uYYY80TDrE1kw==
-Date: Mon, 7 Dec 2026 19:03:32 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Biju Das <biju.das.au@gmail.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H9NLQBBR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796670519; x=1828206519;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=L4z7SSECPdZXZX23+EXVvAixLzjzTCMXRAWTvJwNxL0=;
+  b=H9NLQBBRIZ0vK+2QQtcCoeTbJc5gZCTHjFJg3urt7UfXmudolINlje7q
+   TRcfIIJFtz4junXmb3UQiUPL7gJZ5ncnhRfbwCSnZ2mIzuTRRUvfXjP9S
+   UhE2SrzlDpj7XwD/IGsWgq0FAlQ5w4a43VYlfq1YaOD3K2pmbVWivNohE
+   vO8FhEz5ZOYpljkU70/nJAw8w7WwjwNbZGpnqrXCe7dY4WPRoaxfIb8jR
+   BBDT0hmCyf/nEUsvyw0VL3175DyQkZNCxqGIyTrVUrNZqKxfry6o9zjUm
+   ksdq9YwkNW0QsLXTr690zHhCz18G3UapwQWpTfLQrsmQPd+itn8GfLHMu
+   w==;
+X-CSE-ConnectionGUID: uv5KzHzxQeyLrNoJD8TVPQ==
+X-CSE-MsgGUID: xlIEKZxnQ5CncELt7HEmHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5643738"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5643738"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:08:39 -0800
+X-CSE-ConnectionGUID: nXdzDlhBS5eRp1rEeKcu8w==
+X-CSE-MsgGUID: CSukSdmdQfqdD1uSdTtCKQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15159652"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:08:33 -0800
+Date: Mon, 7 Dec 2026 21:08:31 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Daniel Golle <daniel@makrotopia.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-Subject: Re: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document
- RZ/T2N support
-Message-ID: <20261207-grip-gown-f1465dfaf883@spud>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v2 4/5] x86/platform: Add MaxLinear Lightning Mountain
+ SoC option
+Message-ID: <axcEL-tTVb2ASwaX@ashevche-desk.local>
+References: <cover.1796654085.git.daniel@makrotopia.org>
+ <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
+ <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
+ <axb9VfA-W4Z1RhK6@ashevche-desk.local>
+ <b1f837c9-2c84-4a49-aded-8761772e1c49@intel.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -67,151 +96,24 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="OG96Usx4qW+2Alhk"
-Content-Disposition: inline
-In-Reply-To: <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
-
---OG96Usx4qW+2Alhk
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <b1f837c9-2c84-4a49-aded-8761772e1c49@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 06:31:58PM +0000, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->=20
-> Document RZ/T2N (a.k.a. r9a07g076) cpg-mssr (Clock Pulse Generator)
-> binding.
->=20
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-> ---
->  .../bindings/clock/renesas,cpg-mssr.yaml           | 30 ++++++++++++++++=
-+++++-
->  .../dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h | 24 +++++++++++++++++
->  2 files changed, 53 insertions(+), 1 deletion(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yam=
-l b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> index 655154534c0f..1db1d1c70229 100644
-> --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> @@ -52,6 +52,7 @@ properties:
->        - renesas,r8a779f0-cpg-mssr # R-Car S4-8
->        - renesas,r8a779g0-cpg-mssr # R-Car V4H
->        - renesas,r8a779h0-cpg-mssr # R-Car V4M
-> +      - renesas,r9a07g076-cpg-mssr # RZ/T2N
->        - renesas,r9a09g077-cpg-mssr # RZ/T2H
->        - renesas,r9a09g087-cpg-mssr # RZ/N2H
-> =20
-> @@ -75,6 +76,7 @@ properties:
->          - extal     # All
->          - extalr    # Most R-Car Gen3 and RZ/G2
->          - usb_extal # Most R-Car Gen2 and RZ/G1
-> +        - sciextclk # RZ/T2N
-> =20
->    '#clock-cells':
->      description: |
-> @@ -108,6 +110,21 @@ required:
->    - '#power-domain-cells'
-> =20
->  allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: renesas,r9a07g076-cpg-mssr
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        clocks:
-> +          minItems: 2
-> +        clock-names:
-> +          items:
-> +            - const: extal
-> +            - const: sciextclk
->    - if:
->        properties:
->          compatible:
-> @@ -119,10 +136,21 @@ allOf:
->        properties:
->          reg:
->            minItems: 2
-> +        clocks:
-> +          maxItems: 1
+On Mon, Dec 07, 2026 at 10:47:05AM -0800, Dave Hansen wrote:
+> On 12/7/26 10:39, Andy Shevchenko wrote:
+> > Is the 2026 correct year there? I think we also need a double check on that.
+> > The chip itself is like few years old already if I'm not mistaken.
+> 
+> 2026 is just an example from me who knows nothing about this hardware.
+> I'm assuming the experts will fill in actual, real dates.
 
-I think you should call this one out in the commit message at the very
-least. Otherwise,
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Yep, that's exactly what I implied with my previous reply.
 
-Thanks,
-Conor.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-pw-bot: changes-requested
 
->          clock-names:
->            items:
->              - const: extal
-> -    else:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              enum:
-> +                - renesas,r9a07g076-cpg-mssr
-> +                - renesas,r9a09g077-cpg-mssr
-> +                - renesas,r9a09g087-cpg-mssr
-> +    then:
->        properties:
->          reg:
->            maxItems: 1
-> diff --git a/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h b/inc=
-lude/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-> new file mode 100644
-> index 000000000000..d554106dec23
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-> @@ -0,0 +1,24 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> + *
-> + * Copyright (C) 2026 Renesas Electronics Corp.
-> + */
-> +
-> +#ifndef __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
-> +#define __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
-> +
-> +#include <dt-bindings/clock/renesas-cpg-mssr.h>
-> +
-> +/* R9A07G076 CPG Core Clocks */
-> +#define R9A07G076_CLK_CA55C0		0
-> +#define R9A07G076_CLK_CA55C1		1
-> +#define R9A07G076_CLK_CA55S		2
-> +#define R9A07G076_CLK_CR52_CPU0		3
-> +#define R9A07G076_CLK_CR52_CPU1		4
-> +#define R9A07G076_CLK_CKIO		5
-> +#define R9A07G076_CLK_PCLKAH		6
-> +#define R9A07G076_CLK_PCLKAM		7
-> +#define R9A07G076_CLK_PCLKAL		8
-> +#define R9A07G076_CLK_PCLKH		9
-> +#define R9A07G076_CLK_PCLKM		10
-> +
-> +#endif /* __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__ */
->=20
-> --=20
-> 2.43.0
->=20
->=20
-
---OG96Usx4qW+2Alhk
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcDBAAKCRB4tDGHoIJi
-0p+eAQCsNpKt0goZNxTtSVir3phEbPRNLDlde3AU9BskoJ5d8AEA3FX8hKeKq52p
-Oznqinj2T63ZgU8Wyhy1F92EBzujngY=
-=yede
------END PGP SIGNATURE-----
-
---OG96Usx4qW+2Alhk--
