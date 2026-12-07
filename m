@@ -1,110 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796629178;
-	b=Kh4VOpGweL2vOuR97dzvHK44fZKes0AHflyihDTQKIEx6HVV6ci4jkcRaqkzAmW8GG3q
-	 1RD5HRPIfZlJZcuTaiLw21lWQmrZim86JMoTCarBupym71VBLIMtIufRnbbTXddtPseyJ
-	 1/yVknyjNtS2Hwf5gdLa4L5LDkzPXseteeZ1SKz+o0Wv8zwSRVT9XQHfFY0yligR4L0wp
-	 HXFvBOQ4UR7pNzHQywr0ElClrjUDnRfFRZkximA4qqIP/ezT2l3xw5WHz/ynd7v3IsQNr
-	 aKudoJkGLpNpVRUJIRImPsfDYPoqfxHgo3UnjoepUHToPnzlS3dR1nDtm/90UwhvA5Q==
+	t=1796633568;
+	b=CM39Nlk2bUir/CTldqKrI1Y0x02VgH1PGcHhdhsseRGF/E+VDxudPH9XStBI9uq1Ayfu
+	 rO3xVkJLYAHhqWsvfFliRIwYMAnZmIGUFKYxcaWXEAiuIb0wbj+MbCTkhDAa4QH6Exd9x
+	 kjbOAmOJVB4LF3Az1dVSA0RHEUwg9CTBDPBvU4EwuF8Qo3Qc5oP+fMKmMACZRny4H9fg3
+	 e7mfx5PGLJfr4Lw/kRhBjiL8TFbbSywW2EoZ9I1UnRL0XHDDcV5FntYAIa/ZBgcJSuuF/
+	 CQleNL2jF3Z8ZHEPSWFV2Q/ftTYxV/NWyXUMBO43V0GrVTl78Ucp9RB1lLcV8D061eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796629178;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633568;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=s/4qQj+CMI/etfjzHliB6DGtLtRkhQCcMKOe4BN7WW0=;
-	b=NTxCmILuIv2Rh5I0MFv0vpIcW0nRpo2omZEUXdDt65XuN8MtzT60FuB40sW9Pcj6e4GI
-	 77J9uAWl7wIGPhMJTh9ppy+fMws7BIc9W4vzGvJBh+Pau9bJLmT8RUECN6iTcQGxk7FQ2
-	 YuYiUimQPRPNhVR7UmunpBMpNujrq/2biVbmg4Fj6fNTJSdS62XH0wZfSN9EJ57faLdvF
-	 weJ9/rykM3+um9/qCug2BPPA1QXU7oKk6SnVuuCfpnwNoS3LNPggUanwYmVNzA0kqtab6
-	 dWNivhzZBzIKnbuslk4CvctmKzZ8mYkOAeU/4AMwm49IOO19iVYIyYO/Z87/CiY4Srw==
+	bh=78yNDh895I/fgB9sjbddiIrTwrA5iMTqJ8ea5zr0gZM=;
+	b=bkUis8yg74uRooBP5Hy3P4lM4ETknjKqXGWi4nP0rcz4L9u/rpLMOu97Pn3/v9FHV0YI
+	 XKHvrVOVYlDHPuwl6C0ljfUHDBhu8sSvVp1PRk7GC417LbAO029jU6zm+4YrSNcwFbrn8
+	 njwvOZ94ly3o7mhLgAAlpDu/MFXuWtzVO520htuvMGWerEvPlrNQK1Zxu8Eqw9r+Wcz1K
+	 4M5KLaVrjqZM3C12QN74ZzevaTD1hVhmbUKPPdNYIr2Hf+mgLlf1e3MdKxpiNjeuBuqun
+	 WF7XIr628MxxsknIRp+Jo4p8ums6sFAdPZvJdpW+bPMHPHMndKnYq8aPZAAzrONAlGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=aoJ6Joz5;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0uasApb8;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Je1IEVEE;
+	arc=none smtp.remote-ip=202.12.124.137
+Received: from flow-b2-smtp.messagingengine.com (flow-b2-smtp.messagingengine.com [202.12.124.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C0D606A31D
-	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 07:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C0D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CE6606A31D;
+	Mon,  7 Dec 2026 08:52:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8CE6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=aoJ6Joz5;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0uasApb8
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Je1IEVEE
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 101911400386
-	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 02:39:36 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 02:39:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796629172;
-	 x=1796715572; bh=s/4qQj+CMI/etfjzHliB6DGtLtRkhQCcMKOe4BN7WW0=; b=
-	aoJ6Joz5Kavce0SVpvNTqduxL9W/uBtZv6WzL5zP+bp6fg6UqWAkW1NXMStRK+iT
-	7hFysjq4b+Nu/jiW82bfCDcmuAbnGhDDnYgOZ5MoSg7rhReYdrI35kauaQW0rMLU
-	SGkJf2nhEDVa/2/TyE3H97JRErtQ7Gx3ZPadmHRzswucROtNALjzmUOx04FU7l0w
-	IQ+lgq8CBl+qH8mgJBZkMd0bPIAUoFM4JpTNPPd/O99ewUAphKKT78lZlbKZP/38
-	7lNxniKIwXPA25BeO3EMcSQggFswgCvcRCwIIpgL3x29TpW145BnKtDpGP/i4wDd
-	hz1mHQMMP9q9yaQYiE4cGQ==
+	by mailflow.stl.internal (Postfix) with ESMTP id D65811300165;
+	Mon,  7 Dec 2026 03:52:45 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 03:52:46 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796629172; x=
-	1796715572; bh=s/4qQj+CMI/etfjzHliB6DGtLtRkhQCcMKOe4BN7WW0=; b=0
-	uasApb8CpEjC71tREYqmihvJSB0VLsxxmmm57X9yNIy3CRWPfHWQd7WBBHhFpYFA
-	pYHByH++LlVLMQ48wcT3/4IS+fL3zbjiTyif81ueigQtfXezBi9yeuToyc15SU+u
-	Ck4T+6CTquaXJZI9x1lrRAy7YCtUsUummnS0Aar/EUMBp0BB6pFWsEcxOf+wQxv5
-	Q4wEC2VdGOcN6xwblra1PrtxN4KEJkSz4cN3rqlH5TYyd1tI4ZCUG09+dnJN5sAl
-	XyyInH//x/P9KyNfCp+wHZBJiWXTn49RvUdrCfK3lQF/RFAQxOp+LjSGcZTjux0K
-	btg9V1beMaiVOk67n21+Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796629172; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:OpyIWMVJRi3bBIXPQ8zVW8Iavm54tXFPb06/wcC6z5h1LMh
-	4wsEeB1swH1iGTL/KzM/Z3IWpxZskkOfKsZ6GyXUFJvTQfxZpHyu5zUj8xSQCZ2p
-	OIP999Eu6/PDY4bJ1mgDKos9FR8D3ZHqnOaP2aIknLhonogwsNBco+DErnMfWGbI
-	+LEXSfqkr9WnMZbrXsqPukI8AjdD2NSFHXLHkyEJmifNmVhRJcaFk4HUjCEX08Ng
-	1ON1xj6k1ILHwAJLtGeNsaXxYFYU/p7jEPYud2U5Uf2MOf4Tsi5zPQ7VwdTSDhHK
-	dxJGiWci7M06PW7CzGSClcd5vxZGj9skVCDvWGw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:D5IDHGbKUdx4fGN9j4BeQSg1nkYCRtzjImqBrcPKZgU=:KFqY90y/6gExEx7CvQQOatgT+97g7To11cC6lwgKuNI=;
-X-ME-Sender: <xms:sWIWaxs84I6xH2-3LiZ1FW3RwCaHcgAQxc_kxEBAYD-JJuHlcO2Vug>
-    <xme:sWIWa1St7PkVUlfp9AKNhnARB4h5R7raBe9zPe_2ekizQDQY6OBfwmGIMnDGe1qK2
-    2jT0T4XB7NZ0jh6kJquyJ5uCJJ_K29vNLxrV5B-yw1SgYohnf9js32h>
-X-ME-Proxy-Cause: dmFkZTGUvszCPYgrpNos/IOWiqwpD7pa04d10WrAm7RnuAnDc4/gtXA3f+JOEtGPzCQOey
-    6tDh5cmt/5jSrRxpMmjb2TwUx+POFzOeYZTut9SCie773jcrcOqMF4qWmXJtZOVRT2iuEv
-    dc6/mx5TcLGVugAqQsAOp/cbszAjdMEETuzsRgH3bPwQxjv3jAT5fOBwH2ub7zqH2GHoJe
-    aX7ss5po5DhmqFqA381YTF12mgFeqD/tcRZaR3ayo65mqBjR9Ec1kI5MvUFEF3ccFuLuBd
-    gWmjLwgG3zSjJpcnyv9sHoz8WM6CevsCydXI80JLsYkzrUDTz2ajlmhY2FOVEZSpmhjaKo
-    8+aS9pxXWRxxZxNHDexG1GgSOjHLuy1DZmebXcboggAVsaNq792AcdXkDsDvOGu6Ga8H/q
-    fVMQTrTk39ghR4YfXsMuyA0s/n6SSgjEVBw7mUEZoNCqPnwypHsv1z64xZB7xMIheepvaJ
-    68hEbjw08L1XCIMO1NtKwhWSxKQbBI2srdQHlliWdjeGEEjiUWJ6GNP2IczG5gLuBAXCfi
-    VDUENB67ks4zRF1pY1HODhdM1kKxvnCRDH5kgmPAqE5vKZMNKwPMzBe6xgIn0N3WHFxvz3
-    zja+ThGwv+MY9MOX5oe8zdi045yJmHxtDHhmyVALsugTl15dIJK1x/KjgWYQ
-X-ME-Proxy: <xmx:smIWa9NyNwYPmZEa4_f3RsjGBKcZoHcYbkERWgcBE98kYgD8Lrc5kQ>
-    <xmx:smIWazB3vnsJhlIE21iMJRfZGVI3BwGJQFwAyqPZL1jVR_ewgG4OnQ>
-    <xmx:smIWa263i6vC6f8Vu9XAKpOZeq-RT-wafz_HdFTERmBJVT4a3uhniA>
-    <xmx:smIWa15ltOdHsM66ulFBeN0zQ4Hr71yWwvyAAtIM9YypN2cDtHWGdw>
-    <xmx:tGIWa3yInDKL9aHN3xT0ig8j9Uq4AnJMh0UmcKWREdygl1DgHzmniU7F>
-Feedback-ID: i56a14606:Fastmail
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796633565; x=
+	1796637165; bh=78yNDh895I/fgB9sjbddiIrTwrA5iMTqJ8ea5zr0gZM=; b=J
+	e1IEVEE3k/6kO2sfWSgFL6YbED8W783nOwmIBefHUtFF/2WDEA/lHX3IPP24ayyp
+	z/Czgx9oC/F6DWiv+fn23GOGJHPdkTJKmrgVhGHrNg383Pj2M2FLnq7NU90cONaZ
+	o2f1B1BVjvxa9ZO8HJ/cPGs5M3EoJMYS72L6LQjyzHFO4llDGmxFAdyMreSvjmMS
+	N+vUe1f0cZO1i+2K+0EPfSTw390YXBRkGG4AeEe7DOy2lcjC260rOX4JEuEKwq4T
+	aokEP0o9fTxmKHEquNA3oqBggA0G1ituNjupNOi/R+CpmhdntFoUelOEI6bwGWMF
+	M4VtnyYs3RdDK+khUb4Mg==
+X-ME-Sender: <xms:2XMWa7L6r1S1KdqvoIUnne8Z4w4kfUnH8xcjj1eKMkY6c-_JYuSGbA>
+    <xme:2XMWa5990H0dwpq1rysK9lU2SZfvkwQwvNl5QKZu97HIwilw17NoudPIR4jHua3n3
+    kk2lZuAQCN4C8tqj6CpRE64oMGVyona3t9eop2dXqaMUY731SddOUJ->
+X-ME-Proxy-Cause: dmFkZTGvc4Z9NJ/Ic9v6M5EopgerCEbhR9D5kX9TFRJ/UHBOA41j+2zS+Y3J0pPffjTZqd
+    bdZbSB4Iwpi6LDxvx54VU8dwE3ODS2YtoAS32qlfqkL7b0DDoTq+AztOxf8SgsPSI3IdDb
+    +dRunCksMpvsTvjkKUGViqgz6DifZfszHqdVx/hH5L0lVx2JFxUZOz+sDHpVWMZsp4q+hS
+    dPbgBk2L3T1ClQUI/GJRml2thuFd8Rmo56v3eBO+B8uxO/RIu5KP1OLskBChSMPh8PwETl
+    qsx5ust9VTgC+QMCnCbDklk6jcHG79Q45Tl5FQR1rjXcY9/72uYwk8vH71/cCDECEs7vib
+    zhRkfPPOz4q3WmKOt7uogTNARNzeuMnOUhGY+zvpKBQ4S3oVDgIEVrhNISN2gOlQvn1ZsM
+    bNmxiZaPaHXLdCrgJhHTv2WLwalq9bP26kv3evuIRzyPgZGopyVfVWrwlbdKO5VyzTj7TK
+    4Izoq29gsybTt7MJEAMNFFMOo5Sr2K4457VtefdaIudm17hnx1tHdVVAk0SfcUhkCVrR6J
+    NNAKJibEAkSPcnDW0CK0CwbfAF+4Pma/HnS5vXlTu+LKDu/o7tElz+FVJaqNsbx2wqDTWW
+    7+f5cmfgvt20Hcs5Ac8Q/iN41tGQkcszf/C2WsUVgs96XKwF6wCN9OEWYv9w
+X-ME-Proxy: <xmx:23MWa2oghWOZQSHSq1DBmS6fS11d3oI5q-tqvgP3feXhUOj4EEob4g>
+    <xmx:23MWa3sK-_iChZaldH0TaNMYbcYaId4lJlsWd18SBSV4rHj0ofMVzQ>
+    <xmx:23MWa13Qzz1rKpcRkEfogrbWYjeHdZx4ciSvIW_WG3qsftGaO1SJpA>
+    <xmx:23MWayG9bZtKKIJvkRFvh1e09QmrPtlu84Z8drDCH0b1Lin_gT3xrg>
+    <xmx:3XMWax9lDzohpOVcWDZI2JDQdoL-jJVV5hboIbbBGVk9Vj-qfGh1Fk2P>
+Feedback-ID: i59e84a84:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1792632A0099; Mon,  7 Dec 2026 02:39:29 -0500 (EST)
+	id 4A617F8009C; Mon,  7 Dec 2026 03:52:41 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
@@ -115,66 +83,87 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AaQ6nIyYvnaw
-Date: Mon, 07 Dec 2026 08:39:02 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Magnus Lindholm" <linmag7@gmail.com>
-Cc: "Thorsten Blum" <blum@kernel.org>,
+X-ThreadId: A18ay0U8nVZk
+Date: Mon, 07 Dec 2026 09:51:51 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Arnd Bergmann" <arnd@arndb.de>
+Cc: linux-alpha@vger.kernel.org, linux-m68k@lists.linux-m68k.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-serial@vger.kernel.org,
+ "Thorsten Blum" <blum@kernel.org>,
  "Richard Henderson" <richard.henderson@linaro.org>,
- "Matt Turner" <mattst88@gmail.com>,
- "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-alpha@vger.kernel.org,
- linux-m68k@lists.linux-m68k.org, Linux-Arch <linux-arch@vger.kernel.org>,
- linux-serial@vger.kernel.org
-Message-Id: <d6308de5-94fb-4844-8521-4aab1bc9cd64@app.fastmail.com>
-In-Reply-To: 
- <CA+=Fv5RN-LnnAbR74dHLc+htqiM37RnhV6Qsfp8cZW08Cb4YsQ@mail.gmail.com>
+ "Matt Turner" <mattst88@gmail.com>, "Magnus Lindholm" <linmag7@gmail.com>
+Message-Id: <cfd73ce2-ad77-49cc-aa9d-783b7eb63b55@app.fastmail.com>
+In-Reply-To: <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
 References: <20261205122309.104396-7-blum@kernel.org>
  <41d93864-08fc-457b-9c68-04897e0331b7@app.fastmail.com>
- <CA+=Fv5RN-LnnAbR74dHLc+htqiM37RnhV6Qsfp8cZW08Cb4YsQ@mail.gmail.com>
 Subject: Re: [PATCH 0/5] serial: Share legacy UART I/O port constants
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 7, 2026, at 00:27, Magnus Lindholm wrote:
-> On Sun, Dec 6, 2026 at 10:21=E2=80=AFPM Arnd Bergmann <arnd@arndb.de> =
-wrote:
->> On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
+Hi Arnd,
+
+On Sun, Dec 6, 2026, at 22:19, Arnd Bergmann wrote:
+> On Sat, Dec 5, 2026, at 13:23, Thorsten Blum wrote:
+>> The legacy UART I/O port addresses are hard-coded in many places,
+>> including architecture code and serial drivers.
+>>
+>> Define PORT_TTYS0 through PORT_TTYS3 in <asm-generic/serial.h> and start
+>> by using them in Alpha and m68k code.
+>>
+>> No functional change.
+>>
+>> Thorsten Blum (5):
+>>   asm-generic: serial: Define legacy UART I/O port addresses
+>>   alpha/serial: Use shared legacy UART I/O port constants
+>>   alpha: Use shared legacy UART I/O port constants
+>>   m68k/serial: Use shared legacy UART I/O port constants
+>>   m68k: q40: Use shared legacy UART I/O port constants
 >
-> Your patch applied cleanly to my Alpha for-next. The Alpha defconfig
-> build produced vmlinuz and all 54 modules. The compiled table for
-> ttyS0 through ttyS3 was byte-for-byte identical to my previous build.
+> I have looked at this a while ago and I think we should remove the
+> macro entirely. Here is my old patch, please have a look to see
+> if this one makes sense to you. This may need to be refreshed
+> to account for other changes in the 8250 driver.
 
-Thanks for having a look and trying it out!
+I like it!
 
-> I found two things to fix:
->
-> - SERIAL_8250_DETECT_IRQ depends on SERIAL_8250_LEGACY, but the new
->   symbol is SERIAL_8250_ISA. After correcting that, I also built the
->   full Alpha kernel and modules with IRQ autodetection enabled.
+> --- a/drivers/tty/serial/8250/Kconfig
+> +++ b/drivers/tty/serial/8250/Kconfig
+> @@ -34,6 +34,17 @@ config SERIAL_8250
+>  	  Most people will say Y or M here, so that they can use serial mice,
+>  	  modems and similar devices connecting to the standard serial ports.
+> 
+> +config SERIAL_8250_ISA
+> +	bool "Probe PC-style ISA 8250 ports at 0x2f8/0x3f8/0x2e8/0x3e8" if EXPERT
+> +	default (ALPHA || X86_32 || Q40 || !SERIAL_8250_PNP)
 
-Ah right, this was part of a series that introduced SERIAL_8250_LEGACY
-first, so the symbol would need to change if we want to apply this
-patch on its own.
+On m68k. ISA is also enabled for AMIGA_PCMCIA, so perhaps the latter
+should be included, too?
 
-> - I'd make SERIAL_8250_ISA depend on SERIAL_8250 and keep the existing
->   #ifdef CONFIG_SERIAL_8250 in jailhouse.c. With the posted patch,
->   built-in jailhouse.o references serial8250_set_isa_configurator()
->   even when the 8250 driver is modular or disabled.
+I am a bit confused by !SERIAL_8250_PNP, as obviously that's true
+on Q40 and Amiga, too.  In fact the only configs I have lying
+around (disclaimer: I do much less compile-testing than you do)
+that have CONFIG_SERIAL_8250_PNP=y are arm64 and x86, and anything
+all{mod,yes}config of course.
 
-Ok, this also needs to be fixed.
+> +	depends on X86 || ISA
+> +	help
+> +	  Old PC style serial ports are not discoverable other than poking
+> +	  at well-known I/O ports. Generally these are now discovered through
+> +	  one of the plug-and-play mechanisms (ACPI, ISAPNP, PNPBIOS), but
+> +	  machines that support none of those can still get the four
+> +	  default ports by enabling this.
+> +
+>  config SERIAL_8250_PNP
+>  	bool "8250/16550 PNP device support" if EXPERT
+>  	depends on SERIAL_8250 && PNP
 
-> On x86_64_defconfig with SERIAL_8250_PNP=3Dy, the four legacy ports are
-> no longer probed by default. Is that change intentional?
+Gr{oetje,eeting}s,
 
-We can probably go either way here. I do like the idea of not relying
-on the legacy probe on 64-bit platforms because they should all
-support ISAPnP and ACPI and we never allowed legacy ISA cards on
-x86-64. As long as all available ports can be reached through
-PnP, the existing probe logic will use that information before even
-checking the hardcoded legacy ports.
+                                                Geert
 
-Not sure what corner cases there are that might break, e.g. if
-a system has both one on-board ttyS0 uart and a PCI 8250, the
-PCI port might become ttyS1 instead of ttyS4.
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-     Arnd
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
