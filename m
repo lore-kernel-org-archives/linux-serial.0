@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679167;
-	b=i2l9ikOEjQYcxV/KKLrooNVRHyZ25XLi1cBMVu38HQb2IJETjtKHXqcCPpIfO1Tbb5LP
-	 CPzx+jroSWGnLlRMd5Zfj3F6J3P3HD0icbtnQjir59TBvvr328ZWnj5zTCIvDjF8jjVkn
-	 Y7dp5ao75yUJHcYUAbn87BdivgciGxtQKU5lBHar6qLgksFamiyWlsrb1iuo3vb9bQWRK
-	 Lk2WsxOVHdFB5rHGiHdxvyOrN+IhKmz2+defmRIYLs0WjYy3ODq01vicPQWNlW6Lvb7VC
-	 RdrD6+8+mJNbC86CiQ0fCdj2aVfRVzVyPmLhvc99Hk3Zjbnukh9sZ/wOfGqVHjmImaQ==
+	t=1796679168;
+	b=05SYOcQktPher82FwTr1kkUk3SGilM32H/PCOvTsnUk3G3MGEvhZWP23J0E0ay4k3EIl
+	 gboz/nbjJVVyJrw66YW3T+ULwmf8uWJEbO9usG2gV+0yQmnDcwNU4chaByQImx69EkoNf
+	 n6fe18uewIOAzFQMj4aNF8aT1mX0uH/bpD9hLxeB0IuYxTmiCzkBAjGxwjjqHtgUuFmqu
+	 tqW6ShwTasS6/aTDuvH0/JomMkhrVba0fhBPy99xFRnXGTA50/8yyycuy96So1rM6yaaP
+	 +nXyF3K8GhfXd+J8naage64XapUWv2VmPThXd+xUYFR2t9avAK6TjAPV/Wj5CKLsOvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679168;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=VvVbbK5wUOC/hlcOkBaVIm0BrkocSozt91Djby4EWTE=;
-	b=3qV5aqebFUQU9lQ3umU3+L4FajSZN2M37muFfhPShxCEw+p8v14BYV2Y6cdf1MaKkf12
-	 E54rZASPeG9wSCSCWHHS4bVBPWQh/COJyw5ApS9BkcMvxTA/nOspSBz1gXDhc4T3H2l26
-	 2kigtA4OM5FJeZJ4yOcYi7wIuyJKBZNof3N4yneGpkJ55IuAJ9ugZcZgdtnSoH792odqN
-	 osl1zP4UtomTKU/5d735dzBKY4aPzSc4Ky4op6IPPJHZtAbB/nveUNqlg4IVZzxXVy7yM
-	 1bhfoFcDroCmTvQljPLDkxlUgN6rvo9VvdDdw+3KBHkVQQkTPwsHJxNRdI3/uibYRNQ==
+	bh=WhkU5eq7WofVkuiQsae71Zxmc30bVDxgJGiHJ4i/1Bs=;
+	b=OCvM2kMwxmSsKDpBQ1mIH4qu8W+5LdiocTbFIM+tc6NO0uPNAJ9pgeg0OrS+UL/GrGmj
+	 xq8bOXGxN8Ptoseeo/C1t2L3Wr5XKjK4ZupCuiXLkmp5alX7xdoa26J84SfpLv4tlgEgx
+	 aOt9iLmPmqDPUIROwJzJQ8dYGofQlasXFZoEk3F3c5q1+ED4WhjL0iIrTGRVChrcHad1W
+	 5TXSk1R7/QrjEZHe0q96rCRyv2jU/tsuk3LGsIkxQvU8YjKePXsNEgOpJ9qLwGJ9oohIW
+	 iFZFyzs7BpkbkFz+OXVou/YzwaAAe6FvttVfLoOpwONVHg9vnFYC728bi7wCL2Z2BFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RUkgqJdj;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=XgoUBapt;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B893606A680
-	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 21:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B893606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCBB606A32F
+	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 21:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CCBB606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RUkgqJdj
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f9938cso4432701c88.1
-        for <linux-serial@vger.kernel.org>; Mon, 07 Dec 2026 13:32:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=XgoUBapt
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f9938cso4432749c88.1
+        for <linux-serial@vger.kernel.org>; Mon, 07 Dec 2026 13:32:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796679166; x=1797283966; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796679167; x=1797283967; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VvVbbK5wUOC/hlcOkBaVIm0BrkocSozt91Djby4EWTE=;
-        b=RUkgqJdjxyB/0E+yRGKk671g3D/HDgrH134yUr/yGzvN25K/pbAyZtyiNVVrkhAMGv
-         OAkoCMRm2ecohhdDIIBUZk0wN7VXHDi8NwS7pIU3pjOYdA60I+/kCXQJiu2uF1CQ0vK6
-         BZjo4pg7UNJOMPB6H1zMgvUUAREb40y3tN+hMQxRsmpmfFLxGKjIqY01Vl0Nw1kl/mQh
-         S8AL7MW4NbVpp6wTMJJ1xLs+IoNxYyqrNZp0+n1LPteRA4R1b8cXhdJ3tnyodV1qKWCw
-         MChWrt93CukP0c8HMrvLWB6gPln76gcVtNlFhAsHNFZN0rbJIDdLzJzMuhvJPF4lkT+K
-         LvWg==
+        bh=WhkU5eq7WofVkuiQsae71Zxmc30bVDxgJGiHJ4i/1Bs=;
+        b=XgoUBaptBP6XBWq2EgC9Sb47hM0WfrngC901KM/MOQjYSnmHUFrVeqoBSlZGKwyKs4
+         nTs1VAa+xpX8loS9H9VSTkCSNQeHtysG+XGi+7WZOppkerPPR/YWI0NHAntC6VxZ3ZVZ
+         Ms4du1NZzwYiBOrCe18U5I3IUt1dky9eO2orWrK28m/W/L6DSyqV1CEeNdv7d6vxHZi9
+         OY3v4Wm+68sCMHukex3q/QEeP5BfA/NRuj8Yl1vBjf6Jv/huMyo19sz3dROWGhF3ieEa
+         drEgTBJetkZOYKB8/bAXu8r3sCOrOFyxuGQZya3FQ/9GOwK4702KoStO/GOY0W4mKJrW
+         blJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679166; x=1797283966;
+        d=1e100.net; s=20260707; t=1796679167; x=1797283967;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VvVbbK5wUOC/hlcOkBaVIm0BrkocSozt91Djby4EWTE=;
-        b=yEl/9E8k7ZCNn0mbuow/yVUODOFJZjQqMPExpBXZJOFzFQJ5ZSuLQT2FABEbGEkUa2
-         sx9x92jt1OnsdgCDQaOCZ1Wp+Rs0VPS38Wdc+jJjJb1pjipBvQMSi5M6Gh/Mm4MdZqxK
-         oSqUcfVGWztbiygprZPO3tbBbWGvBcBuJWeE/5lO5gYFVFF0QUtIAx8oyRPHbNVc28w0
-         kJDTUVl447q/zgzIepC/NTDnOgaE0jPbA9v2PGqp3S9jfDA+xlaqluaJYOGap/1Y+IgY
-         HShfRCvQ8xekHBUuLpUqZVb+PJHu8k2KvuhkflnhpD9qO69Ha28/aZ8U41lC29AviOxS
-         vqkg==
-X-Forwarded-Encrypted: i=1; AL+hErHivktTXSJBt1SRgR6MO26zay+yt1kMDQu1xyNiLC/n52p0ITOYmmSIUQhP5y53hIL38VKPPB2awvcouxg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtrMZH5GKNDsi3CzPKqfIxJss8m/e0+4UbnXJFkSCIAIiTAFiM
-	5IQO5g+5Fss+kzLDFwn0ZrC3GDOfhlAapyHZArdtrmp93OxRVDyKluEFoiu4bF0A5i8=
-X-Gm-Gg: AZFdTZfAa2LCvF8U38QTx2+jNcT9rwKqpgA7YD4RaW2IV8dcn2bCtTPZC/J8remubAb
-	iiFJ6ApAXZvF56diLzltvPQIPr/HkSt+8jsF+yor7++Mqab+YE2fUFcbMo/E3xu+4Qhwl/925R8
-	O3SyZW1+OqIihGu+GykwLY2SJicnkSkuu26Rj8TGEGX5KYuumKcUXAGeuwdv9S6PjP9E9/MZmE1
-	jSQfJKUZybl4Y2mJ3o45ALOYGLRUvGJi/fC0jHfIrr8VkDb0OzXvrzIOjUkqRCvP2gtaUsTp6wY
-	E6nND8qnRg5+Muef1/I3U/anNeE80lF7mf1YsA3/Wfti5lmHepLU2kdcwM+xSErCOHfjWUA7xpG
-	XloRB61LecKc/N2H6idn6nlUqHxrWf+Lup4DieCN5OkT9K8lIbU8ZuuRADbbqVWoUiBj0vCAtlo
-	B2IVhrAPn+mDdbvcohcONPlXb4BZxH5ECK3SUt0ywEwcdQP+s76XVaS/u59g10lc3FusFGXLlWQ
-	IVvt0+w8JXONIg2rUPEK1cKBCvJ/UmCcOkr/t9K5/zKvbOJqckXUpnPfoYXsJZTCeWXljuFchK4
-	7ZnZ7YZcFFTl8u9jrdz0Pvdo/vxOhR9CAkIOYa+Z+LccPIXl/NS3ocTm1ma8rLUaFhyDIOMGhOs
-	8WNRnbKUxYUsKnyQeCjG7h9m4JKJ0fs57zgyEHDwessfrPpyP
-X-Received: by 2002:a05:693c:8085:b0:382:c1cf:163b with SMTP id 5a478bee46e88-387521f7e84mr12164827eec.32.1796679166195;
-        Mon, 07 Dec 2026 13:32:46 -0800 (PST)
+        bh=WhkU5eq7WofVkuiQsae71Zxmc30bVDxgJGiHJ4i/1Bs=;
+        b=TI15cqG1MZXYjCOofWFY3Nc8x4/hSJlCwKHgPnQcYPELjPGberFRMsGtL2sac372s9
+         2zkmUNkuAYQXRppzIEY5UEAFnGYncFU2MO/KThhg/igRyMy+o7Nk9JlpkqoHZ83/Gz6e
+         CE/atK0oJRKdwWdqLiBXN0Cssb0Gzyre2sXZRHOYgi+fIfsMl4vaQ4IKrawAoPfgNC09
+         JioNWxCIxcidtLzxnoEyD8fQVNvDBLFDBUZe6PH+NQvEmdKhx82tjvKY16WPU9ddIGA9
+         L1Si21T3OraxpyEd9EXSAz8ITz/oy/VmxYpqA2Qy5jc3oejgaC88qcO6jI+CmLC5w4Ci
+         67DQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmQwIstC0ez3Wkjf+jW4SByRJ6n7dMfm97N9qMB/uLTtNjmAiNs7JA09jsJCAPqzwzjQdlJvvVEN8QTJM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2xnI8hfnL/a7LJngXTYkPlkC77RRx5P48kBGhjNbuPgdLo0db
+	AUB6er/zhh0rE/HJgWsjCHZSrotMycvUBYJ/Dtst06EoF2uxoy9XEPsn9dUoYrRMzW8=
+X-Gm-Gg: AZFdTZeNgucfbjjGwE2Z1YFQPWor52cXxyK5Oqy6du04rWOenTuwVpJtXAoMKkYqD5x
+	+n3p+aMcWMuLaJmTQ44S0gK4h5aA6kUy6PgDnQWOcyGUxgUOmXbaRArGhQYIoASYCfnm+JNwCXY
+	I8FmVimpmFwZfh0xrZfN7sllxVnOF2UvC7uzfLzEjafgAdbexBiKaZr1QHSfFcFnC+7OGPQr+Lo
+	Thvn0UeDb+y7RqhuCEK8JSd6GBYW0rqQD5G9EPv4Z2V5z5qH6VkYYSagQ6zdbFSWfGcM+TMqWCH
+	M62D/3otE1c464B5/m/SwFIUdvUQLk+bQ++MQ7bd4Nhy7FiU+LjzvKAfi4rqPs/s/vnLaeHBCLx
+	IDAHGafH/OSNm/2gaKutxs7PvaohKBxrkMgLkq/hIfk7nKT6q7g8HeU6guoL7Q6DfoMAD8sJ2Gm
+	/256O1y1C6Cdabwk7GNygLOd0gW7uJASRGlm51c7rINUknV6hThr7I7vh/ci8q9il2XcTm0JNOK
+	ktKTJyAL+ce6mWtwLOgmJAWqT+XG8aRZ6wn6id9YJXZ1WoZYU8IeeY8NpzuUQC3uxwaVeCxybUb
+	90tjLk9763mtS/jbu3MiRgckfmdS+CnmcMHoHnX42TlojRRP6HaulKkaxGJG0Do8PwjkN+6r0fy
+	2aaNNWPkcrUBasb0oX1E3ABvxUpiWalsFQ3rPGK08D6JlQaJJp4rfaayGP8g+5fyrmKo/pA==
+X-Received: by 2002:a05:7300:f797:b0:386:636f:c25e with SMTP id 5a478bee46e88-3875215507bmr10797500eec.12.1796679167443;
+        Mon, 07 Dec 2026 13:32:47 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm46056721eec.5.2026.12.07.13.32.44
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm46056721eec.5.2026.12.07.13.32.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:32:45 -0800 (PST)
+        Mon, 07 Dec 2026 13:32:46 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-Date: Mon, 07 Dec 2026 14:32:41 -0700
-Subject: [PATCH 3/6] tty: honor IOCB_NOWAIT like O_NONBLOCK on read and
- write
+Date: Mon, 07 Dec 2026 14:32:42 -0700
+Subject: [PATCH 4/6] tty: set FMODE_NOWAIT on tty files
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-nowait-tty-v1-3-ecbf614149f9@kernel.dk>
+Message-Id: <20261207-nowait-tty-v1-4-ecbf614149f9@kernel.dk>
 References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 In-Reply-To: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -109,228 +108,49 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
  David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, 
  Willem de Bruijn <willemb@google.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-input@vger.kernel.org, 
- linux-serial@vger.kernel.org
+Cc: Jens Axboe <axboe@kernel.dk>, linux-serial@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-IOCB_NOWAIT is the per-call form of O_NONBLOCK, set by RWF_NOWAIT and
-by io_uring. Make tty_io_nonblock() cover it, which takes care of n_tty
-and n_hdlc.
+With the read and write paths honoring IOCB_NOWAIT, allow callers to
+use it. This lets RWF_NOWAIT through, and io_uring can attempt tty
+reads and writes inline and rely on poll for retries, rather than
+punting every one of them to io-wq.
 
-Getting the ldisc reference waited out a line discipline change, even
-for O_NONBLOCK. Fail with -EAGAIN there for O_NONBLOCK and IOCB_NOWAIT,
-a blocking read or write still waits.
-
-The write side only looked at O_NDELAY for the write lock, and n_tty
-only at O_NONBLOCK for atomic_read_lock. Both use tty_io_nonblock() now.
-That also means a blocking read or write that finds either lock
-contended while a line discipline change is pending gets -EAGAIN, like
-it already does once it's inside the ldisc.
-
-n_tty flushes pending input work before deciding there's nothing to
-read. That's a wait on the flip worker, skip it for IOCB_NOWAIT. The
-reader gets a wakeup once the input has been pushed through. That
-doesn't hold once the other end of a pty has closed, the read fails
-with -EIO instead and the rest of the output would be lost. Flush in
-that case too.
-
-serport's read waits until the serio port is closed, return -EAGAIN
-for IOCB_NOWAIT instead.
-
-IOCB_NOWAIT can still sleep on short held locks like termios_rwsem, as
-O_NONBLOCK does.
-
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-input@vger.kernel.org
 Cc: linux-serial@vger.kernel.org
 Cc: Daan De Meyer <daan@amutable.com>
 Cc: Christian Brauner <brauner@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- drivers/input/serio/serport.c |  5 ++++-
- drivers/tty/n_tty.c           | 29 +++++++++++++++++++++++------
- drivers/tty/tty_io.c          | 43 ++++++++++++++++++++++++++++++++++---------
- include/linux/tty.h           |  4 +++-
- 4 files changed, 64 insertions(+), 17 deletions(-)
+ drivers/tty/pty.c    | 1 +
+ drivers/tty/tty_io.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/input/serio/serport.c b/drivers/input/serio/serport.c
-index 4a82dbc27444..afa126e28066 100644
---- a/drivers/input/serio/serport.c
-+++ b/drivers/input/serio/serport.c
-@@ -146,7 +146,7 @@ static void serport_ldisc_receive(struct tty_struct *tty, const u8 *cp,
- /*
-  * serport_ldisc_read() just waits indefinitely if everything goes well.
-  * However, when the serio driver closes the serio port, it finishes,
-- * returning 0 characters.
-+ * returning 0 characters. IOCB_NOWAIT can't wait for that.
-  */
+diff --git a/drivers/tty/pty.c b/drivers/tty/pty.c
+index 9a37008c4e91..97224474c2e7 100644
+--- a/drivers/tty/pty.c
++++ b/drivers/tty/pty.c
+@@ -770,6 +770,7 @@ static int ptmx_open(struct inode *inode, struct file *filp)
+ 	int index;
  
- static ssize_t serport_ldisc_read(struct tty_struct *tty, struct kiocb *iocb,
-@@ -155,6 +155,9 @@ static ssize_t serport_ldisc_read(struct tty_struct *tty, struct kiocb *iocb,
- 	struct serport *serport = tty->disc_data;
- 	struct serio *serio;
+ 	nonseekable_open(inode, filp);
++	filp->f_mode |= FMODE_NOWAIT;
  
-+	if (iocb->ki_flags & IOCB_NOWAIT)
-+		return -EAGAIN;
-+
- 	if (test_and_set_bit(SERPORT_BUSY, &serport->flags))
- 		return -EBUSY;
- 
-diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
-index dadce16e16b5..9dcb95946d28 100644
---- a/drivers/tty/n_tty.c
-+++ b/drivers/tty/n_tty.c
-@@ -2173,7 +2173,7 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb,
- 	/*
- 	 *	Internal serialization of reads.
- 	 */
--	if (iocb->ki_filp->f_flags & O_NONBLOCK) {
-+	if (tty_io_nonblock(tty, iocb)) {
- 		if (!mutex_trylock(&ldata->atomic_read_lock))
- 			return -EAGAIN;
- 	} else {
-@@ -2238,12 +2238,29 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb,
- 		}
- 
- 		if (!input_available_p(tty, 0)) {
--			up_read(&tty->termios_rwsem);
--			tty_buffer_flush_work(tty->port);
--			down_read(&tty->termios_rwsem);
-+			/*
-+			 * Push any pending input through first. IOCB_NOWAIT
-+			 * skips that and relies on the wakeup once the input
-+			 * is there. Once the other end of a pty has closed
-+			 * the read fails with -EIO instead, flush then too.
-+			 */
-+			bool skip_flush = (iocb->ki_flags & IOCB_NOWAIT) &&
-+				!test_bit(TTY_OTHER_CLOSED, &tty->flags);
-+
-+			if (!skip_flush) {
-+				up_read(&tty->termios_rwsem);
-+				tty_buffer_flush_work(tty->port);
-+				down_read(&tty->termios_rwsem);
-+			}
- 			if (!input_available_p(tty, 0)) {
--				int ret = n_tty_wait_for_input(tty, iocb, &wait,
--							       &timeout);
-+				int ret;
-+
-+				/* the other end closed after the check above */
-+				if (skip_flush &&
-+				    test_bit(TTY_OTHER_CLOSED, &tty->flags))
-+					continue;
-+				ret = n_tty_wait_for_input(tty, iocb, &wait,
-+							   &timeout);
- 				if (ret <= 0) {
- 					retval = ret;
- 					break;
+ 	/* We refuse fsnotify events on ptmx, since it's a shared resource */
+ 	file_set_fsnotify_mode(filp, FMODE_NONOTIFY);
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 68786aad537e..76ecc1a44177 100644
+index 76ecc1a44177..fe57b6348559 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -823,6 +823,33 @@ static void tty_update_time(struct tty_struct *tty, bool mtime)
- 	}
- }
+@@ -2047,6 +2047,7 @@ static int tty_open(struct inode *inode, struct file *filp)
+ 	unsigned saved_flags = filp->f_flags;
  
-+/*
-+ * Get the ldisc for a read or write. Waits for an ldisc change to finish,
-+ * unless the I/O is O_NONBLOCK or IOCB_NOWAIT, then it fails with -EAGAIN.
-+ * Returns NULL with @ret untouched if the tty is hung up.
-+ *
-+ * Not tty_io_nonblock(), a pending ldisc change is no reason to fail blocking
-+ * I/O that doesn't hold the ldisc yet, and so isn't holding up the change.
-+ */
-+static struct tty_ldisc *tty_ldisc_ref_io(struct tty_struct *tty,
-+					  struct kiocb *iocb, ssize_t *ret)
-+{
-+	struct tty_ldisc *ld;
-+
-+	if (!(iocb->ki_filp->f_flags & O_NONBLOCK) &&
-+	    !(iocb->ki_flags & IOCB_NOWAIT))
-+		return tty_ldisc_ref_wait(tty);
-+
-+	if (!ldsem_down_read_trylock(&tty->ldisc_sem)) {
-+		*ret = -EAGAIN;
-+		return NULL;
-+	}
-+	ld = tty->ldisc;
-+	if (!ld)
-+		ldsem_up_read(&tty->ldisc_sem);
-+	return ld;
-+}
-+
- /**
-  * tty_read - read method for tty device files
-  * @iocb: kernel I/O control block
-@@ -841,19 +868,16 @@ static ssize_t tty_read(struct kiocb *iocb, struct iov_iter *to)
- 	struct inode *inode = file_inode(file);
- 	struct tty_struct *tty = file_tty(file);
- 	struct tty_ldisc *ld;
--	ssize_t ret;
-+	ssize_t ret = 0;
+ 	nonseekable_open(inode, filp);
++	filp->f_mode |= FMODE_NOWAIT;
  
- 	if (tty_paranoia_check(tty, inode, "tty_read"))
- 		return -EIO;
- 	if (!tty || tty_io_error(tty))
- 		return -EIO;
- 
--	/* We want to wait for the line discipline to sort out in this
--	 * situation.
--	 */
--	ld = tty_ldisc_ref_wait(tty);
-+	ld = tty_ldisc_ref_io(tty, iocb, &ret);
- 	if (!ld)
--		return hung_up_tty_read(iocb, to);
-+		return ret ? ret : hung_up_tty_read(iocb, to);
- 	ret = -EIO;
- 	if (ld->ops->read)
- 		ret = ld->ops->read(tty, iocb, to);
-@@ -892,7 +916,7 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
- 	size_t chunk, count = iov_iter_count(from);
- 	ssize_t ret, written = 0;
- 
--	ret = tty_write_lock(tty, iocb->ki_filp->f_flags & O_NDELAY);
-+	ret = tty_write_lock(tty, tty_io_nonblock(tty, iocb));
- 	if (ret < 0)
- 		return ret;
- 
-@@ -983,9 +1007,10 @@ static ssize_t file_tty_write(struct kiocb *iocb, struct iov_iter *from)
- 	/* Short term debug to catch buggy drivers */
- 	if (tty->ops->write_room == NULL)
- 		tty_err(tty, "missing write_room method\n");
--	ld = tty_ldisc_ref_wait(tty);
-+	ret = 0;
-+	ld = tty_ldisc_ref_io(tty, iocb, &ret);
- 	if (!ld)
--		return hung_up_tty_write(iocb, from);
-+		return ret ? ret : hung_up_tty_write(iocb, from);
- 	if (!ld->ops->write)
- 		ret = -EIO;
- 	else
-diff --git a/include/linux/tty.h b/include/linux/tty.h
-index 3f95238aa0c4..11cabee2650f 100644
---- a/include/linux/tty.h
-+++ b/include/linux/tty.h
-@@ -299,7 +299,8 @@ struct tty_file_private {
-  *
-  * @TTY_LDISC_CHANGING:
-  *	Line discipline for this TTY is being changed. I/O should not block
-- *	when this is set. Use tty_io_nonblock() to check.
-+ *	when this is set. Use tty_io_nonblock() to check, it also covers
-+ *	O_NONBLOCK and IOCB_NOWAIT.
-  *
-  * @TTY_LDISC_HALTED:
-  *	Line discipline for this TTY was stopped. No work should be queued to
-@@ -323,6 +324,7 @@ enum tty_struct_flags {
- static inline bool tty_io_nonblock(struct tty_struct *tty, struct kiocb *iocb)
- {
- 	return iocb->ki_filp->f_flags & O_NONBLOCK ||
-+		iocb->ki_flags & IOCB_NOWAIT ||
- 		test_bit(TTY_LDISC_CHANGING, &tty->flags);
- }
- 
+ retry_open:
+ 	retval = tty_alloc_file(filp);
 
 -- 
 2.55.0
