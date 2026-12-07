@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796675232;
-	b=wO8M4TK+avAnIRqD6xGAPzf6ual/63Tb0U/Cb2iZj/gftbtqq31AcGXNZQkf86UWQQ9q
-	 9jxXV/NxeM5LX7ufdjYQeBlLAPJInTOn5zCWHCxNjjEeE8eJuzsMGbcd7JcxUGDtOW0fg
-	 NEtjlJZ34jqUT8lXTtrBNyyNMbjODNudmrOhkRvvokj+FNYQip4xpGHwDxkdhQq72+Z8D
-	 bFC3KXspHmEiwb4dDt83KIgJmlLW82+4n6122aLbzIU55Et8FrahYXrorodvmfNmU4mdo
-	 ccMxcILxyFucHTquvvNxt5NuLtL8qiOzbEwTWWrU+9GRSfdDOea4eyAUAWE6WFNlLQw==
+	t=1796675233;
+	b=SyMnnEaIWxSipOtU7Ek7cGGvAn2a40oq4iHpYo1Z9zaqbr2mLGh8EYbu8eEBx8r9/KAE
+	 HN0nWSNbbvnEl/XtoXZy1FL3RPIY1PNS75BqqZqRdIBYZjgbbIKA+bzYr/jVX+2ymgd9h
+	 9fKnr0MfE6Txap4hVoQOR8m2ErNifPzhRYJvAjDAAJfHbJ8svtR/Q9ktaUjQO7d4RLutK
+	 uILSQ+BAK+8IHLJI7QGxZ0bcQA5tPc3QdEMqWQr5y4xilgcGESOLkvKmEgJI1/AHZWuRT
+	 xZKVVN7UD8TUPq7jNZPNnhqZssFpy6G3LZ7cGRRmCV/jE3aBjzSROA2r3s1P4jcvehg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796675232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675233;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=qdzXLCZHFaRtN/s1RcpvuvOtn7i58hWVnyDMQmHH810=;
-	b=BpjorTV0qawYFfGfH8YDRXovCTektVvw1ixIhdfzuhAho+gF2ESbYdOe7hkArOZ4mKxj
-	 D4IlfQ9qT3Srp1nyRQ4d6hCVLgjjBQTxR4iLxwKSoDlPFPbxH4XuCio8UA9YwkZRPh7YM
-	 4bKVB3/CbNoh5ILH2IzHOaHVXP4CzQztSFuPx6YUD+xGZc99ppR2WtGgshCbq02fn1Ey0
-	 jHe4dMpfoTsa1dZ2xbggXU8zqT7kFsu+E5q7aZg9iGI5hCXXJvzXqKCGt/Vjrac/sHAto
-	 RSVA/H/NT56JgHWJsCn6B9oStDFVxzyJmrSkqIzpV+sfgRIhKVhME15NYdrZG52k11Q==
+	bh=WzwJy6sBSDpVu3wLJW5RhQlyjF8Ado/2iGaVMOWSct4=;
+	b=npWd4rC83Fp/buV56rvAG/YpEJaj8MQRp+hXgIAShLRd1/EaFipkcahKIVQOQqlhRPTF
+	 gEesoFrsTkYsHfyXQrvvzEbTf3z4ZYRvVGcAGSjMrtJPDfMWsEUsjOSGJOv2ysoy8BcDn
+	 8rtaKlEs//TvLHB8a40MvHf9ne9qT3CgB6ZUgj+Jfoh2QiWB14RXmP4vhoADntS7DtFCN
+	 GyiZxjC6/aYTfk2pn+K9iiHGVEc2PjCEQzaLupcK3GbMpbJq4c0uSzMD92dYEHXLGXDe9
+	 LQSCPKA5fZlSMLqk+vV6CfZQ+7t4iQxVZXviUkzs2FwizPlEAV92u3ahk636dJpbZzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLgI0Gme;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3uXle41;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3C1606A31C;
-	Mon,  7 Dec 2026 20:27:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32986606A335
+	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 20:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLgI0Gme
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4072C1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3uXle41
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2AAF1F00936;
 	Mon,  7 Dec 2026 20:27:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796675232;
-	bh=qdzXLCZHFaRtN/s1RcpvuvOtn7i58hWVnyDMQmHH810=;
+	s=k20260515; t=1796675233;
+	bh=WzwJy6sBSDpVu3wLJW5RhQlyjF8Ado/2iGaVMOWSct4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BLgI0GmeH5wTU1q6tp6kmtWzcWYQVUyPTaLsgkqTowgvKPabYPDO/sew+Zv7TZgZu
-	 V/Iybh0qvB5HQjzwvnaCjNQOCwrUcw0mVj+yNxmUKecE3VH/hrBrHOiR2GQekbLhW+
-	 TrBvVGqNZX74PeYa/wlVa1qjFgLdC64tXIq03OTuCw4Xk1ptAG50j2ov356l6eK/Y4
-	 oFUugWJ7C8Vlg+X14oAAdIQe775G+VVdsTZHSNZc0ikosHyX1JyrQPVrIM7SNTYaoo
-	 UqH12qJQsARRVj9ymutmxgoLSZOCD/wQwpP/eENVlDFL7GJIZQL+HaWq9wHpS4Q9fC
-	 Zsi9VnWVw9kKg==
-Message-ID: <sashiko-outbox-255013@kernel.org>
+	b=a3uXle41k3GHMh3E4tTFLQT+x1zDiEZdZU2nk83epXSKQCXCaGXlVHOdh51QNQ0n0
+	 eXu57/17H3vkvXy2YrHvY8WKv8O94YmJBHZpH2I19ZfRaGeFULOl54bFTWsYJE80jn
+	 i+X4b4cerUeRgwm5hzNYjVvzbEa+bukqyHxdJ8eurZ8nnKyxTIO2cpbOOSvDh9BQHe
+	 J6RyILbJQ3ynssk+LsP3v5xWmbYF9Guv2wPgw4U6FZurxb4bfjUnKb2Dhxe5k1A4DU
+	 dBl9CkZEXgmSb4BccW7H7MuJQA1XeAyXqJiL7EXkh1vLHqEvq2k6TvF/wuAawcgjqq
+	 7nBOve1IJrI8Q==
+Message-ID: <sashiko-outbox-255014@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 8/8] arm64: dts: renesas: Add initial support for the
- Renesas RZ/T2N eval board
+Subject: Re: [PATCH 0/8] Add RZ/T2N minimal boot support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Biju Das" <biju.das.au@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261207-t2n_bringup-v1-8-16d01baa330a@bp.renesas.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
 References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-8-16d01baa330a@bp.renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:27:11 +0000
+Date: Mon, 07 Dec 2026 20:27:12 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -61,57 +59,18 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: renesas: enabled sci1 console has no binding or
-  driver match
---
+Sashiko has finished reviewing this 8-patch series:
 
-commit 1286705aa82ada6dc436d1e3908bcf2d12f560f8
-Author: Biju Das <biju.das.jz@bp.renesas.com>
+- Patches 1-5: no issues found.
+- Patch 6 ("clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support"): 3
+  potential issues (2 Medium, 1 Low)
+- Patch 7 ("arm64: dts: renesas: Add initial SoC DTSI for the RZ..."): 2
+  potential issues (1 High, 1 Low)
+- Patch 8 ("arm64: dts: renesas: Add initial support for the Ren..."): 1
+  potential issue (1 High)
 
-arm64: dts: renesas: Add initial support for the Renesas RZ/T2N eval board
-
-This commit adds the initial device tree for the Renesas RZ/T2N evaluation
-board (r9a07g076m48-rzt2n-evk.dts) and adds it to the arm64 Renesas Makefil=
-e.
-
-> diff --git a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts b/arc=
-h/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-> new file mode 100644
-> index 0000000000000..f786be88926f6
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-> @@ -0,0 +1,42 @@
-
-[ ... ]
-
-> +	aliases {
-> +		serial0 =3D &sci1;
-> +	};
-> +
-> +	chosen {
-> +		stdout-path =3D "serial0:115200n8";
-> +	};
-
-[ ... ]
-
-> +&sci1 {
-> +	status =3D "okay";
-> +};
-
-[Severity: High]
-Can sci1 probe or pass dtbs_check with its current compatible string?
-
-In arch/arm64/boot/dts/renesas/r9a07g076.dtsi, sci1 only declares
-"renesas,r9a07g076-rsci" with no fallback.  That string is absent from
-Documentation/devicetree/bindings/serial/renesas,rsci.yaml, of_sci_match[]
-in drivers/tty/serial/sh-sci.c, and drivers/tty/serial/rsci.c earlycon.
-
-Enabling sci1 as serial0 and stdout-path here will fail make dtbs_check on
-serial@80005400 and leave the board with no earlycon or serial console at
-boot.
+Detailed reviews have been sent as separate replies to patches 6-8.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-t2n_bringu=
-p-v1-0-16d01baa330a@bp.renesas.com?part=3D8
+p-v1-0-16d01baa330a@bp.renesas.com
