@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679164;
-	b=TekUD0Wz7f4ee1JKX1ngNt9iDlHCdAzPQSx9zCieham7htmC+y+9YsC8j8hSvaLZtofn
-	 PmxpsHR8jw53Gz6ToFogbTfPnKiA/QPqramJ35bz0x3kDPcFpSYkpWkMFwn7NpB2MRj/U
-	 gUeXJoCMtkfyMFpDnF9f1F+kZfL5zDETgwTRePUfyGRm4Eq7aZoZN8PiQyKpoi2LGkEkt
-	 G2VYnWFAS5ENbzSdgmifRrMhQIgaI5C+67IdLeTAKpgzlCSNU2O4698VDVrLbRR4Tzb6s
-	 WZbuvj/++qYiJoQbHQd49Fcg3djai4/MCDYiCEb8x6txFtr9i/BvanHNp30DNVL9Wlg==
+	t=1796679165;
+	b=SsMS2SUyXTVWpb/U/5gI28kL6GPx+KP86qvqKkAvsaZgIljwzh2LJpn2MBQ7/5rYQQ35
+	 kwNAVAuGKSpPwPVAtq2pi2O1sA7k29/xrkDObbd9KKyR8svyGZcMVw9X4kVo4BzNdBs5S
+	 L0uTMq9u35WaqVbyasmfgQ3wMFWs67CWx5fhrkoLavjN4j0xdL7kTSp9noDHdkMGEGcjw
+	 pgS43wuh8vLQaLGCWTSNXW1MMpS8k0xynT5arXFOzgcC6ZdzDj6AC1vekhfAwyDMOzKlr
+	 yLfp+XMzm1XrJVMf8BWMOyFUdweqULIf3l7wEicuFOv4H4Ot6zm5qCHTn50A//Afmww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679165;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7qU5viVbmt9o3nORn28dzM4uzxlnNLxXeSyyp6C81ZI=;
-	b=RcHBB5Unh73N6H224KiWEoTnkq30+g4yKtVTssZzf+qkvZpJrrhrn/z1vIBIJQWYAjLC
-	 gF7ROyc1mT5FsagH49Hk/cs9rFQIhwpp6aiZDQzIojoUsUbDiIjSqpbJJ2mSB20pJisxO
-	 osNR3gFPmRogonx970FQZ8rWEzMzAtL8wTXzWG4rrCpF2ziuVAk+QG+bV28ymCUApRiSs
-	 oTBxarSDAuWAsKYOVqYOsI9Dpvytdq1VqqGbXchPq2cGoXnpZ8Jhc5kK6VS15AVMFA6wm
-	 Fk/UFxjrbvWU7AsL2A2Au8cfyxGQZSANH85giRPzzjVB4yjOmY9YGE/ygqHSgiOt3iw==
+	bh=SODZ2F3V4P3UdW2zschkWWaeXP1GFbf5fTv0glLjFUo=;
+	b=rSPJyjnesDCxMXIaNrVy0yJLiaowmB7P/dF3m7Oqixb8exbPkenAeTK4yoXvNF9vIMX2
+	 hSaRAwNyqw0wh96CS7gjY2CHwCDxxojs9GrgLrivkOKm2XSOXHRsQ9rwjRcMyr9qlpQ1r
+	 ilDhxOD2uYxjEVY3MjTws70PanmUVyTbLn/4T+OdcBkB1P3w5DT0JATIC+wQyvDA0Ybx6
+	 CqEKLyxgUvsgRyPN4HMIPq041ijlUvrccLhkJCUjHIJ6USJL69psUxJUGI5TCbD/pxTrP
+	 ZwO+lClvJb4G0QDU/jkjttV/FWudqKT0vpD37tl4/yO4pEziW4NUrTVdIHZUWQZ+xKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eFzidGP0;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Y715oFbO;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2EE606A689
-	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 21:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C2EE606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45774606A682
+	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 21:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45774606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=eFzidGP0
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386bd881d39so6930223eec.1
-        for <linux-serial@vger.kernel.org>; Mon, 07 Dec 2026 13:32:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Y715oFbO
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3282db206d3so4430354eec.0
+        for <linux-serial@vger.kernel.org>; Mon, 07 Dec 2026 13:32:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796679163; x=1797283963; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796679164; x=1797283964; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7qU5viVbmt9o3nORn28dzM4uzxlnNLxXeSyyp6C81ZI=;
-        b=eFzidGP0+P6uZIn78IoXc3st2lShqCqVWEuxVEUoBDgCa745ndSneaJ+CN7//gDhqT
-         BMkIQVbvDRoVSq9sN/Lh24pPImgAucyVufMESQd7YEe8NTMHmaW3dsKgIB+l/4GgiaIT
-         Gg6LXlLlNdOBK8HPJCXD1OVU8cx9dWNOdpZupwp/HBuekyV2bsqjvLNgQo6Eg12QwSKC
-         brpA0iZFeuMVmadW4g1UKHmjUwgBhYWL10U37FdnyN2ZhkwiFXUC0oqeIhaZkNzjc48e
-         UsikXHM9lnvdGg5uGh8d7RTFyzvatLm292NQd4O6wuTs5UuEgnN+QVlMxH19wUyxFWz9
-         a8og==
+        bh=SODZ2F3V4P3UdW2zschkWWaeXP1GFbf5fTv0glLjFUo=;
+        b=Y715oFbO9nGBkB65B5MXLfhRP4xchtpr9mDtPTKpIJF4VAtJ2lU+Riao0Y51sXxoCL
+         DntqYQ4tpHRieylHTSzGMmZaFv0DIl1cVvfMqTxdGnm+AsRyetkEqW/fn4SqJ+6m5EBI
+         NFM2UguqWYf2xLs+U7CrMo+2u4wUdp8TC3IP4ePYqXDMBdIBHUIxiCUnpUDe0b9SCt/6
+         g29p/VxL0Fa9ekN7wzt6EQLiQrJJzalYtPppZP8EwgYfDoLquJuNLcQboRUHxgoEzRZV
+         f9Vd6K+t2//CcBePuWCaFE6BMPH6LNFQc0RpvZeVJaxxUPxRb6aeFLtTOxKoWzJqGZS0
+         voIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679163; x=1797283963;
+        d=1e100.net; s=20260707; t=1796679164; x=1797283964;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7qU5viVbmt9o3nORn28dzM4uzxlnNLxXeSyyp6C81ZI=;
-        b=g5zLHokwnylHYw8jyU6P4mzbfiMb0wY+8xcAYTwucHhvLz/wAS+XaS/b3yy9yVizWS
-         jTathOvLQBmLSU3AFGX8wGEVQYduiEkJPO2Cxnka2JnEu/FEcE9Dhxjbd4ZZtrxDUjGv
-         b6T+noaDFGzqCz6Se20ZajkyowKJ3wqEMKT2qvjo8FX4QCmtDt/SmbzeJM6OH+/27Xk3
-         Fn9tUUWf0dFGlcZLMdVx95e3BOIJVlv2tcute0dtEzn7S2aOTiLKctdVCey0l6rG6wQV
-         EYFgS4ec4pbDABRYDgVa2CkbkTn0QWFA38hFiTID1CDgeiwmBj80rRxdHr2hmlfDSQUC
-         x39A==
-X-Forwarded-Encrypted: i=1; AL+hErH42D8RY7+jIcpvvJb7WJcqDofM/f0PxGqy9Ti5yzuY9gJxVlvmawOJlNaCBchQe8XBLBZ4rPxRnW6+KLk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJl2HT6r0fh1pC928HnYWZ+1/wgmKcP4KYlI7HLDTACEWHwFju
-	2Y41cf8DFs5bQV5q4ADOLf399P0ScUAwZW/h4Pwn6ZeE0bQCZMDi0UZRDKkBImuFUw0=
-X-Gm-Gg: AZFdTZdUazdGrgZov1jqheq/I0+eZb3cmUKP63FwjT8ahcM5Hn9eTx4b1rgwV5uRQNG
-	Th2bw11zyFb3D2LpIAC1yLmM20q3A95vTwvP7LSSUbLDlIcHio6YMF4s7Tk7DL5eV+zoqcJIywr
-	tqG1CPjFf/pS9dMiTnX8ZiMz6//cR1/K7RtBwYGd1i8IYZiAvMJrs34mu5j4OgYAfwcctsSmc+h
-	pnZn7Fzc6rH29h5AI53PaZiWPTNZfpO/ofPT7ZxG+3YsUcJj/tg3ZkHi7zK7LT299vKgoSGGKdE
-	FOkcz9llIg+3xKimInk/cjYdtRAaMg11loapsCg13uajuIsO6UvlswV8AfloA5JGLirkuLN9ZJM
-	B0ECVh3uWfxIT+otUO8vJBPoTbabwkgH4VE/EIMmh6yEJ/SwziWE+GI0kFcLWR3X79cIq18OxuT
-	rkbDmVHOk5/gu1kAngdT3zrhfod1d3yvTLGAprkTwjMYuAvitkxbUCI1VFb2vRfyzyO8v6OuMfB
-	TDvKaS4S5yyQKimupbUZ4ozkI6bP+zdYvi/3DVzf+Cbv07crW56JmEJr4Kv0hnJqe6ps0MLvls7
-	vjV95lgqixXd7+gXp8hb6dl6nTJSnsEdulP+ZugqUBRwu0ObqDEClIvLScD0UZ0OEfJKfkuZozm
-	7zAef2Wf4l0tAGmWZOIvxWlgpfheG/T0W91rrl8TbciJLJi5H
-X-Received: by 2002:a05:7300:d107:b0:386:bb1a:bd09 with SMTP id 5a478bee46e88-387520d28a0mr11411192eec.12.1796679162445;
-        Mon, 07 Dec 2026 13:32:42 -0800 (PST)
+        bh=SODZ2F3V4P3UdW2zschkWWaeXP1GFbf5fTv0glLjFUo=;
+        b=gQJsBxdPDhYxO2WSBfwpiDtu0k0zXbTu9keJ89z5HqBxUxBTsB3s/NINUODGx+FzKJ
+         laBwAZAfLkJl0pHZ2aHWGa3H5dLri9/goaX3IKBSUIgXpOPPuTJdtfCpa4X7X/vqQ7Tt
+         eTh4YSthhqY2GszpxFjzRhj0BWmuK/F/7btbKU0hsSxhhwx6ktnuin2C0aNtTAWMMLEb
+         EVe2pKvg3gjBrcxCb+UUTsNsCdq7dJYPCPVUzpZx48r9C6lHDgQrCYVPNFfTuYp5z6WY
+         scwoE5+6ou1EHieh7ZuKdnF+uBWjIq6CNPB7taelYimvtLB4mWRZ8Kak7gAd8YsWrl76
+         UYxA==
+X-Forwarded-Encrypted: i=1; AL+hErEnFBUBoOoKQ0BigOVn5s1250fE8Crk4hErQKXQ+Ef/FuyN/buH7s8xvFki33sCgA88i6hjMwor1SM5oy0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETe9vQq65eE3bd4DVYWsA08IwP5ptY4rD11KvidOsa/SN3h8L8
+	+jrabHOTeMztyEzYo/dt5o20eFHWrFU1GvVHgvX5K5ydb4hAiT7Yg1wEOZFFtuoNUlY=
+X-Gm-Gg: AZFdTZdUW/VJlYK4osN0JRIGiZm70fPYU6femrTaNHJ3O3Tu6otlL1B5frJzOKQkcgs
+	ptVA3p72GkA1rzmPqO1z9mvLnPbfBIOoydymnbZiG6jL/wkfa5bOdvs3agaYWIWRckOwfd0tp4u
+	eTjZrxfo/5aXKe9hZzowDCf8+sDRXumSrMFdTWcJYxbHeDcLbW1qZvdp9XreFL3+zv2xWTAaAeW
+	Wabu9OsIgpApxd26CQdBhXi/f7HVmzjIHzvwQ5ZXXloyQjQQW8x3WOrTNPJflrNYBLsRF/WXc2F
+	NwriswLR7DFrGhxUrEgZECd9e4aSQsxgOhejR1j51gr0sH00gyyEAwuSHaEiwLd2cO4LPiyjuHg
+	QpkoCuz0ZpEXzll0L7uEzYZTfxeAtmFy5tSAXd5586EFnceMOqq50C2wjLCGlnsu9qXGuVKGYnq
+	gfyCma/fQ3Hwi7XqhFuFAyw55QyOY/s+dIDjYorfEQW7sHUTTjx77tPjJNF0o5muOaU7kVA1J8F
+	r0sk1ODPp1MTlwQWn/nbq1bDJx8lXfGjJO6NHlFO0XTYEYzwASHXB7TxxC4IfXiUFE97EVOQ87R
+	Zbmy89Y7trSYETfnBiEhcY06nX1qLnVXdcViD9alq3njhpbK05vTld9xAfTm58CaLa8+PhmcVHe
+	WGmhUOuWXPCT4kabPnR2WrpkDUoUW/yWjNf7TCbA0MG68rqsPvuno2MjLOV/epDmVKrX0Zw==
+X-Received: by 2002:a05:7301:9f11:b0:386:9a67:3be with SMTP id 5a478bee46e88-38752144578mr16000021eec.23.1796679164381;
+        Mon, 07 Dec 2026 13:32:44 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm46056721eec.5.2026.12.07.13.32.41
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm46056721eec.5.2026.12.07.13.32.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:32:41 -0800 (PST)
+        Mon, 07 Dec 2026 13:32:43 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-Date: Mon, 07 Dec 2026 14:32:39 -0700
-Subject: [PATCH 1/6] tty: pass the kiocb to the line discipline read and
- write ops
+Date: Mon, 07 Dec 2026 14:32:40 -0700
+Subject: [PATCH 2/6] tty: turn the line discipline read op into a read_iter
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-nowait-tty-v1-1-ecbf614149f9@kernel.dk>
+Message-Id: <20261207-nowait-tty-v1-2-ecbf614149f9@kernel.dk>
 References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 In-Reply-To: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -115,13 +114,26 @@ Cc: Jens Axboe <axboe@kernel.dk>, linux-bluetooth@vger.kernel.org,
  oe-linux-nfc@lists.linux.dev
 X-Mailer: b4 0.15.2
 
-The line discipline read and write ops get the file so they can check
-O_NONBLOCK and whether the tty was hung up. Pass the kiocb instead,
-which has the file and also carries the per-call IOCB_NOWAIT, so that
-a later patch can honor that too. No functional changes.
+The ldisc read op copies into a 64 byte kernel buffer, with a cookie and
+offset so the ldisc can carry a bigger unit of data across the
+repeated calls tty_read() makes to fill the user buffer. That was done
+to make splice work without a user pointer. An iov_iter does the same
+for splice and user reads alike, so pass that in instead. The bounce
+loop and the cookie machinery go away from tty_read().
 
-redirected_tty_write() used to pass the redirect target file next to
-the original kiocb, give it a kiocb of its own instead.
+n_tty still needs a kernel buffer. The copy to the iterator can fault,
+and it must not do that holding termios_rwsem, or atomic_read_lock for
+a read that used to fit in one chunk. n_tty_read() fills a 64 byte
+buffer from the read buffer under the locks. If the read wants more
+once it's full, the buffer is copied out with termios_rwsem dropped,
+and the last chunk is copied after dropping both locks. The cookie
+continuation used to hold both locks over those intermediate copies.
+
+With VMIN above 64, a non-canonical read no longer returns after the
+first 64 bytes.
+
+n_hdlc copies a whole frame into the iterator or fails with -EOVERFLOW,
+as before.
 
 Cc: Marcel Holtmann <marcel@holtmann.org>
 Cc: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
@@ -146,505 +158,545 @@ Cc: Daan De Meyer <daan@amutable.com>
 Cc: Christian Brauner <brauner@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- drivers/bluetooth/hci_ldisc.c |  4 ++--
- drivers/input/serio/serport.c |  2 +-
- drivers/net/ppp/ppp_async.c   |  4 ++--
- drivers/net/ppp/ppp_synctty.c |  4 ++--
- drivers/tty/n_gsm.c           |  8 ++++----
- drivers/tty/n_hdlc.c          | 12 ++++++------
- drivers/tty/n_null.c          |  4 ++--
- drivers/tty/n_tty.c           | 29 ++++++++++++++++-------------
- drivers/tty/tty_io.c          | 25 ++++++++++++++-----------
- include/linux/tty.h           |  4 ++--
- include/linux/tty_ldisc.h     | 10 +++++-----
- net/nfc/nci/uart.c            |  4 ++--
- 12 files changed, 58 insertions(+), 52 deletions(-)
+ drivers/bluetooth/hci_ldisc.c |   3 +-
+ drivers/input/serio/serport.c |   3 +-
+ drivers/net/ppp/ppp_async.c   |   4 +-
+ drivers/net/ppp/ppp_synctty.c |   3 +-
+ drivers/tty/n_gsm.c           |   9 +--
+ drivers/tty/n_hdlc.c          |  48 ++++-----------
+ drivers/tty/n_null.c          |   4 +-
+ drivers/tty/n_tty.c           | 135 +++++++++++++++++++++---------------------
+ drivers/tty/tty_io.c          |  67 +--------------------
+ include/linux/tty_ldisc.h     |  12 ++--
+ net/nfc/nci/uart.c            |   3 +-
+ 11 files changed, 96 insertions(+), 195 deletions(-)
 
 diff --git a/drivers/bluetooth/hci_ldisc.c b/drivers/bluetooth/hci_ldisc.c
-index 697e32122cc8..f16650313b4a 100644
+index f16650313b4a..63dd9baeff3d 100644
 --- a/drivers/bluetooth/hci_ldisc.c
 +++ b/drivers/bluetooth/hci_ldisc.c
-@@ -859,14 +859,14 @@ static int hci_uart_tty_ioctl(struct tty_struct *tty, unsigned int cmd,
- /*
+@@ -860,8 +860,7 @@ static int hci_uart_tty_ioctl(struct tty_struct *tty, unsigned int cmd,
   * We don't provide read/write/poll interface for user space.
   */
--static ssize_t hci_uart_tty_read(struct tty_struct *tty, struct file *file,
-+static ssize_t hci_uart_tty_read(struct tty_struct *tty, struct kiocb *iocb,
- 				 u8 *buf, size_t nr, void **cookie,
- 				 unsigned long offset)
+ static ssize_t hci_uart_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+-				 u8 *buf, size_t nr, void **cookie,
+-				 unsigned long offset)
++				 struct iov_iter *to)
  {
  	return 0;
  }
- 
--static ssize_t hci_uart_tty_write(struct tty_struct *tty, struct file *file,
-+static ssize_t hci_uart_tty_write(struct tty_struct *tty, struct kiocb *iocb,
- 				  const u8 *data, size_t count)
- {
- 	return 0;
 diff --git a/drivers/input/serio/serport.c b/drivers/input/serio/serport.c
-index cabe3876c168..9ed445dec1e0 100644
+index 9ed445dec1e0..4a82dbc27444 100644
 --- a/drivers/input/serio/serport.c
 +++ b/drivers/input/serio/serport.c
-@@ -149,7 +149,7 @@ static void serport_ldisc_receive(struct tty_struct *tty, const u8 *cp,
-  * returning 0 characters.
+@@ -150,8 +150,7 @@ static void serport_ldisc_receive(struct tty_struct *tty, const u8 *cp,
   */
  
--static ssize_t serport_ldisc_read(struct tty_struct * tty, struct file * file,
-+static ssize_t serport_ldisc_read(struct tty_struct *tty, struct kiocb *iocb,
- 				  u8 *kbuf, size_t nr, void **cookie,
- 				  unsigned long offset)
+ static ssize_t serport_ldisc_read(struct tty_struct *tty, struct kiocb *iocb,
+-				  u8 *kbuf, size_t nr, void **cookie,
+-				  unsigned long offset)
++				  struct iov_iter *to)
  {
+ 	struct serport *serport = tty->disc_data;
+ 	struct serio *serio;
 diff --git a/drivers/net/ppp/ppp_async.c b/drivers/net/ppp/ppp_async.c
-index 6e6e2b944128..45a0aaeb3404 100644
+index 45a0aaeb3404..6619a4f31b7f 100644
 --- a/drivers/net/ppp/ppp_async.c
 +++ b/drivers/net/ppp/ppp_async.c
-@@ -192,7 +192,7 @@ ppp_asynctty_close(struct tty_struct *tty)
+@@ -192,8 +192,8 @@ ppp_asynctty_close(struct tty_struct *tty)
   * Pppd reads and writes packets via /dev/ppp instead.
   */
  static ssize_t
--ppp_asynctty_read(struct tty_struct *tty, struct file *file, u8 *buf,
-+ppp_asynctty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
- 		  size_t count, void **cookie, unsigned long offset)
+-ppp_asynctty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+-		  size_t count, void **cookie, unsigned long offset)
++ppp_asynctty_read(struct tty_struct *tty, struct kiocb *iocb,
++		  struct iov_iter *to)
  {
  	return -EAGAIN;
-@@ -203,7 +203,7 @@ ppp_asynctty_read(struct tty_struct *tty, struct file *file, u8 *buf,
-  * from the ppp generic stuff.
-  */
- static ssize_t
--ppp_asynctty_write(struct tty_struct *tty, struct file *file, const u8 *buf,
-+ppp_asynctty_write(struct tty_struct *tty, struct kiocb *iocb, const u8 *buf,
- 		   size_t count)
- {
- 	return -EAGAIN;
+ }
 diff --git a/drivers/net/ppp/ppp_synctty.c b/drivers/net/ppp/ppp_synctty.c
-index b90ae0583c84..42088aae85cd 100644
+index 42088aae85cd..48d89df1016b 100644
 --- a/drivers/net/ppp/ppp_synctty.c
 +++ b/drivers/net/ppp/ppp_synctty.c
-@@ -188,7 +188,7 @@ ppp_sync_close(struct tty_struct *tty)
+@@ -188,8 +188,7 @@ ppp_sync_close(struct tty_struct *tty)
   * Pppd reads and writes packets via /dev/ppp instead.
   */
  static ssize_t
--ppp_sync_read(struct tty_struct *tty, struct file *file, u8 *buf, size_t count,
-+ppp_sync_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf, size_t count,
- 	      void **cookie, unsigned long offset)
+-ppp_sync_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf, size_t count,
+-	      void **cookie, unsigned long offset)
++ppp_sync_read(struct tty_struct *tty, struct kiocb *iocb, struct iov_iter *to)
  {
  	return -EAGAIN;
-@@ -199,7 +199,7 @@ ppp_sync_read(struct tty_struct *tty, struct file *file, u8 *buf, size_t count,
-  * from the ppp generic stuff.
-  */
- static ssize_t
--ppp_sync_write(struct tty_struct *tty, struct file *file, const u8 *buf,
-+ppp_sync_write(struct tty_struct *tty, struct kiocb *iocb, const u8 *buf,
- 	       size_t count)
- {
- 	return -EAGAIN;
+ }
 diff --git a/drivers/tty/n_gsm.c b/drivers/tty/n_gsm.c
-index e55779ff0af2..45d10857c3d1 100644
+index 45d10857c3d1..babd9dfb861b 100644
 --- a/drivers/tty/n_gsm.c
 +++ b/drivers/tty/n_gsm.c
-@@ -3732,7 +3732,7 @@ static void gsmld_write_wakeup(struct tty_struct *tty)
- /**
+@@ -3733,10 +3733,7 @@ static void gsmld_write_wakeup(struct tty_struct *tty)
   *	gsmld_read		-	read function for tty
   *	@tty: tty device
-- *	@file: file object
-+ *	@iocb: the read's kiocb
-  *	@buf: userspace buffer pointer
-  *	@nr: size of I/O
-  *	@cookie: unused
-@@ -3746,7 +3746,7 @@ static void gsmld_write_wakeup(struct tty_struct *tty)
+  *	@iocb: the read's kiocb
+- *	@buf: userspace buffer pointer
+- *	@nr: size of I/O
+- *	@cookie: unused
+- *	@offset: unused
++ *	@to: destination
+  *
+  *	Perform reads for the line discipline. We are guaranteed that the
+  *	line discipline will not be closed under us but we may get multiple
+@@ -3746,8 +3743,8 @@ static void gsmld_write_wakeup(struct tty_struct *tty)
   *	This code must be sure never to sleep through a hangup.
   */
  
--static ssize_t gsmld_read(struct tty_struct *tty, struct file *file, u8 *buf,
-+static ssize_t gsmld_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
- 			  size_t nr, void **cookie, unsigned long offset)
+-static ssize_t gsmld_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+-			  size_t nr, void **cookie, unsigned long offset)
++static ssize_t gsmld_read(struct tty_struct *tty, struct kiocb *iocb,
++			  struct iov_iter *to)
  {
  	return -EOPNOTSUPP;
-@@ -3755,7 +3755,7 @@ static ssize_t gsmld_read(struct tty_struct *tty, struct file *file, u8 *buf,
- /**
-  *	gsmld_write		-	write function for tty
-  *	@tty: tty device
-- *	@file: file object
-+ *	@iocb: the write's kiocb
-  *	@buf: userspace buffer pointer
-  *	@nr: size of I/O
-  *
-@@ -3766,7 +3766,7 @@ static ssize_t gsmld_read(struct tty_struct *tty, struct file *file, u8 *buf,
-  *	avoids pain user side.
-  */
- 
--static ssize_t gsmld_write(struct tty_struct *tty, struct file *file,
-+static ssize_t gsmld_write(struct tty_struct *tty, struct kiocb *iocb,
- 			   const u8 *buf, size_t nr)
- {
- 	struct gsm_mux *gsm = tty->disc_data;
+ }
 diff --git a/drivers/tty/n_hdlc.c b/drivers/tty/n_hdlc.c
-index 895b850a5950..ada7ce329929 100644
+index ada7ce329929..ff146a121fdc 100644
 --- a/drivers/tty/n_hdlc.c
 +++ b/drivers/tty/n_hdlc.c
-@@ -414,7 +414,7 @@ static void n_hdlc_tty_receive(struct tty_struct *tty, const u8 *data,
+@@ -406,28 +406,19 @@ static void n_hdlc_tty_receive(struct tty_struct *tty, const u8 *data,
+ /**
+  * n_hdlc_tty_read - Called to retrieve one frame of data (if available)
+  * @tty: pointer to tty instance data
+- * @file: pointer to open file object
+- * @kbuf: pointer to returned data buffer
+- * @nr: size of returned data buffer
+- * @cookie: stored rbuf from previous run
+- * @offset: offset into the data buffer
++ * @iocb: the read's kiocb
++ * @to: destination
   *
   * Returns the number of bytes returned or error code.
   */
--static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
-+static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct kiocb *iocb,
- 			       u8 *kbuf, size_t nr, void **cookie,
- 			       unsigned long offset)
- {
-@@ -435,7 +435,7 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
- 			ret = -EIO;
- 			break;
- 		}
--		if (tty_hung_up_p(file))
-+		if (tty_hung_up_p(iocb->ki_filp))
- 			break;
- 
- 		set_current_state(TASK_INTERRUPTIBLE);
-@@ -445,7 +445,7 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
- 			break;
- 
- 		/* no data */
--		if (tty_io_nonblock(tty, file)) {
-+		if (tty_io_nonblock(tty, iocb)) {
- 			ret = -EAGAIN;
- 			break;
- 		}
-@@ -501,13 +501,13 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct file *file,
- /**
-  * n_hdlc_tty_write - write a single frame of data to device
-  * @tty: pointer to associated tty device instance data
-- * @file: pointer to file object data
-+ * @iocb: the write's kiocb
-  * @data: pointer to transmit data (one frame)
-  * @count: size of transmit frame in bytes
-  *
-  * Returns the number of bytes written (or error code).
-  */
--static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct file *file,
-+static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct kiocb *iocb,
- 				const u8 *data, size_t count)
+ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+-			       u8 *kbuf, size_t nr, void **cookie,
+-			       unsigned long offset)
++			       struct iov_iter *to)
  {
  	struct n_hdlc *n_hdlc = tty->disc_data;
-@@ -533,7 +533,7 @@ static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct file *file,
- 		if (tbuf)
- 			break;
+ 	int ret = 0;
+-	struct n_hdlc_buf *rbuf;
++	struct n_hdlc_buf *rbuf = NULL;
+ 	DECLARE_WAITQUEUE(wait, current);
  
--		if (tty_io_nonblock(tty, file)) {
-+		if (tty_io_nonblock(tty, iocb)) {
- 			error = -EAGAIN;
- 			break;
- 		}
+-	/* Is this a repeated call for an rbuf we already found earlier? */
+-	rbuf = *cookie;
+-	if (rbuf)
+-		goto have_rbuf;
+-
+ 	add_wait_queue(&tty->read_wait, &wait);
+ 
+ 	for (;;) {
+@@ -463,31 +454,14 @@ static ssize_t n_hdlc_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+ 
+ 	if (!rbuf)
+ 		return ret;
+-	*cookie = rbuf;
+ 
+-have_rbuf:
+-	/* Have we used it up entirely? */
+-	if (offset >= rbuf->count)
+-		goto done_with_rbuf;
+-
+-	/* More data to go, but can't copy any more? EOVERFLOW */
+-	ret = -EOVERFLOW;
+-	if (!nr)
+-		goto done_with_rbuf;
+-
+-	/* Copy as much data as possible */
+-	ret = rbuf->count - offset;
+-	if (ret > nr)
+-		ret = nr;
+-	memcpy(kbuf, rbuf->buf+offset, ret);
+-	offset += ret;
+-
+-	/* If we still have data left, we leave the rbuf in the cookie */
+-	if (offset < rbuf->count)
+-		return ret;
+-
+-done_with_rbuf:
+-	*cookie = NULL;
++	/* A frame that doesn't fit is dropped, EOVERFLOW */
++	if (rbuf->count > iov_iter_count(to))
++		ret = -EOVERFLOW;
++	else if (copy_to_iter(rbuf->buf, rbuf->count, to) != rbuf->count)
++		ret = -EFAULT;
++	else
++		ret = rbuf->count;
+ 
+ 	if (n_hdlc->rx_free_buf_list.count > DEFAULT_RX_BUF_COUNT)
+ 		kfree(rbuf);
 diff --git a/drivers/tty/n_null.c b/drivers/tty/n_null.c
-index 5a429d923eb3..887ad9e3ef6b 100644
+index 887ad9e3ef6b..3bcab4056e86 100644
 --- a/drivers/tty/n_null.c
 +++ b/drivers/tty/n_null.c
-@@ -10,13 +10,13 @@
+@@ -10,8 +10,8 @@
   *  Copyright (C) Intel 2017
   */
  
--static ssize_t n_null_read(struct tty_struct *tty, struct file *file, u8 *buf,
-+static ssize_t n_null_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
- 			   size_t nr, void **cookie, unsigned long offset)
+-static ssize_t n_null_read(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+-			   size_t nr, void **cookie, unsigned long offset)
++static ssize_t n_null_read(struct tty_struct *tty, struct kiocb *iocb,
++			   struct iov_iter *to)
  {
  	return -EOPNOTSUPP;
  }
- 
--static ssize_t n_null_write(struct tty_struct *tty, struct file *file,
-+static ssize_t n_null_write(struct tty_struct *tty, struct kiocb *iocb,
- 			    const u8 *buf, size_t nr)
- {
- 	return -EOPNOTSUPP;
 diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
-index e6a0f5b40d0a..0279ad5f0db9 100644
+index 0279ad5f0db9..dadce16e16b5 100644
 --- a/drivers/tty/n_tty.c
 +++ b/drivers/tty/n_tty.c
-@@ -2076,9 +2076,9 @@ static void canon_skip_eof(struct n_tty_data *ldata)
- /**
-  * job_control		-	check job control
-  * @tty: tty
-- * @file: file handle
-+ * @iocb: the read's kiocb
-  *
-- * Perform job control management checks on this @file/@tty descriptor and if
-+ * Perform job control management checks on this @iocb/@tty descriptor and if
-  * appropriate send any needed signals and return a negative error code if
-  * action should be taken.
-  *
-@@ -2087,8 +2087,10 @@ static void canon_skip_eof(struct n_tty_data *ldata)
-  *  * current->signal->tty check is safe
-  *  * ctrl.lock to safely reference @tty->ctrl.pgrp
-  */
--static int job_control(struct tty_struct *tty, struct file *file)
-+static int job_control(struct tty_struct *tty, struct kiocb *iocb)
- {
-+	struct file *file = iocb->ki_filp;
-+
- 	/* Job control check -- must be done at start and after
- 	   every sleep (POSIX.1 7.1.1.4). */
- 	/* NOTE: not yet done after every sleep pending a thorough
-@@ -2134,12 +2136,12 @@ static ssize_t n_tty_continue_cookie(struct tty_struct *tty, u8 *kbuf,
- 	return kb - kbuf;
+@@ -46,6 +46,7 @@
+ #include <linux/tty.h>
+ #include <linux/types.h>
+ #include <linux/uaccess.h>
++#include <linux/uio.h>
+ #include <linux/vmalloc.h>
+ 
+ #include "tty.h"
+@@ -2102,40 +2103,6 @@ static int job_control(struct tty_struct *tty, struct kiocb *iocb)
+ 	return __tty_check_change(tty, SIGTTIN);
  }
  
--static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
-+static int n_tty_wait_for_input(struct tty_struct *tty, struct kiocb *iocb,
+-/*
+- * We still hold the atomic_read_lock and the termios_rwsem, and can just
+- * continue to copy data.
+- */
+-static ssize_t n_tty_continue_cookie(struct tty_struct *tty, u8 *kbuf,
+-				   size_t nr, void **cookie)
+-{
+-	struct n_tty_data *ldata = tty->disc_data;
+-	u8 *kb = kbuf;
+-
+-	if (ldata->icanon && !L_EXTPROC(tty)) {
+-		/*
+-		 * If we have filled the user buffer, see if we should skip an
+-		 * EOF character before releasing the lock and returning done.
+-		 */
+-		if (!nr)
+-			canon_skip_eof(ldata);
+-		else if (canon_copy_from_read_buf(tty, &kb, &nr))
+-			return kb - kbuf;
+-	} else {
+-		if (copy_from_read_buf(tty, &kb, &nr))
+-			return kb - kbuf;
+-	}
+-
+-	/* No more data - release locks and stop retries */
+-	n_tty_kick_worker(tty);
+-	n_tty_check_unthrottle(tty);
+-	up_read(&tty->termios_rwsem);
+-	mutex_unlock(&ldata->atomic_read_lock);
+-	*cookie = NULL;
+-
+-	return kb - kbuf;
+-}
+-
+ static int n_tty_wait_for_input(struct tty_struct *tty, struct kiocb *iocb,
  				struct wait_queue_entry *wait, long *timeout)
  {
- 	if (test_bit(TTY_OTHER_CLOSED, &tty->flags))
- 		return -EIO;
--	if (tty_hung_up_p(file))
-+	if (tty_hung_up_p(iocb->ki_filp))
- 		return 0;
- 	/*
- 	 * Abort readers for ttys which never actually get hung up.
-@@ -2149,7 +2151,7 @@ static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
- 		return 0;
- 	if (!*timeout)
- 		return 0;
--	if (tty_io_nonblock(tty, file))
-+	if (tty_io_nonblock(tty, iocb))
- 		return -EAGAIN;
- 	if (signal_pending(current))
- 		return -ERESTARTSYS;
-@@ -2181,7 +2183,7 @@ static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
+@@ -2166,11 +2133,8 @@ static int n_tty_wait_for_input(struct tty_struct *tty, struct kiocb *iocb,
+ /**
+  * n_tty_read		-	read function for tty
+  * @tty: tty device
+- * @file: file object
+- * @kbuf: kernelspace buffer pointer
+- * @nr: size of I/O
+- * @cookie: if non-%NULL, this is a continuation read
+- * @offset: where to continue reading from (unused in n_tty)
++ * @iocb: the read's kiocb
++ * @to: destination
+  *
+  * Perform reads for the line discipline. We are guaranteed that the line
+  * discipline will not be closed under us but we may get multiple parallel
+@@ -2179,15 +2143,22 @@ static int n_tty_wait_for_input(struct tty_struct *tty, struct kiocb *iocb,
+  *
+  * This code must be sure never to sleep through a hangup.
+  *
++ * Data is taken out of the read buffer into a small kernel buffer. The copy
++ * to @to can fault, so it's never done with termios_rwsem held, and the last
++ * chunk is copied after dropping atomic_read_lock too.
++ *
+  * Locking: n_tty_read()/consumer path:
   *	claims non-exclusive termios_rwsem;
   *	publishes read_tail
   */
--static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
-+static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *kbuf,
- 			  size_t nr, void **cookie, unsigned long offset)
+-static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *kbuf,
+-			  size_t nr, void **cookie, unsigned long offset)
++static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb,
++			  struct iov_iter *to)
  {
  	struct n_tty_data *ldata = tty->disc_data;
-@@ -2197,14 +2199,14 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
- 	if (*cookie)
- 		return n_tty_continue_cookie(tty, kbuf, nr, cookie);
+-	u8 *kb = kbuf;
++	size_t count = iov_iter_count(to);
++	u8 kbuf[64], *kb = kbuf;
++	size_t nr = min(count, sizeof(kbuf));
++	size_t copied = 0;
+ 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+ 	int minimum, time;
+ 	ssize_t retval;
+@@ -2195,10 +2166,6 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *kbuf,
+ 	bool packet;
+ 	size_t old_tail;
  
--	retval = job_control(tty, file);
-+	retval = job_control(tty, iocb);
+-	/* Is this a continuation of a read started earlier? */
+-	if (*cookie)
+-		return n_tty_continue_cookie(tty, kbuf, nr, cookie);
+-
+ 	retval = job_control(tty, iocb);
  	if (retval < 0)
  		return retval;
+@@ -2232,11 +2199,34 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *kbuf,
+ 	old_tail = ldata->read_tail;
  
- 	/*
- 	 *	Internal serialization of reads.
- 	 */
--	if (file->f_flags & O_NONBLOCK) {
-+	if (iocb->ki_filp->f_flags & O_NONBLOCK) {
- 		if (!mutex_trylock(&ldata->atomic_read_lock))
- 			return -EAGAIN;
- 	} else {
-@@ -2250,7 +2252,7 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
- 			tty_buffer_flush_work(tty->port);
- 			down_read(&tty->termios_rwsem);
- 			if (!input_available_p(tty, 0)) {
--				int ret = n_tty_wait_for_input(tty, file, &wait,
-+				int ret = n_tty_wait_for_input(tty, iocb, &wait,
- 							       &timeout);
- 				if (ret <= 0) {
- 					retval = ret;
-@@ -2315,7 +2317,7 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
+ 	add_wait_queue(&tty->read_wait, &wait);
+-	while (nr) {
++	for (;;) {
++		if (!nr) {
++			size_t n = kb - kbuf, c;
++
++			if (copied + n == count)
++				break;
++
++			/*
++			 * The kernel buffer is full but the read isn't, hand
++			 * it over first. atomic_read_lock stays held, so the
++			 * read still returns contiguous data.
++			 */
++			up_read(&tty->termios_rwsem);
++			c = copy_to_iter(kbuf, n, to);
++			down_read(&tty->termios_rwsem);
++			copied += c;
++			kb = kbuf;
++			if (c != n) {
++				retval = -EFAULT;
++				break;
++			}
++			nr = min(count - copied, sizeof(kbuf));
++		}
++
+ 		/* First test for status change. */
+ 		if (packet && tty->link->ctrl.pktstatus) {
+ 			u8 cs;
+-			if (kb != kbuf)
++			if (copied || kb != kbuf)
+ 				break;
+ 			scoped_guard(spinlock_irq, &tty->link->ctrl.lock) {
+ 				cs = tty->link->ctrl.pktstatus;
+@@ -2263,26 +2253,36 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *kbuf,
+ 		}
+ 
+ 		if (ldata->icanon && !L_EXTPROC(tty)) {
+-			if (canon_copy_from_read_buf(tty, &kb, &nr))
+-				goto more_to_be_read;
++			if (canon_copy_from_read_buf(tty, &kb, &nr)) {
++				/*
++				 * The read filled up mid-line. If the line
++				 * was pushed with EOF, eat it here so the next
++				 * read doesn't return 0.
++				 */
++				if (copied + (kb - kbuf) == count)
++					canon_skip_eof(ldata);
++				continue;
++			}
+ 		} else {
+ 			/* Deal with packet mode. */
+-			if (packet && kb == kbuf) {
++			if (packet && !copied && kb == kbuf) {
+ 				*kb++ = TIOCPKT_DATA;
+ 				nr--;
+ 			}
+ 
+-			if (copy_from_read_buf(tty, &kb, &nr) && kb - kbuf >= minimum)
+-				goto more_to_be_read;
++			if (copy_from_read_buf(tty, &kb, &nr) &&
++			    copied + (kb - kbuf) >= minimum)
++				continue;
+ 		}
+ 
+ 		n_tty_check_unthrottle(tty);
+ 
+-		if (kb - kbuf >= minimum)
++		if (copied + (kb - kbuf) >= minimum)
+ 			break;
+ 		if (time)
+ 			timeout = time;
+ 	}
++
+ 	if (old_tail != ldata->read_tail) {
+ 		/*
+ 		 * Make sure no_room is not read in n_tty_kick_worker()
+@@ -2296,22 +2296,21 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *kbuf,
+ 	remove_wait_queue(&tty->read_wait, &wait);
+ 	mutex_unlock(&ldata->atomic_read_lock);
+ 
+-	if (kb - kbuf)
+-		retval = kb - kbuf;
++	if (kb != kbuf) {
++		size_t n = kb - kbuf, c;
++
++		c = copy_to_iter(kbuf, n, to);
++		copied += c;
++		if (c != n)
++			retval = -EFAULT;
++	}
++	/* The kernel buffer may have held a password */
++	memzero_explicit(kbuf, sizeof(kbuf));
++
++	if (copied)
++		retval = copied;
+ 
+ 	return retval;
+-more_to_be_read:
+-	/*
+-	 * There is more to be had and we have nothing more to wait for, so
+-	 * let's mark us for retries.
+-	 *
+-	 * NOTE! We return here with both the termios_sem and atomic_read_lock
+-	 * still held, the retries will release them when done.
+-	 */
+-	remove_wait_queue(&tty->read_wait, &wait);
+-	*cookie = cookie;
+-
+-	return kb - kbuf;
+ }
+ 
  /**
-  * n_tty_write		-	write function for tty
-  * @tty: tty device
-- * @file: file object
-+ * @iocb: the write's kiocb
-  * @buf: userspace buffer pointer
-  * @nr: size of I/O
-  *
-@@ -2332,9 +2334,10 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
-  *	 (note that the process_output*() functions take this lock themselves)
-  */
- 
--static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
-+static ssize_t n_tty_write(struct tty_struct *tty, struct kiocb *iocb,
- 			   const u8 *buf, size_t nr)
- {
-+	struct file *file = iocb->ki_filp;
- 	const u8 *b = buf;
- 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
- 	ssize_t num, retval = 0;
-@@ -2398,7 +2401,7 @@ static ssize_t n_tty_write(struct tty_struct *tty, struct file *file,
- 		}
- 		if (!nr)
- 			break;
--		if (tty_io_nonblock(tty, file)) {
-+		if (tty_io_nonblock(tty, iocb)) {
- 			retval = -EAGAIN;
- 			break;
- 		}
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 150052f6d9db..891402a0834c 100644
+index 891402a0834c..68786aad537e 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -835,7 +835,7 @@ static void tty_update_time(struct tty_struct *tty, bool mtime)
-  * ldisc maintains state for and needs to free.
-  */
- static ssize_t iterate_tty_read(struct tty_ldisc *ld, struct tty_struct *tty,
--				struct file *file, struct iov_iter *to)
-+				struct kiocb *iocb, struct iov_iter *to)
- {
- 	void *cookie = NULL;
- 	unsigned long offset = 0;
-@@ -846,7 +846,7 @@ static ssize_t iterate_tty_read(struct tty_ldisc *ld, struct tty_struct *tty,
- 	do {
- 		ssize_t size = min(count, sizeof(kernel_buf));
+@@ -823,71 +823,6 @@ static void tty_update_time(struct tty_struct *tty, bool mtime)
+ 	}
+ }
  
--		size = ld->ops->read(tty, file, kernel_buf, size, &cookie, offset);
-+		size = ld->ops->read(tty, iocb, kernel_buf, size, &cookie, offset);
- 		if (!size)
- 			break;
- 
-@@ -921,7 +921,7 @@ static ssize_t tty_read(struct kiocb *iocb, struct iov_iter *to)
+-/*
+- * Iterate on the ldisc ->read() function until we've gotten all
+- * the data the ldisc has for us.
+- *
+- * The "cookie" is something that the ldisc read function can fill
+- * in to let us know that there is more data to be had.
+- *
+- * We promise to continue to call the ldisc until it stops returning
+- * data or clears the cookie. The cookie may be something that the
+- * ldisc maintains state for and needs to free.
+- */
+-static ssize_t iterate_tty_read(struct tty_ldisc *ld, struct tty_struct *tty,
+-				struct kiocb *iocb, struct iov_iter *to)
+-{
+-	void *cookie = NULL;
+-	unsigned long offset = 0;
+-	ssize_t retval = 0;
+-	size_t copied, count = iov_iter_count(to);
+-	u8 kernel_buf[64];
+-
+-	do {
+-		ssize_t size = min(count, sizeof(kernel_buf));
+-
+-		size = ld->ops->read(tty, iocb, kernel_buf, size, &cookie, offset);
+-		if (!size)
+-			break;
+-
+-		if (size < 0) {
+-			/* Did we have an earlier error (ie -EFAULT)? */
+-			if (retval)
+-				break;
+-			retval = size;
+-
+-			/*
+-			 * -EOVERFLOW means we didn't have enough space
+-			 * for a whole packet, and we shouldn't return
+-			 * a partial result.
+-			 */
+-			if (retval == -EOVERFLOW)
+-				offset = 0;
+-			break;
+-		}
+-
+-		copied = copy_to_iter(kernel_buf, size, to);
+-		offset += copied;
+-		count -= copied;
+-
+-		/*
+-		 * If the user copy failed, we still need to do another ->read()
+-		 * call if we had a cookie to let the ldisc clear up.
+-		 *
+-		 * But make sure size is zeroed.
+-		 */
+-		if (unlikely(copied != size)) {
+-			count = 0;
+-			retval = -EFAULT;
+-		}
+-	} while (cookie);
+-
+-	/* We always clear tty buffer in case they contained passwords */
+-	memzero_explicit(kernel_buf, sizeof(kernel_buf));
+-	return offset ? offset : retval;
+-}
+-
+-
+ /**
+  * tty_read - read method for tty device files
+  * @iocb: kernel I/O control block
+@@ -921,7 +856,7 @@ static ssize_t tty_read(struct kiocb *iocb, struct iov_iter *to)
  		return hung_up_tty_read(iocb, to);
  	ret = -EIO;
  	if (ld->ops->read)
--		ret = iterate_tty_read(ld, tty, file, to);
-+		ret = iterate_tty_read(ld, tty, iocb, to);
+-		ret = iterate_tty_read(ld, tty, iocb, to);
++		ret = ld->ops->read(tty, iocb, to);
  	tty_ldisc_deref(ld);
  
  	if (ret > 0)
-@@ -952,12 +952,12 @@ int tty_write_lock(struct tty_struct *tty, bool ndelay)
-  * denial-of-service type attacks
-  */
- static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
--				 struct file *file, struct iov_iter *from)
-+				 struct kiocb *iocb, struct iov_iter *from)
- {
- 	size_t chunk, count = iov_iter_count(from);
- 	ssize_t ret, written = 0;
- 
--	ret = tty_write_lock(tty, file->f_flags & O_NDELAY);
-+	ret = tty_write_lock(tty, iocb->ki_filp->f_flags & O_NDELAY);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -1005,7 +1005,7 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
- 		if (copy_from_iter(tty->write_buf, size, from) != size)
- 			break;
- 
--		ret = ld->ops->write(tty, file, tty->write_buf, size);
-+		ret = ld->ops->write(tty, iocb, tty->write_buf, size);
- 		if (ret <= 0)
- 			break;
- 
-@@ -1034,8 +1034,9 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
- 	return ret;
- }
- 
--static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_iter *from)
-+static ssize_t file_tty_write(struct kiocb *iocb, struct iov_iter *from)
- {
-+	struct file *file = iocb->ki_filp;
- 	struct tty_struct *tty = file_tty(file);
- 	struct tty_ldisc *ld;
- 	ssize_t ret;
-@@ -1053,7 +1054,7 @@ static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_
- 	if (!ld->ops->write)
- 		ret = -EIO;
- 	else
--		ret = iterate_tty_write(ld, tty, file, from);
-+		ret = iterate_tty_write(ld, tty, iocb, from);
- 	tty_ldisc_deref(ld);
- 	return ret;
- }
-@@ -1074,7 +1075,7 @@ static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_
-  */
- static ssize_t tty_write(struct kiocb *iocb, struct iov_iter *from)
- {
--	return file_tty_write(iocb->ki_filp, iocb, from);
-+	return file_tty_write(iocb, from);
- }
- 
- ssize_t redirected_tty_write(struct kiocb *iocb, struct iov_iter *iter)
-@@ -1088,12 +1089,14 @@ ssize_t redirected_tty_write(struct kiocb *iocb, struct iov_iter *iter)
- 
- 	/*
- 	 * We know the redirected tty is just another tty, we can
--	 * call file_tty_write() directly with that file pointer.
-+	 * call file_tty_write() directly with a kiocb for that file.
- 	 */
- 	if (p) {
-+		struct kiocb riocb;
- 		ssize_t res;
- 
--		res = file_tty_write(p, iocb, iter);
-+		kiocb_clone(&riocb, iocb, p);
-+		res = file_tty_write(&riocb, iter);
- 		fput(p);
- 		return res;
- 	}
-diff --git a/include/linux/tty.h b/include/linux/tty.h
-index 833bb7b97ceb..3f95238aa0c4 100644
---- a/include/linux/tty.h
-+++ b/include/linux/tty.h
-@@ -320,9 +320,9 @@ enum tty_struct_flags {
- 	TTY_LDISC_HALTED,
- };
- 
--static inline bool tty_io_nonblock(struct tty_struct *tty, struct file *file)
-+static inline bool tty_io_nonblock(struct tty_struct *tty, struct kiocb *iocb)
- {
--	return file->f_flags & O_NONBLOCK ||
-+	return iocb->ki_filp->f_flags & O_NONBLOCK ||
- 		test_bit(TTY_LDISC_CHANGING, &tty->flags);
- }
- 
 diff --git a/include/linux/tty_ldisc.h b/include/linux/tty_ldisc.h
-index d227a58e3e49..b037d2a4ed8e 100644
+index b037d2a4ed8e..d5ac320556d0 100644
 --- a/include/linux/tty_ldisc.h
 +++ b/include/linux/tty_ldisc.h
-@@ -89,8 +89,8 @@ int ldsem_down_write_nested(struct ld_semaphore *sem, int subclass,
+@@ -89,12 +89,12 @@ int ldsem_down_write_nested(struct ld_semaphore *sem, int subclass,
   *
   *	Optional.
   *
-- * @read: [TTY] ``ssize_t ()(struct tty_struct *tty, struct file *file, u8 *buf,
-- *		size_t nr)``
-+ * @read: [TTY] ``ssize_t ()(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
-+ *		size_t nr, void **cookie, unsigned long offset)``
+- * @read: [TTY] ``ssize_t ()(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+- *		size_t nr, void **cookie, unsigned long offset)``
++ * @read: [TTY] ``ssize_t ()(struct tty_struct *tty, struct kiocb *iocb,
++ *		struct iov_iter *to)``
   *
   *	This function is called when the user requests to read from the @tty.
-  *	The line discipline will return whatever characters it has buffered up
-@@ -100,7 +100,7 @@ int ldsem_down_write_nested(struct ld_semaphore *sem, int subclass,
+- *	The line discipline will return whatever characters it has buffered up
+- *	for the user. If this function is not defined, the user will receive
++ *	The line discipline copies whatever characters it has buffered up
++ *	into @to. If this function is not defined, the user will receive
+  *	an %EIO error. Multiple read calls may occur in parallel and the ldisc
+  *	must deal with serialization issues.
   *
-  *	Optional: %EIO unless provided. Can sleep.
-  *
-- * @write: [TTY] ``ssize_t ()(struct tty_struct *tty, struct file *file,
-+ * @write: [TTY] ``ssize_t ()(struct tty_struct *tty, struct kiocb *iocb,
-  *		 const u8 *buf, size_t nr)``
-  *
-  *	This function is called when the user requests to write to the @tty.
-@@ -237,9 +237,9 @@ struct tty_ldisc_ops {
+@@ -237,8 +237,8 @@ struct tty_ldisc_ops {
  	int	(*open)(struct tty_struct *tty);
  	void	(*close)(struct tty_struct *tty);
  	void	(*flush_buffer)(struct tty_struct *tty);
--	ssize_t	(*read)(struct tty_struct *tty, struct file *file, u8 *buf,
-+	ssize_t	(*read)(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
- 			size_t nr, void **cookie, unsigned long offset);
--	ssize_t	(*write)(struct tty_struct *tty, struct file *file,
-+	ssize_t	(*write)(struct tty_struct *tty, struct kiocb *iocb,
+-	ssize_t	(*read)(struct tty_struct *tty, struct kiocb *iocb, u8 *buf,
+-			size_t nr, void **cookie, unsigned long offset);
++	ssize_t	(*read)(struct tty_struct *tty, struct kiocb *iocb,
++			struct iov_iter *to);
+ 	ssize_t	(*write)(struct tty_struct *tty, struct kiocb *iocb,
  			 const u8 *buf, size_t nr);
  	int	(*ioctl)(struct tty_struct *tty, unsigned int cmd,
- 			unsigned long arg);
 diff --git a/net/nfc/nci/uart.c b/net/nfc/nci/uart.c
-index aa20e8603f32..1a74303522c5 100644
+index 1a74303522c5..1cbfc437fcdd 100644
 --- a/net/nfc/nci/uart.c
 +++ b/net/nfc/nci/uart.c
-@@ -344,14 +344,14 @@ static int nci_uart_tty_ioctl(struct tty_struct *tty, unsigned int cmd,
- }
+@@ -345,8 +345,7 @@ static int nci_uart_tty_ioctl(struct tty_struct *tty, unsigned int cmd,
  
  /* We don't provide read/write/poll interface for user space. */
--static ssize_t nci_uart_tty_read(struct tty_struct *tty, struct file *file,
-+static ssize_t nci_uart_tty_read(struct tty_struct *tty, struct kiocb *iocb,
- 				 u8 *buf, size_t nr, void **cookie,
- 				 unsigned long offset)
+ static ssize_t nci_uart_tty_read(struct tty_struct *tty, struct kiocb *iocb,
+-				 u8 *buf, size_t nr, void **cookie,
+-				 unsigned long offset)
++				 struct iov_iter *to)
  {
  	return 0;
  }
- 
--static ssize_t nci_uart_tty_write(struct tty_struct *tty, struct file *file,
-+static ssize_t nci_uart_tty_write(struct tty_struct *tty, struct kiocb *iocb,
- 				  const u8 *data, size_t count)
- {
- 	return 0;
 
 -- 
 2.55.0
