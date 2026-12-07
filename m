@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686812;
-	b=aqg6elDirJK2kIFf1YH5aCU5H+Wp9D+JBI8GSHZO8AtCbbm/vdTcZgFGukXJ6bzwFki3
-	 WGH+Rmv6AEfjwKxP/7IZDjXV+O+spNlU0tPlVblkn4dIwmeyeDDu8BGzdXCdwEE8zM4OP
-	 96K32jqjBFve2cELrAozmeD/aOKe8jO32g73Vvsi9zOrRKLE221r8jQfEr5hgCKvddbTZ
-	 /nTYvUW1FRrEqQkuTfuXCHlZu7mfVHuDd6P29ZgU9kW4tL3ju/CiplOf12eTw+RYLgZzv
-	 MkuREAFnr5JNSVtB+CGyj5wDihB3Vzh8/0eH3lJMgsmZaKpMcpRenRstJBdHC33YBdg==
+	t=1796686949;
+	b=NYh0b5WE0O3Ll+35tbg/cDpgzBo+lIM8g7A3FhMlgrfCUtR5me4S5W9Y7oGJKTkwBVQS
+	 1U3GlK5/THFx3ldGqI8ni6YSFGTl6Q3rNvInMfbcIIHoROsnXWpK6DYsFFNtinf32fqK8
+	 NrW8IT4Gk50ExPRSGZU7w7bLfWk7LA70ZGqDgYvRn6WhGc8kgw0MJqR1LcvJyMYM1qxKN
+	 1knR9paNNh5MPg2oovDH5f8QVjK+fyYabm5SPcjw+M8t5cuIYjK5Gt6xmMJBgqSzzJ8Ci
+	 p82MSmHn0wlDvrG26JazGanwaF1PkQTOOG4k/kL1WpUYj/shiwWzu9J0oHVfHoKvVJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686949;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WiJ9qExV2oTWB8hm8tA7ig4tWG8oUcradF6h6fgTzb4=;
-	b=HbzEAm+LhrQrTvQxOf6Nqo0L3UHm22Bt1BD7uBr9uWFLbcriSIZTDwv8hMmZzzuXuK+a
-	 LduU4V/ql7Xvf8VfbXgVcoZumOagu3Z2kmiEAFvGScHOHVbxME8Mpk7/3dO84nGOGN/QS
-	 WclOZbwHvBWyemSzy4raR0/Em8uKtEvFykK36+lst3HowGFkHLB3sN5f3V+5WljN2nxPt
-	 oB2JxzVkru2Xewyuasa/3Cut1qARvuXm/w9Qm3bE2qTDoQaKrGMARxOu3LSm36LImen1V
-	 Aziv1Zu8HaElmyVR06N0zNXlGf7CKna40vxYFjpiAvnfBXoH+Ghqp7dWBfGRbJVLoqg==
+	bh=d+4PIW71LI1X8VazximGMwG6ghBjgfyDcGrG3GZXUfI=;
+	b=wCq1MqDfkGmHW3m9297Q6bZ0rNbRMcVfTf8FBbA/oIiX4k5+9uV80p8SRa4f4Xoxlasr
+	 anaQRlqUj99K+kMKn0Sv/329EJqAYa3T+2f97mUECulgbHcDXIRPeVzsPlgZe5bxwL1TG
+	 3NkvE+uYen+5OiVx6djWmxDxAawV4Vur+MNFGMrwJ5yL53FeiGOJwYM1l9mSY9IReubld
+	 knhTJGFTN8DL5MQ4IDPhCBddkc7SBUI8JxyH+5z96E+ALvrwabrrN9AncocQmZihmpktm
+	 3D1sIoojipQoKh/w+Pp0rvoZWQnUeOyNOm/PQsURQoOSH2Vjs3nCOsgEE/UOTHGecSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7C6j5Fr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQrzCVIe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DCF606A339
-	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 23:40:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E388606A31D
+	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 23:42:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7C6j5Fr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFA5E1F00936;
-	Mon,  7 Dec 2026 23:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQrzCVIe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18BC81F00936;
+	Mon,  7 Dec 2026 23:42:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686812;
-	bh=WiJ9qExV2oTWB8hm8tA7ig4tWG8oUcradF6h6fgTzb4=;
+	s=k20260515; t=1796686949;
+	bh=d+4PIW71LI1X8VazximGMwG6ghBjgfyDcGrG3GZXUfI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g7C6j5FrSLAikWLKa2EISFfYpsvEwYlnJvYIHrcaiDI3lTKAz1lkyr+1wvKCBQW/S
-	 QuhycWiq5nCysPzZp92olH8Z0ieYVj8NrFh7AMFVmNQ8+UTYPol0mv9oDSeEaiagsS
-	 uQSk4hD36QSzbt4fIcs5gc1jeWwmG3tIWtUq5MrFpIt+RhMkQiUZ4e1BTe9+v0TBxi
-	 +yjfA6U76BC/oUrtZQOhMhmdeBJr59lJP5YYOcE67FjfIou0vkUal6VUnjdB+4oaLo
-	 4jyq0HCYksKO87EV2ByeuOuPeTNDbgZS0hQLkmj6CUY00I+uimDqjEcsKdJUD7Qxtz
-	 /x42lKPxfRLMg==
-Message-ID: <sashiko-outbox-255403@kernel.org>
+	b=CQrzCVIexS3pa+X3PvlAFfkLOuhXxLmG+N/+tEWGToI7FtwOCMlLfL24b8iCPvN5f
+	 tROdwSA+QFTqjdcdkknGNNkavBwDfFJ8pAAMaJSGkJFS0ya4eStV6IU+Droeo9fHn8
+	 gcA7adm2UwiQk31+gyn2snKsLJjH4Vyb9sUCPOkfIis5nxNkzkiJjISp+JN8rH9zv0
+	 YsphN/R/x9oYGb+9C79yzopvaApuS/9LjO3LnBZK2E9co6oqFGoSkVOnHHT2OVdm7Q
+	 xu5w1gAagZ3PXUeZ8Wx8gpE/f9xXXrbrtJd/zPIoxCvHzhslutcsZhQ+6gis8Dr/Q2
+	 V3HjBVtrZDb8Q==
+Message-ID: <sashiko-outbox-255408@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 0/8] serial: 8250: serialize DMA cancellation with
- buffer reuse
+Subject: Re: [PATCH] tty: don't spin in set_termios() when a signal is
+ pending
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
+To: "Christian Brauner" <brauner@kernel.org>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261207-submit-serial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com>
-References: <20261207-submit-serial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com>
+In-Reply-To: <20261208-work-tty-set_termios-v1-1-508f9914b7b0@kernel.org>
+References: <20261208-work-tty-set_termios-v1-1-508f9914b7b0@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:40:11 +0000
+Date: Mon, 07 Dec 2026 23:42:28 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,21 +60,31 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 
-Sashiko has finished reviewing this 8-patch series:
+> TCSADRAIN and TCSAFLUSH make set_termios() take the tty's write lock so
+> no writer can sneak in while the termios is changed. If someone else
+> holds the lock we sleep in mutex_lock_interruptible() and if
+> tty_write_lock() fails we jump back to the top:
+>=20
+>     retry_write_wait:
+>             retval =3D wait_event_interruptible(tty->write_wait,
+>                             !tty_chars_in_buffer(tty));
+>             if (retval < 0)
+>                     return retval;
+>=20
+>             if (tty_write_lock(tty, false) < 0)
+>                     goto retry_write_wait;
+>=20
+> But wait_event_interruptible() only looks at signals when it actually
+> [ ... ]
+> back to sleep, and otherwise tcsetattr() fails with EINTR.
+>=20
+> Fixes: 094fb49a2d0d ("tty: Prevent writing chars during tcsetattr TCSADRA=
+IN/FLUSH")
+> Cc: stable@vger.kernel.org # all LTS kernels
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
-- Patches 1, 4, 6, and 7: no issues found.
-- Patch 2 ("serial: serialize asynchronous write wakeups with th..."): 3
-  potential issues (2 Medium, 1 Low)
-- Patch 3 ("serial: 8250_omap: serialize RX DMA completion and f..."): 1
-  potential issue (1 Medium)
-- Patch 5 ("serial: core: allow drivers to reserve flushed trans..."): 1
-  potential issue (1 Medium)
-- Patch 8 ("serial: 8250: retain DMA resources when termination..."): 1
-  potential issue (1 Medium)
-
-Detailed reviews have been sent as separate replies to patches 2, 3, 5,
-and 8.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-submit-ser=
-ial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-work-tty-s=
+et_termios-v1-1-508f9914b7b0@kernel.org?part=3D1
