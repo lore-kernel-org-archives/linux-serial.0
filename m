@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661049;
-	b=2Z6NovKjr3+A9UWa72OzaiMMVBOyj1cNH71I6EGl/ploY8MuAdXyw4I45Ii2UkCQFkUX
-	 itqmvDrffPc+2UVK0KnROuEYlIbuY1adNYH6DWe8sUFf4d9o9GL5z/hDRIp7rHosmpBvU
-	 nC9ENQZxBkQd1hct2FZInAFOu+6A4CSkh6f1ZYPShmjJbg/CLxNyhKFsoMT3QO0F6sPjz
-	 5+aQRD2P08VMfGR5pTYqTtE94k0erOlIO8cEHM6QTJN+uEmGZfWi2WS/iW6tf0utcFaFe
-	 KZjVN33fQPEDgMOjrhAl7pSnF8S10btzYKCeKrZJIf5+tvZO1rx6hblkes1/blsISkA==
+	t=1796661931;
+	b=C9gkIGB4cdiCBEh/mQzuQwcmX8wP1BlwOF/3oCvxQzqcr9caAI1PSElda0UtQlA5eHb+
+	 IKZnO1UFypKUc+55i5/vpf0IlWMORfaDgHlkaSz/Wkp9/4cdwsMJdT0CCrSgmt8VxOqcs
+	 Stlc8hfrGn8jvTsqjLlfCzfI7jFwN10eZM6M6wBPHMxdcbGwwMNn/e1yhIMsYikNDZpbG
+	 aGfbUd9EPAej2KB27OqG7xzAOwPJmqwxuEEgoZXVT/F18YiMP8OcHHgsbHeMcbA25gSay
+	 oB8O7I+7K332wWJysLUW3Ly7u5qB15fOefiTc5D7prS9VnQ5dvotFnoOkrPdVzUfECA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661049;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=gw6DxMmx5epnqP8Mv7EjyImbXelA+l5+CVwlWBth2+U=;
-	b=qi1wEAUzO+vikrh0MWvKZitPw4vqz7t1YqcLaORmosV/lzBXQhId3jM39kQrsuF/x6BE
-	 kwC/VqPtvzh7XyXlT6m8DgwpyOebnhu8FftYopkzm+vkdrkAiVZxHePw+OHqRxEKOYNdA
-	 t3MLlcrPvVhDQal6GBioz/bBSjpClB91HkjZn8DT1k7gWoMjJX91EkWNgyAV1CLA9kcxP
-	 IA8blRhkEYEm0HlVRVk4J/nbSHJRvyBT/58WB1FlTnJkdJjV2K5ZM6TTMGH0JQ/ZoUqtw
-	 RCn4JaydhsP0BE1fCpiTyzeMnSaa+f4iUR5LDfLQCeK8fgcC9fQjcREvhIMaKCtPTNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661931;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=BWt1yRziK9GaekvdUTQd5bwQeP4zhwmJYJIUUHMbmBQ=;
+	b=TgpMaHpr3yELOYlOC38GpMUeJ+nzd7/SHnOFs2Gb28Jhmyc8FAeVPLh9Yq71Rm8c6A3q
+	 3x0ckz2Cl4FAMGVYINl9uoAU+8PT4qZqwUrO54Xj1uVX7OyxUiwjjxgKe/OZFHBkvemBU
+	 9zu7q8fSAnQYp7m5jjVeM4OQ7g9A/mQycz+yjT8fm+93p5b5FEKNTkabHJjhqIEefA9Go
+	 kWpw40NrYDc7J1K28yGH+2O13fYfcNl6/+PgXds/xZrnyEkdrxOhsIe4Pe3d+VrMkE1+o
+	 lpVF0yD4CVMK3tXbjFdezDudNuRNDrYiyO7aCMCVz9N5zb+ZrZnL+A2vMLS8eyEPOhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LG/rm/GZ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KbfENHFP;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF48606A33E
-	for <linux-serial@vger.kernel.org>; Mon,  7 Dec 2026 16:30:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360F0606A321;
+	Mon,  7 Dec 2026 16:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 360F0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LG/rm/GZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90A3C1F0093B;
-	Mon,  7 Dec 2026 16:30:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661049;
-	bh=gw6DxMmx5epnqP8Mv7EjyImbXelA+l5+CVwlWBth2+U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LG/rm/GZNtr0aaxKjZGCjfpFUj9jLcn30+zAiO/gvtFhjKnJcxlrORqiu0i8pAaFH
-	 pdXw9RjyeKr/eB0DC+vG/J6d6EL5dJWZB5PRdyW+14jA169guIJKwXBjQCsbFjD8Ma
-	 eFZ9tUB8gJ4lyqMa3IJoLEdtE7N5qFsTWcvHcLQJnRF9Gtp42rxZKcADoKopPJW09x
-	 f0fby/ORM9VRrSBKr5r4vC4zJhYaa52kY24GrkSJ9wNaUHR9aN5Y2PcYsDux87dgbI
-	 D9hU3yDRyJCFQauARXrzfuj2SHktXW/Q7H19Q5LQy0ZBJnNHBmrEobOcuIW3QG/U6/
-	 1SyHxujnYL5qw==
-Message-ID: <sashiko-outbox-254479@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/3] serial: rsci: Enable transmit end interrupt in
- rsci_stop_tx()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Diogo Ivo" <diogo.ivo.sx@renesas.com>
-Cc: linux-serial@vger.kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261207-g2ul_sci-v6-1-0df23f74433d@renesas.com>
-References: <20261207-g2ul_sci-v6-0-0df23f74433d@renesas.com>
- <20261207-g2ul_sci-v6-1-0df23f74433d@renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:30:49 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KbfENHFP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796661930; x=1828197930;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BWt1yRziK9GaekvdUTQd5bwQeP4zhwmJYJIUUHMbmBQ=;
+  b=KbfENHFP0NF5NCNJDNmziZGHLMM+sVc16VnZrtYmFQIiM+jFIXGjFtHd
+   t51JfGU34CkvOtoudFQkEwsRlZiKqFYsMsAsx4hHNFqUlHDJsxIkXqpmb
+   1zZnacW+JbxDxmQpVy/WH1ImvHXeOKlz19sn35I9+czHNlt9xbt2NsJng
+   4BTMnGhXdXFNma0r04xwpRdEPxEiRu/p5/OGXIfXqlj8AZaATldtY7g0P
+   m7kurjRVa9ehz6oIeXR6imEtImR5Bm0b01KWlGAX967P/h2JWeUul5RI2
+   lpm6uGs//IkhkpZm/m+vz5yC45mWodBN0A7VOsfrO/C4c67e3OnEbrr+z
+   Q==;
+X-CSE-ConnectionGUID: /L4ueliKSCqueRIL6VZgjQ==
+X-CSE-MsgGUID: OgNPCyxXQCy68bLH3Pg1Aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5584791"
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="5584791"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:45:29 -0800
+X-CSE-ConnectionGUID: WNV9H8u4Rg+rb8hSKTkhow==
+X-CSE-MsgGUID: COaQxgLRTKyt8BXP+p3jjA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
+   d="scan'208";a="15022769"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 08:45:25 -0800
+Date: Mon, 7 Dec 2026 18:45:22 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v2 0/5] x86: Initial support for MaxLinear Lightning
+ Mountain
+Message-ID: <axbiosoWSsBQtE_Y@ashevche-desk.local>
+References: <cover.1796654085.git.daniel@makrotopia.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,107 +90,98 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1796654085.git.daniel@makrotopia.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] serial: rsci: rsci_stop_tx() causes TEI to restart TX during
-  suspend
-- [Medium] serial: rsci: rsci_stop_tx() sets CCR0_TEIE causing
-  shutdown/suspend race
---
+On Mon, Dec 07, 2026 at 02:49:47PM +0000, Daniel Golle wrote:
+> The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
+> URX641, are network processors built around Atom Airmont cores. They
+> have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
+> device tree to the kernel. Drivers for several of their peripherals
+> have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
+> ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
+> for any board using them.
+> 
+> This series adds what is needed to boot the MxL25641-HDK-6 reference
+> board (URX641, two cores) into a shell on the serial console:
+> 
+>  - the "intel,lgm-asc" compatible, matched by the ASC driver, is
+>    documented
+>  - the HPET binding is converted to DT schema, so that the new device
+>    tree passes dtbs_check without warnings
+>  - root node compatibles, a platform Kconfig option and the device
+>    trees themselves, in arch/x86/boot/dts
+> 
+> The clock controller only probes with a node which follows its binding
+> once "clk: mxl: Look up the CGU regmap by device node" is applied. That
+> fix was patch 1 of v1 and is now sent to the clk maintainers on its
+> own [1]; the series builds and passes all checks without it.
+> 
+> The x86 device tree code already sets up the local APIC, the I/O APIC,
+> the HPET and the secondary CPU from this device tree, no change is
+> needed there.
+> 
+> As Krzysztof suggested, I would like the series to be merged through
+> the SoC tree, as Documentation/process/maintainer-soc.rst describes
+> for a new platform, and it is based on soc/for-next. Dave, Thomas,
+> Ingo, Borislav: an Acked-by for the Kconfig patch would allow that.
+> 
+> The device trees are in arch/x86/boot/dts, where the dtbs, dtbs_check
+> and dtbs_install targets find them, which Krzysztof named as the
+> preferred place. arch/x86/platform/ce4100/falconfalls.dts stays where
+> it is: nothing builds it today, most of its bindings are still in text
+> form, so moving it would only add dtbs_check warnings for a board I
+> cannot test, and Arnd has raised whether the CE4100 platform should
+> stay at all.
 
-commit de2279afd965d0dc8f0ed0950e73e38ea0ff1afb
-Author: Diogo Ivo <diogo.ivo.sx@renesas.com>
+And I said that it perhaps good to stay for a while, removal is easy.
+The only problem for maintenance we have is related to serial 8250
+driver as this platform uses a very specific callback quirk. Perhaps
+we can get rid of it without messing up with other code.
 
-serial: rsci: Enable transmit end interrupt in rsci_stop_tx()
+> Sebastian, the converted HPET schema names you as its maintainer, as
+> you added the device tree support of x86 and the CE4100 device tree,
+> and I have no CE4100 hardware. Please say if you would rather not be
+> listed there.
+> 
+> Booting: the vendor U-Boot (2022.01-MXL) starts a bzImage with the
+> standard boot protocol and passes the device tree as SETUP_DTB:
+> 
+>   tftpboot 0x8000000 mxl25641-hdk-6.dtb
+>   tftpboot 0x8200000 bzImage
+>   setenv fdtaddr 0x8000000
+>   setenv bootargs mem=4G
+>   zboot 0x8200000
+> 
+> mem=4G is required with this boot loader, its e820 map reports RAM
+> from 4 GiB to 17 GiB which the board does not have. The console is
+> taken from stdout-path.
+> 
+> Tested on a MxL25641-HDK-6 with v1 on top of next-20261127: boots
+> into a busybox shell from an initramfs with both CPUs online, serial
+> console input and output work, reboot resets the board through the
+> RCU restart handler. v2 changes only the order of properties in one
+> node and drops the clk fix from the series.
+> 
+> Checks run on v2: dt_binding_check and dtbs_check with W=12 and
+> DT_CHECKER_FLAGS=-m, dt-check-style --mode=stricter, yamllint -s with
+> the bindings' .yamllint, dtc with all checks as errors, and
+> checkpatch.pl --strict --codespell, all without findings.
+> 
+> Known limitations, to be addressed separately:
+>  - a panic or emergency restart hangs, as
+>    native_machine_emergency_restart() never reaches the restart
+>    handler of the reset controller
+>  - the kernel probes for a CMOS RTC which the SoC does not have, which
+>    costs about a second during boot; Andy pointed out that Intel MID
+>    has the same issue, and a common solution for both is the plan
 
-This commit sets CCR0_TEIE in rsci_stop_tx() whenever CCR0_TE is set so that
-sci_tx_end_interrupt() fires after in-flight data finishes shifting out and
-clears CCR0_TE.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-> diff --git a/drivers/tty/serial/rsci.c b/drivers/tty/serial/rsci.c
-> index 0391111db8ae8..05703bb31afde 100644
-> --- a/drivers/tty/serial/rsci.c
-> +++ b/drivers/tty/serial/rsci.c
-> @@ -409,6 +409,8 @@ static void rsci_stop_tx(struct uart_port *port)
-> =20
->  	ctrl =3D rsci_serial_in(port, CCR0);
->  	ctrl &=3D ~CCR0_TIE;
-> +	if (ctrl & CCR0_TE)
-> +		ctrl |=3D CCR0_TEIE;
->  	rsci_serial_out(port, CCR0, ctrl);
->  }
 
-[Severity: Medium]
-Can setting CCR0_TEIE here cause sci_tx_end_interrupt() to restart
-transmission during system suspend?
-
-During suspend, uart_suspend_port() sets uport->suspended without setting
-tty->flow.stopped or uport->hw_stopped, calls rsci_stop_tx(), releases the
-port lock, and waits up to 30 ms for tx_empty().  Once in-flight data drain=
-s,
-TEI fires and enters sci_tx_end_interrupt(), which checks uart_tx_stopped()
-but not port->suspended:
-
-drivers/tty/serial/sh-sci.c:sci_tx_end_interrupt() {
-    ...
-	if (port->x_char || (!kfifo_is_empty(&tport->xmit_fifo) &&
-			     !uart_tx_stopped(port))) {
-		ctrl &=3D ~(s->params->param_bits->teie);
-		ctrl |=3D s->params->param_bits->tie;
-		s->ops->write_reg(port, regs->control, ctrl);
-		s->ops->transmit_chars(port);
-    ...
-}
-
-If xmit_fifo still holds queued data, sci_tx_end_interrupt() re-enables
-CCR0_TIE and restarts rsci_transmit_chars().  This stalls suspend until
-uart_suspend_port() logs "Unable to drain transmitter", and sci_shutdown()
-then clears CCR0 mid-transmission, truncating bytes that should have stayed
-paused until resume.
-
-Checking !port->suspended in sci_tx_end_interrupt() or skipping CCR0_TEIE in
-rsci_stop_tx() when port->suspended is set would avoid this regression.
-
-[Severity: Medium]
-Does enabling CCR0_TEIE in rsci_stop_tx() open an SMP race in sci_shutdown()
-when CCR0_TE and CSR_TEND are both set?
-
-sci_shutdown() calls rsci_stop_tx() right before rsci_shutdown_complete()
-zeros CCR0, and releases port->lock before sci_free_irq() synchronizes
-running handlers.  On close with ASYNC_CLOSING_WAIT_NONE (or during suspend=
-),
-the brief write of CCR0_TEIE can assert the level-high TEI interrupt on
-another CPU before CCR0 is cleared:
-
-CPU0                              CPU1
-sci_shutdown()
-  uart_port_lock_irqsave()
-  rsci_stop_tx()
-    CCR0 |=3D CCR0_TEIE
-                                  <hardirq: TEI>
-                                  sci_tx_end_interrupt()
-                                    uart_port_lock_irqsave() (spins)
-  rsci_shutdown_complete()
-    CCR0 =3D 0
-  uart_port_unlock_irqrestore()
-                                    ctrl =3D read CCR0 (0)
-                                    CCR0 =3D CCR0_TIE  <-- re-enables TIE
-                                    rsci_transmit_chars()
-  sci_free_irq()
-
-Because sci_tx_end_interrupt() does not check whether CCR0_TEIE or CCR0_TE
-is still set after taking port->lock, CPU1 writes CCR0_TIE back into CCR0
-and pops bytes from xmit_fifo into TDR while the transmitter is disabled.
-Those bytes are lost when rsci_set_termios() later resets the TX FIFO,
-CCR0_TIE can remain set after shutdown, and uart_write_wakeup() runs during
-shutdown.
-
-Commit "serial: rsci: Simplify rsci_transmit_chars()" avoids also leaving
-CCR0_TEIE set when xmit_fifo empties, but does not close this race.
-Checking CCR0_TEIE or CCR0_TE in sci_tx_end_interrupt() after acquiring
-port->lock would prevent CPU1 from restarting transmission after shutdown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-g2ul_sci-v=
-6-0-0df23f74433d@renesas.com?part=3D1
