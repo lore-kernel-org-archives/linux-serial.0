@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655036;
-	b=TWl6fIJqAr8R1Brj9KfUYijccw8ExkdzQ9GDkERDuXeT1tPcDwj2GS0B7dUGu4pw5UZI
-	 EFp8svk8TYpZcmfJ0M07ZpRLjCRV2pQcIFuCZ6uIiGbOmlYwTZcrDC3AQ7uCDgdzReGJU
-	 JnIp+4fx0gulaf4RtHlMjijPyrLQnmvLTWidrQY9Md7mosjWAlKK10UKewDr1hENepDbT
-	 OEk3+SecBSY9tDWZU2m+pX7OmxDd6J+asNyHnj604+xJKRrYBEBVoWUTALzyKDul5h9+3
-	 62vA+jcdnyGDvVf9c5m9xQPSIt0e760LzxlX43QX8ytRrxfOe4rLh/3K/0fC61Hk9PQ==
+	t=1796655047;
+	b=hMIvpRdiYOR3Wmnhfzw6UpaIydWC953xDxNiO9xVbNjf0Rne88gCWFUFzfN7uVaGAZ9b
+	 fUB+2p7hE+JFEO80cOwR2/ZZF8VGFeX+Ok0lMGiA5L0PXatNXJ6Kkkztvqjsji77FZvYo
+	 DziGA0gju/2pD2DtUW+c7IRwAAaQwPGxwVcxnxbVD73lgmbn5EkbUazuzOFD/0syhw4B4
+	 wTAMLGFJIAu0/D3akDGcPLvYACQrri5O2TKJoSUZsQah5gPWFCj/Z97I7orWcbKUeAdQ5
+	 yNvEI4KOOP5b2a5mQBkCGRkh/FxLssXP83EiCVvdSoJJbRHIFuZK2fdA1FJaO+o0Kyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655047;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KyF/9kmRBrsU1XWSAnqbKjN4Ahb0LdkUETK+/fYrFLg=;
-	b=YY8moW/QwOpyzDgVcy3/Ru2DcS8K9ChFPvif6S5+5QbcOq8gr4OTrRPBgc9s9CAvZz6M
-	 zrSF1oGqpvF1NdLae+WPtNtuUJOG9IcBIugK9N9oPryOm5abqmYoEXcAcg78e6fNGvEz7
-	 l6fkdB7oewegrjdnosudIX6Lm3glAJ3MWFMB4F0UhsY9fPGEuZ6k8tRSfL2JHELv89mrq
-	 YZDDgmJ8XIcP8nq153WwjeM/HDhMuPkvdAIWpAOj/Hw5dTlEWhoBPeBIzQbIfYcz/Fnas
-	 9JkEclymjbVQYWBjOAaUG3Ny/4VmIi9a0yI5J0e+aBMM3kJ0wjtaJnrxEoMIkM1iRvA==
+	bh=qAwLvOcYuZFMDJ5I0xP8OzL7OZ56XRlSpv8+kKX3ak8=;
+	b=ZqMaCBl4Pv2Gu+9aP6+h4t9tC8Jr7hSvKmoOoFVs8D2ZVus1x8PMLTigQ777VuzVT1kJ
+	 gkjWWuCIw1AH62HDLH7Z0onKWGBvf3dgVPe8zGQckUNkrpltS/YcMbtpXirnoyQ2nLX89
+	 yyVu8WX2E8g4nvC+9l6Ijthq2jDFllypd8ZQnEvsICrFc7/bv9EviXhXPq0ERBpXUuUWk
+	 zx5UD6OkViJI972IEoi5IEpOiFMyMAxHocoeROcFKRQlwzvrjvq+lTr/x4mgbTiRLciD2
+	 yrzgu/jGMH55ESQsIkOz62gVU0zmL+PCJd3KCetu2WcMcbURGmaDAZUyiDg59EZCUiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DBD606A332;
-	Mon,  7 Dec 2026 14:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DBD606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2F9606A33A;
+	Mon,  7 Dec 2026 14:50:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D2F9606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xaYRz-000000007x6-1cHD;
-	Mon, 07 Dec 2026 14:50:31 +0000
-Date: Mon, 7 Dec 2026 14:50:28 +0000
+	id 1xaYSA-000000007xm-1TKq;
+	Mon, 07 Dec 2026 14:50:42 +0000
+Date: Mon, 7 Dec 2026 14:50:39 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -53,9 +53,9 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	devicetree@vger.kernel.org
 Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v2 2/5] dt-bindings: timer: Convert intel,ce4100-hpet to DT
- schema
-Message-ID: <090f61200e72ed91d3fd908f0a7ef7bb57397c2d.1796654085.git.daniel@makrotopia.org>
+Subject: [PATCH v2 3/5] dt-bindings: x86: Document MaxLinear Lightning
+ Mountain
+Message-ID: <159bb135295a1b6f004ba81067d20d4ff19b5b9c.1796654085.git.daniel@makrotopia.org>
 References: <cover.1796654085.git.daniel@makrotopia.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
@@ -70,96 +70,73 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1796654085.git.daniel@makrotopia.org>
 
-Convert the binding of the HPET found in device tree described Intel
-SoCs to DT schema, so that device trees using it can be validated. The
-reg property, which the kernel reads to find the timer, becomes
-required.
+The MaxLinear (formerly Intel) Lightning Mountain SoCs are x86 based
+network processors without ACPI, their boot loader passes a device tree
+to the kernel.
 
-Sebastian Andrzej Siewior, who added the device tree support of x86
-and the CE4100 device tree, is listed as maintainer of the schema,
-and the schema is added to the x86 HPET entry of MAINTAINERS.
+Document the root node compatibles of the URX641 SoC and of the
+MxL25641-HDK-6 reference board built around it.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
-v2:
- - Sebastian Andrzej Siewior as maintainer of the schema in place of
-   me, as I have no CE4100 hardware
- - schema added to the HPET: x86 entry of MAINTAINERS
-v1: https://lore.kernel.org/all/1f0ed22909f5051d243b02678e5ebc047e7119ae.1796234065.git.daniel@makrotopia.org/
+v2: no changes
+v1: https://lore.kernel.org/all/199d8843c2d9fa3e3c59f0e6f299ea12ddd22e88.1796234065.git.daniel@makrotopia.org/
 
- .../bindings/timer/intel,ce4100-hpet.yaml     | 37 +++++++++++++++++++
- .../devicetree/bindings/x86/timer.txt         |  6 ---
- MAINTAINERS                                   |  1 +
- 3 files changed, 38 insertions(+), 6 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
- delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
+ .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
 
-diff --git a/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+diff --git a/Documentation/devicetree/bindings/x86/maxlinear.yaml b/Documentation/devicetree/bindings/x86/maxlinear.yaml
 new file mode 100644
-index 0000000000000..38e5b93c0ed79
+index 0000000000000..7031ac1cdbff2
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
-@@ -0,0 +1,37 @@
++++ b/Documentation/devicetree/bindings/x86/maxlinear.yaml
+@@ -0,0 +1,29 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/timer/intel,ce4100-hpet.yaml#
++$id: http://devicetree.org/schemas/x86/maxlinear.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: Intel High Precision Event Timer (HPET)
++title: MaxLinear Lightning Mountain SoC based Platforms
 +
 +maintainers:
-+  - Sebastian Andrzej Siewior <bigeasy@linutronix.de>
++  - Daniel Golle <daniel@makrotopia.org>
 +
 +description:
-+  The HPET of Intel SoCs which are described by a device tree. Like other
-+  generic devices of these SoCs it carries the ce4100 name in its compatible
-+  because it first appeared in the CE4100 SoC.
++  Boards with a SoC of the x86 based MaxLinear (formerly Intel) Lightning
++  Mountain family shall have the following properties.
 +
 +properties:
++  $nodename:
++    const: '/'
 +  compatible:
-+    const: intel,ce4100-hpet
++    oneOf:
++      - items:
++          - enum:
++              - maxlinear,mxl25641-hdk-6
++          - const: maxlinear,urx641
++          - const: intel,lgm
 +
-+  reg:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    timer@fed00000 {
-+        compatible = "intel,ce4100-hpet";
-+        reg = <0xfed00000 0x200>;
-+    };
++additionalProperties: true
 +
 +...
-diff --git a/Documentation/devicetree/bindings/x86/timer.txt b/Documentation/devicetree/bindings/x86/timer.txt
-deleted file mode 100644
-index c688af58e3bdb..0000000000000
---- a/Documentation/devicetree/bindings/x86/timer.txt
-+++ /dev/null
-@@ -1,6 +0,0 @@
--Timers
--------
--
--* High Precision Event Timer (HPET)
--  Required property:
--     compatible = "intel,ce4100-hpet";
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 82073ff639b21..d24d4b983aa37 100644
+index d24d4b983aa37..0366c548f154e 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -12253,6 +12253,7 @@ F:	include/uapi/linux/hpet.h
+@@ -16611,6 +16611,11 @@ S:	Supported
+ F:	drivers/net/phy/mxl-86110.c
+ F:	drivers/net/phy/mxl-gpy.c
  
- HPET:	x86
- S:	Orphan
-+F:	Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
- F:	arch/x86/include/asm/hpet.h
- F:	arch/x86/kernel/hpet.c
- 
++MAXLINEAR LIGHTNING MOUNTAIN SOC SUPPORT
++M:	Daniel Golle <daniel@makrotopia.org>
++S:	Maintained
++F:	Documentation/devicetree/bindings/x86/maxlinear.yaml
++
+ MAXLINEAR MXL862XX SWITCH DRIVER
+ M:	Daniel Golle <daniel@makrotopia.org>
+ L:	netdev@vger.kernel.org
 -- 
 2.56.1
