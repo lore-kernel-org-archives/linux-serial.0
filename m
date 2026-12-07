@@ -1,69 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669227;
-	b=BMVREpYhS/asfNQhxjcLHkRJCUx3CyrAeStwTQIVZtPcQyo9TglhgfFZtv/Ztt59EdsO
-	 dteJLKjU93Ppdl8cwCELGRRVS3HMC07buZpIJ0OVLSR5ct6mnG6SmQiekvmne8sD5Tdv1
-	 HAKJW6ma2JmO6YrGl6yZi6NxBArLK841/FdEr5dKvHn3WiW8E+pRfdVXMuHQFRz0j7Jxp
-	 YsUkGUYRfXSNRwFz7TJOZaz0RtV8tu/KILN4g4lvVwKPOp3My65cUcbhORqzEfvNxGwza
-	 zmJKHeU49qtGODbCDW+oCO0Igw+k1UTrlqK9hvp2tbKDJfErfcpI/DXnZnD338L6DXw==
+	t=1796670218;
+	b=dSholQVc0puZI0WPc3wF3IbdTEZiOO9oR8BatuWp3xIXFPVe+t1j0kzvA9eSGrF7XuHt
+	 EtbiySKEdg0xzH3BglB2ygwpAaAb+vUbb9YZMZfshcDNQ5Wk8xWon3etGnVwvSTk0t5v2
+	 L++qv/mhcAPRaY0JfOChuZjtnffdBs42NDdERzxjZUTlkSwslJnurYC6uD4EXDOu2Shl/
+	 92fyiRm+xcGLe3GWcI1gN2BBJSOAqbcwyqaKyfF+s1N4jrRGo0U+btsMdgVNYzggBdWLo
+	 QBRXB+aEj+HYRLMjoLlqxzjzQPJ1wSH0WyVlNASDBNDdl76zaHusbDe8rOWTGgBFDnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669227;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RghcKpJmT4CYArhxCsDmX1vfsRnCFFDkDU1YRTOhd3o=;
-	b=AYVHeu3o2EvmO9iT070ILWkJB/KzpqH1bXh+cG88e1Z3APt7Hqu3we/g1iw47NrwGqWh
-	 064mRfwLkZ3sH1ccE/NJWgUCmiiS+OvMqLSkBctCqyyybB7Ua3/epcGZPKl3NZpGp/Kqp
-	 pMehNYN9/p8Ut/qtHeCRA8eSzG6R2vJKDFwIeuhA09xWtZLLwRi2WTUkr0eBbjXFunior
-	 Xdoaw7W/nGpUqNyEV9U42pSp+c4gGiIvrBoMsb9/0cIy2MSvPPrnjlNHDBVkor2mrwiB4
-	 D7KG8ma4LJPEhVlWV9XXjNx/hwpDth8HA7ihJOp/mhfZeWT+lGK9fmfsZZZy+97y0ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670218;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=77tZ7kTNvWg6yPRpDVBCdp63xOTKm9TheKCLZY6AN/M=;
+	b=UAQUG8fysDVDIM20JlbpLFtTzrSkAWu/tEu+WH5sB0Bt5bBbCeZRvo1sZQ6VEsMxXVgJ
+	 RdNTt1eSfKuzJ3tGnWz5MjBNUA9jf1JzZg9QsD93If1wEnBii78E+oeLE3S3f2EzOnCXa
+	 IflehseQkVIjLFMbD9TSk1RN5Wa4qKlDiRCVJh7wt73cc1qK3J+YPMqYsaaMYQJnJc4yY
+	 jc4eZGCXbv22VGiUOdWnGszPCDFC4l6MftNEzWhseNOBaULB/4wsXoJ/xZKIkUnPB1TcP
+	 /k8dG4wVfo/ueBTohSqoyc+DhQjIQT2lWoixV+vdnRtJmb7NqZGvemIZaTEh7gyV2/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ifzj5EcI;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/sUAlg8";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11D8606A31D;
-	Mon,  7 Dec 2026 18:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11D8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9EE606A31D;
+	Mon,  7 Dec 2026 19:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ifzj5EcI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796669227; x=1828205227;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=RghcKpJmT4CYArhxCsDmX1vfsRnCFFDkDU1YRTOhd3o=;
-  b=Ifzj5EcI+vNoe1Zo6mrHhSTQbtC8ZoaBaETbycpI3uLarSJjfDOsTMcJ
-   hdcq+ykVqLJTsGNEIWfQd5Z5IvvoIipxm9YoU2JyiiIkWQZu8azX6NyZU
-   OWvj0XiDrJhSXIkL7BT9/ZrOvDZ8U3VGOZdLeztknhu7Rg8J7eq4jpur4
-   vVWmz3C0gqsFGhfzdvLZIINpUYcO0tB5PVu5rKsqTBmnYN1ZBeT7iCTqB
-   Lc//ptdEU/DDCSoAyo1HhzWLFW8Xa2AIWCoZcmYprBYPG4gqhr119JBQ9
-   jLizUbN8oISoYnI1Xj80M0smU4+oxUNW75+zeHvzkOAveiD7plx4pjbHQ
-   A==;
-X-CSE-ConnectionGUID: qXiFQGZGRdmlJBcygIA9Sg==
-X-CSE-MsgGUID: ispn64phRZ6mCRhJyIIsLw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5533178"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5533178"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:47:07 -0800
-X-CSE-ConnectionGUID: sy48NEFLS8m6uWhkwr0RHA==
-X-CSE-MsgGUID: FKSwrl8iRs+cL/rFTWpd0g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14632592"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.109]) ([10.125.108.109])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:47:06 -0800
-Message-ID: <b1f837c9-2c84-4a49-aded-8761772e1c49@intel.com>
-Date: Mon, 7 Dec 2026 10:47:05 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/sUAlg8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148DD1F00936;
+	Mon,  7 Dec 2026 19:03:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796670218;
+	bh=77tZ7kTNvWg6yPRpDVBCdp63xOTKm9TheKCLZY6AN/M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a/sUAlg8+iprU46dxdXL9pbIwTzZFtIJ0YhkVlUNwcBzYALcU9JwC71Cz418CrMk1
+	 DuEKvv37f6DPMJOERQXM/7mBrioCeuxRJk/jcYr1Im1KDj2FUZI8u+nP7dOwMxJz/v
+	 2wBtP0FQfiZBshoHIrhZ1+9A0nKTX8UTXGJjizpKCwBB1Au42OiWRSem/tsZTUFxTR
+	 df/XggogCb9+nO7pVBISSljtSnbkZBGnLPiZjDXV68oCuLwl4vBw2xDZ2xzRYRnbH/
+	 kZx1eDmd5MkBoEIncSwI4g628s/k+TzG5kcVIQOpMmdTkUWUG/ecLFHibwFUzx8L4h
+	 uYYY80TDrE1kw==
+Date: Mon, 7 Dec 2026 19:03:32 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document
+ RZ/T2N support
+Message-ID: <20261207-grip-gown-f1465dfaf883@spud>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -73,79 +67,151 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/5] x86/platform: Add MaxLinear Lightning Mountain SoC
- option
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Daniel Golle <daniel@makrotopia.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- John Crispin <john@phrozen.org>, Songjun Wu <songjun.wu@linux.intel.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
- Krzysztof Kozlowski <krzk@kernel.org>
-References: <cover.1796654085.git.daniel@makrotopia.org>
- <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
- <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
- <axb9VfA-W4Z1RhK6@ashevche-desk.local>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <axb9VfA-W4Z1RhK6@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="OG96Usx4qW+2Alhk"
+Content-Disposition: inline
+In-Reply-To: <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
 
-On 12/7/26 10:39, Andy Shevchenko wrote:
-> Is the 2026 correct year there? I think we also need a double check on that.
-> The chip itself is like few years old already if I'm not mistaken.
+--OG96Usx4qW+2Alhk
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-2026 is just an example from me who knows nothing about this hardware.
-I'm assuming the experts will fill in actual, real dates.
+On Mon, Dec 07, 2026 at 06:31:58PM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>=20
+> Document RZ/T2N (a.k.a. r9a07g076) cpg-mssr (Clock Pulse Generator)
+> binding.
+>=20
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> ---
+>  .../bindings/clock/renesas,cpg-mssr.yaml           | 30 ++++++++++++++++=
++++++-
+>  .../dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h | 24 +++++++++++++++++
+>  2 files changed, 53 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yam=
+l b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> index 655154534c0f..1db1d1c70229 100644
+> --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
+> @@ -52,6 +52,7 @@ properties:
+>        - renesas,r8a779f0-cpg-mssr # R-Car S4-8
+>        - renesas,r8a779g0-cpg-mssr # R-Car V4H
+>        - renesas,r8a779h0-cpg-mssr # R-Car V4M
+> +      - renesas,r9a07g076-cpg-mssr # RZ/T2N
+>        - renesas,r9a09g077-cpg-mssr # RZ/T2H
+>        - renesas,r9a09g087-cpg-mssr # RZ/N2H
+> =20
+> @@ -75,6 +76,7 @@ properties:
+>          - extal     # All
+>          - extalr    # Most R-Car Gen3 and RZ/G2
+>          - usb_extal # Most R-Car Gen2 and RZ/G1
+> +        - sciextclk # RZ/T2N
+> =20
+>    '#clock-cells':
+>      description: |
+> @@ -108,6 +110,21 @@ required:
+>    - '#power-domain-cells'
+> =20
+>  allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: renesas,r9a07g076-cpg-mssr
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        clocks:
+> +          minItems: 2
+> +        clock-names:
+> +          items:
+> +            - const: extal
+> +            - const: sciextclk
+>    - if:
+>        properties:
+>          compatible:
+> @@ -119,10 +136,21 @@ allOf:
+>        properties:
+>          reg:
+>            minItems: 2
+> +        clocks:
+> +          maxItems: 1
+
+I think you should call this one out in the commit message at the very
+least. Otherwise,
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+
+Thanks,
+Conor.
+
+pw-bot: changes-requested
+
+>          clock-names:
+>            items:
+>              - const: extal
+> -    else:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          not:
+> +            contains:
+> +              enum:
+> +                - renesas,r9a07g076-cpg-mssr
+> +                - renesas,r9a09g077-cpg-mssr
+> +                - renesas,r9a09g087-cpg-mssr
+> +    then:
+>        properties:
+>          reg:
+>            maxItems: 1
+> diff --git a/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h b/inc=
+lude/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
+> new file mode 100644
+> index 000000000000..d554106dec23
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
+> @@ -0,0 +1,24 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> + *
+> + * Copyright (C) 2026 Renesas Electronics Corp.
+> + */
+> +
+> +#ifndef __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
+> +#define __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
+> +
+> +#include <dt-bindings/clock/renesas-cpg-mssr.h>
+> +
+> +/* R9A07G076 CPG Core Clocks */
+> +#define R9A07G076_CLK_CA55C0		0
+> +#define R9A07G076_CLK_CA55C1		1
+> +#define R9A07G076_CLK_CA55S		2
+> +#define R9A07G076_CLK_CR52_CPU0		3
+> +#define R9A07G076_CLK_CR52_CPU1		4
+> +#define R9A07G076_CLK_CKIO		5
+> +#define R9A07G076_CLK_PCLKAH		6
+> +#define R9A07G076_CLK_PCLKAM		7
+> +#define R9A07G076_CLK_PCLKAL		8
+> +#define R9A07G076_CLK_PCLKH		9
+> +#define R9A07G076_CLK_PCLKM		10
+> +
+> +#endif /* __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__ */
+>=20
+> --=20
+> 2.43.0
+>=20
+>=20
+
+--OG96Usx4qW+2Alhk
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcDBAAKCRB4tDGHoIJi
+0p+eAQCsNpKt0goZNxTtSVir3phEbPRNLDlde3AU9BskoJ5d8AEA3FX8hKeKq52p
+Oznqinj2T63ZgU8Wyhy1F92EBzujngY=
+=yede
+-----END PGP SIGNATURE-----
+
+--OG96Usx4qW+2Alhk--
