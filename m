@@ -1,71 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662759;
-	b=v6Q2V2R5AqKyFKQVLwwJ0OSiXzLdhZ3FOATownxL61LQ2BMdU25XnHhVfGq54BIbdiCN
-	 yFEa5oSorSGAdvrkx7AM+pT7ae5/7i5k7gKwWANRZ1IsB0LfCWisq5f+OKWwr8aHjbUFD
-	 gCUNxbIX6iobif0zOouqMAkHypGzilkvlpBV10nT6vx2KsQdNR/ERLCnWCC6qpHINkA8x
-	 XWukoizxf848tnddABH4bzfg9WxiaN1MaSZBfqhfTsKLOH8Ey4ZxvxxhfjI0UxHYfyyC+
-	 +ZF7VUzmrtyVZZ7bM6xxy+Jjk5u7aj/oJs0p8RHmLy6ev5dkJwCcri82/LaJ03xlS7Q==
+	t=1796662766;
+	b=Hz4O2/byfqMOu48/JI26QqPtcvc/NNGsnIVVeClMHhi7E1xSqCZy26e/ZSgjBAzi0RqI
+	 BNcu0Y2a083mIDXOyu3dahrxi21L2DORrbl8enq+dTYBY+B/KbW4bkOw9oC0YgK8cD5tB
+	 BbDnhkN5oSycBz5TxKM923wgoSOXAXg8Y/h4SrENUJBYF83nwXjJdnihS04JooRIZrCGr
+	 l4275QNRTl2lxOoRh0KVYUgcA25Q4Q0nXJX3Xweaij1+hpDuL2E2WsqQtb66T0VX2V0sl
+	 e4bFdNZOs/7JFit4tiFjgMCoOkFyXSGKC8yEfneuvP7Otv0CorPZKgULw6FDdHG3Htg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662766;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8ljWqDQt2iWp7c2DlonLIPKxdl9r46leqfocjEK4eyA=;
-	b=IPQ8fmQGXWZowchbMxVQi2BwkiakXl06Im8ZE5yv2vnCj4at51USF2Fl2Civ5XSkuPfa
-	 2/6Gqm+RDQxi7Ycd9AaORgkjmGO+rBtb90L5sL4BuGl0nqRny9FaoOejHN2S7vpuXgNef
-	 WYa0n4byKzev9rW2f8uoOf25fNRJVElgB9I9yvO7e3M8Hv3ATmRIY776yVE1Lad47vocV
-	 3kq5O21x/gHdhJeERVv2WzAFHzd2wzJqc5INmd0v2f+EdGE8rhdIR1LGdRnnS23pBFcNd
-	 vcWKEE6fJXMbYp8CPf0uM9GJZRKnjiNq67PvsDezK2g5oNZidC1fPdgB4+YCIsB3xKQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=KdfLyI4opTzxUszrkNRfCYD8pviUIsUQ3sXZwa0Q6is=;
+	b=19t5cNoxsesvVz6KUDj4mYhRpt0BKHTSjcdq8IkNbpgqvda9xrA2EPEsKQGR3MJBBgw4
+	 3EEUQFeTdPaMCFCeEWtIIRcfpF2Iv8yIb9d3AHDkP9Zd8yB1xvxwi04OHlctocoxprxsu
+	 XNmVa+NLdxdARpGB3BFA//UcHijMoE3Mtq3LCXuORDghWRcJjNWkp1piqmzRa3jJabglx
+	 XrUoB5vrGF8FOfcnj7lH872qx+7WrezfeV2fg0Jwh83iJ+BeL1GLTrhiU8/0MkpGZzn8x
+	 A9FvCNXK54HXv8pEyzx06ZUyXlGh9hvLVny3Scw9EWjNP+fwycDEpznf4inDWOTPUmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZEDx2KQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FB5twtkJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBC3606A33C;
-	Mon,  7 Dec 2026 16:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F2F9606A338;
+	Mon,  7 Dec 2026 16:59:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZEDx2KQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88EBD1F0093B;
-	Mon,  7 Dec 2026 16:59:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FB5twtkJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 611891F00936;
+	Mon,  7 Dec 2026 16:59:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662758;
-	bh=8ljWqDQt2iWp7c2DlonLIPKxdl9r46leqfocjEK4eyA=;
-	h=From:To:Cc:Subject:Date;
-	b=CZEDx2KQu0ZbUqQmEsWwO7ZyhnA81DEiIjEIay5NUH04WZXmL/wp+CjBG17IZpZhR
-	 JARCRvrqotpN9ydYmg7/LSLiBubwY4ZOIVOluyO/SSY2EEGYGqC9kv6HMm0sDc2gl+
-	 Mx5k7xLIcG1+gsSPKqfwcrOhTzevkJyhXPjErjM6q+BqAHPPymiY/TFRkcodFAqciT
-	 7iL6EmfMH0BU/QialcUW7EM1ui/Vv8FmmZzcpGEN20llsmPkg2W+85pmlGdmaGqDlx
-	 roOWfiw6V6AHxnL6ReLYEu3kDfjwMBZkvXwGnWtseRVuzB7VUYvXmL6uVbtMZM5s1z
-	 m22FDsPN3p1lQ==
+	s=k20260515; t=1796662766;
+	bh=KdfLyI4opTzxUszrkNRfCYD8pviUIsUQ3sXZwa0Q6is=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FB5twtkJ+2ZsuHZAgpnS3UMCealR+3J/LhVaWK9HmAyRhARTMBMubgMyvka0hc9Xi
+	 MTKQz/YwUeSGD48g6bDCatP4Ecnt2hhGgKMmnKZPghma5hHseStg4Dcxn9TXXLe7Qb
+	 uxKWV/+aHFN72TW5Qz0hIFFhGQ7RmT0pUPOZrBBrDqEFcWjCkNOqXS22heaDHlTyXX
+	 +WeQ6REg6uurOk8kx0yYojL4QMXNGBKh74LRkIx3XIgdiYi3rUUXPYTa6yZsfL03sS
+	 ergwQfirAfe334aIuP7aVug8o9g3wSbpCUCprOFSit4fCigbTVo1s35aljM4U4lflj
+	 UpTJGNu1bvDsg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jacky Huang <ychuang3@nuvoton.com>,
 	Shan-Chun Hung <schung@nuvoton.com>,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Alan Cox <alan@redhat.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Dongliang Mu <dzm91@hust.edu.cn>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Ingo Molnar <mingo@elte.hu>,
-	Jingchang Lu <b35083@freescale.com>,
 	Jiri Slaby <jirislaby@kernel.org>,
-	Ke Zhang <m202171830@hust.edu.cn>,
-	linux-serial@vger.kernel.org,
-	linux-snps-arc@lists.infradead.org,
-	Michael Walle <michael@walle.cc>,
-	Mika Westerberg <westeri@kernel.org>,
-	Stefan Roese <sr@denx.de>,
-	Vineet Gupta <vgupta@kernel.org>,
-	Yegor Yefremov <yegorslists@googlemail.com>
-Subject: [PATCH 00/10] serial: Fix 10 critical and high bugs across serial drivers
-Date: Mon,  7 Dec 2026 16:58:17 +0000
-Message-ID: <20261207165913.619240-1-lee@kernel.org>
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 01/10] serial: ma35d1: Validate serial alias index in ma35d1serial_probe()
+Date: Mon,  7 Dec 2026 16:58:18 +0000
+Message-ID: <20261207165913.619240-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+In-Reply-To: <20261207165913.619240-1-lee@kernel.org>
+References: <20261207165913.619240-1-lee@kernel.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -75,58 +65,37 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+ma35d1serial_probe() checks only ret < 0 after of_alias_get_id() before
+indexing ma35d1serial_ports[ret].  A device tree alias >= MA35_UART_NR
+writes out of bounds past the static ma35d1serial_ports array.
 
-This series addresses ten critical and high issues across ma35d1,
-8250, fsl_lpuart, and arc_uart, grouped by driver.  The fixes cover
-alias bounds, clock validation, IRQ locking and sysrq handling,
-console section mismatches, IRQ hash locking, GPIO and DMA pointer
-teardown, port array cleanup, and ARC UART removal and error paths.
+Reject alias indices >= MA35_UART_NR with -EINVAL.
 
-Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
-Cc: Alan Cox <alan@redhat.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Dongliang Mu <dzm91@hust.edu.cn>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Hemanth Selam <hemanth.selam@gmail.com>
-Cc: Ingo Molnar <mingo@elte.hu>
-Cc: Jacky Huang <ychuang3@nuvoton.com>
-Cc: Jingchang Lu <b35083@freescale.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: Ke Zhang <m202171830@hust.edu.cn>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-serial@vger.kernel.org
-Cc: linux-snps-arc@lists.infradead.org
-Cc: Michael Walle <michael@walle.cc>
-Cc: Mika Westerberg <westeri@kernel.org>
-Cc: Shan-Chun Hung <schung@nuvoton.com>
-Cc: Stefan Roese <sr@denx.de>
-Cc: Vineet Gupta <vgupta@kernel.org>
-Cc: Yegor Yefremov <yegorslists@googlemail.com>
+Fixes: 930cbf92db01 ("tty: serial: Add Nuvoton ma35d1 serial driver support")
+Closes: https://sashiko.dev/#/bug/linux-24e4bfc6-1e16-4873-ab31-f4503088f0d2
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/tty/serial/ma35d1_serial.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Lee Jones (10):
-  serial: ma35d1: Validate serial alias index in ma35d1serial_probe()
-  serial: ma35d1: Set and validate uartclk for port 0 in probe
-  serial: ma35d1: Hold port lock across IRQ handler and fix sysrq
-  serial: ma35d1: Remove __init from ma35d1serial_console_setup()
-  serial: 8250: Hold hash_mutex across serial_link_irq_chain()
-  serial: 8250: Clear uart->gpios on unregister and registration failure
-  serial: fsl_lpuart: Clear DMA channel pointers in
-    lpuart_dma_shutdown()
-  serial: fsl_lpuart: Clear lpuart_ports entry on probe error and remove
-  serial: arc_uart: Implement remove callback and clear membase on
-    failure
-  serial: arc_uart: Avoid storing ERR_PTR in port->membase
-
- drivers/tty/serial/8250/8250_core.c |  9 +++++++-
- drivers/tty/serial/arc_uart.c       | 29 +++++++++++++++++++------
- drivers/tty/serial/fsl_lpuart.c     | 10 +++++++--
- drivers/tty/serial/ma35d1_serial.c  | 33 ++++++++++++++++++-----------
- 4 files changed, 60 insertions(+), 21 deletions(-)
-
+diff --git a/drivers/tty/serial/ma35d1_serial.c b/drivers/tty/serial/ma35d1_serial.c
+index 3be30fb05513..a1c4535bb204 100644
+--- a/drivers/tty/serial/ma35d1_serial.c
++++ b/drivers/tty/serial/ma35d1_serial.c
+@@ -704,6 +704,10 @@ static int ma35d1serial_probe(struct platform_device *pdev)
+ 		dev_err(&pdev->dev, "failed to get alias/pdev id, errno %d\n", ret);
+ 		return ret;
+ 	}
++	if (ret >= MA35_UART_NR) {
++		dev_err(&pdev->dev, "serial%d out of range\n", ret);
++		return -EINVAL;
++	}
+ 	up = &ma35d1serial_ports[ret];
+ 	up->port.line = ret;
+ 	res_mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 -- 
 2.56.1.915.g69d5ec7298-goog
 
