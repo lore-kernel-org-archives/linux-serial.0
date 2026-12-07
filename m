@@ -1,92 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670519;
-	b=sJqkLgSdXEGVJo6WLDkyYbpUIfzWpFjuokPK03GxVY0Cqn2GG9oMU725jAilBT6p2Ldg
-	 p8dBS7vuzMxEqEuGZCcTcIheWCtn/XR5FuKONBQdguA7Av8VTujqmKijwhr9+rGdAyi0k
-	 uIzaBg7AlHMvYK7WJMUjp0UaaBq6/9cbRVr+QNRFp+LRKyWuiP1GMwlDqLtNDECKNNiGI
-	 GuRNYTWWux9ODRZElLdTObRbRlvI6nIkLv6ynPm0SJcRKI5HyVSbXqjjXgDHjl4103njK
-	 9Be9J5NHlm2yncmaDuxdlECxCxH4y4slKMOd+g/kgl+X6pBME1oPjAX0yVYtzcA7Nyw==
+	t=1796670536;
+	b=lp5jXSreq9xdSRKkTGjgLxDj8RDQEGQhRNxndEzJg3gY1id8CNBP9Z2+1/lfYDmiddwq
+	 3JT9Z4HMYFjQ6eaEmxUQNJ2+YtG9EEVmyfzGcYPZtbhAsZJ6qhN6iB/1dVwNclhpCAej0
+	 xj6fqvMmdEsla+S7itEuJNA0y4Wd+/A8Y06jdehmAQQN+abfgc0LWCm9a+1ybkOJVWDxj
+	 QsV5l2HVyFHfDM9xW8xriJdse0nQ6zKCXU95+MbYTF575aXT+XP/uUgPrCyXHEWYd0ix2
+	 U+KkUtu4drorDRsgT4H8FCIaEkKMRjU9gj5yDC1QRf7ZEyHp9T+AZDQW+yrBuCp0ltw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670519;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=L4z7SSECPdZXZX23+EXVvAixLzjzTCMXRAWTvJwNxL0=;
-	b=fgt8spjA8SUfOfVGgzTmTFca/ZLaqCvOga4bbPufZxjGt728EQeYhceTtUpW6kqRUh+t
-	 P4idnpSI0MOV/Sw1uXcX/nkR70ipHv71V1o/lwU3nAzgD2jXshf/E5tY3GtFfWxMhBxQm
-	 rRLmgy+wGdl8RMbazNYc14EIciF+WvRhrLLizVAKHrVmzNcLhFjUf1oUa+0W9LKfnAtEQ
-	 r7LZHhBCdLOfhkcWuQnFEVCaCqwJZIR1681O5ZKHttHXD1S8n3fmSFKO47jrk5OZpaA2l
-	 D7505QOURg1Aq7g62UqRZPOJP8bPxxI7MftjMY2VbvCXao51wbGWbIzPb0EPNw6cGTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670536;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PDlRwZq+Td6oIWCLYtEzKezPKwOVvBHjdQA88N++lKM=;
+	b=w5evr9PwcJAjAiBcEkI3+3CrXmwhzGq3pFeqcXQOBHTmIdd0n11SngCom0kskk33SCnP
+	 qYNCPrlGR3CTFGfA1j4kLKO87ZHZ3u8DPvarCk3jMi2JqgBE5v4og23n5Wdsi8zZQbrzG
+	 A0noU9Xjmn5ND6KlQrPkgc3qnUNN7nr1xMKfqOhjp6m/vvT0xDRNxFLe0tjfbzn2NMEpm
+	 0tKCbEC+oMmrBQFA6BQ4JxlOoR42H7jgL3XfZaY0UF/MtSMEL5Vqc54e5HeeOETL/N2Ny
+	 loc3YVN4nyY30fwKSbkxcA69k/VwHXG43tHk+j6j3ZCwNJlaTaYw171kk3GXSxIJtsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H9NLQBBR;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUSKFGl+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B834606A31D;
-	Mon,  7 Dec 2026 19:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B834606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8862C606A31D;
+	Mon,  7 Dec 2026 19:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H9NLQBBR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796670519; x=1828206519;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=L4z7SSECPdZXZX23+EXVvAixLzjzTCMXRAWTvJwNxL0=;
-  b=H9NLQBBRIZ0vK+2QQtcCoeTbJc5gZCTHjFJg3urt7UfXmudolINlje7q
-   TRcfIIJFtz4junXmb3UQiUPL7gJZ5ncnhRfbwCSnZ2mIzuTRRUvfXjP9S
-   UhE2SrzlDpj7XwD/IGsWgq0FAlQ5w4a43VYlfq1YaOD3K2pmbVWivNohE
-   vO8FhEz5ZOYpljkU70/nJAw8w7WwjwNbZGpnqrXCe7dY4WPRoaxfIb8jR
-   BBDT0hmCyf/nEUsvyw0VL3175DyQkZNCxqGIyTrVUrNZqKxfry6o9zjUm
-   ksdq9YwkNW0QsLXTr690zHhCz18G3UapwQWpTfLQrsmQPd+itn8GfLHMu
-   w==;
-X-CSE-ConnectionGUID: uv5KzHzxQeyLrNoJD8TVPQ==
-X-CSE-MsgGUID: xlIEKZxnQ5CncELt7HEmHA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5643738"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5643738"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:08:39 -0800
-X-CSE-ConnectionGUID: nXdzDlhBS5eRp1rEeKcu8w==
-X-CSE-MsgGUID: CSukSdmdQfqdD1uSdTtCKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="15159652"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:08:33 -0800
-Date: Mon, 7 Dec 2026 21:08:31 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Daniel Golle <daniel@makrotopia.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUSKFGl+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041091F00936;
+	Mon,  7 Dec 2026 19:08:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796670536;
+	bh=PDlRwZq+Td6oIWCLYtEzKezPKwOVvBHjdQA88N++lKM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nUSKFGl+sLzOi7VA3Fai1nHs2UEGCPmNBfUf43wSTGHu2B3IB1bUCZAvX2qz2Zxkq
+	 FAQMJmO6dmuKA0Yn3bDwTOAR82CZEGSjmdCEfJI3JSGDLr16JClRl6AWfz4G77/vMJ
+	 PtU9dV0rEhF5oUReF/z7SiwFUEFPefKKzjWR5sBBO3ed63ecasYG+I86qi75colrrq
+	 hIx50twAUepE4wo/5EY33Ut/ZbNMEPYEyyvqV4WgbUtGDUJ6yh+TO8QFviOD/4E1L/
+	 1j2+xNIVXTTsnK3MB+huphvjvjm153h2zUjqGm0xGXbsYEk1rLHA0j9V3rLjJJ7ew3
+	 j56hPs273WpPQ==
+Date: Mon, 7 Dec 2026 19:08:51 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: Re: [PATCH v2 4/5] x86/platform: Add MaxLinear Lightning Mountain
- SoC option
-Message-ID: <axcEL-tTVb2ASwaX@ashevche-desk.local>
-References: <cover.1796654085.git.daniel@makrotopia.org>
- <c99c951c1657d78188e25b099a8a48c0ff60a0ff.1796654085.git.daniel@makrotopia.org>
- <6baf3c27-3eb5-4554-88d3-e327710efe3f@intel.com>
- <axb9VfA-W4Z1RhK6@ashevche-desk.local>
- <b1f837c9-2c84-4a49-aded-8761772e1c49@intel.com>
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH 1/8] dt-bindings: soc: renesas: Document RZ/T2N
+ (R9A07G076) SoC
+Message-ID: <20261207-unmatched-sharpener-68e5178122ad@spud>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-1-16d01baa330a@bp.renesas.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -96,24 +67,27 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="JE7Eu+FWNJGsjVvg"
+Content-Disposition: inline
+In-Reply-To: <20261207-t2n_bringup-v1-1-16d01baa330a@bp.renesas.com>
+
+--JE7Eu+FWNJGsjVvg
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <b1f837c9-2c84-4a49-aded-8761772e1c49@intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 10:47:05AM -0800, Dave Hansen wrote:
-> On 12/7/26 10:39, Andy Shevchenko wrote:
-> > Is the 2026 correct year there? I think we also need a double check on that.
-> > The chip itself is like few years old already if I'm not mistaken.
-> 
-> 2026 is just an example from me who knows nothing about this hardware.
-> I'm assuming the experts will fill in actual, real dates.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Yep, that's exactly what I implied with my previous reply.
+--JE7Eu+FWNJGsjVvg
+Content-Type: application/pgp-signature; name=signature.asc
 
--- 
-With Best Regards,
-Andy Shevchenko
+-----BEGIN PGP SIGNATURE-----
 
+iHQEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcEQgAKCRB4tDGHoIJi
+0s5FAPj1hpuRy4DrhT4NybPUXYOhwu/9G7hMhNYgcXHl6/q8AQCy4BV61K6uNQ/Y
+Ur0j7wS7Vz+zBbP82t34KR+XvjzyBw==
+=/Is7
+-----END PGP SIGNATURE-----
 
+--JE7Eu+FWNJGsjVvg--
