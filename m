@@ -1,48 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686677;
-	b=ZHe6/P7qCn+QgYSlJVNAFYASTlwUUCSiuxj6fZpG85OIXZTF6Bku9tEuDLj3oXtDLVXx
-	 M0vh1WNUza94QrcqdvlWoLdDNgjq3yk+P/Aa0ei4B1Qv4oXMbD0Dskf+lte/qlKFXrWi2
-	 lgtCVOu8bdcrwCJNOREKvKmuz5RXNymRnSaWiX5hxmayJ3DQwmEL0R6zt6Js8onM94DiO
-	 xY7ZsH0inouMb3CoUBtU22cIhPdFCLRBwG64i2LP3qJ2D1CLTrv+QISDeAVukjb59dYN9
-	 9NaxrcUEy3oLoIqhiDLQu35NupQeucge2r1fGgGqjO19yRRvJYgFFBCYxmBIQqTS/cA==
+	t=1796686809;
+	b=kJA6Ng/TXNrwNgah3anXCPPeWo5mzQEf+7gmozPyNI9int9AwItWpNRcQ8wgMpKa4FVl
+	 cbKNvcU+tkJUgef+Z8bzlyRcpjxUeE7213qJU88JIuMoyc5GhmXceWv7WEYWUnRORjgQx
+	 ETXRgHtykW8VHlCcDYXJ7sdm0AFGIkb68/kZglB62wc241jfRfZ0PxbQz0dzTx36vFXvb
+	 wltyA4oZROqp4LvuGykrq9p7S0mEyc6p1S7kBjyOfmXFHpV3hvcwYPyAHf98ZVN26c8bR
+	 tP8p2HRkQiy9G8LObWTtERizijcOAxCdxXWXb1K+QitCCkg/vR9FFjg7APQl790hPBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686677;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HjJ+KOmqbO5pyKx1qqUHvTbDR3YYTgNWGBDF+2evwFo=;
-	b=OceeN+25KcbQP5B8G3Y5ZJJh9f7dXg67TCpIs3vzcJitehvvJVjg8pCwdAYhjYUsXkyf
-	 ygeDt6pma5yoIWzFBef+KcbIqOrLAdwK0nXC8rVDbFjHN7QEV7m7v+xsqt21yXlDOCILL
-	 lb50K2w+ySbgFcwBzlIroYrNLbvkKcNC69atYgfpsyglaibvXdLaEDUOunVi179PbJ7pM
-	 hN+7nddjErJawrfOiuFfo/J/WThXX7Su4Oxw3CJvYevXeoyySXlTEVt/MfyZpEv3o7fO0
-	 YVRGMghqEgIeu6lNnpSpJzAsPMEQdZ4U9jLhkiYtHgV1uOzaZpsgRjIecba8DdYYTCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686809;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XrqgkdHag5fA+ChcOr8iE4oVpVDyKPtzez8uMicZocU=;
+	b=v+3D4q5f1G5U0ISPF4VhQUlreEx0HRDF7eq2VYEmOD8Zaotc498yqem3q7M7es62c7qp
+	 087s7p/TIV8ooq6FpdGuKdrVh4jrs0RhBhoIf1KycLOhgZeDTqNhwf2RA9fooXHxrZSkI
+	 5nHkrZYGrsw503wHrlVZIeqvb2ptC2CM2EAfAd0pdCpbwKPyAs+g69nrs9F9Urd0qPbn5
+	 d0A/gcYbFDQQ77aR1Aq+tG/t2CxPOl4MHmAjATT4cp8znPUl1NaEiUTGRM3CqQzRscKXg
+	 G+P2F6MREACI8HhGyoN2iTHt0nWBqp7QYzMLtXoanPCohlnVnBRTENk223v7o4xSuIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMD6jqIl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GAXdVd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A050606A31D;
-	Mon,  7 Dec 2026 23:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520D5606A330;
+	Mon,  7 Dec 2026 23:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMD6jqIl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894C31F00936;
-	Mon,  7 Dec 2026 23:37:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GAXdVd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 022661F0093B;
+	Mon,  7 Dec 2026 23:40:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686677;
-	bh=HjJ+KOmqbO5pyKx1qqUHvTbDR3YYTgNWGBDF+2evwFo=;
-	h=From:Date:Subject:To:Cc;
-	b=TMD6jqIld8vyrtdeFH7yUP2CzBu9pcWI1I1K9ukU8fNhUvRXMZY4LFmNeB2iTp7WV
-	 GCTNc3kNM70JwcyXuQL5/7J3iRNq041wcwSijKEpxBdHOzHq6/W4IdgNCK8EbKwacT
-	 jsjgDzdlXkfQMfBO9hl5fSNu7jJPdvlQcQeQtuxsT9JzinzoDyvkDxMrBmQOb+AfEO
-	 erhNB5sCLaafp5gH2SYjpguYuEtGUtUF09lZW21KwLFsK3+Ma1F0KV1j07d1N1Sor3
-	 4oa3o+YGfedbtncHcgaJoWmjrN81haqwGI2ntNpw6eW3uVtDMewlp9UqnGZANBxhTX
-	 t/hrcmSsuSkbw==
-From: Christian Brauner <brauner@kernel.org>
-Date: Tue, 08 Dec 2026 00:37:27 +0100
-Subject: [PATCH] tty: don't spin in set_termios() when a signal is pending
+	s=k20260515; t=1796686809;
+	bh=XrqgkdHag5fA+ChcOr8iE4oVpVDyKPtzez8uMicZocU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U3GAXdVd5eGvVLSb4b5xoCCSVCUep5H0aPtSL1JxPNWbnTRHpvTN/QiHAhrG0vhKz
+	 DrPYcrJTBtHS5nc7gdpC+NV2CwJzLEKnzPM1PGA5xt9TfnM0lvhWFgMKgHC4zL61Hk
+	 ntz3zt9od8PXsCRogHplbgWR9IXsSGkYeFijGu1Lz+BhFtNs7kA5+NSyocSIEzJIub
+	 KG+rEl0k/ocewChjZYTaFjZaZmJwT9xKn4iZPRDWkwKQnrpAwQMJTMeoeo9x4u3Y6c
+	 LO1RUQfwZlpBE969wlthFulEVZZSPWUwFgWQma3Eb4cy39D4DjkHsC6kIdNKwV59jv
+	 G2e0yCmjkYdzA==
+Message-ID: <sashiko-outbox-255401@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 8/8] serial: 8250: retain DMA resources when
+ termination fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261207-submit-serial-8250-dma-cancel-v1-v15-8-89aa2d4c614c@gmail.com>
+References: <20261207-submit-serial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com>
+ <20261207-submit-serial-8250-dma-cancel-v1-v15-8-89aa2d4c614c@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:40:08 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -51,115 +60,100 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-work-tty-set_termios-v1-1-508f9914b7b0@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/03M3QrCMAyG4VsZOTalqzCGtyIibU1dFVtJOn8Yu
- 3dbPfHwDV+eBYQ4ksCuW4DpESXmVKPfdOAnm86E8VQbjDZDb/SIz8xXLOWNQuVYiG8xC26dDy6
- Mowl6gPp6Zwrx9WX3h1/L7C7kS7PawlkhdGyTn9qpqaqq6k9VbQPr+gHHWnGwpAAAAA==
-X-Change-ID: 20261208-work-tty-set_termios-3bcfbf882f06
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- stable@vger.kernel.org, "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3487; i=brauner@kernel.org;
- h=from:subject:message-id; bh=uks0M3O/nvGNCAGkWB6BK3+64PrZzpyG4NpxquKjbHE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrF0NPrNKr+vzyvPWkX2wTmWJtQMrYAP9O8HtMu
- TnbQ2kKetqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCaxdDTwAKCRCOsFbVPuyx
- LXKQEACrHwewxiHpsXwsDFYoTLY29ud5Xvi+CGncmQaUAyXV0+Mp1N+DqKj5NOZbmc7H87iHkNp
- MEnrW7GHddb+FHM/zJhBtWK6XIfpX4qCkZo0Rn57PATxw4fJDUJcehSco4UL/9ZRaegTLg4zHBg
- lKGOv4KX+YrLy8uZTBYH+J2qKUzULgxf6UeJReaac5AYYg6/Q0Qqref4zIU+4limZzGWdTkGrUD
- kLW9aCDA6+nxy3+WEfFtiSouW4ZdOA1CLC8GIPVlCMkqJIeWGxK4vzsqx11EFrSvWuzHWoQR75n
- +BYP3sm/rssgQ+iOAzBS21xAb31aTiZXunxRJl3yqyh+gR/i2ofTdR8iaXtkfiqNB1k35jt7nF7
- 77q7IX3/H845xw65uhgN58zuhiEUjf4c4Cz0CokAIEs1AGRhL6TgQwgZmHxdUI1cTp81Kdflg46
- /6nZpZLBTD2eiN7b0oIImPB1IDkBK7n7W1/e+TeZ6tufVwVMkxYPwShQJeo8VvnyhVOz10ji3dD
- Dpe2REySDxrkVdTM+6YRhssAty8gR79SkVbUD/hrNa/E8V1YlvrJL+EkJ/PQioS6MT44Who5jE6
- 2PFvoftQfysI53fpXa09CP+3tVIbMIgUcAMpqrjlfy5Vg6n08o+1rOKPIqQOklKkNumvL+grcUB
- 7a/Uz6CEou9/w3Q==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-TCSADRAIN and TCSAFLUSH make set_termios() take the tty's write lock so
-no writer can sneak in while the termios is changed. If someone else
-holds the lock we sleep in mutex_lock_interruptible() and if
-tty_write_lock() fails we jump back to the top:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250: unbounded retry in serial8250_terminate_dma()
+  wedges locks/PM
+--
 
-    retry_write_wait:
-            retval = wait_event_interruptible(tty->write_wait,
-                            !tty_chars_in_buffer(tty));
-            if (retval < 0)
-                    return retval;
+commit 0a0494c8eadb44aba7c14322b0b197cce74742fd
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-            if (tty_write_lock(tty, false) < 0)
-                    goto retry_write_wait;
+serial: 8250: retain DMA resources when termination fails
 
-But wait_event_interruptible() only looks at signals when it actually
-has to sleep. If the condition is already true it returns 0 right away.
-And for ptys and virtual consoles it is always true. Neither implements
-->chars_in_buffer() so tty_chars_in_buffer() always returns 0.
+This commit adds serial8250_terminate_dma() to retry
+dmaengine_terminate_sync() for both RX and TX channels with exponential
+backoff until both succeed, before serial8250_release_dma() releases DMA
+buffers and channels.
 
-So once a signal is pending wait_event_interruptible() returns 0,
-mutex_lock_interruptible() fails right away because of the pending
-signal, and we go around again. We never return to userspace so the
-signal is never delivered. That includes SIGKILL. The task spins in the
-kernel at 100% CPU until the writer drops the lock.
+> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
+/8250_dma.c
+> index 7681938457346..fad00d510652a 100644
+> --- a/drivers/tty/serial/8250/8250_dma.c
+> +++ b/drivers/tty/serial/8250/8250_dma.c
+> @@ -577,6 +577,51 @@ int serial8250_request_dma(struct uart_8250_port *p)
+>  }
+>  EXPORT_SYMBOL_GPL(serial8250_request_dma);
+> =20
+> +static void serial8250_terminate_dma(struct uart_8250_port *p)
+> +{
+> +	struct uart_8250_dma *dma =3D p->dma;
+> +	unsigned int delay_us =3D 1 * USEC_PER_MSEC;
+> +	ktime_t start =3D 0, last_report =3D 0;
+> +	bool first =3D true;
+> +	int rx_ret =3D 0, tx_ret =3D 0;
+> +
+> +	/*
+> +	 * Shutdown cannot return while DMA owns storage or callback state:
+> +	 * serial core frees the TX FIFO afterwards, and removal frees the port.
+> +	 * Retain both channels and retry outside the port lock. A permanently
+> +	 * failed DMA engine therefore prevents teardown from completing.
+> +	 */
+> +	do {
+> +		if (first || rx_ret)
+> +			rx_ret =3D dmaengine_terminate_sync(dma->rxchan);
+> +		if (first || tx_ret)
+> +			tx_ret =3D dmaengine_terminate_sync(dma->txchan);
+> +		if (rx_ret || tx_ret) {
+> +			ktime_t now =3D ktime_get();
+> +
+> +			if (first) {
+> +				start =3D now;
+> +				last_report =3D now;
+> +				first =3D false;
+> +				dev_err(p->port.dev,
+> +					"DMA termination failed: RX %d, TX %d; teardown blocked\n",
+> +					rx_ret, tx_ret);
+> +			} else if (ktime_ms_delta(now, last_report) >=3D 5 * MSEC_PER_SEC) {
+> +				dev_err(p->port.dev,
+> +					"DMA termination still failing after %lld ms: RX %d, TX %d\n",
+> +					ktime_ms_delta(now, start), rx_ret, tx_ret);
+> +				last_report =3D now;
+> +			}
+> +			fsleep(delay_us);
+> +			/* Retry promptly at first, then limit sustained retry activity. */
+> +			delay_us =3D min(delay_us * 2, 1 * USEC_PER_SEC);
+> +		}
+> +	} while (rx_ret || tx_ret);
 
-Freezing doesn't work either. The freezer sets TIF_SIGPENDING as well,
-so the task starts spinning instead of freezing and freezing its cgroup
-doesn't complete until the writer lets go.
+[Severity: Medium]
+As reported by Raul E Rangel on v8 [1], can this unbounded retry loop
+deadlock global serial locks and system suspend when a DMA provider
+returns a persistent error?
 
-And the writer can hold the lock for as long as it wants. A writer holds
-atomic_write_lock for the whole write() and sleeps with it held when
-there's no room. That's the case when the output is stopped with Ctrl-S
-or when nobody reads the master side of a pty. So any unprivileged user
-can do:
+In-tree providers supporting pause and terminate can return non-retryable
+errors from device_terminate_all(), such as at_xdmac_device_terminate_all()
+returning a runtime PM error once dev->power.runtime_error is set.
 
-(1) Open a pty pair and never read from the master.
-(2) Fill the slave from one task. It sleeps in write() holding
-    atomic_write_lock.
-(3) Call tcsetattr(TCSADRAIN) on the slave from another task. It sleeps
-    in mutex_lock_interruptible().
-(4) Send that task a signal.
+Because serial8250_release_dma() runs under caller locks, hanging here
+affects more than the failing port:
 
-and end up with a task that burns a CPU and can't be killed. That's a
-DoS. It can also happen by accident. stty(1) uses TCSADRAIN and
-getpass(3) uses TCSAFLUSH. A signal that hits either while another
-process is blocked writing to the same terminal is enough.
+- serial8250_unregister_port() -> serial_core_unregister_port() holds the
+  global serial_mutex and port_mutex across ops->shutdown(), deadlocking
+  registration and removal of all unrelated 8250 and serial_core UARTs.
+- uart_suspend_port() calls ops->shutdown() under port->mutex during
+  dpm_suspend() (without freeing xmit_buf or the port), wedging system
+  suspend or triggering a panic via dpm_watchdog_handler().
+- uart_hangup() runs on system_wq under tty_lock and port->mutex, pinning
+  a worker and blocking tty_flush_works() on close.
 
-There's nothing to retry. tty_write_lock() is called with ndelay set to
-false so it can only fail because of a signal. Return its error like
-its other callers do. The signal is then delivered on the way out:
-SIGKILL ends the task, with SA_RESTART the ioctl is restarted and goes
-back to sleep, and otherwise tcsetattr() fails with EINTR.
+Bounding the retry loop and retaining the affected DMA buffers and
+channels on permanent failure would avoid holding these locks
+indefinitely.
 
-Fixes: 094fb49a2d0d ("tty: Prevent writing chars during tcsetattr TCSADRAIN/FLUSH")
-Cc: stable@vger.kernel.org # all LTS kernels
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- drivers/tty/tty_ioctl.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+[1] https://lore.kernel.org/r/20261029222734.3086943-2-rrangel@chromium.org
 
-diff --git a/drivers/tty/tty_ioctl.c b/drivers/tty/tty_ioctl.c
-index 90c70d8d14e3..178eae9a6b39 100644
---- a/drivers/tty/tty_ioctl.c
-+++ b/drivers/tty/tty_ioctl.c
-@@ -485,8 +485,9 @@ static int set_termios(struct tty_struct *tty, void __user *arg, int opt)
- 		if (retval < 0)
- 			return retval;
- 
--		if (tty_write_lock(tty, false) < 0)
--			goto retry_write_wait;
-+		retval = tty_write_lock(tty, false);
-+		if (retval < 0)
-+			return retval;
- 
- 		/* Racing writer? */
- 		if (tty_chars_in_buffer(tty)) {
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261208-work-tty-set_termios-3bcfbf882f06
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-submit-ser=
+ial-8250-dma-cancel-v1-v15-0-89aa2d4c614c@gmail.com?part=3D8
