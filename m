@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796709810;
-	b=iBBW+YlXJFOKueo9LRjH/FQSGUgVUcNk+/NNflkZvN3I2Ue0wCpuUHzbMLnoOLgt6yoS
-	 dV/zlLz8141c0iol0TeaNQU8e+eynKdkGRuG/EDeOwg/9SHgsuClUJXqfTqL7QZlI6f8W
-	 curPBk0mzSfpxRGzBvI73iGkmAEIkLOO6KHGFrJxBYwrkHx7bwRaa5yV2nlV3LqvRldHy
-	 AyQPy+VX/7KmlWDFdi3m/z7aWiLewaBleHERyWT7YkfYM55JVKOBm+r+d+GZcpFFAh1RQ
-	 XRZ+4WiiJLNwsnzua7w1GxOd+OILkpAtvaz/mHMR+j0iwkHJTqOJXAbKvNXlw2Scx0g==
+	t=1796709811;
+	b=waPdZbADi4jk1fM05Ce4nytARXM23TRlIdfXqCSxYoRAbd6AFtUyn8benNHBYyBBE2Ql
+	 +SB/xj3+xiuDtLNjPzHUnlwPnjxn9KAL6yDLe8zbUzO1RL0/ggxe4bIuonxPgPOFxH5ZC
+	 7gBwmuBx2huxw4QgwCyoRauq2aEO3Ew4Q05NIdPJhKoQMDBn5pXsoSTeCnPPJN1f3G334
+	 8xWN+1CDpPeFPWpDp/DdhzbfJeWwap8ejEk2hW49gf/g2kXxM9JcSaWuAigKUi42yZdM6
+	 +qLsT1wHTp6eyTApCV6D0+7vRbNnGHF+ZrAfYavbeoyhLAyrCdaOTEM2ggyKIM/Tyrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709811;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vchkfKXLO8FCb5fDVig/pa9PXUkIUyPVwB+ohhvVIS4=;
-	b=rXEL9OSDZ7QnkJVPHEu1C1KDjEw4dy2Fb2/c3mMdQbuw2Tbx1NBQefwm9JX9ZynO0nMj
-	 PJaNnqbQhTYbH12Rnh9zv1whsuZiWX9u72X4Obr8ZSQNMy64s7hBPnVveAQ9jBWq916KY
-	 LUDT29iu+OcI3YZ6gdyWs6z4gqNjMzAYuO06bFgn5CxPY+2Mbb3LHJ5lhubcyDRsjuRcf
-	 10p6HMfkuoN//so5g0unn4mqDFPpIRYnN7xYHfQNVX9dbKltu9xh/2p7PacNZkTAdIIEP
-	 ELXf7txQiXX+ey3MpyJZ39NhgnG5a79HrPJ1/N5+T/+qVjH6TkPFTUXmfP0zeXdrelQ==
+	bh=N8l7Nrc0jB0igkQ9i6ywd7SeD9vqLnov7msQCHg+z3I=;
+	b=XwQtEqS+ROlh3ZLLPFCcXSRJLJI+on9ym/LVM5tkXpy1dOWpqAHIRHx0WroewCgtEx8L
+	 3dwde1p52lA/+8Ym+U+jxRuA0rcDvc3ELFsFNO5+uA3V9rVgRspDETkLXkNt5NUhdFwhr
+	 1LRxlAXnQN3rT0LXVEDfa8SvDSjtNiFCiovSSbzt8Z/sMZuq54ZImrNCdLJejr9yL31/t
+	 g8myMgUweBP+ffPQ9YjGxsOSdeSNF5woFb71eQ+ivtzWSH9kn2/y2BOE8KgTl1ZjfuqJQ
+	 W2F1GUw2+BS8O7J7yQJm89JPzge3SZwU1kRngIW6CftVc0LRCWKMPmE92mgHFvCMzUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ipvn/O/U";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxwySBdX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A17606A333
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 06:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51817606A333
+	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 06:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ipvn/O/U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534C21F00A06;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxwySBdX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF4571F0092B;
 	Tue,  8 Dec 2026 06:03:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796709810;
-	bh=vchkfKXLO8FCb5fDVig/pa9PXUkIUyPVwB+ohhvVIS4=;
+	s=k20260515; t=1796709811;
+	bh=N8l7Nrc0jB0igkQ9i6ywd7SeD9vqLnov7msQCHg+z3I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ipvn/O/UE34q64hM6nF2R56jIn+6h+CxuA3SjKYkMO8xrKZgr6oZ14V/LSjoyQQ3+
-	 DWHm/nO2qeLcfGwQCTKUaobRvvmeRyOWiND/kOUlPuE28V2slmsi7QXPvt9RIxdZ9j
-	 x0mvvGEidaI3jba7p7ZxurflBZdwolVKRQybuUVgrSmwcDBGS3STLiz9Z42A/a9IYz
-	 zC2z6veS03n0qFYyUrB1Z9pXnfja+I75WgJvYRe1YIXv7e+g1iyvn3rZUkxhLcytyN
-	 d+FGGqtzkOolz6rhKvgh10QxSh3mTxo5yk4hV2q3ZL8mzF6Cr3Yzq1lDkjSq6Y/bp9
-	 nTRxGEKBGu2BQ==
-Message-ID: <sashiko-outbox-255842@kernel.org>
+	b=gxwySBdXlsQKNm3sL1GmdqoKhsiEwoiyL94C71uNGUvRCYtUuzfq0IFkKDb/GDAgT
+	 OZSxfnQnt0f55F0XgzFMn5d0QrRBNpujIUHgJMJgPlugJmBhMGA59sZI4lESIa6FEG
+	 1dBmZ8J811PU8GXO721Mpyn8rmzuDakgcXLup/wX+KwGD4fuC6zcIkEC3lA09ksxB0
+	 njnhNR/GjDTXl9YdtJ86OFDyh9P4aAG5psm/LTSb8pDjKSAqJLSFdpngnW/2xpYvcd
+	 p6kJkZbI+i9YsEghiZLsV736NG4LGM1hNWjT4LO1NBU40wFs7fLGLeShlGw0JBFWwi
+	 oiZPqsSs4mqzg==
+Message-ID: <sashiko-outbox-255844@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] tty: set FMODE_NOWAIT on tty files
+Subject: Re: [PATCH 6/6] selftests/tty: test that io_uring doesn't sleep on
+ a pty
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jens Axboe" <axboe@kernel.dk>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261207-nowait-tty-v1-4-ecbf614149f9@kernel.dk>
+In-Reply-To: <20261207-nowait-tty-v1-6-ecbf614149f9@kernel.dk>
 References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <20261207-nowait-tty-v1-4-ecbf614149f9@kernel.dk>
+ <20261207-nowait-tty-v1-6-ecbf614149f9@kernel.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -60,210 +61,137 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:03:29 +0000
+Date: Tue, 08 Dec 2026 06:03:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] tty: FMODE_NOWAIT breaks VMIN > 1, VTIME =3D=3D 0 reads via
-  io_uring
-- [Medium] tty: n_tty_read() skip_flush TOCTOU with TTY_OTHER_CLOSED
-  loses pty data
-- [Medium] tty: n_tty_read() termios_rwsem drop causes stalls on
-  concurrent flush
-- [Medium] tty: n_tty_read() returns 0 without flush when timeout=3D0 and
-  IOCB_NOWAIT
-- [Medium] tty: missing read_wait wakeup and poll lock check for
-  atomic_read_lock
-- [Medium] tty: n_tty_poll() flush defeats n_tty_read() IOCB_NOWAIT
-  skip_flush
-- [Low] tty: commit message inaccurately claims io_uring punted all tty
-  I/O to io-wq
+- [Low] selftests/tty: Makefile omits KHDR_INCLUDES from CFLAGS for
+  tty_io_uring_test
+- [Low] selftests/tty: FIXTURE_SETUP(pty) fails instead of skipping on
+  EACCES
+- [Low] selftests/tty: write_without_room() races with flush_to_ldisc()
+  via usleep()
 --
 
-commit 9f06bc19a62d6a737c52f37c396e0acda56cdc37
-Author: Jens Axboe <axboe@kernel.dk>
+commit f55b7b89039a3a8eb04a082ab88885bfe23c97fc
+Author: Daan De Meyer <daan@amutable.com>
 
-tty: set FMODE_NOWAIT on tty files
+selftests/tty: test that io_uring doesn't sleep on a pty
 
-This commit sets FMODE_NOWAIT on tty and pty files in tty_open() and
-ptmx_open() so callers can use RWF_NOWAIT and io_uring can issue inline
-non-blocking reads and writes.
+This commit adds a kselftest verifying that io_uring_enter() does not
+block on a pty for writes larger than available room, writes with no
+room, and non-canonical reads with VMIN and VTIME set.
 
-> With the read and write paths honoring IOCB_NOWAIT, allow callers to
-> use it. This lets RWF_NOWAIT through, and io_uring can attempt tty
-> reads and writes inline and rely on poll for retries, rather than
-> punting every one of them to io-wq.
+> diff --git a/tools/testing/selftests/tty/Makefile b/tools/testing/selftes=
+ts/tty/Makefile
+> index 7f6fbe5a0cd56..d7909204f0b71 100644
+> --- a/tools/testing/selftests/tty/Makefile
+> +++ b/tools/testing/selftests/tty/Makefile
+> @@ -1,6 +1,6 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  CFLAGS =3D -O2 -Wall
+> -TEST_GEN_PROGS :=3D tty_tstamp_update tty_tiocsti_test
+> +TEST_GEN_PROGS :=3D tty_tstamp_update tty_tiocsti_test tty_io_uring_test
 
 [Severity: Low]
-Is the commit message accurate in saying io_uring previously punted every
-tty read and write to io-wq?
+Should CFLAGS append $(KHDR_INCLUDES) here?
 
-tty_fops, console_fops, and ptmx_fops already set .poll =3D tty_poll, so
-io_file_supports_nowait() fell back to vfs_poll() and attempted ready
-requests inline, while io_queue_async() armed async poll via
-io_arm_poll_handler() on -EAGAIN rather than punting every request to
-io-wq.  Setting FMODE_NOWAIT skips that upfront vfs_poll() check, allows
-RWF_NOWAIT, and permits multishot poll arming without O_NONBLOCK.
+tty_io_uring_test.c includes linux/io_uring.h, and lib.mk does not add
+KHDR_INCLUDES to CFLAGS.  Building on hosts or cross-compile sysroots
+with pre-5.6 system headers fails even after running make headers.
 
-> diff --git a/drivers/tty/pty.c b/drivers/tty/pty.c
-> index 9a37008c4e91d..97224474c2e7e 100644
-> --- a/drivers/tty/pty.c
-> +++ b/drivers/tty/pty.c
-> @@ -770,6 +770,7 @@ static int ptmx_open(struct inode *inode, struct file=
- *filp)
->  	int index;
-> =20
->  	nonseekable_open(inode, filp);
-> +	filp->f_mode |=3D FMODE_NOWAIT;
-> =20
->  	/* We refuse fsnotify events on ptmx, since it's a shared resource */
->  	file_set_fsnotify_mode(filp, FMODE_NONOTIFY);
+Changing this to CFLAGS +=3D -O2 -Wall $(KHDR_INCLUDES) picks up the
+exported headers and avoids overwriting inherited CFLAGS.
 
-[Severity: Medium]
-Can enabling FMODE_NOWAIT here expose a TOCTOU race in n_tty_read() that
-drops unread final output from a closing pty peer?
+[ ... ]
 
-With IOCB_NOWAIT set, n_tty_read() sets skip_flush and skips
-tty_buffer_flush_work(tty->port) while TTY_OTHER_CLOSED is clear.  It then
-re-checks TTY_OTHER_CLOSED before calling n_tty_wait_for_input(), which
-checks TTY_OTHER_CLOSED again without synchronization against pty_close():
+> diff --git a/tools/testing/selftests/tty/tty_io_uring_test.c b/tools/test=
+ing/selftests/tty/tty_io_uring_test.c
+> new file mode 100644
+> index 0000000000000..c816cafae8f68
+> --- /dev/null
+> +++ b/tools/testing/selftests/tty/tty_io_uring_test.c
 
-CPU0                                CPU1
-n_tty_read()                        pty_write() -> queues port->buf.work
-  skip_flush =3D true
-  test_bit(TTY_OTHER_CLOSED) =3D=3D 0
-                                    pty_close()
-                                      set_bit(TTY_OTHER_CLOSED, ...)
-  n_tty_wait_for_input()
-    test_bit(TTY_OTHER_CLOSED) =3D=3D 1
-    return -EIO                     <-- returns -EIO without flushing
+[ ... ]
 
-If pty_close() sets TTY_OTHER_CLOSED in that window, n_tty_read() exits
-with -EIO and never flushes pending flip-buffer data.  Retrying the loop
-when skip_flush is true and n_tty_wait_for_input() returns -EIO would
-close the window.
+> +	ret =3D uring_setup(&self->ring);
+> +	if (ret =3D=3D -ENOSYS || ret =3D=3D -EPERM)
+> +		SKIP(return, "io_uring is not available");
+> +	ASSERT_EQ(ret, 0);
+> +}
 
-> diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-> index 76ecc1a441770..fe57b63485599 100644
-> --- a/drivers/tty/tty_io.c
-> +++ b/drivers/tty/tty_io.c
-> @@ -2047,6 +2047,7 @@ static int tty_open(struct inode *inode, struct fil=
-e *filp)
->  	unsigned saved_flags =3D filp->f_flags;
-> =20
->  	nonseekable_open(inode, filp);
-> +	filp->f_mode |=3D FMODE_NOWAIT;
-> =20
->  retry_open:
->  	retval =3D tty_alloc_file(filp);
+[Severity: Low]
+Should FIXTURE_SETUP(pty) also skip on -EACCES?
 
-[Severity: Medium]
-Does setting FMODE_NOWAIT regress blocking io_uring reads on non-canonical
-ttys and ptys configured with VMIN > 1 and VTIME =3D=3D 0?
+io_uring_setup() calls io_uring_allowed() -> security_uring_allowed(),
+which returns -EACCES when an LSM such as SELinux denies
+IO_URING__ALLOWED.  That currently hits ASSERT_EQ(ret, 0) and fails all
+three tests instead of skipping them.
 
-Previously, io_file_supports_nowait() called n_tty_poll() ->
-input_available_p(tty, 1), which required MIN_CHAR(tty) bytes before
-reporting EPOLLIN.  With FMODE_NOWAIT set, __io_read() skips vfs_poll()
-and calls n_tty_read() directly with IOCB_NOWAIT.
+[ ... ]
 
-Inside n_tty_read(), input_available_p(tty, 0) checks for only 1 byte, so
-copy_from_read_buf() consumes 1..VMIN-1 bytes into kbuf, then
-n_tty_wait_for_input() returns -EAGAIN under IOCB_NOWAIT, and n_tty_read()
-completes with a short read below VMIN.  Even when 0 bytes are buffered
-initially, the first arriving byte wakes tty->read_wait with EPOLLIN and
-reissues n_tty_read() with IOCB_NOWAIT, producing the same short read.
+> +/* Without room, the write waits for the master to be read. */
+> +TEST_F(pty, write_without_room)
+> +{
+> +	double elapsed;
+> +	int nb, res;
+> +
+> +	nb =3D open(ptsname(self->master), O_RDWR | O_NOCTTY | O_NONBLOCK);
+> +	ASSERT_GE(nb, 0);
+> +	/*
+> +	 * The tty flip buffer work moves written data to the master after
+> +	 * write() returns. That frees room in the pty a moment later, and the
+> +	 * io_uring write below would then complete at once. Refill the pty
+> +	 * after a pause until a 1 byte write fails with EAGAIN.
+> +	 */
+> +	do {
+> +		while (write(nb, self->buf, sizeof(self->buf)) > 0)
+> +			;
+> +		ASSERT_EQ(errno, EAGAIN);
+> +		usleep(100000);
+> +	} while (write(nb, self->buf, 1) > 0);
+> +	ASSERT_EQ(errno, EAGAIN);
+> +	close(nb);
+> +
+> +	uring_queue(&self->ring, IORING_OP_WRITE, self->slave, self->buf, 16);
+> +	elapsed =3D uring_submit_timed(&self->ring);
+> +	ASSERT_GE(elapsed, 0);
+> +	EXPECT_LT(elapsed, 1);
+> +	EXPECT_FALSE(uring_reap(&self->ring, &res));
+> +
+> +	ASSERT_TRUE(drain_until_complete(self->master, &self->ring, &res));
+> +	EXPECT_EQ(res, 16);
+> +}
 
-[Severity: Medium]
-Can n_tty_read() return a spurious 0 without flushing flip-buffer work on
-non-canonical VMIN =3D=3D 0, VTIME =3D=3D 0 reads under IOCB_NOWAIT?
+[Severity: Low]
+Can write_without_room() race with flush_to_ldisc() and fail flakily?
 
-In that mode, n_tty_read() sets timeout =3D 0.  With FMODE_NOWAIT bypassing
-n_tty_poll(), when input_available_p(tty, 0) is false because peer data is
-still queued in port->buf.work, n_tty_read() sets skip_flush =3D true and
-skips tty_buffer_flush_work(tty->port).  n_tty_wait_for_input() then hits
-the zero-timeout check before the non-blocking check:
+tty_insert_flip_string_and_push_buffer() schedules flush_to_ldisc()
+asynchronously on a workqueue.  Under CPU contention or slow emulation,
+the work item can still be pending when usleep(100000) returns:
 
-drivers/tty/n_tty.c:n_tty_wait_for_input() {
-    ...
-	if (!*timeout)
-		return 0;
-	if (tty_io_nonblock(tty, iocb))
-		return -EAGAIN;
-    ...
-}
+CPU0                              kworker
+write(nb, ...) -> EAGAIN
+  queues flush_to_ldisc()
+usleep(100000)
+write(nb, buf, 1) -> EAGAIN
+close(nb)
+                                  flush_to_ldisc()
+                                    tty_buffer_free()  <-- frees room
+uring_submit_timed()
+  IORING_OP_WRITE completes
+EXPECT_FALSE(uring_reap(...))     <-- fails and consumes CQE
+drain_until_complete()            <-- times out after 5s
 
-Instead of flushing or returning -EAGAIN to arm poll, n_tty_read() returns
-0 while peer data sits in the flip buffer, which also causes
-io_read_mshot() to treat it as EOF and terminate IORING_OP_READ_MULTISHOT
-without IORING_CQE_F_MORE.
+Because flush_to_ldisc() has not yet moved data into the master's line
+discipline, the 1-byte probe returns EAGAIN and exits the loop early.
+When flush_to_ldisc() runs next, the 16-byte write completes inline,
+failing EXPECT_FALSE and making drain_until_complete() time out.
 
-[Severity: Medium]
-Does n_tty_poll() still block in tty_buffer_flush_work() under
-ctx->uring_lock when n_tty_read() skips the flush for IOCB_NOWAIT?
-
-When flip-buffer work is pending after a peer write, __io_read() calls
-n_tty_read() with IOCB_NOWAIT, skips tty_buffer_flush_work(tty->port), and
-returns -EAGAIN.  io_queue_async() immediately calls io_arm_poll_handler()
--> n_tty_poll() while still holding ctx->uring_lock; n_tty_poll() registers
-on both read_wait and write_wait (allocating double_poll), then calls
-tty_buffer_flush_work(tty->port) synchronously and returns EPOLLIN.
-
-That defeats the non-blocking skip_flush optimization from commit "tty:
-honor IOCB_NOWAIT like O_NONBLOCK on read and write" and adds an extra
--EAGAIN bounce, double_poll allocation, waitqueue churn, and a second
-n_tty_read() pass compared to calling vfs_poll() once upfront.
-
-[Severity: Medium]
-Can concurrent readers on a blocking tty or pty hang an
-IORING_OP_READ_MULTISHOT request when n_tty_read() contends on
-ldata->atomic_read_lock?
-
-With FMODE_NOWAIT set, IOCB_NOWAIT causes n_tty_read() to fail
-mutex_trylock(&ldata->atomic_read_lock) with -EAGAIN even on blocking fds.
-Unlike the write path, n_tty_poll() does not check whether
-atomic_read_lock is held before reporting EPOLLIN, and n_tty_read() does
-not wake tty->read_wait after mutex_unlock(&ldata->atomic_read_lock):
-
-CPU0 (Reader 1)                     CPU1 (Reader 2, multishot)
-n_tty_read()
-  mutex_lock(&atomic_read_lock)
-  ...                               io_poll_check_events()
-                                      io_read_mshot() -> n_tty_read()
-                                        mutex_trylock() fails -> -EAGAIN
-                                      returns IOU_POLL_NO_ACTION
-  /* unread data remains */         /* parked on tty->read_wait */
-  mutex_unlock(&atomic_read_lock)   <-- no wakeup; hangs until new input
-
-For single-shot IORING_OP_READ, n_tty_poll() keeps returning EPOLLIN while
-atomic_read_lock is held, spinning through up to APOLL_MAX_RETRY (128)
-poll and task_work retries before falling back to io-wq.
-
-[Severity: Medium]
-Can dropping tty->termios_rwsem around intermediate copy_to_iter() calls in
-n_tty_read() (from commit "tty: turn the line discipline read op into a
-read_iter") cause a blocking read larger than 64 bytes to stall after a
-concurrent TCIFLUSH?
-
-When a read exceeds 64 bytes, n_tty_read() drops termios_rwsem to call
-copy_to_iter(), advancing copied to 64, and then re-acquires it:
-
-CPU0                                CPU1
-n_tty_read()
-  up_read(&tty->termios_rwsem)
-  copy_to_iter(...) /* copied=3D64 */
-                                    ioctl(TCFLSH, TCIFLUSH)
-                                      n_tty_flush_buffer()
-                                        /* empties ldata->read_buf */
-  down_read(&tty->termios_rwsem)
-  !input_available_p(tty, 0)
-  n_tty_wait_for_input()            <-- stalls despite copied >=3D minimum
-
-Because the loop does not break when copied already satisfies minimum, the
-read blocks for new input and splices post-flush data onto the pre-flush
-prefix.  A concurrent tcsetattr() switching from non-canonical VMIN > 64
-to canonical mode in the same window also leaves minimum stale, preventing
-the loop from breaking at canonical EOL.
+Polling self->master with POLLIN so n_tty_poll() flushes the buffer
+work, and checking FIONREAD until the master's read buffer is full,
+would avoid relying on a fixed sleep.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nowait-tty=
--v1-0-ecbf614149f9@kernel.dk?part=3D4
+-v1-0-ecbf614149f9@kernel.dk?part=3D6
