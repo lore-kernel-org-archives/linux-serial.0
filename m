@@ -1,68 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717346;
-	b=o4PcnHE6EkE+k5719FSCtigrweeYcIL/pWekMOEHm1pPUma1kUU2WgpwrGhjyhGQuwJF
-	 aCg7+LNOflK3s985X6qL3HaHAju2LLz3AWiyRyeYfKozORxTRmRQeh6qiN8bXFm/6PuTw
-	 4h57LjpivIzU7ZI2dEeRFC5nJ1lo63LKX5MNQwcP+n2KV9FbTgVhm+TItWL96EZ6puhil
-	 ndHKBSo2eRpfgKOsNOzZbdqRE66Kr98BFTnGaE/FcXZ/aqqrW0V7FShl7UtrNjQFWr+ox
-	 hbt3j3GI/o8OAf/JRvBSI6bKE6/HM7eaN32mB4ewI+n+H9t2hPcZeaDdCeHv7JchKTQ==
+	t=1796717448;
+	b=oH8wevwldzwiEo0zcXhEM8yIoyidfMHYH4vdgQ623yAI66nK/e+UQFmfJynRaWwDitfV
+	 FgZT3QFzeQLkmQbGgHngAo+Unwvf6vKOcP8FmK6cn1V4BLzjjPXEzsXbB5e8SFKUDrDoX
+	 pqGnDEOepW8BkeJjSuKtdjd+ZIn/UZvE/g7TViNYJ/oHzj3nsj4up3LI648NezGopESYx
+	 6ZIi8AixiolTMXrN6nUkvXMa0czQPxSuJLiEEllLTydR2FTAPJBb4REm7P+PzWHOZ80Xs
+	 XHO1llR2/9Eb4pfJC8RoDeIiayNHjtSdV9r0dqIPLsun5dfC1kGzGN6BWXCBf1wuCCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717448;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=H6LlcmpWVS+S/9X4erwTT6orJhcTqTBpNT/9vk/UXsQ=;
-	b=F4hWNGnIEkNOrvEZ5iNAdAVMxKkhZTUB4WE2L5aFN6AuCD1z7kTMMv+3i211hsO1UQEi
-	 MQeieFJtuP+nsFgVUWcmnArzOhnuuxRF7GvWqwMiHOXvIjUDAkqvjST3Ul2bUz9y0l0ai
-	 GhXR5G4VLqqO0geZMw8WWFRXQ9C5RXAxRrYBrUfmcNRNsOk5C/3EY8no4mkupIsaXO50E
-	 g8Q0iBw4B1qlnfcMta05gcTkmY5VZQ7YkfXF/Dmdfg3nMjo2RuuECGZo7eXDQc7kWwbK+
-	 +vvn2MJDJPMv5phhJL2RWNYfwjJR3qvgouiNE90OblNkuhRDwcf0JIlT8T0729Dzuzw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UYE/rw/1gREM+sdstqfnGkF0HjyllsxUxbu2WT3LCPQ=;
+	b=bWaohy3dAXGNYp8kRChhHAcnPMUIeMYGwaTgNOh0z/3oCKKvkZrNmgYnJkbAs5gUjzHq
+	 oBgkDriOnF5hfCw4jXQP5GE3NQMFTXhWTOT1cVCzNLYmVepYsz1DxF5rKilE5lHBjx2kD
+	 gn67i6edLp/3xtaVjHORB9yahVE6jT61njSfY4k4y5yBdef1Oi+XhxsZJTU0ZXPOTdcMZ
+	 TT0oG0fjiobiBkmMFuYa9ACGoJsgSqGnfllEvgLtjTCWaZnlez04eg81HRYnyAwJrnAp/
+	 OCgbU87eHA8l+USR6QIln/ZfxPs+jIA8eu+f8D73388Oj1FVlN8ypEzodx80KvdPQWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pgr1Dia2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DQE5WSVX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC872606A32D;
-	Tue,  8 Dec 2026 08:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A89F606A31D;
+	Tue,  8 Dec 2026 08:10:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pgr1Dia2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9C81F0092B;
-	Tue,  8 Dec 2026 08:09:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DQE5WSVX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6D9A1F0092B;
+	Tue,  8 Dec 2026 08:10:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796717345;
-	bh=H6LlcmpWVS+S/9X4erwTT6orJhcTqTBpNT/9vk/UXsQ=;
+	s=korg; t=1796717448;
+	bh=UYE/rw/1gREM+sdstqfnGkF0HjyllsxUxbu2WT3LCPQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Pgr1Dia2B9LI6L3fq1j6i6plZ/rlWDPWffq6LSGNbrPppRYd9oj5Ko0yOiGTSZsfw
-	 hAbjZs2rG5R34fYyHjbRx7qEf2UQ3k32qzzDuZFCzQSNAx7PRAeTEvUlIMZhm1/XfT
-	 KMuvAwWhLJ5pb8jcmZPmQWPBKjS1xewmSBx2AUiw=
-Date: Tue, 8 Dec 2026 17:09:03 +0900
+	b=DQE5WSVXkm5zaSOTqRwN5OtIsm32BOqNZgv+kTsVwmvPoiQ9/V0nQKMY+dzHJFtKc
+	 mo3G73cfJx7ce0M9jknaAAFLDxMQEfhYmnyAYH7yag2e+g16Z1s3sv2OyhJbIDq1ZM
+	 Dfc2WJRyXGuiof40J02ML/nBUWqDdg3O8m99ULTc=
+Date: Tue, 8 Dec 2026 17:10:46 +0900
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Jiri Slaby <jirislaby@kernel.org>,
-	Shuah Khan <shuah@kernel.org>, Daan De Meyer <daan@amutable.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org,
-	linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
-	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
-Message-ID: <2026120815-think-grumpily-3d79@gregkh>
-References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <2026120809-stubble-disloyal-f8c7@gregkh>
- <CADvTj4odCeG-yxyxJahkLQ6wR0BjjE8RaZF8We1XuwHTRopOUw@mail.gmail.com>
- <2026120814-veggie-reactor-9c49@gregkh>
- <CADvTj4ohVR6ZLnJobKhv8uCP7b18o2oPVN+RF5FveaDG=4veqg@mail.gmail.com>
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Zijie Zhao <zijie4@illinois.edu>
+Subject: Re: [PATCH RESEND] serial: 8250_pci: don't re-enable an enabled
+ device on resume
+Message-ID: <2026120825-revival-yelp-4de0@gregkh>
+References: <20261208-c3-n108-v1-1-a3f3a7d95f5d@illinois.edu>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -72,83 +54,47 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CADvTj4ohVR6ZLnJobKhv8uCP7b18o2oPVN+RF5FveaDG=4veqg@mail.gmail.com>
+In-Reply-To: <20261208-c3-n108-v1-1-a3f3a7d95f5d@illinois.edu>
 
-On Tue, Dec 08, 2026 at 12:03:26AM -0700, James Hilliard wrote:
-> On Mon, Dec 7, 2026 at 11:43 PM Greg Kroah-Hartman
-> <gregkh@linuxfoundation.org> wrote:
-> >
-> > On Mon, Dec 07, 2026 at 11:30:35PM -0700, James Hilliard wrote:
-> > > On Mon, Dec 7, 2026 at 11:13 PM Greg Kroah-Hartman
-> > > <gregkh@linuxfoundation.org> wrote:
-> > > >
-> > > > On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
-> > > > > Hi,
-> > > > >
-> > > > > ttys have no way of being told that a single read or write shouldn't
-> > > > > block. IOCB_NOWAIT is never looked at, and the files don't set
-> > > > > FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
-> > > > > io-wq or issues it inline once poll says the tty is ready, where it can
-> > > > > then sleep in io_uring_enter().
-> > > > >
-> > > > > Patches 1-2 are prep. The line discipline read and write ops get the
-> > > > > kiocb rather than the file, and the read op becomes an iov_iter based
-> > > > > one, which gets rid of the 64 byte bounce loop and the cookie
-> > > > > continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
-> > > > > and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
-> > > > > FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
-> > > > > failing a nowait write with -EINTR because io_uring task work is
-> > > > > pending, and patch 6 adds a selftest for the io_uring case.
-> > > > >
-> > > > > One behavior change to note from patch 2: with VMIN above 64, a
-> > > > > non-canonical read no longer returns after the first 64 bytes.
-> > > >
-> > > > So the goal here is to use io_uring for tty connections?  While that is
-> > > > cool, who actually needs this?  Are people doing lots of tty connections
-> > > > that they care about the overhead of a normal read/write?
-> > >
-> > > We run systems with configurations such as 3 uarts running at 12M baud.
-> > >
-> > > Would this help with that sort of use case?
-> >
-> > Are you seeing latencies or problems running at that rate today?  That
-> > doesn't seem very "high speed" compared to storage i/o rates these days.
+On Tue, Dec 08, 2026 at 12:44:39AM -0600, Weidong Wang wrote:
+> pciserial_resume_one() calls pci_enable_device() on every resume. Probe
+> already enabled the device with pcim_enable_device() and suspend does
+> not disable it, so each suspend/resume cycle adds one to enable_cnt
+> that nothing drops. After N cycles, unbinding the driver leaves
+> enable_cnt at N and the device enabled.
 > 
-> I'm not sure about latency since our use case is not particularly latency
-> sensitive in general, however we have seen a lot of issues with RX buffer
-> overruns that are non-trivial to handle due to the relatively high RX rates.
+> Only re-enable the device when it is actually disabled.
 > 
-> We're trying to move to DMA driven RX but I haven't come up with a
-> reliable way to do that since the DMA engine on our SoC appears to
-> require dynamic descriptor resizing to handle more than 1 UART at
-> 12M baud.
+> Found by an AI code review agent (an LLM-based bug-finding tool
+> developed by Zijie Zhao and the submitter) and confirmed on an
+> unmodified kernel, without error injection, on x86_64 under QEMU with
+> the "pci-serial" device (1b36:0002), which 8250_pci drives: after five
+> s2idle cycles with pm_test=devices, /sys/bus/pci/devices/.../enable
+> read 6, and 5 after unbinding the driver; without the suspend
+> cycles it read 1, and 0 after unbinding.
 > 
-> This is tricky since our sunxi h616's dmaengine can stall with DMA
-> descriptors above size 1 if say there's only 1 byte received over uart
-> before a response is expected. The issue is that the dmaengine's speed
-> limits are tied more with descriptor count than bytes being transferred
-> so we need to dynamically scale the descriptor size up when the FIFO's
-> have a substantial backlog. I've prototyped something along these lines
-> but have not managed to make it fully reliable.
+> With this patch it stays at 1 across the cycles and drops to 0 on
+> unbind.
 > 
-> Not to mention it's way too easy to run into interrupt storms as well so
-> a hybrid irq poll strategy also seems to be needed to deal with that.
+> The reproducer, fix and changelog were drafted with AI assistance
+> (Claude), then reviewed and tested by the submitter.
 > 
-> I'm not sure if this is the best way of handling this but I've essentially
-> tried using FIFO threshold triggered interrupts to dynamically resize
-> dma descriptors, this kind of works but the logic is super complicated.
-> 
-> I did find a ton of UART bugs in the process of trying to make this work
-> reliably so I've been sending in patches fixing those initially.
+> Cc: Zijie Zhao <zijie4@illinois.edu>
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+> ---
+> Tested on v7.4-rc1 (05441d697f7f), x86_64, QEMU/KVM with -device
+> pci-serial (1b36:0002), pm_test=devices, five suspend-to-idle cycles
+> and then an unbind of the serial driver:
 
-If you are having overrun problems like this with the hardware, then I
-doubt the ability for userspace to send _more_ data to the hardware
-faster is going to help out anymore :)
+For stuff like this, you HAVE to test with real hardware, not fake/qemu
+stuff.  Please do so.
 
-But hey, try the patches out and see!
+Also "unbind" is a root only thing, not anything that normally ever
+happens in the real world.  in fact your tool shouldn't really test it
+as it is known to not be something to rely on, but rather only a
+developer option.
 
 thanks,
 
