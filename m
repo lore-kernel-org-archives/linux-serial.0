@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756197;
-	b=y9b22c/tg1rrsG+z2zSENqiNDzSCr0bT31OTaFsNt4Yy8OOKnj9NYKCoAiVN+Li3mlPa
-	 8HfhlWevrPuwN//KpQbNHT7f8wpROlItPA95Drr27cVPPGK8zgYc9nv7Brm0GQZPHEdvg
-	 2z8xS537JVe3w1pjvNlutOu8SwB90BRLbr+zFqQa53xvsAzyLPkvdMmGOnPCYWidwU0rU
-	 JHNIimYB6goF9VNaeP+Zp1bw5Hd/8TjtCbNZwp1n5dASIxpCsH4nIURZRD+Tz1kUQd4R4
-	 ihb06nnswNNY6jnhqCi2KUsa45ubPo05VoQcyxCcXxqGjBYjmq0GJcnms0EFEKch6/A==
+	t=1796756924;
+	b=2/7Q/gdOw3qneY/+pMSjim7KGWgVgVTfxS+rH0eX7QrsiMPZaC7yaMz2GpzjWq+heTh1
+	 0IonR3AMGp6InZp8/h7fVBP4z12YiAuRZXukRnMezq+Lfq0+Zlnyu3EVdkIwHeHmPOQfO
+	 2f7kMHMg1+ERalEpllq/571j9tOXIZ8lDg1u6r9xUMLY7yC854VM+J3N290OhyiQk0m1Z
+	 wcvZQ4cb/R+zhXNIKrwy0xsaGNKdq7L+vr/15A8FXbPy5Fh3LDOvVtf2MObZhvyWFWANf
+	 P1L/V3VORxXXNUAXQZeMrwbJLTZS1DTJQqO8vegtCCBMsKzT8xtdWhmNSQe04/cPJNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756197;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Fto7trfuExIO/szm+NL9gG0kznvbb9i38oocI1sWIOk=;
-	b=4rur4NJm8bswXjUF5PDktXIRMI+F0iejAGKzFQuwWp7XBLlFqGeVTOJnCB4nmdTrlFa1
-	 X3df9OSLngyUjL2je9IgAxl6EWswx5Sk/Z9+pyVRTBePpS96JzYAc/TCoHPyGYYl9dAEC
-	 TENIX2JuwzxMLTh6zmRHzLLjSaVOmNfpWF6Q9xxq6Fd42QFboOToxVIxo5H0YbNjANlj7
-	 CmKshMXFAYeKUoAWvTkjgWKL8YFywjDpK3+kGwRgf1MO2FAnx7APDnZ1GTIee2Unf6DLF
-	 Yj61j3WeyddZK4l7rSxPQJbXQ/Moye0ga8vsua/cDrIZEwyeZbm+gR8choAJexCJQSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756924;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=;
+	b=v5l7oT+Bv8xLYnfP8AUPVAqupFC8AsH2OEgRYRATLnWiFeDrud1bQuL+UkvcDrfETVrb
+	 6G+sbWjL8fpHGdnE9t0hZDeOqHjxW74/9cM0I7kTxBv9GhJlTO/uOBYFRfhIgi26yPKff
+	 i0IQQbBO/hnDAP6uRlKEeCWGaPpYUZIGokK7qcID9/LcL2Wao62KWgC8u0yWFH+dz5cQI
+	 FqcZ5HwZFEBnc/W6m+i6hq8kwawbDIe0C65hHEEKsF4Gf/AA0ygPTWlefk37eVRZFgnfv
+	 iQ5SIx0E/t9zO7ATPuZrfz7dyWjse+n8JaKImlxvyrMIME3NZaRCCzi1k/KXFYkfYeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIwz6NA3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=fECOY7l7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qymQHL65;
+	arc=none smtp.remote-ip=202.12.124.145
+Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7677606A31D
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 18:56:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA45606B4DA
+	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 19:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA45606B4DA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIwz6NA3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404941F00A07;
-	Tue,  8 Dec 2026 18:56:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756197;
-	bh=Fto7trfuExIO/szm+NL9gG0kznvbb9i38oocI1sWIOk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WIwz6NA3s4AYWW4bc9tCQcl3NwMtHMVUKHEaeuIU+3+u7YSV2m+nQrhudQiDGzhfi
-	 4ccoOs19eQvGs/D7huGxuVGBlWT0iaXGEvrS5opJfuSEk9qbp0IGnpOErAVkjBpIc7
-	 hrqEhPLDyTfuz//MVWRHrOFSG1tNFIFMT7OjzcGO6zMueljxFDunrHyWg7GfUAMDGf
-	 geClawKx4f8P2Gl0MipC+5utY+q9vfkAddiw9N/ONhBsVwB6XqYJVqtCBVXZcUwev+
-	 CLPfjGVJdGWE0HnIxifFPvf+mMLITf17gAtRi/RKOC8UIICVWwxjc0ChuSKfGyBw9/
-	 /7ilgcOEywk9A==
-Message-ID: <sashiko-outbox-257278@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/7] serial: 8250: implement contiguous framed transmit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261208-submit-serial-framed-tx-v1-v1-3-07c7754dbdee@gmail.com>
-References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
- <20261208-submit-serial-framed-tx-v1-v1-3-07c7754dbdee@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=fECOY7l7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qymQHL65
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 22B361D00233
+	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 14:08:43 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 14:08:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796756916;
+	 x=1796843316; bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=; b=
+	fECOY7l7uMaWIj4iFn/y+2xMUGw6HJ31f63EI0nNeQnfOoOJ35GgMi9X5ajoBlIz
+	+BL9GN22PnHT4iLqeen47aoR8E9FaaYdIsaXG3/ZavZLCnjx50Lji1q2kAB59zFt
+	jO8JrCVUxW7XRT5++a5eqIkdmIhz6wnYXQaa7qsvC5llPzqYR0Nzg2kRKqtb1KpJ
+	YFEgFHUYu9lnLK6ZZZcCa5DvBEzEu3CoL0WR00IvOTnKNKpEYFhlku/vhpCfLijN
+	+OY/8+gsvBEnQa37lW5RUQy6VSLdr1PK/e10sq1p62tmP6e13v0V7En4m6LTn3DF
+	QIsRvYTJ7RwsKnDS0Xjv7w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796756916; x=
+	1796843316; bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=; b=q
+	ymQHL658jS3bCTiXjbbyW69lU9mnRIgP2OEtY4wWuql/AFGDnZ2uxnzDwIkUGBVQ
+	vo/Yf+0pZP/hi1/oSvwhxxBQhPhp8z7Jv8H8tjmYB8DU6ftoy4P3MHmdo7aQK9Z6
+	vvQtFCJcLvbu3Rp2hya0AJQYYzb5hweVX9910r+HISVulggaMhNFrdPyRla34xmq
+	nFBQOVhbF9RhD+D9eJp+vuC+vFmz0C7CWdPHzof4UbD8azEjXw6ed+MP3s9A/8QU
+	7A65L2DUOiqVKDPsqtb24XTE03vnc12W7hhKWW7zbUMJfg31NzkFXGCTAMw51Tnq
+	sUSG788Edc7ZWJ9kCgRmQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796756916; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:CCHL9D6Dqz8sJfttYZ8OrL8dpQhAtnTqNOBJEr6kkHS7cX6
+	P2qC/FbegDqGHD1a4p9KNjrXelPDNA5iAb1ualz43l/xjkcx+NoJJbxiWmo9YJ35
+	WhC6IPN3sJ7FGl5eHU+7PB83wjRpVaA2e+BuBDUQJkvW2esolRnWVMd+vbQ06yBo
+	sUOF9xrwaV3S3sk0LNiTs4RgDPt2ER5Qy+ra5lI4a8OP+6E3W2S/HFQfUC8zBXn+
+	qlAzLzq/qY4FRaXxasb5aHjsSBs8p4T5IfgbY7pGJc0H/cc2/pvxx9LBreiuJ7g+
+	vFlQE4njPvhkBBj2HjUHta2zvXv1rnyjv4LnFrQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:59exMnocIvxv2s1fKFIH+CUxvbj2xDGj3680wYWFgGY=:HLSe2gzLvn3WyIZm3faVWfE24LDyveKAt2kU2A+NlwE=;
+X-ME-Sender: <xms:sFUYa4DUxKiAYjfFk0bstQJZ-LgU_aBn1wVB6_CFnDIOCmKqc8WzMw>
+    <xme:sFUYa1VOSHSmhdJ3jsnjl-8cKnQD0nPW_xG8MVpDWlGioq2IIk9ckcHyaEKhMNJky
+    RsYYY8izp7xzVKpruR3rpjdLnV7dPkQ69lqbZPWihgTNrUIqsu-Nu0O>
+X-ME-Proxy-Cause: dmFkZTFpGrqmgUkJoF70JbDys+FgI895qHbOKahB+q3XJaEMvSUzmn6M+4TuW2P1TnygJN
+    d1EDkGVcFl4OwTZFTAT8Iw967EJZPIEIJQtg5ZAhQkktSx7YKeDEFc1376pEMr0dWooEJx
+    c7blWdotV4hgI65kiBhx6rc9Q8LrNoQWsAgOLClD8TuJlyBO8uHHbv/2aNIAM5mR3ggaE5
+    gGXRT25HSYOWilzMoi29TYV91DDjYfKJ3+A4kvvzjioKGyFCQAucdvRs3nYItko2AirqSv
+    z8B+6fN451R4mXMEBGrAwhYBbokm2xfHbWrq/cI+STziYujE9mB1D9/Hfw4+8Pb4dIGrVU
+    qyuIi3wagtyn0K3EPuHohLbLmPknS+zE+fh5pM0qqUvhG44+mCYxb5U1R0Ao0C7/D/jyG+
+    uDVTiAYsZ3r+1S4PfT/Ax7ywj5m8Z0FYvQjCz5jinSn7YKACyXcWM6VGvCZskFV4yT6TRf
+    XaRGyQCgkRo6iyy0cqKKlFraMzruyx5IkQpEw2GLTnUHG/HVQwAAMt/pDdX9pCu3yTEBXa
+    aHIDzlDly2KpqnSvl6SiLcJxS/Rb2fMz/WMduWw71QMe1KgBp0r0pf77vU+deKiZQGdoew
+    Ypj4mBL/9GsY2Uvb3Wnvz7NLXUXSketNC8XZweeV+MUgMV2ehdYhTq+uD5Pw
+X-ME-Proxy: <xmx:slUYa1TJwc43vX0DzGFMn-BEPyelTSJotdDcJXPJMd1NBHv6scMXwQ>
+    <xmx:slUYa1TQQfov7E3UsP_m68s7mi9edv_nVy8W8SoUG9fkEwlk8dzZnw>
+    <xmx:slUYa402iy18xrkEgS344s94CLSv9wNcM7ea1_MMyqzBF_gXb9FiWw>
+    <xmx:slUYa_wz7xR25mTVHvbrjeAYEh9MsaoVEg1eDSiV7-yJGYpDH4X5AA>
+    <xmx:tFUYazYASxs80KHqZcjb54FgxuDKO4Kb5QsWOnz2cLiZR7eltjQ4lRqW>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 3AD8232A009E; Tue,  8 Dec 2026 14:08:32 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,376 +115,59 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:56:36 +0000
+X-ThreadId: An1zanAEgf6J
+Date: Tue, 08 Dec 2026 20:08:11 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "James Hilliard" <james.hilliard1@gmail.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
+Cc: "Jens Axboe" <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-serial@vger.kernel.org,
+ linux-api@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <8792ca35-9d61-4c03-844f-bd9647087ada@app.fastmail.com>
+In-Reply-To: 
+ <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
+References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
+ <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
+Subject: Re: [PATCH 2/7] serial: core: add atomic framed transmit execution
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [High] serial: 8250: uart_framed_begin() triggers spurious
-  __stop_tx_rs485()
-- [High] serial: 8250: THRI and backup timer tear down em485 RTS during
-  framed TX
-- [High] serial: core: TIOCSERWRITEMSG transmits frames without checking
-  FMODE_WRITE
-- [High] serial: 8250: serial8250_prepare_frame() leaves THRI enabled on
-  em485 ports
-- [Medium] serial: 8250: PORT_16C950 TX left disabled in
-  serial8250_write_frame()
-- [Medium] serial: 8250: TOCTOU NULL deref of up->em485 in
-  prepare/finish_frame()
-- [Medium] serial: 8250: zombie __dma_tx_complete() re-enables THRI
-  mid-frame
-- [Medium] serial: 8250: framed_tx_max not cleared on port unregister
-  recycle
-- [Medium] serial: 8250: lsr =3D=3D 0xff check on serial_lsr_in() misfires
-  in write_frame()
-- [Medium] serial: 8250: serial8250_prepare_frame() asserts RS-485 TX on
-  rejected calls
-- [Medium] serial: 8250: em485 TX direction stays stuck after framed
-  wait_empty timeout
-- [Medium] serial: 8250: uncleared THRI and UART_BUG_THRE break RS-485
-  framed TX
---
+On Tue, Dec 8, 2026, at 18:56, James Hilliard wrote:
 
-commit dd32bda865b903ec6ce9d56305b454815ca8e13f
-Author: James Hilliard <james.hilliard1@gmail.com>
-
-serial: 8250: implement contiguous framed transmit
-
-This commit adds write_frame(), prepare_frame(), and finish_frame()
-operations to the 8250 driver to transmit complete short frames into an
-empty TX FIFO, along with software-emulated RS-485 direction handling.
-
-> diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/825=
-0/8250_core.c
-> index b9ce229483895..69acfceea5d26 100644
-> --- a/drivers/tty/serial/8250/8250_core.c
-> +++ b/drivers/tty/serial/8250/8250_core.c
-> @@ -753,6 +753,7 @@ static int __serial8250_register_8250_port(struct uar=
-t_8250_port *uart,
->  	uart->port.irqflags     =3D up->port.irqflags;
->  	uart->port.uartclk      =3D up->port.uartclk;
->  	uart->port.fifosize     =3D up->port.fifosize;
-> +	uart->port.framed_tx_max =3D up->port.framed_tx_max;
->  	uart->port.regshift     =3D up->port.regshift;
->  	uart->port.iotype       =3D up->port.iotype;
->  	uart->port.flags        =3D up->port.flags | UPF_BOOT_AUTOCONF;
-
-[Severity: Medium]
-Can uart->port.framed_tx_max leak into a recycled ISA port slot after
-unregistration?
-
-When a front-end driver unregisters via serial8250_unregister_port() on a
-system with serial8250_isa_devs present, the static serial8250_ports[] slot
-is reinitialized via serial8250_init_port() and re-added as an ISA fallback
-port, but neither path clears port->framed_tx_max.  Because
-uart_framed_supported() gates TIOCGSERMSGCAPS and TIOCSERWRITEMSG on a
-non-zero framed_tx_max, an ISA port later configured on that slot inherits
-the removed driver's frame limit and enables framed transmit without opting
-in.
-
-Clearing port->framed_tx_max =3D 0 in serial8250_init_port() would prevent
-the stale value from surviving slot reuse.
-
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 462441237a90b..0f7b0637d4b9a 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-> @@ -1908,6 +1908,93 @@ static int serial8250_tx_threshold_handle_irq(stru=
-ct uart_port *port)
->  	return serial8250_handle_irq(port, iir);
->  }
-> =20
-> +static int serial8250_write_frame(struct uart_port *port, const u8 *buf,
-> +				  size_t len, ktime_t *start)
+> +static int uart_framed_copy_header(struct serial_ioc_message __user 
+> *user,
+> +				   struct serial_ioc_message *header)
 > +{
-> +	struct uart_8250_port *up =3D up_to_u8250p(port);
-> +	u16 lsr;
-> +	size_t i;
+> +	if (copy_from_user(header, user, sizeof(*header)))
+> +		return -EFAULT;
 > +
-> +	lockdep_assert_held_once(&port->lock);
+> +	if (header->version != SERIAL_MSG_ABI_VERSION || header->flags ||
+> +	    memchr_inv(header->reserved, 0, sizeof(header->reserved)))
+> +		return -EINVAL;
+
+Please do not add version fields to ioctl ABIs. Just define a new
+command if this needs to change in the future.
+
+> +	for (i = 0; i < count; i++) {
+> +		const struct serial_ioc_transfer *transfer = &transfers[i];
 > +
-> +	if (!(up->capabilities & UART_CAP_FIFO) ||
-> +	    !(up->fcr & UART_FCR_ENABLE_FIFO) ||
-> +	    (up->capabilities & (UART_CAP_HFIFO | UART_CAP_MINI |
-> +				 UART_CAP_RPM)) ||
-> +	    (up->bugs & UART_BUG_TXRACE) ||
-> +	    (up->lcr & UART_LCR_SBC))
-> +		return -EOPNOTSUPP;
-
-[Severity: Medium]
-Is the PORT_16C950 transmitter left disabled when serial8250_write_frame()
-loads the FIFO?
-
-Before calling write_frame(), uart_framed_begin() unconditionally calls
-serial8250_stop_tx(), which sets UART_ACR_TXDIS in UART_ACR on PORT_16C950
-ports.  Ordinary TX clears UART_ACR_TXDIS in __start_tx(), which framed
-transmit bypasses.  Because PORT_16C950 passes all capability and FCR checks
-here, bytes written to UART_TX never shift out, uart_framed_wait_empty()
-times out, and port->framed_tx_active stays stuck true until the port is
-closed and reopened.
-
-Rejecting PORT_16C950 (or up->acr & UART_ACR_TXDIS) with -EOPNOTSUPP, or
-clearing UART_ACR_TXDIS before writing UART_TX, would avoid wedging TX.
-
-> +	if (!len || len > port->framed_tx_max || len > up->tx_loadsz)
-> +		return -EMSGSIZE;
-> +	/* A configured TX DMA channel is safe only after its transfer drains. =
-*/
-> +	if (serial8250_tx_dma_running(up) || port->x_char)
-> +		return -EBUSY;
-
-[Severity: Medium]
-Can a late __dma_tx_complete() callback re-enable THRI mid-frame after
-serial8250_tx_dma_flush()?
-
-serial8250_tx_dma_flush() calls dmaengine_terminate_async() and immediately
-clears dma->tx_running without waiting for an already-queued completion
-callback:
-
-CPU0                              CPU1
-tcflush(TCOFLUSH)
-  serial8250_tx_dma_flush()
-    dmaengine_terminate_async()
-    dma->tx_running =3D 0
-TIOCSERWRITEMSG
-  uart_framed_begin()
-    framed_tx_active =3D true
-  serial8250_prepare_frame()
-    up->rs485_start_tx()
-  serial8250_write_frame()
-    serial8250_clear_THRI()
-                                  __dma_tx_complete()
-                                    serial8250_tx_dma() -> 0
-                                    serial8250_set_THRI()  <-- mid-frame
-
-The resulting TX interrupt runs serial8250_handle_irq_locked() ->
-__stop_tx() -> __stop_tx_rs485() on em485 ports, which prematurely drops
-RS-485 RTS or arms stop_tx_timer, causing serial8250_finish_frame() to hit
-WARN_ON_ONCE(em485->active_timer), return -EBUSY, and wedge TX until close
-and reopen.
-
-> +	/* Keep deferred normal output from using a TX interrupt mid-frame. */
-> +	serial8250_clear_THRI(up);
-
-[Severity: Medium]
-Can serial8250_backup_timeout() on a UART_BUG_THRE port tear down em485 RTS
-and desynchronize hardware UART_IER from up->ier?
-
-serial8250_write_frame() does not reject UART_BUG_THRE ports, and
-serial8250_prepare_frame() leaves up->ier & UART_IER_THRI set when an
-earlier __stop_tx() returned early while a byte was still draining.  If
-serial8250_backup_timeout() fires during delay_rts_before_send with a byte
-queued in xmit_fifo (such as n_tty echo), it synthesizes UART_IIR_THRI,
-calls serial8250_tx_chars() -> serial8250_stop_tx() -> __stop_tx_rs485(),
-and then writes back the stale ier saved before the call:
-
-drivers/tty/serial/8250/8250_core.c:serial8250_backup_timeout() {
-    ...
-	if (!(iir & UART_IIR_NO_INT))
-		serial8250_tx_chars(up);
-
-	if (up->port.irq)
-		serial_out(up, UART_IER, ier);
-}
-
-That drops RTS or arms stop_tx_timer mid-frame and leaves hardware
-UART_IER_THRI set while up->ier has it cleared, making the later
-serial8250_clear_THRI() here a no-op.
-
-> +	lsr =3D serial_lsr_in(up);
-> +	if (lsr =3D=3D 0xff && !(port->flags & UPF_BUGGY_UART))
-> +		return -EIO;
-> +	if (!uart_lsr_tx_empty(lsr))
-> +		return -EBUSY;
-
-[Severity: Medium]
-Does comparing serial_lsr_in() against 0xff both miss disconnected 16/32-bit
-MMIO ports and falsely fail healthy active ports?
-
-On UPIO_MEM32 ports (including DesignWare 8250), a disconnected bus reads
-0xffffffff, which serial_lsr_in() truncates to u16 0xffff rather than 0xff;
-likewise, a saved DW_UART_LSR_ADDR_RCVD bit (0x100) turns a raw 0xff read
-into 0x1ff.  Both bypass the -EIO check and satisfy uart_lsr_tx_empty().
-
-Conversely, serial_lsr_in() ORs sticky up->lsr_saved_flags (0x1e) with the
-live LSR, so an active UART with TX empty (0x60) and an unread error byte in
-the RX FIFO (0x81) legitimately produces 0xff and fails with a spurious
--EIO.  A genuine all-ones read also pollutes up->lsr_saved_flags with all
-LSR_SAVE_FLAGS bits before returning -EIO.
-
-[ ... ]
-
-> +static int serial8250_prepare_frame(struct uart_port *port)
-> +{
-> +	struct uart_8250_port *up =3D up_to_u8250p(port);
-> +	struct uart_8250_em485 *em485;
-> +
-> +	if (!(port->rs485.flags & SER_RS485_ENABLED) || !up->em485)
-> +		return 0;
-
-[Severity: Medium]
-Should serial8250_prepare_frame() check the same capability, FCR, bug, and
-break (UART_LCR_SBC) preconditions as serial8250_write_frame() before
-asserting RS-485 TX direction?
-
-uart_framed_send() calls prepare_frame() and sleeps for
-delay_rts_before_send before calling write_frame().  When a request is going
-to be rejected with -EOPNOTSUPP (for example while a break is active via
-TIOCSBRK), prepare_frame() still asserts RTS on the shared RS-485 bus for
-delay_rts_before_send, and error cleanup in serial8250_finish_frame() then
-calls serial8250_clear_and_reinit_fifos(), discarding queued RX FIFO bytes.
-
-> +	guard(uart_port_lock_irqsave)(port);
-> +	em485 =3D up->em485;
-> +	if (em485->active_timer =3D=3D &em485->stop_tx_timer)
-> +		return -EAGAIN;
-
-[Severity: Medium]
-Can concurrent port unregistration cause a NULL pointer dereference of
-up->em485 in serial8250_prepare_frame() and serial8250_finish_frame()?
-
-Both functions check !up->em485 before acquiring port->lock, then reload
-up->em485 under port->lock and immediately dereference em485->active_timer.
-serial8250_unregister_port() destroys uart->em485 under port->lock before
-uart_remove_one_port() synchronizes on state->port.mutex:
-
-CPU0                              CPU1
-serial8250_prepare_frame()
-  if (... || !up->em485) // false
-                                  serial8250_unregister_port()
-                                    lock(&uart->port.lock)
-                                    serial8250_em485_destroy()
-                                      uart->em485 =3D NULL
-                                    unlock(&uart->port.lock)
-  guard(uart_port_lock_irqsave)
-  em485 =3D up->em485      // NULL
-  em485->active_timer             <-- NULL pointer dereference
-
-Checking port->rs485.flags and !up->em485 after acquiring port->lock closes
-both the NULL pointer dereference and the unlocked read race.
-
-[Severity: High]
-Does uart_framed_begin() calling serial8250_stop_tx() trigger a spurious
-__stop_tx_rs485() on every framed transmit on an idle em485 port?
-
-After uart_framed_wait_empty() observes TEMT, uart_framed_begin()
-unconditionally calls serial8250_stop_tx() -> __stop_tx().  When up->em485
-is present and LSR shows THRE and TEMT, __stop_tx() calls __stop_tx_rs485()
-without checking whether em485->tx_stopped is already true.
-
-When delay_rts_after_send is non-zero, this arms stop_tx_timer on an
-already-idle port and stalls serial8250_prepare_frame() with -EAGAIN for an
-extra delay_rts_after_send before frame 0.  When SER_RS485_RX_DURING_TX is
-not set, the resulting rs485_stop_tx() call also runs
-serial8250_clear_and_reinit_fifos(), silently flushing unread incoming RX
-bytes from the idle half-duplex port before framed TX starts.
-
-> +	if (em485->active_timer || !up->rs485_start_tx || !up->rs485_stop_tx)
-> +		return -EBUSY;
-> +
-> +	/* Settle an already empty ordinary transmission before taking over. */
-> +	if (!em485->tx_stopped) {
-> +		up->rs485_stop_tx(up, true);
-> +		em485->tx_stopped =3D true;
+> +		if (!transfer->tx_buf || !transfer->len || transfer->flags ||
+> +		    transfer->guard_ns > UART_MSG_MAX_DELAY_NS ||
+> +		    transfer->min_interval_ns > UART_MSG_MAX_DELAY_NS ||
+> +		    memchr_inv(transfer->reserved, 0, sizeof(transfer->reserved)))
+> +			return -EINVAL;
+> +		if (transfer->len > UART_MSG_MAX_BYTES - total)
+> +			return -EMSGSIZE;
+> +		total += transfer->len;
 > +	}
 > +
-> +	em485->tx_stopped =3D false;
-> +	up->rs485_start_tx(up, true);
+> +	buf = kvmalloc(total, GFP_KERNEL);
 
-[Severity: High]
-Can an unmasked UART_IER_THRI interrupt or UART_BUG_THRE backup timer tear
-down em485 RTS right after serial8250_prepare_frame() asserts it?
+Why do you need such larger transfers? Would it be possible to make
+UART_MSG_MAX_BYTES a lot smaller and use the cheaper kmalloc() here
+in place of kvmalloc()?
 
-When an ordinary transmission is still shifting out during
-uart_framed_begin(), __stop_tx() returns early without clearing
-UART_IER_THRI.  Here, serial8250_prepare_frame() settles !em485->tx_stopped
-and calls up->rs485_start_tx(up, true) without calling
-serial8250_clear_THRI(up), leaving UART_IER_THRI enabled across the unlocked
-delay_rts_before_send sleep.
-
-Any pending THRI, RX, or MSR interrupt entering
-serial8250_handle_irq_locked() (or serial8250_backup_timeout() on a
-UART_BUG_THRE port even after THRI is cleared) then calls
-serial8250_tx_chars() -> serial8250_stop_tx() -> __stop_tx_rs485() because
-uart_tx_stopped() is true while framed_tx_active is set.  That either
-deasserts RTS before write_frame() transmits or arms stop_tx_timer, which
-flushes the TX FIFO mid-frame or trips WARN_ON_ONCE(em485->active_timer) in
-serial8250_finish_frame() and wedges TX until close and reopen.
-
-[Severity: High]
-Does releasing port->lock here with UART_IER_THRI still enabled allow a
-concurrent echo or xchar transmission to corrupt RS-485 direction control?
-
-Because n_tty echo and uart_send_xchar() do not take tty_write_lock or
-port.mutex, ordinary output can start between uart_framed_wait_empty() and
-uart_framed_begin(), causing __stop_tx() to return early while THRE is clear
-with UART_IER_THRI left set:
-
-CPU0                              CPU1
-uart_framed_begin()
-  framed_tx_active =3D true
-  __stop_tx() // THRE clear, returns
-uart_framed_wait_empty() // TEMT
-serial8250_prepare_frame()
-  up->rs485_start_tx() // RTS on
-  unlock(&port->lock)
-  sleep(before_ns)
-                                  serial8250_handle_irq_locked()
-                                    (LSR_THRE && IER_THRI)
-                                    serial8250_tx_chars()
-                                      __stop_tx_rs485()  <-- drops RTS
-
-With delay_rts_after_send =3D=3D 0, RTS is deasserted right before
-serial8250_write_frame() writes the frame (which never checks
-em485->tx_stopped).  With delay_rts_after_send > 0, stop_tx_timer is armed
-mid-frame, either clearing the TX FIFO mid-transmission or causing
-serial8250_finish_frame() to fail with -EBUSY and leave framed_tx_active
-stuck true until close and reopen.  Calling serial8250_clear_THRI(up) inside
-serial8250_prepare_frame() would prevent this window.
-
-[Severity: Medium]
-Does em485 TX direction stay stuck asserted across close and reopen if
-uart_framed_wait_empty() times out?
-
-When uart_framed_wait_empty() times out after serial8250_prepare_frame()
-sets em485->tx_stopped =3D false and calls up->rs485_start_tx(),
-uart_framed_send() intentionally skips finish_frame() and relies on closing
-and reopening the port to recover.  However, neither
-serial8250_do_shutdown(), serial8250_do_startup(), nor
-serial8250_do_set_termios() resets em485->tx_stopped or calls
-up->rs485_stop_tx(), and serial8250_set_mctrl() returns early whenever
-SER_RS485_ENABLED is set.
-
-Because framed TX cleared THRI and never armed stop_tx_timer, RTS remains
-asserted in transmit mode while the port is closed and after reopen,
-jamming the shared half-duplex RS-485 bus until another TX completes.
-
-[ ... ]
-
-> @@ -3174,6 +3261,9 @@ static const char *serial8250_type(struct uart_port=
- *port)
-> =20
->  static const struct uart_ops serial8250_pops =3D {
->  	.tx_empty	=3D serial8250_tx_empty,
-> +	.write_frame	=3D serial8250_write_frame,
-> +	.prepare_frame	=3D serial8250_prepare_frame,
-> +	.finish_frame	=3D serial8250_finish_frame,
->  	.set_mctrl	=3D serial8250_set_mctrl,
-
-[Severity: High]
-Can a process holding only an O_RDONLY file descriptor transmit arbitrary
-frames on a serial port via TIOCSERWRITEMSG?
-
-Wiring up write_frame() enables TIOCSERWRITEMSG on opted-in 8250 ports, but
-tty_ioctl() forwards TIOCSERWRITEMSG to tty->ops->ioctl() without checking
-file->f_mode & FMODE_WRITE, and uart_ioctl() in
-drivers/tty/serial/serial_core.c has no struct file parameter before calling
-uart_write_framed_message().  A local user or sandboxed process with a
-read-only TTY descriptor can bypass VFS write permission checks, transmit
-arbitrary data onto the wire, and hold tty_write_lock and state->port.mutex
-for up to 60 seconds.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-submit-ser=
-ial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com?part=3D3
+       Arnd
