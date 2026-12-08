@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756924;
-	b=2/7Q/gdOw3qneY/+pMSjim7KGWgVgVTfxS+rH0eX7QrsiMPZaC7yaMz2GpzjWq+heTh1
-	 0IonR3AMGp6InZp8/h7fVBP4z12YiAuRZXukRnMezq+Lfq0+Zlnyu3EVdkIwHeHmPOQfO
-	 2f7kMHMg1+ERalEpllq/571j9tOXIZ8lDg1u6r9xUMLY7yC854VM+J3N290OhyiQk0m1Z
-	 wcvZQ4cb/R+zhXNIKrwy0xsaGNKdq7L+vr/15A8FXbPy5Fh3LDOvVtf2MObZhvyWFWANf
-	 P1L/V3VORxXXNUAXQZeMrwbJLTZS1DTJQqO8vegtCCBMsKzT8xtdWhmNSQe04/cPJNA==
+	t=1796757452;
+	b=mSHuW8lYz4+SiEyJxIvxyJ7H/IkhQCsx6602udzpZgCZYDAF25uaPW6taEUo2xNyQKFK
+	 DgbVqD2KWpuYPei3AiwftaIABUNtmfPUqAREZRjcYh75R855MCFJLikxeuOVWmQ3xDhhA
+	 bQQOU7x70xU49qhT5bzb/fM9jO1Wu+c9SvO4ND5H6e4fczshHrljl/+bLFQ/1362kupf4
+	 YaSkSJkfpaqye3qI6iuZFj1ZaD+HyGzIzURm6p761VyUvlZPcdG9puEg5uO8RyAPPOIii
+	 6g5XwU3ug/OCIy773leMDp6fCGcQrIxiobOvmqtABzF+O/Giw/Fdz/o6snc581I7kAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756924;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=;
-	b=v5l7oT+Bv8xLYnfP8AUPVAqupFC8AsH2OEgRYRATLnWiFeDrud1bQuL+UkvcDrfETVrb
-	 6G+sbWjL8fpHGdnE9t0hZDeOqHjxW74/9cM0I7kTxBv9GhJlTO/uOBYFRfhIgi26yPKff
-	 i0IQQbBO/hnDAP6uRlKEeCWGaPpYUZIGokK7qcID9/LcL2Wao62KWgC8u0yWFH+dz5cQI
-	 FqcZ5HwZFEBnc/W6m+i6hq8kwawbDIe0C65hHEEKsF4Gf/AA0ygPTWlefk37eVRZFgnfv
-	 iQ5SIx0E/t9zO7ATPuZrfz7dyWjse+n8JaKImlxvyrMIME3NZaRCCzi1k/KXFYkfYeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757452;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
+	b=MGl54xSEGuZJyaOL5WS0HQAg2cK25CncGVpeeerW+pDLuVJAT4JeBvD5jBt8E9TBcGqK
+	 V/Y390bDBQcduC7gLmHt4un9szhieQb7alM0lIxaIlBt989T9bX7OUVhX/4U0sTgx/fNv
+	 p8LN5eb1lZPkLcZxRtLYOsbF7pOTOsLBMfVqms/te+7jPnsbv9CxNycUSjXramrwYLSpZ
+	 rDOHhc6e02K3h+rzMZoe6FPS577NPGLOhkiG3np/sqZ+3wetkRq+9d2UkIvC750BTBArW
+	 PG+ZT8nk96e+gJZ6u2mP57y2dvajZNQvQY6SWc4DLf+lYa2XKfrfD6fbQetOTE9pCDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=fECOY7l7;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qymQHL65;
-	arc=none smtp.remote-ip=202.12.124.145
-Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA45606B4DA
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 19:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA45606B4DA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 868A5606A333;
+	Tue,  8 Dec 2026 19:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=fECOY7l7;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qymQHL65
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 22B361D00233
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 14:08:43 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 14:08:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796756916;
-	 x=1796843316; bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=; b=
-	fECOY7l7uMaWIj4iFn/y+2xMUGw6HJ31f63EI0nNeQnfOoOJ35GgMi9X5ajoBlIz
-	+BL9GN22PnHT4iLqeen47aoR8E9FaaYdIsaXG3/ZavZLCnjx50Lji1q2kAB59zFt
-	jO8JrCVUxW7XRT5++a5eqIkdmIhz6wnYXQaa7qsvC5llPzqYR0Nzg2kRKqtb1KpJ
-	YFEgFHUYu9lnLK6ZZZcCa5DvBEzEu3CoL0WR00IvOTnKNKpEYFhlku/vhpCfLijN
-	+OY/8+gsvBEnQa37lW5RUQy6VSLdr1PK/e10sq1p62tmP6e13v0V7En4m6LTn3DF
-	QIsRvYTJ7RwsKnDS0Xjv7w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796756916; x=
-	1796843316; bh=kvCpp7MDwxz/VL2f29gKd0ZrH3Iu8nSowkPp9ggruB4=; b=q
-	ymQHL658jS3bCTiXjbbyW69lU9mnRIgP2OEtY4wWuql/AFGDnZ2uxnzDwIkUGBVQ
-	vo/Yf+0pZP/hi1/oSvwhxxBQhPhp8z7Jv8H8tjmYB8DU6ftoy4P3MHmdo7aQK9Z6
-	vvQtFCJcLvbu3Rp2hya0AJQYYzb5hweVX9910r+HISVulggaMhNFrdPyRla34xmq
-	nFBQOVhbF9RhD+D9eJp+vuC+vFmz0C7CWdPHzof4UbD8azEjXw6ed+MP3s9A/8QU
-	7A65L2DUOiqVKDPsqtb24XTE03vnc12W7hhKWW7zbUMJfg31NzkFXGCTAMw51Tnq
-	sUSG788Edc7ZWJ9kCgRmQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796756916; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:CCHL9D6Dqz8sJfttYZ8OrL8dpQhAtnTqNOBJEr6kkHS7cX6
-	P2qC/FbegDqGHD1a4p9KNjrXelPDNA5iAb1ualz43l/xjkcx+NoJJbxiWmo9YJ35
-	WhC6IPN3sJ7FGl5eHU+7PB83wjRpVaA2e+BuBDUQJkvW2esolRnWVMd+vbQ06yBo
-	sUOF9xrwaV3S3sk0LNiTs4RgDPt2ER5Qy+ra5lI4a8OP+6E3W2S/HFQfUC8zBXn+
-	qlAzLzq/qY4FRaXxasb5aHjsSBs8p4T5IfgbY7pGJc0H/cc2/pvxx9LBreiuJ7g+
-	vFlQE4njPvhkBBj2HjUHta2zvXv1rnyjv4LnFrQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:59exMnocIvxv2s1fKFIH+CUxvbj2xDGj3680wYWFgGY=:HLSe2gzLvn3WyIZm3faVWfE24LDyveKAt2kU2A+NlwE=;
-X-ME-Sender: <xms:sFUYa4DUxKiAYjfFk0bstQJZ-LgU_aBn1wVB6_CFnDIOCmKqc8WzMw>
-    <xme:sFUYa1VOSHSmhdJ3jsnjl-8cKnQD0nPW_xG8MVpDWlGioq2IIk9ckcHyaEKhMNJky
-    RsYYY8izp7xzVKpruR3rpjdLnV7dPkQ69lqbZPWihgTNrUIqsu-Nu0O>
-X-ME-Proxy-Cause: dmFkZTFpGrqmgUkJoF70JbDys+FgI895qHbOKahB+q3XJaEMvSUzmn6M+4TuW2P1TnygJN
-    d1EDkGVcFl4OwTZFTAT8Iw967EJZPIEIJQtg5ZAhQkktSx7YKeDEFc1376pEMr0dWooEJx
-    c7blWdotV4hgI65kiBhx6rc9Q8LrNoQWsAgOLClD8TuJlyBO8uHHbv/2aNIAM5mR3ggaE5
-    gGXRT25HSYOWilzMoi29TYV91DDjYfKJ3+A4kvvzjioKGyFCQAucdvRs3nYItko2AirqSv
-    z8B+6fN451R4mXMEBGrAwhYBbokm2xfHbWrq/cI+STziYujE9mB1D9/Hfw4+8Pb4dIGrVU
-    qyuIi3wagtyn0K3EPuHohLbLmPknS+zE+fh5pM0qqUvhG44+mCYxb5U1R0Ao0C7/D/jyG+
-    uDVTiAYsZ3r+1S4PfT/Ax7ywj5m8Z0FYvQjCz5jinSn7YKACyXcWM6VGvCZskFV4yT6TRf
-    XaRGyQCgkRo6iyy0cqKKlFraMzruyx5IkQpEw2GLTnUHG/HVQwAAMt/pDdX9pCu3yTEBXa
-    aHIDzlDly2KpqnSvl6SiLcJxS/Rb2fMz/WMduWw71QMe1KgBp0r0pf77vU+deKiZQGdoew
-    Ypj4mBL/9GsY2Uvb3Wnvz7NLXUXSketNC8XZweeV+MUgMV2ehdYhTq+uD5Pw
-X-ME-Proxy: <xmx:slUYa1TJwc43vX0DzGFMn-BEPyelTSJotdDcJXPJMd1NBHv6scMXwQ>
-    <xmx:slUYa1TQQfov7E3UsP_m68s7mi9edv_nVy8W8SoUG9fkEwlk8dzZnw>
-    <xmx:slUYa402iy18xrkEgS344s94CLSv9wNcM7ea1_MMyqzBF_gXb9FiWw>
-    <xmx:slUYa_wz7xR25mTVHvbrjeAYEh9MsaoVEg1eDSiV7-yJGYpDH4X5AA>
-    <xmx:tFUYazYASxs80KHqZcjb54FgxuDKO4Kb5QsWOnz2cLiZR7eltjQ4lRqW>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 3AD8232A009E; Tue,  8 Dec 2026 14:08:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkR9lo+0
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E594E1F00A06;
+	Tue,  8 Dec 2026 19:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757452;
+	bh=VRMkoMHTffdSWzn/HsWiMOkhROcDg35+K/QmoyWFUdk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CkR9lo+0gNwhwaeNz5iHqr7zCOFVm28QbXhNNKlTHdc0+jo1uNrqr7T9CTgDZ6vRA
+	 JQKYmmN3gL3N/4dUC+H4cblGM1hkz72gUsU/AjTJoNYr/SKEeH79thBQMhCSJro1b8
+	 szHMvKDjywVv6p+1qYPMRjJC7SwjsoTSX+83rkwt/qmtIrVW6bAsOf8ZkeR0v5ErPX
+	 6Gr3+NqnuJt+0NyUCBAiIQARAteHdmvE4puMbY31CUkuLuDPAlhISt9W15e6opd5Gr
+	 KwXAkv6M5venJ0m7v7JhnT++W7hFntBdtfpxAuJXUt3f1SKRnDht1wY1ZTLKvnjYmI
+	 nRfCnQgflun0A==
+Date: Tue, 8 Dec 2026 20:17:21 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Greg KH <greg@kroah.com>
+Cc: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
+	ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: linux-next: build failure after merge of the tty tree
+Message-ID: <axhXwbxl2zFsK0yj@levanger>
+Mail-Followup-To: Nicolas Schier <nsc@kernel.org>, Greg KH <greg@kroah.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>,
+	ChunAn Wu <an.wu@canonical.com>,
+	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+References: <axbnubwZEwq3UnyG@sirena.org.uk>
+ <20261207205946.962696-1-sashal@kernel.org>
+ <2026120839-debunk-ducktail-ce82@gregkh>
+ <20261208144949.2562130-1-sashal@kernel.org>
+ <axg1EsXcg5uv1Cud@monoceros>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -115,59 +72,79 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: An1zanAEgf6J
-Date: Tue, 08 Dec 2026 20:08:11 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Hilliard" <james.hilliard1@gmail.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-Cc: "Jens Axboe" <axboe@kernel.dk>, linux-kernel@vger.kernel.org,
- Linux-Arch <linux-arch@vger.kernel.org>, linux-serial@vger.kernel.org,
- linux-api@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <8792ca35-9d61-4c03-844f-bd9647087ada@app.fastmail.com>
-In-Reply-To: 
- <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
-References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
- <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
-Subject: Re: [PATCH 2/7] serial: core: add atomic framed transmit execution
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="X8PPNBSG9Pvu2XW1"
+Content-Disposition: inline
+In-Reply-To: <axg1EsXcg5uv1Cud@monoceros>
 
-On Tue, Dec 8, 2026, at 18:56, James Hilliard wrote:
 
-> +static int uart_framed_copy_header(struct serial_ioc_message __user 
-> *user,
-> +				   struct serial_ioc_message *header)
-> +{
-> +	if (copy_from_user(header, user, sizeof(*header)))
-> +		return -EFAULT;
-> +
-> +	if (header->version != SERIAL_MSG_ABI_VERSION || header->flags ||
-> +	    memchr_inv(header->reserved, 0, sizeof(header->reserved)))
-> +		return -EINVAL;
+--X8PPNBSG9Pvu2XW1
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Please do not add version fields to ioctl ABIs. Just define a new
-command if this needs to change in the future.
+On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-K=F6nig wrote:
+> On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
+> > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
+> > > So I shoudl apply this to the tty tree, right?  Let me go do that,
+> > > thanks!
+> >=20
+> > Sorry, I should have said: it won't apply to tty, Uwe is right. The
+> > list of device-id includes in scripts/mod only exists in the kbuild
+> > tree. tty still has the mod_devicetable.h catch-all there and builds
+> > fine by itself.
+> >=20
+> > It's only needed once the two trees meet, so it has to be a fixup in
+> > Mark's merge, and a note to Linus in whichever of the two pull requests
+> > goes in second.
+>=20
+> Alternatively if one of the two commits is considered stable (or can be
+> made stable) that one can be merged into the other tree to reduce the
+> burden on Linus and the one creating the PR description because then git
+> gets it right by its usual magic.
 
-> +	for (i = 0; i < count; i++) {
-> +		const struct serial_ioc_transfer *transfer = &transfers[i];
-> +
-> +		if (!transfer->tx_buf || !transfer->len || transfer->flags ||
-> +		    transfer->guard_ns > UART_MSG_MAX_DELAY_NS ||
-> +		    transfer->min_interval_ns > UART_MSG_MAX_DELAY_NS ||
-> +		    memchr_inv(transfer->reserved, 0, sizeof(transfer->reserved)))
-> +			return -EINVAL;
-> +		if (transfer->len > UART_MSG_MAX_BYTES - total)
-> +			return -EMSGSIZE;
-> +		total += transfer->len;
-> +	}
-> +
-> +	buf = kvmalloc(total, GFP_KERNEL);
+Thanks for the suggestion!
 
-Why do you need such larger transfers? Would it be possible to make
-UART_MSG_MAX_BYTES a lot smaller and use the cheaper kmalloc() here
-in place of kvmalloc()?
 
-       Arnd
+Greg, I pushed tag
+
+  kbuild-mod-devicetable-deprecation-cont-7.5
+
+to
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
+
+which could be merged into your tree and then Sasha's fix can be
+applied.
+
+
+Otherwise, if you can provide something stable from the tty tree, I can
+happily pre-merge this into kbuild for v7.5 instead.  I think that would
+be even cleaner than using the kbuild tag mentioned above, as we should
+get better bisecting compatibility.
+
+
+--=20
+Nicolas
+
+--X8PPNBSG9Pvu2XW1
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmsYV8AACgkQB1IKcBYm
+Eml3qRAArwwNr1lan762/bXtqLSB2AzHpu+xZamdbtyZM095lNj5h6cA1McqCgtP
+RRbGMUYMhOp2hY5/hyN1a0nIIvwM9c+AfB2DU7FjnykDg6OLluUzH6VoD6in2oED
+aXX2mR80utPJwHpTVUVaEDfbtvRHqOeTgFlhUdoF6nEsEiOjU5iPzcMSdbjpLk6t
+OkBc+Ry+Z/1Rlt/2SDWfeaP55gIR1zxLt9Py7+5/Zp+vuZtrCH4KSE7672unEgXo
+wPl58jJWsH2I1tXTmhG+1Fgqzh9VXY4fJLtQaS4uWVpdQkMKnmTwD1KVLEVDs6zq
+FxJEItlJnuABFey3qjxbxS5/draxuT8PEAzxwcL4ENvmLa8LOOzzI0Cna3AB1SFL
+CBLQYdqmFlvqTdGedH4x6E1ypBZp4WZldhnz0NiDFyBl+GsKBoSefPrwf62bxyol
+gJ8h3HgmnjRgA2/vOGn6xrcQ9TBuL+JfrUSYernUlhQuomsIOWEd9NbQu7wMe7HR
+AKmANLVhqLaZYH8fbOXAnTkQIOmYaHxLsX78lNEZ+SPuQ89MZ8yapOB6dXlCo08L
+inS0K9GKfUpTO/AbOvFqVqnsyKzA9Q4KYNKFOQH7C2HCetwiDbED7r72wD9ycVxY
+hTxMkEqNofOPwn9Y57PiZiBRHiyfnPe6Eo2kaKmkYJ8PajH3Dbw=
+=XPkc
+-----END PGP SIGNATURE-----
+
+--X8PPNBSG9Pvu2XW1--
