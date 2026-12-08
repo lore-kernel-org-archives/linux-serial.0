@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760192;
-	b=X7NkjLl6vE8AzS9UweACpcxg/PqVkAqMObEiEo+GZhO4JbxrkriueGv25werobHeYG5g
-	 4GaeGMnB4oxdkrERe5Ei49Vuhs1ge6UkuT+t9z0m2LZtsCzr8+s47hfNtsMZFeSedyboZ
-	 wRzpmisxdZhIeip1ISPqMKhkKlUUEMpdEEL/TWU0AYaLUwqh6bLirvWrQTIUugGkPteh0
-	 9/LUGXElxqL5lTtTxRke99r/t9MyBtNdWmwHYr/xISW4SplHH8EpFMFzTSFKmKjRIOcQx
-	 aILjKeX/89rKkmIp9vv+j9wg1YAery0po4C+JPGsHMzbzDTD3aIAti1sST/igLD5J/g==
+	t=1796761225;
+	b=ngZqsyloVWEjYI8kJACRVNnA3EU6ldxLa9vqKmxqjky+Lc+PG7NlCUw2UOIzX2Wu/3Ku
+	 hEjVVpuU/NLCli8hHkNh20bFGJszgXWf20CCY/jLzN++HDaIOpnygBgwT+0FQgkf0T5ZX
+	 z/HDMCJf9Rf7zjoEgjqQk7WG2b4oRKCKegwXpK/kfrpnarHJ2sY6Qerjrmfwyb3CbJF8O
+	 9VIPGAUXh/N1uMypowTg/T18K/Stw+M6iX/fkYCSZNklDjMTGsw7LaZbNg8yLtCcOrw0A
+	 DBimf5WR5aXr3es2zxLCdd/zvkXOIJZawKAe21hwdMxD8okkqdwLFA3JzVXYi0jyx5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761225;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=M4SbwV9zDu6c7sZGCEU8kB1KDH4nm5dqA4TaWYGGljA=;
-	b=jwlpci/RvFuDgrdo0wJe1KCrohriVPK1STAD0IVwUZm7fR/iEJ6JsRSyi6aai+j+KsVN
-	 8T/ovBHBkDKVZbcai7VHzFSNKEzRIdaEAQQMFU7iGLxfxvTxVnm5wvo1p4L7lhqQ4CyG5
-	 oh/4d+gp77k2q/WxYI1LoWxgAtaeXCS05fzqew7CwJBBnVDwKbHaGKOLWMEL0on4Xx3Na
-	 ENEXzet8PDSSq2AKIjLk3fwAPC8fu7kA/QjBFG/pIEVf4zU0CPdHTJvQg3rw0gLXfrodR
-	 NDz/pIkGI0Z0q+VqX2BG3IQCrOL+mtEdVEn+orkn9CKdYfnUoCslYO+sTYe5B9Ltx3w==
+	bh=4SBIQ9FZuATTI9RVwYbs3Fyx6s202RhcwxchP74rsm8=;
+	b=VULs2MiNoV1SBO7nqbdJDGS7THZPVC58CJoPOcR9OFgtx3TgfRABoQHXB/z6H3LOWgN4
+	 hbTzEJTqc86bDilQKlP3PS2MC7KCRHaYIlsTAuQD/z4hjEVILYSztbJNiPWEZRIqd6J7V
+	 HJ6Y9Mj7cFSswvHqeyaLQt5SRB6PwL9dDkmHLb47Anrkb5QSw/oYqBR2JbX2pQr0wr+Q8
+	 AAuPvrQTnpYD0WwZhVft2N9W3/4BLcPG3ID6VXJ9TquOgsj9MaqGSloXMuQGKlwiBy8rp
+	 duLI2W+C/Xp9qEcc5ZUEDFHyrAqU6VwxpPFE+jXf7pCnkxcmxMww0NeaQmOAfRVm8WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xn84PrzJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDoQ9PC8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB14E606A31D
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 20:03:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47F3606A31D
+	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 20:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xn84PrzJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F90F1F00936;
-	Tue,  8 Dec 2026 20:03:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDoQ9PC8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23AED1F0092B;
+	Tue,  8 Dec 2026 20:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796760192;
-	bh=M4SbwV9zDu6c7sZGCEU8kB1KDH4nm5dqA4TaWYGGljA=;
+	s=k20260515; t=1796761225;
+	bh=4SBIQ9FZuATTI9RVwYbs3Fyx6s202RhcwxchP74rsm8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xn84PrzJ86TMGMPAd4KPU9wzPF/hAg7OD1ovo19ENPUy8DDJW1TCvoqZEP07V0A8Z
-	 GjI9dzWwFDpYTn/Ng1vxvllgJXRIHVAmlKevr8lGR86GxDKdjaqgofWOf4/kSJDsgi
-	 t7zVvlTISMdPwuqCjH16ClQAmxiQPMmqYcEcLfwWJ5I2h7k/RBgqNX3Grxzv1RRDba
-	 Z89PWXSTSWZEguKp/0GLK8VHrAbTnqgb3RnOcO3aZft5KIFjDDBelv0GiWZW6vGly4
-	 qqcxfOnpi3hZXSzPAD0lWbnQXqWnnrl1cWkuMsr3u8wY5b0M5oTHr6S7SwgExyiAdn
-	 zLXUUJ5jLopsw==
-Message-ID: <sashiko-outbox-257378@kernel.org>
+	b=cDoQ9PC8jeu9wVdftW82fd/mLp4/z6HhkaqB+8nhEijrCOquXJYXwVt+rygRwVv8N
+	 2rbKNWHyvuHBBkfThem0lGtXi40uQfbHej2SV9HPrwoibtcGXTAGLV3BBT2qXCxVdX
+	 tMuIxfJDq6zfidzR7GCcaYyi1CxQ5REdeFgWCaUWN+d75aJKZ9B/a2jC5WqiH/nWFl
+	 kF+ixwVqtZsGlFP+9wb2FelqbC03IelTEHwQsoFGbMQpudT30Wm7FWvYNoSGMuHvdq
+	 DwAtFOJNQEALSR5HpVmk5evkmNNxosUPVbJ7sL+NX+MQLqmZ/Vf0S26A2yYiivFrKd
+	 1t4puIQZ2SKbA==
+Message-ID: <sashiko-outbox-257407@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/7] tty: forward io_uring commands to drivers
+Subject: Re: [PATCH 7/7] serial: core: submit framed messages with io_uring
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261208-submit-serial-framed-tx-v1-v1-6-07c7754dbdee@gmail.com>
+In-Reply-To: <20261208-submit-serial-framed-tx-v1-v1-7-07c7754dbdee@gmail.com>
 References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
- <20261208-submit-serial-framed-tx-v1-v1-6-07c7754dbdee@gmail.com>
+ <20261208-submit-serial-framed-tx-v1-v1-7-07c7754dbdee@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -60,81 +60,125 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 20:03:11 +0000
+Date: Tue, 08 Dec 2026 20:20:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] tty: hung_up_tty_uring_cmd() ignores IO_URING_F_CANCEL on
-  hangup
-- [Low] tty: console_fops omits .uring_cmd for /dev/console and
-  /dev/tty0
+- [High] serial: uart_uring_cmd() omits FMODE_WRITE check on
+  TIOCSERWRITEMSG
+- [Medium] serial: uart_uring_cmd() omits upfront tty_io_error() check
+- [Medium] serial: uart_uring_cmd() punts slow TTY writes to bounded
+  io-wq pool
+- [Medium] serial: uart_uring_cmd() skips resetting progress fields on
+  TOSTOP error
 --
 
-commit daf2635564b3acc2d47d2d184b76a14a78a2b9f1
+commit 69a212b7df1f756bd840988dcb43390215520d3e
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-tty: forward io_uring commands to drivers
+serial: core: submit framed messages with io_uring
 
-This commit adds an optional uring_cmd callback to struct tty_operations
-and wires it into tty_fops and hung_up_tty_fops.
+This commit adds uart_uring_cmd() to uart_ops so TIOCSERWRITEMSG framed
+transmits can be submitted via IORING_OP_URING_CMD, applying TOSTOP job
+control on the nonblocking pass before punting execution to an io-wq worker.
 
-> diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-> index 43a0cd5734d4a..f6fd6737bd924 100644
-> --- a/drivers/tty/tty_io.c
-> +++ b/drivers/tty/tty_io.c
+> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
+_core.c
+> index 3098a70855e7d..1662da3032f11 100644
+> --- a/drivers/tty/serial/serial_core.c
+> +++ b/drivers/tty/serial/serial_core.c
 
 [ ... ]
 
-> @@ -443,6 +446,14 @@ static long hung_up_tty_compat_ioctl(struct file *fi=
-le,
->  	return cmd =3D=3D TIOCSPGRP ? -ENOTTY : -EIO;
+> @@ -1628,6 +1631,39 @@ static int uart_write_framed_message(struct tty_st=
+ruct *tty,
+>  	return ret;
 >  }
 > =20
 > +#ifdef CONFIG_IO_URING
-> +static int hung_up_tty_uring_cmd(struct io_uring_cmd *cmd,
-> +				 unsigned int issue_flags)
+> +static int uart_uring_cmd(struct tty_struct *tty, struct io_uring_cmd *c=
+md,
+> +			  unsigned int issue_flags)
 > +{
-> +	return -EIO;
-> +}
-> +#endif
+> +	const struct io_uring_sqe *sqe =3D cmd->sqe;
+> +	int ret;
+> +
+> +	if (cmd->cmd_op !=3D TIOCSERWRITEMSG)
+> +		return -EOPNOTSUPP;
+
+[Severity: High]
+Should uart_uring_cmd() verify that cmd->file was opened with FMODE_WRITE?
+
+Neither io_uring_cmd() nor tty_uring_cmd() checks FMODE_WRITE before calling
+into the driver. Without a !(cmd->file->f_mode & FMODE_WRITE) check returni=
+ng
+-EBADF, a process holding an O_RDONLY descriptor to a serial TTY can transm=
+it
+framed data over the UART even though write() and IORING_OP_WRITE reject it.
+
+> +	if (READ_ONCE(sqe->ioprio) || READ_ONCE(sqe->__pad1) ||
+> +	    READ_ONCE(sqe->len) || READ_ONCE(sqe->uring_cmd_flags) ||
+> +	    READ_ONCE(sqe->buf_index) || READ_ONCE(sqe->file_index) ||
+> +	    READ_ONCE(sqe->addr3) || READ_ONCE(sqe->__pad2[0]))
+> +		return -EINVAL;
 
 [Severity: Medium]
-Can hung_up_tty_uring_cmd() livelock io_uring cancellation when
-IO_URING_F_CANCEL is set?
+Is an upfront tty_io_error(tty) check missing here before running job contr=
+ol
+or punting to io-wq?
 
-If a driver marks an in-flight command cancelable and the TTY hangs up,
-__tty_hangup() switches filp->f_op to hung_up_tty_fops.  On task exit,
-io_uring_try_cancel_uring_cmd() calls file->f_op->uring_cmd() with
-IO_URING_F_CANCEL and ignores the -EIO return value.
+Both uart_ioctl() and file_tty_write() return -EIO immediately when
+TTY_IO_ERROR is set. Without that check, a background process group with
+TOSTOP set gets SIGTTOU and -EINTR instead of -EIO, while other callers punt
+to io-wq and copy payload data before uart_framed_run() notices the error.
 
-Because the driver never sees the cancellation to complete the command,
-IORING_URING_CMD_CANCELABLE remains set and io_uring_cancel_generic()
-spins forever while pinning the file and tty_struct.
+> +	/*
+> +	 * Apply job control on the nonblocking issue, which normally runs in
+> +	 * the submitting task, then run the message from an io-wq worker.
+> +	 * Cancellation interrupts a running worker as a signal would.
+> +	 */
+> +	if (issue_flags & IO_URING_F_NONBLOCK) {
+> +		ret =3D L_TOSTOP(tty) ? tty_check_change(tty) : 0;
+> +		if (ret)
+> +			return ret =3D=3D -ERESTARTSYS ? -EINTR : ret;
 
-Forwarding calls with IO_URING_F_CANCEL set to tty_uring_cmd() and
-returning -EIO only for new submissions would avoid this.
+[Severity: Medium]
+Can this early return leave stale completed_transfers and completed_bytes in
+the userspace struct serial_ioc_message?
 
-[ ... ]
+In the ioctl path, uart_write_framed_message() validates the header and wri=
+tes
+zeroed progress fields back even when tty_check_change() fails. Because -EI=
+NTR
+is also returned on mid-message interruption, a caller reusing the struct s=
+ees
+stale non-zero counts and cannot tell that zero frames were sent.
 
-> @@ -464,6 +490,9 @@ static const struct file_operations tty_fops =3D {
->  	.poll		=3D tty_poll,
->  	.unlocked_ioctl	=3D tty_ioctl,
->  	.compat_ioctl	=3D tty_compat_ioctl,
-> +#ifdef CONFIG_IO_URING
-> +	.uring_cmd	=3D tty_uring_cmd,
-> +#endif
->  	.open		=3D tty_open,
->  	.release	=3D tty_release,
->  	.fasync		=3D tty_fasync,
+> +		return -EAGAIN;
+> +	}
+> +
+> +	ret =3D uart_write_framed_message(tty,
+> +					u64_to_user_ptr(READ_ONCE(sqe->addr)));
+> +	return ret =3D=3D -ERESTARTSYS ? -EINTR : ret;
 
-[Severity: Low]
-Should console_fops also wire .uring_cmd =3D tty_uring_cmd?
+[Severity: Medium]
+Does unconditionally returning -EAGAIN here punt long-blocking serial writes
+onto the task's bounded io-wq worker pool?
 
-console_fops is used for /dev/console and /dev/tty0 and mirrors
-tty_fops for unlocked_ioctl and compat_ioctl, so leaving .uring_cmd
-unset causes io_uring_cmd() to return -EOPNOTSUPP even when the
-backing console TTY driver implements tty_operations.uring_cmd.
+IORING_OP_URING_CMD lacks unbound_nonreg_file in io_issue_defs, so
+io_prep_async_work() schedules character-device commands onto IO_WQ_ACCT_BO=
+UND
+without per-inode hashing.
+
+Bounded concurrency is capped at min(ctx->sq_entries, 4 * num_online_cpus()=
+),
+so a few pipelined messages sleeping up to 60s each can pin every bounded
+worker and starve regular file and block I/O in the same task.
+
+Without IO_WQ_WORK_UNBOUND, io-wq teardown in io_worker_handle_work() also
+cannot cancel queued requests via IO_WQ_WORK_CANCEL and still enters
+uart_write_framed_message() for each one.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-submit-ser=
-ial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com?part=3D6
+ial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com?part=3D7
