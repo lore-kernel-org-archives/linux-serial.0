@@ -1,92 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744838;
-	b=NNLeo1bUIUSALWaV2cfuWzDHp5MxyzAAKn4+FehtTnOY8BMGKWkzs0rsJDnYJ/wdL+MK
-	 wXCQM75MDlCs3pO0EJl6GdrtB+aoFtbZLs47nTBJvPWI2pb98TE6vTiyVoa4Qjt2u79bw
-	 iUH+kwwQ2jL2nEeC00t4pFFk/APjBKzD/J/XMkAMlP270PpTAQR6Y+OW03+oqMRiRMfWN
-	 1clggdQMgkwRb2+qRpzNyXpByYmjXbmOXcIunKWCVw09w+hM7Iz4WXhYWTjEKjRJn3QZ8
-	 LpU7lTK7ojvcs7++Nkvc+tB/qdckPRP4RiMMrNZ2byrc8nvMt+XDTwy3YU5UVIomRfA==
+	t=1796745912;
+	b=na9SEezw+P9+LpSZ4tPriwbZoAfym3Lhb/LQc3zCHTk8aUQOumVMmOf/A8qgcEdraCIS
+	 vByjI4krcCEKbUR1gO6vDyBuXrn2h9F9K1GYZG2Bmi+bwoPLJCDBj3IapItZO2Kdj84LI
+	 eSdE4dTrf3uPZu9pfRcL2EQd1sw/Qr1kHPafEVRAQGX0CDTa7Fmjwu9JAzlpvzEtAFzPs
+	 +FJcQEflST0hnOKcUi8+J3NI5cEllZJLLGiSwF8yFyVStooVLAj94hrgG70bzmIMTkA7Y
+	 haqYLddT8ugJ+LN4uqriPSycnLeUW/yKSYq99RFCoDTRrBcymVq5wE7YA6WbNXcTLkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744838;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=+gTLOUMD4vFCoPQsPD8++1EkhcZcZCXZFC49ob7kmM4=;
-	b=PxGMq3GDtf1853qTL/SwbF/z9clh3p6pOZS47IHmxtlYrE3kNadTaOLqS51FpRDsPure
-	 qX3/TsAMpXov5TJ/7RnxI/vdGdYOoUJPlRoems8Dp+cFfGwpHRWxE8HbabvX+FMWL1ns+
-	 Mji1wMODESKzrXZhOg5iZluCwDCUPKZgHUid+peaMt4S4elVjmizXdA7GgFXWhuuI3b8J
-	 M72qVbXZ/Xl1++nAAgaIlyMBhBLD1oIQ7rRUp3QcP6JJGQkVE8yvh2TyIYXsUZl54XFjB
-	 oc+XHPStl9gqmm+Di/veU4P1zyuG4l30DYPa1ahjYMhin0erce7/sKJPbZq/zS6oYeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745912;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gf+BSLNCpy2fTQr4R+bMNS7bvE8Rrhx2sumSoW3YFmM=;
+	b=WPvw+dW5JE0I31RlhOemJ9G7BqSW0vqpXD4zte/e+hoc49u9zxp5yYS86oUO59g2ww7d
+	 b658FlqCGfrFCBenuXB5MKsyDrsMj3UxfcKNwvS/1m7w53HtBxYJwf/7KmYb7iRnzwzpO
+	 0pZWx8HWHB2sUzXi166EWHTbnmL8gD4tMOagX0nOKgE/LJdUmehtoR3LPZ+SLHhAkgV5O
+	 RzUqU32TAXuFkV0qmhXZo3zcsufjd184Z/EEU5WIH5ZuCBxz7RJVh9TdCxBMvybVPPNL9
+	 /1vc0GAifXONx68ABzHPhPzWXeogR7Xl4dF2416V51j7pzV9kLCqCzFQ5POS2yMLvIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2Dgm6zpZ;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmH4N53D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EB0606A335
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 15:47:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65EB0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85678606A686;
+	Tue,  8 Dec 2026 16:05:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2Dgm6zpZ
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id ab1mxKHI2X1kwaxPSxpWVY; Tue, 08 Dec 2026 15:47:18 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id axPQxe4Zu4QrnaxPRxifcu; Tue, 08 Dec 2026 15:47:17 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b182686
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=sfOm8-O8AAAA:8
- a=Y6OplDO7Kq8FKKKRV2cA:9 a=CjuIK1q_8ugA:10 a=qW1m-ESewj4A:10
- a=TvTJqdcANYtsRzA46cdi:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=+gTLOUMD4vFCoPQsPD8++1EkhcZcZCXZFC49ob7kmM4=; b=2Dgm6zpZhPY7nJaUdNS+Bc0yAD
-	O6UHguhBAKy2HYSGyELoecJnwwG4eXTTDtZpHDMrK480ztPHqJvxQfqkNLbC7zbnEfGm/qyw4J0l0
-	/SyljmzUJ7uyyluhS9NcTkWlFIKmHGmik1JXjfH+KWEI730iGpPCWaAS8vjn4A8air8cBgQU1WyBJ
-	B/Ji2ikefwb3Kzscz+zOTZpvAhz0MUwO709MGFQesD6jPf02jlDB9m37oF17a5lULrt0bQ9AS3MlA
-	J7h1Nsu5sP1Td/lQZGwQebzxpqohsDFIdhnFsE0jVgYgiIQQaFjlGUq6R7d4ikiazrj4qyr4UN4MV
-	tzTMkiOA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54764 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaxPP-000000005XT-3NCx;
-	Tue, 08 Dec 2026 21:17:15 +0530
-Date: Tue, 8 Dec 2026 07:47:14 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sean Wang <sean.wang@mediatek.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmH4N53D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275081F00936;
+	Tue,  8 Dec 2026 16:05:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745912;
+	bh=gf+BSLNCpy2fTQr4R+bMNS7bvE8Rrhx2sumSoW3YFmM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZmH4N53D+jd+xSUSImn72v6cYv/kh2Ft0TZR8OpUjbitciNoky8exhtEEjtdwBLPr
+	 1Gq+vora0z10VWi/gA3gjrbi/ypulUIt+Z33YCTwwlVadWjuQUT6aX56o9oFn+AnlT
+	 +2OFEmkPYCM+Y6eVBxAGx7MnqTi4vYSUuyRA9LH89Y37vn/wgq0C4/pvSAZ5cm3Uob
+	 Jjf+3QlXVGUPh1OiQ5/VqZG677niD0mtjjsgiebT+Y5GPtjwJWIjD/+x4giyCMhZs8
+	 MGbjJmE22yxmM7T45KBAROFXI6gIDqzUjLR2Zzr6q9M/E0LyfeQj+TmR8L7ctDmKTa
+	 47NRiS2UhF/Sw==
+Date: Tue, 8 Dec 2026 10:05:10 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: =?utf-8?B?S3J5xaF0b2YgxIxlcm7DvQ==?= <cleverline1mc@gmail.com>
+Cc: linux-stm32@st-md-mailman.stormreply.com,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Le Ray <erwan.leray@foss.st.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Fugang Duan <fugang.duan@nxp.com>, linux-serial@vger.kernel.org,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Matous Hybl <hyblmatous@gmail.com>,
+	Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Miroslav Ondra <ondra@faster.cz>,
+	Markus Probst <markus.probst@posteo.de>,
+	Frank Li <Frank.Li@nxp.com>, linux-arm-kernel@lists.infradead.org,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Radu Pirea <radu_nicolae.pirea@upb.ro>,
+	linux-kernel@vger.kernel.org, Jiri Slaby <jirislaby@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org,
-	linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 6/8] watchdog: mediatek: add mt6768
-Message-ID: <7ea17d60-af22-4265-a471-3527e2d6a7ec@roeck-us.net>
-References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com>
- <20261126-6768-init-v1-6-abc364a2447e@protonmail.com>
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Richard Genoud <richard.genoud@bootlin.com>, imx@lists.linux.dev,
+	devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
+	linux-spi@vger.kernel.org,
+	Hugo Villeneuve <hvilleneuve@dimonoff.com>
+Subject: Re: [PATCH v2] dt-bindings: serial: Move rs485.yaml reference to
+ serial.yaml
+Message-ID: <179674590976.432675.18425873207809287611.robh@kernel.org>
+References: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -96,38 +82,58 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261126-6768-init-v1-6-abc364a2447e@protonmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaxPP-000000005XT-3NCx
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:54764
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 89
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfINF4kBu0EO6tSs3BvT9DtpNR7MPDO/RWQ8vIM2cY+wO/qg8rSQ3By684w9UXYa+GLSXXkfFTLyIAdYFuVzZsQlB69vBaLaIqcx5tbbdaR/IhAMF2yrS
- GizW7MR+ugXNHOZZkPLQ6cLW3m2x81uSQPhXNITNLBo38keXxU+T9Hcspt7NrFx0STVD16WDbDCQ3GthS/FDBLVTsYHxi2uPUiDOtMgF3kirBVqblkIWfriU
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
 
-On Thu, Nov 26, 2026 at 02:39:59PM +0200, Roman Vivchar wrote:
-> From: Roman Vivchar <rva333@protonmail.com>
+
+On Tue, 01 Dec 2026 08:32:29 +0100, Kryštof Černý wrote:
+> RS-485 support is not specific to a particular UART. The rs485.yaml
+> properties describe the transceiver attached to the UART and how it is
+> wired, so a UART binding should not need to opt in to them, whether its
+> driver supports RS-485 or not.
 > 
-> Add support for mt6768 watchdog, which provides 12 software resets.
+> Reference rs485.yaml from serial.yaml and drop the now redundant
+> references from the bindings that included it next to serial.yaml.
+> UART bindings that reference only serial.yaml, such as arm,pl011, now
+> accept the RS-485 properties; dtbs_check rejected
+> linux,rs485-enabled-at-boot-time on the PL011 UARTs of a BCM2711 board
+> used for RS-485.
 > 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+> ---
+> dtbs_check rejects RS-485 properties such as
+> linux,rs485-enabled-at-boot-time on PL011 UARTs, although the driver
+> supports RS-485. As Rob suggested on v1, the properties are not specific
+> to a UART, so reference rs485.yaml from serial.yaml instead of from the
+> individual bindings. Thanks for the suggestion.
+> 
+> An AI assistant (Claude) helped write the commit message and this
+> cover letter, following the commit-message, find-fixes and stable-tag
+> skills from Sasha Levin's agents branch
+> (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git agents,
+> d8d07dd58c62).
+> ---
+> Changes in v2:
+> - Reference rs485.yaml from serial.yaml instead of pl011.yaml and drop
+>   the now redundant references from the other serial bindings (Rob)
+> - v1 subject was "dt-bindings: serial: pl011: Reference rs485.yaml"
+> - Drop the Fixes tag
+> - Link to v1: https://patch.msgid.link/20261121-pl011-rs485-v1-1-0d18008f4a12@gmail.com
+> ---
+>  Documentation/devicetree/bindings/serial/8250_omap.yaml        | 1 -
+>  Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml | 1 -
+>  Documentation/devicetree/bindings/serial/cdns,uart.yaml        | 1 -
+>  Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml     | 1 -
+>  Documentation/devicetree/bindings/serial/fsl-lpuart.yaml       | 1 -
+>  Documentation/devicetree/bindings/serial/maxim,max310x.yaml    | 2 --
+>  Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml    | 1 -
+>  Documentation/devicetree/bindings/serial/serial.yaml           | 2 ++
+>  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 -
+>  Documentation/devicetree/bindings/serial/st,stm32-uart.yaml    | 1 -
+>  10 files changed, 2 insertions(+), 10 deletions(-)
+> 
 
-Applied.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Thanks,
-Guenter
