@@ -1,144 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.57
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796696902;
-	b=HrwJVyAEIlmAtzVtlJoLEDSaenwdOVCTjUUHwUkaiYaS1pxV3e5aFAFKHSN+dUMVaj9M
-	 svfpsjtMIMlN9Z8VAFEE2LBOGN6VfH/C8A/ntmA1sRLX7Y8nM7afB1OcdVafhp9ihVoKs
-	 DiBLgvI0lpSsx5Oy2xB2SGOJTNdTXWAcCoOnN8XpOzx1ikepOErUZEfLcNrhnd9kIMfyC
-	 c5DenBFIADjkB8drwTceRG99L9WkRHMb8/I3MxSztRM5nkY+RJUzNYz0Kf/i7fwDomW0l
-	 T31dC1fO6VTE8z6SDIx9G1sCnt8nYxVxCgatGoznlfhjWqEv+pRUnFLaZauUpiqNk3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796696902;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0vASLruM6LVQK574JYSb329sZSpmVxZ4AWmSt2Aj1nU=;
-	b=H5br0anUK9FtCVOyGbIaz8j7dGyHK91lV3i1PrcyyEPl77MfWO60Jr2bauhLuPOlZW8P
-	 2oA1sVzeTgwiYAjqa7RcmlBMaunF+l1s+pRoBcCAAjX4BjnxqvOhs6hZOFccGu8qOHfvF
-	 ecFWAoakPtRYeWl37LfLKYcZWJUn7bsAGk2V2ioX8+Gns60D1fglB4EZr3L54lfeTx0Oy
-	 dPEpEmh7H3wxm4GoJ2qXbRRsAsw7HTR/xPO6G/xq7K8ICfhb4xmZjRH3qm7nwdvRh/hKr
-	 fw68Yo8MXu7nNO/kr4qTqnyMFVOAjQIkSBkC/UXj+39rfd1VW7swXthNVjsLbn1yqMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=SsnfbPE0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.57
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011057.outbound.protection.outlook.com [52.101.65.57])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796708239;
+	b=ZBZ+ZnCns0wplRACiXivHnEqPDaKJKWbUF489HDVgjFtrxI5YAuFTo9L5aZjSGpgqFPe
+	 65ZPTSfcaLrkvZyqDYy70WdADEd38ABo9vCIeX+VEINgA3dYnmFRdAgCcrQoo2NF2dppf
+	 Rm0/J/7RYcbt1appjcjXzuiDV+ymE4d28cMZGIQxYa6rllHmQwppYYrIBirBNsKTjAH8H
+	 gXyxH4979ptYT9d3lXRTAkksKIQOg//n+KBj3kAZlk64O9yzC1hhCgQwXvw+f8g9WXRL4
+	 8YUlI34/0JNNB0a6dHuuzpJxnYYG4KxNEl6SuqapVrvSWobjZFWy2InQBL1eQiK0NIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708239;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=ZzoQYFnw4RKuNDusF3KtL9MBu9wFkLOl7S1Z7n+uDvc=;
+	b=RoUtuGhwsxfC1vVcHYyqGpbn7BVBOMK1e5Mn/GxT7oivRn7zE/oFEWqNdpczSrKZKvMF
+	 f5eHd1kvt2w7qBqLo+HL7yT3geNGlno3yUhmzzLHhNrT/VrTYGcz6eE+OfnoxBb2QQtkT
+	 eNrsFACt/q9Lw/5jCwYXshSBU12ofw14tx673pQ+2FVqA949CW3aHouq7BADt34TvQWWl
+	 KVYrgOUYf+MvwKqOtYgTtuEKf3pp/eb2RlgrDjdTdiX9TB/yRcVEP8YD8C3wZVevuwhZL
+	 x4wkyF1dviYE2Lk28zYUVUtu5aXeoM8uiPaagMNsKE4QrHXIKBEijvug/AP1HetAPzg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="M/BG94pG";
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A228B606A32D;
-	Tue,  8 Dec 2026 02:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A228B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051FB606A31D;
+	Tue,  8 Dec 2026 05:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 051FB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=SsnfbPE0
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rhQwfiVpHug/NZyljn+Kc3/6aNlDskqBQwPIOtAwogvaeGJVoG4dDr65Oz5SAe4XvoonGtNp0kL37TqTL2Fq9HEGO/L2vnfgKRHQPhWedxNzZcBPfSRR+yuhVCH80ABs0IWSNRstHUjPN6ZELKpejrG1C2eeerm3LuAFJNBLFlXFN6Ww8En9j5aKJXSmEIFiHAEqkHWcWlh+vtjPBWVZ47so30rXT+ehvxRX8Hv2xd4NUb1T4aBfx+RUuBi/JbXbzNTxLrnnLuw6I/kU5s9ZG6pvZ9fN/H+SSW2IvpN60iiGSxAsDUplQxBt20b8ITac4SrgoCfWLTXb+I3hQObn+Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0vASLruM6LVQK574JYSb329sZSpmVxZ4AWmSt2Aj1nU=;
- b=XKLsdzDIGYTh0HN6uivdR17p1YQd/0dGLYMOBqrBZwetJNAN+xdqm38u+RlDFeHRCNdhkVhHugvhqeqARQXhkeZh3Fqv/2qgWpzTf4URGNCgbw+z4HlRd/6yKyVuFL112jhNMilCXDNbNz9Wo7V2RQVoaN9CdHha7qpuP14wNDSrFIpUFHOOvgTagTIsMRiUnK1bEYcsv3Pe4NY44Ye6zyAwCrhD7E8/L2Hmg8x0aiAzGDArqa7mxhiE7j5kfyFqbdRo/Wd5dCAUYYLq66eNQcrJXmRmbEYGto3M3EW4wB2c9g9r9JqV89PmdMX7Ia5ARoUR8sONtuXVowR3UsH4Wg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0vASLruM6LVQK574JYSb329sZSpmVxZ4AWmSt2Aj1nU=;
- b=SsnfbPE0HZPXwYK9+tuDVMTcDaEa1bGdw0MdiDpnHRotx6nnUdhiS2XQQK7qBETY9LtbQraaX6VjdhSn9tm7GqT7KXzC8QeGZBjaN+dAGRqo+cWRZPZr8DT1BCaC/Aw8iCrZGTdwYNDCTXq0MjL/txclqp/bSp49KrQ9hWDeThYEnQ25h/bzbIv45WUsRZxvHRgcDRgdpg2fidowZPNQv4VA8jv8jw31yUQIDyo/2sGiXA9FnueYnRSfArpQaWOIxXm2S4N2i7LekkBWExodTBGCMaLW9XerWSIDUO7w+MIh00AQZYsgKx6smcqFWKqeux1IAFP/Rvt8pKnsJuLdOw==
-Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
- (2603:10a6:20b:7da::11) by GV2PR04MB11799.eurprd04.prod.outlook.com with HTTP
- via P2P; Tue, 8 Dec 2026 02:28:16 +0000
-Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
- ([fe80::47e:af5a:c2c:93bb]) by AMBPR04MB484752.eurprd04.prod.outlook.com
- ([fe80::47e:af5a:c2c:93bb%6]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 02:28:16 +0000
-From: Sherry Sun <sherry.sun@nxp.com>
-To: Lee Jones <lee@kernel.org>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, Michael
- Walle <michael@walle.cc>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-serial@vger.kernel.org"
-	<linux-serial@vger.kernel.org>
-CC: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH 07/10] serial: fsl_lpuart: Clear DMA channel pointers in
- lpuart_dma_shutdown()
-Thread-Topic: [PATCH 07/10] serial: fsl_lpuart: Clear DMA channel pointers in
- lpuart_dma_shutdown()
-Thread-Index: AQHdhmxwMh1amTzX00KUMDuAM/P2oLdSacOw
-Date: Tue, 8 Dec 2026 02:28:16 +0000
-Message-ID:
- <AMBPR04MB484752719E8BE90DBE79E3DA3D92562@AMBPR04MB484752.eurprd04.prod.outlook.com>
-References: <20261207165913.619240-1-lee@kernel.org>
- <20261207165913.619240-8-lee@kernel.org>
-In-Reply-To: <20261207165913.619240-8-lee@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AMBPR04MB484752:EE_|GV2PR04MB11799:EE_
-x-ms-publictraffictype: Email
-client-request-id: c18133a4-ed0c-4356-8b77-a20ee09293c2
-request-id: 7277ca09-63c3-4d69-961e-08df54d2ea91
-x-ms-office365-filtering-correlation-id: 7277ca09-63c3-4d69-961e-08df54d2ea91
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|19092799006|22082099003|18002099003|38070700021|10067099003|56012099006|261028144727099003|261026135527099003|261026121527099003|261021121427099003|261021133027099003|261021123027099003|261022115727099003|261021135927099003|261102123227099003|261026140227099003|261022105027099003|261022075727099003|261022113327099003|261021130227099003|261026130827099003|261009223327099003|261009220027099003|261009223027099003|261009221727099003|261009221227099003|4143699003|11063799006|4133799003;
-x-microsoft-antispam-message-info:
- tA8EECurFAJ9hmpaEAv5QjRTYB/KK1zKyLAJRDazPmtMJRd5ipJC6HBV5UMdxqSOcnWy9Q5gTmkLSkTmxYlXbQ5kj973aEFlxt0wjakUus+1CER44Hnq4RYrQg9F8pmajMk6aLRA2CyMZ98mxg8JrC4c4Pb3PRiSOszPrmt8gCdqujwfd7CZgete93Y6rNY/5MYW5key6CHk+w80xFVosBGjAV3/LzdH8rw6zZoL0cjFzUbCQm/meL458Reyhyt4LJVcOlwdIBurlEcKd8l8Ny/Ovw/SMqEeXRkoxjAOE0W/nc0LgG7Cod/nWKEvbmLZxczAnvNz0/1A+JX6hD9mMQk5IGhiPTqxWyMdJccl/mtskCC1dtXpfWF+QSkd8XY+uSb4obhjopKQs8baTHZrfWeFKBpO9rqBDpOAsjw47HX8g7Yrtlglcgnhpullcu7qgvPsai+Gbm+eK4HeDKpM9t0wfRihQ0wDFCCYDzRg7PyJXZ+Ws0yAVv55oarXYrX6eRo7ZHXdOiFbOF1HmDcud86dKIMF7Yh/X8cZIC6mDFSbKDPWCUFJsNcsRxAOj+amjM+i7/ns4Nua/WRRs17V/dkJfvpCCfIq89W8htmM0U0+JTzwRZeuQ/GaWPxYs4Z04ZkjSQf//WexiyAO/xbSP3N1R0XPLnFk/k/21opixdU=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(19092799006)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261026135527099003)(261026121527099003)(261021121427099003)(261021133027099003)(261021123027099003)(261022115727099003)(261021135927099003)(261102123227099003)(261026140227099003)(261022105027099003)(261022075727099003)(261022113327099003)(261021130227099003)(261026130827099003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221727099003)(261009221227099003)(4143699003)(11063799006)(4133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?FcEczCM7VxtxEv9gbhcA8tPyfTzuAO8q+n/zXYqU3m4Y6w+gRdax953/QOvw?=
- =?us-ascii?Q?uuDJpiKtEVxi8LekKnp15oxFUevROGknhXtlPFdg2un5USudpNJMYlgZPLQj?=
- =?us-ascii?Q?dFwZdS5JWc4WvtZvGfqB6UYonXi2tD03bYuNGkaggxW9JInCxKN7jHVTEBuI?=
- =?us-ascii?Q?n/n2o0WiqFwa7zvjJTSZVSdqzNBWSi2l4L3KbZCkb/wmSPGWxh4KkaJ2tNPp?=
- =?us-ascii?Q?rrLrVhGw98zwz145FpSoIs8++LHL5fwIOI3SQ6ObAiYDYSCntFqH7Gpbcndd?=
- =?us-ascii?Q?22l9TayXWoWGTWgJW8HzYzekBvFUjVISTFZj8Mu/wmay5ABsmfhXKO5MR1Mi?=
- =?us-ascii?Q?Ta9ckVOjO0w9WDI9Mh4RsjfD8JmGxK+hEDiCG/5EaoqcWUnnpytGix3IAoRr?=
- =?us-ascii?Q?3+5KkW7tZq8EEJSjglUFnSa3t1tUM5E7xFYTQLqtz6Yv+0z0HRSQ+FA+8zUM?=
- =?us-ascii?Q?YLuq3is9yEJZjqrDipEdhE1d6VgdqzV/K6k4D0MHO/BiXwRha3PTsFI0tG+Z?=
- =?us-ascii?Q?r7VNXEnNson+hx83LuPj+yPZ6wUJ0zq/9qnAM0HO2H82WiTVKTvch83PLzuI?=
- =?us-ascii?Q?cg2T50mJIeIWKFr4KIRbBYv3zOkhAccVZF3dw8rTPVXWRHwTv94EygYR/9HV?=
- =?us-ascii?Q?6GjqWREcpF4LY45kacByZR/VYDsqpNq8Gj6RaUuY/gYMQHShVq5sEvmUg1u4?=
- =?us-ascii?Q?KDmqJrt36uskusjFmTSaTJNq9e3LSGpxCO1053mrtqQJBXYEZHFfPrnaBotS?=
- =?us-ascii?Q?JAQY6ZCIH4Q8WhC+kglu4XJ6GFUSGkh3ZX1zLfOX4joc6vSluZEmHWCRkjv2?=
- =?us-ascii?Q?5T/AHPI6jBQdHfT/P3KLxadiGURE4iQDvUHT03UqXlB532AL9D2/b9LMJYxV?=
- =?us-ascii?Q?5RxpEkNk2yNmMgc7TMwoVOjZKyFyTmo/V6gXUvmnRYSNeDAGTqBQer+NUuny?=
- =?us-ascii?Q?NhTXAmTqexCee0vjnz+1YjLbyipHU0SL5S23MDP83iYwzz2/grZ0taBhz5tN?=
- =?us-ascii?Q?nRJfjgnzNeBIfXVIJ0f58Yzi5KPW/NyxJ2oDl6DXDZX+7xKmHWHT1O0vmUrU?=
- =?us-ascii?Q?RazZVDMyxxGkksqRBb6tZfRjcI6R8KI7uVfT+GFpp3dIl+VV3L/eYQldsTbG?=
- =?us-ascii?Q?jrAaQ/rS5UAs2QPn8EOoL1Pmy67ECU5PR5XaNL5DHNjYPVZlPIiGurUk8DG/?=
- =?us-ascii?Q?73gK+TyUSkQIuwOKZ+Bb64ThlPOqa1oYL8eEmskme88s8DayUsa/se6fnVro?=
- =?us-ascii?Q?2L7MAKRIDdvhjagIVA6whTukOz854ent3f2TvUVAg/j4i0E8sBKpJRy1Dl4H?=
- =?us-ascii?Q?B21RMNG5X0Ip2C4R/4Osl4Ciqko9G+/m14pQYwPstIAW0RJI5Q2qbYyXRs3Q?=
- =?us-ascii?Q?TPWFWvUTdKElRbQf+duZ8/jwASi9fWybqNlg+sI1M0Voa//iJzl0YEupIPHi?=
- =?us-ascii?Q?OcEm6jFBWh/FP2mZLrLQubqS1EEG7H7PXZkoc7YJDsaMkWdJaIizghQQ74WR?=
- =?us-ascii?Q?VRMbboMgs5VRzxXN31nQYAkTfmutLfSSGSJ7NZSAJvHyz4Rto7uxyluQUrfF?=
- =?us-ascii?Q?ke8mgk7vujIgKjStgXD+IprlngjQ43hBi4oramMB8vLv2mZOFZDet0Y8G8iB?=
- =?us-ascii?Q?UHkQg6XYOB9xIczNllVoLqQHLV6uUt36o8shRawWcHrMBmcnLu1rQQEc8OAw?=
- =?us-ascii?Q?BcXOrGyqFE4sqrAzK1zYJ11nmi8mcttrl1KhtBQ5VTdInBhb?=
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=M/BG94pG
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 701ad1a72;
+	Tue, 8 Dec 2026 13:37:12 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
@@ -148,83 +48,102 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB484752.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7277ca09-63c3-4d69-961e-08df54d2ea91
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 02:28:16.4891
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 803ugyA+POuGI5tbVNUET/ZKM/G9x+5Te/uD4m/Xa5sX7zuR0X555pEDGxYuXP83QpdFBM/mbQAgeOhPlgp0GA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB11799
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] tty: goldfish: free the IRQ before unmapping the device 
+ registers
+Message-Id: <06DD93A7-EDD2-4A46-9C4A-A090AC4C78E5@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 13:37:01 +0800
+Cc: linux-kernel@vger.kernel.org,
+ Bruce Beare <bruce.j.beare@intel.com>,
+ =?utf-8?Q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@google.com>,
+ Jun Nakajima <jun.nakajima@intel.com>,
+ Sheng Yang <sheng@linux.intel.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>,
+ linux-serial@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25427ecfb03a1kunm9c69097f14a474
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGkIdVkpKGEweT04ZSktISFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=M/BG94pGupuRYXDTc6pzgI7K6/mkGtx+ESK9zb5r/V/IJ3S5z2ENWm1NBBfn6jxE+k9XRVLKu0mP92bEUhF3Ev4JYU5ZPUpuJgbzf2iXe5jo+UoswUksFCVu7mfZSp6EpACIxDyL/rSonLYT9SYHBf7XYafBafqiGDsvzRj3l2A=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=ZzoQYFnw4RKuNDusF3KtL9MBu9wFkLOl7S1Z7n+uDvc=;
+	h=date:mime-version:subject:message-id:from;
 
-> Subject: [PATCH 07/10] serial: fsl_lpuart: Clear DMA channel pointers in
-> lpuart_dma_shutdown()
->=20
-> lpuart_dma_shutdown() releases sport->dma_tx_chan and
-> sport->dma_rx_chan via dma_release_channel() without clearing the
-> pointers.  A subsequent lpuart_remove() or second shutdown sees non-NULL
-> pointers and calls dma_release_channel() a second time on already release=
-d
-> channels.
->=20
-> Set sport->dma_tx_chan and sport->dma_rx_chan to NULL after releasing
-> them.
+goldfish_tty_remove() calls iounmap() on the register window and clears
+qtty->base before free_irq() drops the shared interrupt.  The handler
+reads qtty->base without any check, so an interrupt that arrives between
+the two calls, or the handler invocation that free_irq() itself makes =
+for
+IRQF_SHARED actions when CONFIG_DEBUG_SHIRQ is enabled, runs with a
+stale pointer.  On x86_64 the access ends up in bad_io_access() and
+produces a kernel warning; on architectures without GENERIC_IOMAP it is
+a NULL pointer dereference.  The warning seen when the driver is unbound
+in a QEMU VM running 7.4-rc6 with CONFIG_DEBUG_SHIRQ=3Dy is included =
+below
+the --- line.
 
-Hi Lee,
-The same fix has been submitted to upstream last week.
-https://lore.kernel.org/all/20261127011317.4d10af6e584b.fsl-lpuart@gmail.co=
-m/
+Disable the device interrupt and free the IRQ first, while the registers
+are still mapped, and unmap them afterwards.  This is the same order the
+probe error path already uses.
 
-Best Regards
-Sherry
->=20
-> Fixes: 159381df1442 ("tty: serial: fsl_lpuart: fix DMA operation when usi=
-ng
-> IOMMU")
-> Closes:
-> https://eur01.safelinks.protection.outlook.com/?url=3Dhttps%3A%2F%2Fsashi=
-ko
-> .dev%2F%23%2Fbug%2Flinux-4b237987-ed3a-4504-92ea-
-> 6f92bae6e727&data=3D05%7C02%7Csherry.sun%40nxp.com%7C3c13bfb5f04d4
-> ce009d808df548390d6%7C686ea1d3bc2b4c6fa92cd99c5c301635%7C0%7C0%
-> 7C639322596188402152%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGki
-> OnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoy
-> fQ%3D%3D%7C0%7C%7C%7C&sdata=3DXt%2BSBJqVhcMecQLM8OUxBySAHgLK
-> mgH5AynlYDt5KqU%3D&reserved=3D0
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/tty/serial/fsl_lpuart.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/tty/serial/fsl_lpuart.c b/drivers/tty/serial/fsl_lpu=
-art.c index
-> cd2575a3aef7..cc02ec507386 100644
-> --- a/drivers/tty/serial/fsl_lpuart.c
-> +++ b/drivers/tty/serial/fsl_lpuart.c
-> @@ -1934,10 +1934,14 @@ static void lpuart_dma_shutdown(struct
-> lpuart_port *sport)
->  		sport->lpuart_dma_tx_use =3D false;
->  	}
->=20
-> -	if (sport->dma_tx_chan)
-> +	if (sport->dma_tx_chan) {
->  		dma_release_channel(sport->dma_tx_chan);
-> -	if (sport->dma_rx_chan)
-> +		sport->dma_tx_chan =3D NULL;
-> +	}
-> +	if (sport->dma_rx_chan) {
->  		dma_release_channel(sport->dma_rx_chan);
-> +		sport->dma_rx_chan =3D NULL;
-> +	}
->  }
->=20
->  static void lpuart_shutdown(struct uart_port *port)
-> --
-> 2.56.1.915.g69d5ec7298-goog
->=20
+Fixes: 666b7793d4bf ("goldfish: tty driver")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_SHIRQ=3Dy) with the =
+in-tree
+goldfish_tty module and a stub platform device.  Unbinding the driver
+gives the warning below in 3 of 3 boots of the unmodified driver; with
+this patch applied, the same unbind produces no warning or KASAN report
+(1 boot).
+
+A reproducer is available privately on request.
+
+[    6.482860] WARNING: lib/iomap.c:45 at ioread32+0x51/0x70, CPU#1: =
+init.sh/87
+[    6.483909] Modules linked in: goldfish pdev_stub(O)
+[    6.484152] CPU: 1 UID: 0 PID: 87 Comm: init.sh Tainted: G           =
+O        7.4.0-rc6 #2 PREEMPT(lazy)=20
+[    6.484595] Tainted: [O]=3DOOT_MODULE
+[    6.484764] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, =
+arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+ ...
+[    6.489350] Call Trace:
+[    6.489472]  <TASK>
+[    6.489580]  goldfish_tty_interrupt+0x78/0xe0 [goldfish]
+[    6.489834]  ? __pfx_goldfish_tty_interrupt+0x10/0x10 [goldfish]
+[    6.490116]  ? mark_held_locks+0x49/0x80
+[    6.490315]  ? rcu_is_watching+0x21/0x50
+[    6.490508]  ? trace_irq_disable.constprop.0+0xdb/0x100
+[    6.490760]  free_irq+0x350/0x4c0
+[    6.490933]  goldfish_tty_remove+0xa3/0x110 [goldfish]
+[    6.491229]  device_release_driver_internal+0x220/0x2f0
+[    6.491492]  unbind_store+0xb1/0xc0
+---
+ drivers/tty/goldfish.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/tty/goldfish.c b/drivers/tty/goldfish.c
+index fa723a4ba7b3..cbbb75e244cf 100644
+--- a/drivers/tty/goldfish.c
++++ b/drivers/tty/goldfish.c
+@@ -419,9 +419,11 @@ static void goldfish_tty_remove(struct =
+platform_device *pdev)
+=20
+ 	unregister_console(&qtty->console);
+ 	tty_unregister_device(goldfish_tty_driver, qtty->console.index);
++	gf_iowrite32(GOLDFISH_TTY_CMD_INT_DISABLE,
++		     qtty->base + GOLDFISH_TTY_REG_CMD);
++	free_irq(qtty->irq, qtty);
+ 	iounmap(qtty->base);
+ 	qtty->base =3D NULL;
+-	free_irq(qtty->irq, qtty);
+ 	tty_port_destroy(&qtty->port);
+ 	goldfish_tty_current_line_count--;
+ 	if (goldfish_tty_current_line_count =3D=3D 0)
+--=20
+2.43.0
 
