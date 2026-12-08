@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759544;
-	b=st+lTudFEmgqUWgfMCPxDihQbcGc78vJgTgt28Z09pwjiB0cdk/HIoquboZ/dX18QtcX
-	 fcGTpDJhW33kqH8XK7G5GRIyd5Jj/U/RtVz2Lj+y1oN1Ut4VEWJkdWCMpZIdjqdSCt9tL
-	 yhqoM1zaW+o4S3a22H6b12tJbfdCM0QgrBGNNj4YKzQp54Y0YJWm6f8GYnF0ZBaTDExao
-	 ueXA3v6ujfHZ2r2ytDA+PZm8Cfl6cwNKUnWL7SSjf1Cs/VL9dOHSdRW7AkFM63g554LWm
-	 SYA0pMBvsQw2ceLafWM0Rv3E/kZxjXbhHWMzqNZ3LzlO9/pt5kucMdAJt5X1JFTwDJA==
+	t=1796760192;
+	b=X7NkjLl6vE8AzS9UweACpcxg/PqVkAqMObEiEo+GZhO4JbxrkriueGv25werobHeYG5g
+	 4GaeGMnB4oxdkrERe5Ei49Vuhs1ge6UkuT+t9z0m2LZtsCzr8+s47hfNtsMZFeSedyboZ
+	 wRzpmisxdZhIeip1ISPqMKhkKlUUEMpdEEL/TWU0AYaLUwqh6bLirvWrQTIUugGkPteh0
+	 9/LUGXElxqL5lTtTxRke99r/t9MyBtNdWmwHYr/xISW4SplHH8EpFMFzTSFKmKjRIOcQx
+	 aILjKeX/89rKkmIp9vv+j9wg1YAery0po4C+JPGsHMzbzDTD3aIAti1sST/igLD5J/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760192;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=j2DGNDqQ7Woo+lFONo25yL70stzyZoVIHIXy3xh3Ayw=;
-	b=2AMpxFdmICd6kReuCY7A1OKyY8ch74ru4cJSsjquio921mdpt74ujwKw6lqo5PCSBuuK
-	 t0nplqacxCUvK3sYv+fdhxFKaAWcT7tGlT9VImA6/WEBj/BV+FDwaKu8uJGHmOxC953qs
-	 XNN3gJc7/Q5mUmgCa5/ojSyFxUM7Dkwzx0DwGf/Or3lmOVbxC5avvtUo5vT84BYfNCSse
-	 rmOUfuKh0VxjiewTUr0l4OsiqJy6mZ5OjMFQM1/1CxH6kMNXJpGu4nu2SIzVIZAlHuUlD
-	 7wfx//NsofuOyxAB39buBF+B/QBzPTdlqFw6eP4JCL57FVp2kPSI0CUNw4IQM8KZ42A==
+	bh=M4SbwV9zDu6c7sZGCEU8kB1KDH4nm5dqA4TaWYGGljA=;
+	b=jwlpci/RvFuDgrdo0wJe1KCrohriVPK1STAD0IVwUZm7fR/iEJ6JsRSyi6aai+j+KsVN
+	 8T/ovBHBkDKVZbcai7VHzFSNKEzRIdaEAQQMFU7iGLxfxvTxVnm5wvo1p4L7lhqQ4CyG5
+	 oh/4d+gp77k2q/WxYI1LoWxgAtaeXCS05fzqew7CwJBBnVDwKbHaGKOLWMEL0on4Xx3Na
+	 ENEXzet8PDSSq2AKIjLk3fwAPC8fu7kA/QjBFG/pIEVf4zU0CPdHTJvQg3rw0gLXfrodR
+	 NDz/pIkGI0Z0q+VqX2BG3IQCrOL+mtEdVEn+orkn9CKdYfnUoCslYO+sTYe5B9Ltx3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzS4FLq+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xn84PrzJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F57606A31D
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 19:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB14E606A31D
+	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 20:03:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzS4FLq+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3811F0092B;
-	Tue,  8 Dec 2026 19:52:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xn84PrzJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F90F1F00936;
+	Tue,  8 Dec 2026 20:03:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759543;
-	bh=j2DGNDqQ7Woo+lFONo25yL70stzyZoVIHIXy3xh3Ayw=;
+	s=k20260515; t=1796760192;
+	bh=M4SbwV9zDu6c7sZGCEU8kB1KDH4nm5dqA4TaWYGGljA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QzS4FLq+4dS7Mz/kERfCBq+miO9o2J6E3Q1SydTVpyb+4SiHx6SPPEPCguAZQc0/2
-	 Lij4HmdvIj3DmuTPipjY8OvvPvPaTgfWeTXVqmGGZtjLr80Jpr5cxPu2FQDOjWKDDx
-	 ICZA9TPzkgDJn/nuzZvvgjiYZkkaQDMPNN3J1uWugTvA6xbAD4hY5hQxtuN73Mcc+t
-	 FU9Pvei/l2lXDQJNrPxK5oEhuyS3eLh7EpTPhpIwyrRaJk78TI7xrRlNXqwTt6jCbQ
-	 HAoE+tuRvgweg72HstR7ymzJY8yfP2U1Zo19fqhAKbYRP0hPFQ20avDZ6e2z/JkpkZ
-	 7GlaPo5L6NMhA==
-Message-ID: <sashiko-outbox-257362@kernel.org>
+	b=Xn84PrzJ86TMGMPAd4KPU9wzPF/hAg7OD1ovo19ENPUy8DDJW1TCvoqZEP07V0A8Z
+	 GjI9dzWwFDpYTn/Ng1vxvllgJXRIHVAmlKevr8lGR86GxDKdjaqgofWOf4/kSJDsgi
+	 t7zVvlTISMdPwuqCjH16ClQAmxiQPMmqYcEcLfwWJ5I2h7k/RBgqNX3Grxzv1RRDba
+	 Z89PWXSTSWZEguKp/0GLK8VHrAbTnqgb3RnOcO3aZft5KIFjDDBelv0GiWZW6vGly4
+	 qqcxfOnpi3hZXSzPAD0lWbnQXqWnnrl1cWkuMsr3u8wY5b0M5oTHr6S7SwgExyiAdn
+	 zLXUUJ5jLopsw==
+Message-ID: <sashiko-outbox-257378@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/7] serial: 8250: transmit complete frames with DMA
+Subject: Re: [PATCH 6/7] tty: forward io_uring commands to drivers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261208-submit-serial-framed-tx-v1-v1-5-07c7754dbdee@gmail.com>
+In-Reply-To: <20261208-submit-serial-framed-tx-v1-v1-6-07c7754dbdee@gmail.com>
 References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
- <20261208-submit-serial-framed-tx-v1-v1-5-07c7754dbdee@gmail.com>
+ <20261208-submit-serial-framed-tx-v1-v1-6-07c7754dbdee@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -60,115 +60,81 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 19:52:23 +0000
+Date: Tue, 08 Dec 2026 20:03:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] serial: 8250: zombie __dma_tx_complete() races with
-  serial8250_tx_dma_frame()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tty: hung_up_tty_uring_cmd() ignores IO_URING_F_CANCEL on
+  hangup
+- [Low] tty: console_fops omits .uring_cmd for /dev/console and
+  /dev/tty0
 --
 
-commit 5daba0ac402f1c212371b601f09d57f04baed341
+commit daf2635564b3acc2d47d2d184b76a14a78a2b9f1
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: 8250: transmit complete frames with DMA
+tty: forward io_uring commands to drivers
 
-This commit adds single-descriptor TX DMA support for framed 8250
-transmissions using a dedicated coherent buffer allocated in
-serial8250_request_dma().
+This commit adds an optional uring_cmd callback to struct tty_operations
+and wires it into tty_fops and hung_up_tty_fops.
 
-> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
-/8250_dma.c
-> index 1da605cc86011..9b652a63943d7 100644
-> --- a/drivers/tty/serial/8250/8250_dma.c
-> +++ b/drivers/tty/serial/8250/8250_dma.c
+> diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+> index 43a0cd5734d4a..f6fd6737bd924 100644
+> --- a/drivers/tty/tty_io.c
+> +++ b/drivers/tty/tty_io.c
 
 [ ... ]
 
-> +static void __dma_tx_frame_complete(void *param)
+> @@ -443,6 +446,14 @@ static long hung_up_tty_compat_ioctl(struct file *fi=
+le,
+>  	return cmd =3D=3D TIOCSPGRP ? -ENOTTY : -EIO;
+>  }
+> =20
+> +#ifdef CONFIG_IO_URING
+> +static int hung_up_tty_uring_cmd(struct io_uring_cmd *cmd,
+> +				 unsigned int issue_flags)
 > +{
-> +	struct uart_8250_port *p =3D param;
-> +	struct uart_8250_dma *dma =3D p->dma;
-> +	unsigned long flags;
-> +
-> +	uart_port_lock_irqsave(&p->port, &flags);
-> +	dma->tx_size =3D 0;
-> +	dma->tx_running =3D 0;
-> +	uart_port_unlock_irqrestore(&p->port, flags);
+> +	return -EIO;
 > +}
+> +#endif
+
+[Severity: Medium]
+Can hung_up_tty_uring_cmd() livelock io_uring cancellation when
+IO_URING_F_CANCEL is set?
+
+If a driver marks an in-flight command cancelable and the TTY hangs up,
+__tty_hangup() switches filp->f_op to hung_up_tty_fops.  On task exit,
+io_uring_try_cancel_uring_cmd() calls file->f_op->uring_cmd() with
+IO_URING_F_CANCEL and ignores the -EIO return value.
+
+Because the driver never sees the cancellation to complete the command,
+IORING_URING_CMD_CANCELABLE remains set and io_uring_cancel_generic()
+spins forever while pinning the file and tty_struct.
+
+Forwarding calls with IO_URING_F_CANCEL set to tty_uring_cmd() and
+returning -EIO only for new submissions would avoid this.
 
 [ ... ]
 
-> +	memcpy(dma->framed_tx_buf, buf, len);
-> +	dma->tx_size =3D len;
-> +	serial8250_do_prepare_tx_dma(p);
-> +
-> +	/* One descriptor owns the complete frame; no callback refills it. */
-> +	desc =3D dmaengine_prep_slave_single(dma->txchan, dma->framed_tx_addr,
-> +					   len, DMA_MEM_TO_DEV,
-> +					   DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
-> +	if (!desc)
-> +		goto err;
-> +
-> +	desc->callback =3D __dma_tx_frame_complete;
-> +	desc->callback_param =3D p;
-> +	cookie =3D dmaengine_submit(desc);
-> +	if (dma_submit_error(cookie))
-> +		goto err;
-> +
-> +	dma->tx_cookie =3D cookie;
-> +	dma->tx_running =3D 1;
+> @@ -464,6 +490,9 @@ static const struct file_operations tty_fops =3D {
+>  	.poll		=3D tty_poll,
+>  	.unlocked_ioctl	=3D tty_ioctl,
+>  	.compat_ioctl	=3D tty_compat_ioctl,
+> +#ifdef CONFIG_IO_URING
+> +	.uring_cmd	=3D tty_uring_cmd,
+> +#endif
+>  	.open		=3D tty_open,
+>  	.release	=3D tty_release,
+>  	.fasync		=3D tty_fasync,
 
-[Severity: High]
-Can a delayed __dma_tx_complete() callback race with
-serial8250_tx_dma_frame() and corrupt xmit_fifo and the active frame
-transfer?
+[Severity: Low]
+Should console_fops also wire .uring_cmd =3D tty_uring_cmd?
 
-serial8250_tx_dma_flush() calls dmaengine_terminate_async() and clears
-dma->tx_running under p->port.lock without waiting for an in-flight
-__dma_tx_complete() that is still in dma_sync_single_for_cpu().  A
-TCFLSH followed by TIOCSERWRITEMSG can interleave like this:
-
-CPU0                              CPU1
-                                  __dma_tx_complete()
-                                    dma_sync_single_for_cpu(...)
-uart_flush_buffer()
-  lock(&p->port.lock)
-  kfifo_reset(&tport->xmit_fifo)
-  serial8250_tx_dma_flush()
-    dma->tx_size =3D 0
-    dmaengine_terminate_async()
-    dma->tx_running =3D 0
-  unlock(&p->port.lock)
-...
-lock(&p->port.lock)
-serial8250_tx_dma_frame()
-  dma->tx_size =3D len
-  dma->tx_running =3D 1
-  dma_async_issue_pending()
-unlock(&p->port.lock)
-                                    lock(&p->port.lock)
-                                    dma->tx_running =3D 0
-                                    uart_xmit_advance(p, dma->tx_size)
-                                      <-- underflows empty xmit_fifo
-                                    serial8250_set_THRI(p)
-                                    unlock(&p->port.lock)
-
-Because serial8250_tx_dma_frame() stores the framed length in shared
-dma->tx_size, the stale __dma_tx_complete() passes it to
-uart_xmit_advance() on an empty xmit_fifo.  kfifo_skip_count() wraps
-kfifo_len() to ~4 GiB and lets kfifo_unused() exceed UART_XMIT_SIZE.
-
-Clearing dma->tx_running mid-frame also lets serial8250_tx_empty()
-report TIOCSER_TEMT while DMA is still reading dma->framed_tx_buf, so
-another frame can overwrite the buffer in flight, and re-enabling THRI
-can trigger __stop_tx() mid-frame.
-
-__dma_tx_frame_complete() likewise clears dma->tx_size and
-dma->tx_running without checking ownership, so it can clobber a newer
-transfer.  Checking the active transfer cookie or generation in both
-callbacks would keep a stale completion from touching a new transfer.
+console_fops is used for /dev/console and /dev/tty0 and mirrors
+tty_fops for unlocked_ioctl and compat_ioctl, so leaving .uring_cmd
+unset causes io_uring_cmd() to return -EOPNOTSUPP even when the
+backing console TTY driver implements tty_operations.uring_cmd.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-submit-ser=
-ial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com?part=3D5
+ial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com?part=3D6
