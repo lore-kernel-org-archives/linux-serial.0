@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736516;
-	b=Fb2I/WUs9Q8I/RYNYeYrB9e68y0yaJMD4qh4l+VjKceBVi9lWfFcOicV58hGVrj9ZlBe
-	 SDKMIFpHs0WMEMVUsOBBx/xQD6V/ZM4cPWqgY9WzQmMnXq+U4th0uQracvTf+P9Lert5/
-	 iFADctQtJlOw3yaw5+2+5PHko67e1QMASqai3kynDNGLaDdLYF1z0rjFwC5V2c9th0Jhv
-	 1MUEwwObxsuf3mrGFmY0kLhmTbPSbDsWvg909uNAgDSvWhymDM1k9R9ETPcpEUZgJoBd/
-	 XHuodKTqgb2bj853O9HrREQ5Sn/jdn2R+S7b78ywgU+cuC40qmUbKFaqE2jxZT9Wp8w==
+	t=1796738973;
+	b=HdXc77vUOl27KUhk5QOyXz7Ne2fI2+uStxzXxhEPl85Vsad/8Ai+LrN3DPk53yLjEf0C
+	 J8wl2r4j/4vlrsvVZ47KM+1xB0oXm3bz/LYWgBSTXtjeZUfwbNoU1CBtTsTnAFfimKevi
+	 QJuoFeUXCuyExcZZFiNnaZAtmqLe6Zk3LssBkwVsZVUAZXfKzO8A51MMMJ7Y0T5DDTyR2
+	 DC8RXSUQZeVxhHLBKb9KX0QuJggqPTFhQrctY66IAYhv9+7vPmmjwLcFXhUgprS8Wwe/a
+	 qjGpprAZShMhuVEFIqt+pFGN8m7/e9OzR4LKqMP0bCMlytJJE5bVCuow8IcF184ho7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738973;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OA5Inh4a6/jO/ok1aU1FDbM7MNfm1FVgd4dVkw/V1EU=;
-	b=R5WjezHFWCFXZoTIgcn2SE8932yDZZ1Q2meNW8T3BIgmmTKV1e8//1s+jFix8wBzleGu
-	 fBA9amuTJYtmrpSDrEO/VSD0q/vNZMV3PQ2jDJpMA/MY6JlV9Nd2GqCy9KN5gq6ffI9sm
-	 9kQf3LS41tJNWKsYIRVx8Brs41yqD7lR6g0r9e+6RHfJBbLlaXDzmzE7TMGUGikZg9CqK
-	 /j/ZpeQS2oNmFJbKKkLbvOzBEzt3XyxpjLhk0N1/CHGPmGCL5DUfwR2TP6KM120MnY9fT
-	 5gMw+pSRf1HiQ8IT0Jb/N1tEjqlus05zmI37gJwWBubLPwHwxiDuEPQj/QsgKZb4CmA==
+	bh=ChtwQqqDLQZcCemjZD+FwqhFw39Px2EXiARUBgrOGbw=;
+	b=RGKB2tnq/e7EZdpPQuJ5HSAD8SzcPn1/XtiU0peddQ8qSNyjq4KpB8lzPkpRB/bK72Sf
+	 GDc9h8lQpDRT6bBxaSWTzPoIT9Mgg003gEc+7Q+hN9qk0YG+seJ8RUpAYpn0WxcGNqjIm
+	 TGLpjeAHWRzF2/UJB9HgDgcFKxjYqNW7rugNGxVN+Gxu3SBVGFAW7umKva4IaruU6W7Fp
+	 54TVK0n0pGApTnVr7Phnyu2I2NApKsWCji9LH5h+aC5BG2gvbHLbEdJivaFCJktmizTrS
+	 R2AdkGd2sUG/RqdEWjkOjksefVBYdbDkMfltlHFpT+ln5+6MCB+qb7jYcGNqKaSrTIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pvTcxQrB;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lnKBEeX8;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6634606A335
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 13:28:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6634606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06DC606A6A2
+	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 14:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F06DC606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pvTcxQrB
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38431138772so6379826eec.1
-        for <linux-serial@vger.kernel.org>; Tue, 08 Dec 2026 05:28:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=lnKBEeX8
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso8234253eec.0
+        for <linux-serial@vger.kernel.org>; Tue, 08 Dec 2026 06:09:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796736515; x=1797341315; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796738972; x=1797343772; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OA5Inh4a6/jO/ok1aU1FDbM7MNfm1FVgd4dVkw/V1EU=;
-        b=pvTcxQrBjQMUkETGQ0LZygLH5XjK9zjspGJrid5aAncclCoNfgpT7mP8y6Ej13fsV+
-         FwNftsGBv+Ih8XmeNNQrQGFGDxVXTQoKeUcwOtr6PQjKR7fiE1UUnDbOEZaalbP2eFej
-         g7R4ZqrHowSxYmfQmSP0wZFXOSppuRP8tvj/iMJuV8prI8L1lclhdMw5cqOscag48VUz
-         8ZLWH8VioO9HEJfbS6695S2V/0ZVIDeWW7YqHPKdAzwNwiz7x1yLa05EJR77XNztLcpC
-         d+DoE8T1SHhPd8vDX3Ohk2bSh+M3AtoQWyO9WltuRvDSTqz8LdQ7O9Z2wDfiFNLdL4iS
-         QYXg==
+        bh=ChtwQqqDLQZcCemjZD+FwqhFw39Px2EXiARUBgrOGbw=;
+        b=lnKBEeX87AWxW3zwmgdLCkFkbS1NOoZBHuRYrk1I0d4q2naaQh7sskn25gIBBL19iE
+         z8xn7PYR6fZzBsXvw3CbUqlshOAgD04d+V/OiZRozDXKLNxf/DBOjfrtCb+cOor/Nkuo
+         o+XCZo+82E32PE14wIDYy9osvVvriwDuhN3vKRsQdB/0fX+Q9XDjzCuYejXUihxxd1a8
+         uJ87dJMuxC3z4O5w5JkkrE/3BMotm0q1/BmyqWF2VrzjrKTIbX+OkVgtJkdy9nHeSBsq
+         lFRyGv6/6MYZp0KqctsifWwN9yFofU0V9VsAkju4TmNbtYSToSd2bx8Umhtb30RZLQn8
+         FYzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796736515; x=1797341315;
+        d=1e100.net; s=20260707; t=1796738972; x=1797343772;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OA5Inh4a6/jO/ok1aU1FDbM7MNfm1FVgd4dVkw/V1EU=;
-        b=kUmPNiChRb4KFH6jtiFknynflAqE5ggqNjetnQVkLstaz28hn5etzs1Agv6obpBegY
-         acDWv+UqCkKNPGppAGjcwC/XIZca4yOMbcz14OQGT0WSlSTTFsxCI16Xiz2IOEXR8icH
-         vPdUy8ma5MDet+eWZzqoPaE9OGf/Rky4f8RIFzDtL4mYIcM3r5QSMaHAzlX8p4x+KJMh
-         De+HK2JsPwo3U52Kz87k8k8DkL2Ub3tuLOaun6oaOSeAUbUXrtg5/MCK3X+Qr4pUVBK8
-         krjyfDru8sBslxjfCR4QArVrkLkZiDAgZJqbDT6kyXn2fo3OjfnHw53gEXznJ8hPGEFM
-         6A2w==
-X-Forwarded-Encrypted: i=1; AL+hErFnZHduqLBeM4y5W9q81vi8nE4VldHbkJVf3YbRCCANy1w2ru+ouSKLi7N54rONs7LyE98XYUSRpZWQ2Yc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsbrwL5Tk/UdBtMOydvB/adq7T02TDn6ElhYVH3SyuNQoohmX3
-	Fhly8KBSvl+7B6/CiW6/gaxcLibEe+5/vvWVUutaJQ/yDmLEuEHb8KXR8KpWfgYLHSc=
-X-Gm-Gg: AZFdTZc1fd7SF8w2MagCt3MrXyJi7bZknk9OJX1tlUriqUNAigCKtTN+NDV6RyJf5D0
-	tMNL6ai9IAiEDjrXN2Vg0mKkqx/0AQ0fHJa+VXbYA+BJ9mo28Zgra8Uc9+0dECqE0gkJGWE40vs
-	JoppnOFO2d+XGmgEpjmEWPGnDvjUKzq/9P9C/N0J8FcBGdWb0UzUInSO602tAjFbuwyaWAFq9ln
-	RI0P+sIoUqMd26wb4hLM7fiOuSaCZEc2nzCJbjlmcaXxqffXBLSqz2lRj+4vPqg47cC7D5872iv
-	NFIUJj3+WLLBZoO1R4xjLdctk2opgkKTs69XFyPeXtFDNr3r1rvAukdiAgkJkw4S8Lm9HVUOin/
-	kJzwMkrRV24h8zduxC/nAN2yi0kwDaoAmrqtgASFekaWf+N6Zba0SmoHe+2lbAmN3D72xWez5zq
-	m9MD2NYGt17KXSIqksA4JekbGCKxg72jYa6NVcoxflVY9n6k+haCWlnmWcHiG3g0+CxqVwe3cPV
-	M1Ohno6jxkIfxRh4v32j7O/qn2TVenco1oiW7KsqkppO5mMbQrD3jGB53mknfVvawa5sn3P9rKP
-	F/HqI02x1tlc37LFgF53xe5FE75mWJvEXv59dO4TQpx2edsBEFjtmSF8H2rkws+udLmtm6JyAiH
-	0RAhlh9ewDPnHzthiLiVmySTzRMVwLuN7MuseLjuScA+NIUw=
-X-Received: by 2002:a05:7301:a0b:b0:387:5b34:9388 with SMTP id 5a478bee46e88-3875b34bf16mr13598985eec.40.1796736514616;
-        Tue, 08 Dec 2026 05:28:34 -0800 (PST)
+        bh=ChtwQqqDLQZcCemjZD+FwqhFw39Px2EXiARUBgrOGbw=;
+        b=kCW8opjW9b5mCu4vDha9+yuTb0J46eeNNGBh9n+lqf4KbB+ppnCPc68xUqpikFnzF5
+         MCP/nw8FZnMCiaenMrWkRv0/X+aP+wUd3BwrTIDdnL42sd6gKuAbCtKhC60ESIhmFieQ
+         HD/5h2DtP/ykBbxjdoBBQ3F8IkvjHxOqd0g48SMm9IZir0ZwflT4K0FbXoendFOJJfmq
+         WD+rEGyOiPcmKtPp/ajSXk7sPeuSP2CX4caZ0PMHOCMQBEVrhU3VjL6y3E9s5AJXokYM
+         eKl2/ipsbQvAoogEonoHyLv7q/ywo+7FVKsYs751lrVgqNZ5jIb1uai3q2Hr1g6v+S1Q
+         srag==
+X-Forwarded-Encrypted: i=1; AL+hErHWokUaSAGHbsLskWvYZiNhBISWCLyty7ZgNI/+otFQnemjkvhie6ZU5hDHVQob1mIBcc5Y0jMsHMg1gBA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJbC/qVnnf5rQaldtNzX6lyye9+icNizOp5yqZ0eefiF1rzi9h
+	kKQmXTfYbukUT+A68Ll5RS/6l5ZUcXm3A7GP+jGMVg+IkX29o2z8mwMTYF4m/Bw+Ug8KqsKZW5x
+	2oEPG8kw=
+X-Gm-Gg: AZFdTZcOMacycWeUbCNRYpkAB57OHP/NlokVGAW4xvMBZkQyiu3bO6e/6zv/WrT/9kB
+	YgRjoUkCUe4/O8if5kzGcGOAgQO68XqqfciYDTLTPRWy0zgN+nc4YY+7owmM/brfwNvA8HOH6LE
+	edlQD1CXK8T+MlrEH+oRvB1zEgKwqCcXuiG5yPWa0LjzPNpqPSpUOmeHUiMhczWYa9WO22p57Kc
+	14o85GcT+yBeaf5RPFJ6EHCTEkDpy2EsU8/p8lUP/OCJwQrIfedx7q7J2PgWuJ4FF9BTIG3ZPis
+	NeO0WlC5TN1vhIhmyKDo7BgpbeYg7Dz/NOfiwHA3IK31fgWkM3UnPn2YjL8pcw0OY3t5Q/Q90zW
+	+gzPw+CBfO8w+G7Txb0zb1g8U46Igr2S5e1loCQ6z7XX3GLyx864k8lMFvJgczQXM7INJy9Jjj+
+	H1Z2m9c7G91iLy9AWcTFZYEv02f/YC+P/1WsEmZYKmBYtsalQj+uxZ4cm0SXUbDVAU2RFzO1aF/
+	G3/k5OOvXDlni/ryFI+6UardUxxJXLtpdtflC2pcwWeb98JnxhDEU+MndXu0WgLChMyQn/lX2+o
+	HDchY4B0NwzyWCXL3i9CoSIvSdca6hx4lfqXjUkPiOXf0qIS55gNtl/+qjMYwtW3NHXtsnDWS75
+	p3Wc4/FoWcBoCux+LhOCdUYo957JMzcupmkW2gkIHreypWPGoUJwRT1eliYQ/hp0Dsmzw
+X-Received: by 2002:a05:693c:83da:20b0:386:95e7:8497 with SMTP id 5a478bee46e88-387521cb576mr13347371eec.28.1796738971770;
+        Tue, 08 Dec 2026 06:09:31 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm53667657eec.27.2026.12.08.05.28.33
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm57213021eec.23.2026.12.08.06.09.30
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 05:28:34 -0800 (PST)
-Message-ID: <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
-Date: Tue, 8 Dec 2026 06:28:32 -0700
+        Tue, 08 Dec 2026 06:09:31 -0800 (PST)
+Message-ID: <f4b11d03-13c2-4bfa-8a60-17a63030a4b9@kernel.dk>
+Date: Tue, 8 Dec 2026 07:09:30 -0700
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -94,77 +95,106 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
- Willem de Bruijn <willemb@google.com>, linux-bluetooth@vger.kernel.org,
- linux-input@vger.kernel.org, linux-ppp@vger.kernel.org,
- netdev@vger.kernel.org, linux-serial@vger.kernel.org,
- oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 2/6] tty: turn the line discipline read op into a
+ read_iter
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org,
+ dmitry.torokhov@gmail.com
 References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <2026120809-stubble-disloyal-f8c7@gregkh>
+ <20261207-nowait-tty-v1-2-ecbf614149f9@kernel.dk>
+ <sashiko-outbox-255840@kernel.org>
 Content-Language: en-US
 From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <2026120809-stubble-disloyal-f8c7@gregkh>
+In-Reply-To: <sashiko-outbox-255840@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/7/26 11:12 PM, Greg Kroah-Hartman wrote:
-> On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
->> Hi,
->>
->> ttys have no way of being told that a single read or write shouldn't
->> block. IOCB_NOWAIT is never looked at, and the files don't set
->> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
->> io-wq or issues it inline once poll says the tty is ready, where it can
->> then sleep in io_uring_enter().
->>
->> Patches 1-2 are prep. The line discipline read and write ops get the
->> kiocb rather than the file, and the read op becomes an iov_iter based
->> one, which gets rid of the 64 byte bounce loop and the cookie
->> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
->> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
->> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
->> failing a nowait write with -EINTR because io_uring task work is
->> pending, and patch 6 adds a selftest for the io_uring case.
->>
->> One behavior change to note from patch 2: with VMIN above 64, a
->> non-canonical read no longer returns after the first 64 bytes.
+On 12/7/26 11:03 PM, sashiko-bot@kernel.org wrote:
+>> @@ -2232,11 +2199,34 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct kiocb *iocb, u8 *kbuf,
+>>  	old_tail = ldata->read_tail;
+>>  
+>>  	add_wait_queue(&tty->read_wait, &wait);
+>> -	while (nr) {
+>> +	for (;;) {
+>> +		if (!nr) {
+>> +			size_t n = kb - kbuf, c;
+>> +
+>> +			if (copied + n == count)
+>> +				break;
+>> +
+>> +			/*
+>> +			 * The kernel buffer is full but the read isn't, hand
+>> +			 * it over first. atomic_read_lock stays held, so the
+>> +			 * read still returns contiguous data.
+>> +			 */
+>> +			up_read(&tty->termios_rwsem);
+>> +			c = copy_to_iter(kbuf, n, to);
+>> +			down_read(&tty->termios_rwsem);
+>> +			copied += c;
+>> +			kb = kbuf;
+>> +			if (c != n) {
+>> +				retval = -EFAULT;
+>> +				break;
+>> +			}
+>> +			nr = min(count - copied, sizeof(kbuf));
+>> +		}
 > 
-> So the goal here is to use io_uring for tty connections?  While that is
-> cool, who actually needs this?  Are people doing lots of tty connections
-> that they care about the overhead of a normal read/write?
+> [Severity: Medium]
+> Can a concurrent buffer flush during this unlocked copy_to_iter() cause
+> n_tty_read() to block indefinitely after already copying data to userspace?
 > 
-> Ok, as I write this, I guess cell modems would care as that's how cpus
-> are tied to them for network data, but even then, the overall speeds
-> seem quite low to require io_uring.
+> Once 64 bytes have been copied to kbuf and handed off to copy_to_iter()
+> with tty->termios_rwsem dropped, n_tty_flush_buffer() or isig() (which only
+> take exclusive termios_rwsem, not atomic_read_lock) can clear
+> ldata->read_buf:
+> 
+> CPU0                                CPU1
+> n_tty_read()
+>   down_read(&tty->termios_rwsem)
+>   copy_from_read_buf() /* 64B */
+>   up_read(&tty->termios_rwsem)
+>   copy_to_iter(kbuf, 64, to)
+>                                     n_tty_flush_buffer()
+>                                       down_write(&tty->termios_rwsem)
+>                                       reset_buffer_flags(ldata)
+>                                       up_write(&tty->termios_rwsem)
+>   down_read(&tty->termios_rwsem)
+>   copied += 64
+>   !input_available_p(tty, 0)
+>   n_tty_wait_for_input()            <-- blocks despite copied >= minimum
+> 
+> Because the !input_available_p() path does not check whether copied already
+> satisfies minimum (or copied > 0 in canonical mode), the reader sleeps in
+> n_tty_wait_for_input() while holding atomic_read_lock and ldisc_sem instead
+> of returning the bytes already copied.
+> 
+> In canonical mode, if another line arrives later, it is silently
+> concatenated onto the prefix of the flushed line.
 
-The goal is not specifically to use io_uring for tty connections, it's
-to ensure that the kernel drivers are sane and predictable and allow the
-use of proper nonblocking IO for any device type, really. We have a long
-history of shitty and unreliable nonblock semantics, and let's not get
-into the historical mistake that is O_NONBLOCK!
+Yep looks valid. The cookie continuation held termios_rwsem across those
+copies, so a flush couldn't get in between. I'll make the read return
+what it has if it finds the input gone after having handed data over,
+rather than go and wait for more.
 
-And while tty and model speeds are obviously low, there's no need to
-equate io_uring usage with only being for the fastest and lowest of
-lateancies. While it does do that, it's also just a generic async
-interface that you should be able to use across any file type,
-predictably.
 
-I sent out 11 short series for this, with the hopes of closing all of
-these gaps once and for all.
+> [Severity: Medium]
+> Does this loop introduce a performance regression on streaming reads larger
+> than 64 bytes by churning tty->termios_rwsem every 64 bytes and keeping
+> wait queued on tty->read_wait?
 
-> Anyway, sashiko turned up a few issues, if you want to address them?
+That's a deliberate tradeoff. The copy can fault, and I'd rather not
+have a reader sit in a page fault with termios_rwsem held, as that holds
+up anyone that needs it for writing, and with that the input path too.
+The first 64 bytes were always copied with the reader on the wait queue,
+this just extends that to the rest of the read.
 
-For sure, I'll take a look at them.
+> [Severity: High]
+> Will these continue paths bypass n_tty_check_unthrottle(tty) when the read
+> finishes on the next iteration?
+
+Yes, also valid. The continuation always ended with a call to
+n_tty_check_unthrottle(), and the loop doesn't reach it if the read
+filled up while there's more input left. Fixed in v2.
 
 -- 
 Jens Axboe
