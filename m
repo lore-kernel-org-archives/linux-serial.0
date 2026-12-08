@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754588;
-	b=qtjwwIjYcIQQlhQIFh8dFL1463B+zfLIlM+oNHQ8lgHDhzkzJfMW1i8+RfljtI/+w+db
-	 HOlBSuKVTm7/Gu1djqdWLPekhIrfGOeaMXB4QZ38h1mk6YWx/wUJ7LcFx6aCbBrqOby5f
-	 TtWVFJYRgbhsjj6K0lT9JXCiAk7YFZXQlJ/aQH/w7EKctGRWRSa6DVr++dGNAFPcKcDSL
-	 lM81mmPHFXn+qldiwplXu+FTATfsbxZg55tXkySbzmR3O/n9XGfYvR/yD2yEuieBotoI9
-	 ukJP2HbGuBLfLmYEwXdXtGRLCpfKjx75+FYZO23I0dq2adn4YdoyrrfZ2hy8/KHr90Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754588;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UsEGv8JGnU3YZOJ74lGiVD5L02PMpGUcdxJretmTkOw=;
-	b=knTpP6hi5+wd9o3RkB4q8rWQgBalg4BQDa0H1uDsG07gr1Om5m4YBdpKgDNSL+GIHLJP
-	 ajHrDGgxKyG1OFY+0pMEn3mQ8K7EMLqYr0MES96twxKjXKoObU1FYGdKPZm44SmnCjED2
-	 5oT0RDuUO8J03Y4El/SjmQGaHPzAjBYUbNxSCFFa2ePeu5tLtrVP7ey/6zM/yEsDuQsI7
-	 u4xoQGDmNqTa/6k75IDC2YwhcMrOZfh1fpv9tgaHoehopK16UsEvr7QgUl84RF0SRNU6j
-	 td+aDyWBU+7MjNrYZAGqI/FEtSpjef1AyErdt8lIKN1Z239/QyOsT6HvC8v4igsRIMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOSZj4vr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796754699;
+	b=wBBApHOA9AAV3epTPPy2UGQl3pU/e9CDMLxnnKOUpVT6ZLWZqs4gt9Sq3NEyyVOgmjvx
+	 fPGQIE3u+1eVOc+iudehBEDtOeTbKSPgELtD3Kp6SXOnBWwE6TucdXaKT6vqDzF3k5ewR
+	 lah+gfASXgKxFiCWJBelYetxOzI8MTYL4JTYJbFDWz8LgtrieVvKXgqcdoR059otpBLM4
+	 p0LBjXJXVXlr/my4ZclRDKns2YqvtCkjPPneiLN8rGeEoFpW5H8z7iLrelLDK5g/NnFnH
+	 VuYq3nK49Zk3EPI2lst5KdW7h8/q4qalRtF1pIBxVSsIhsaMzKUSrZbFq622S47SekA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
+	b=wU7C2F8iFqTCrBJaaQKVAGg9skaersdtd/XZwf9+Hqo95D5w1bI+CMdrf6R6jFJL0Ar8
+	 Tz56afrkdVJnfiMGJ4bL1YOL9ioMWiIXZoEHGm+FPzHUkWlEhFOgVWya26QkOsNChcpl3
+	 3vA2yfkAzLoMy7j/l180yXDrJgnI1w1nH18PV15hnl488JZv59j6SQgvGhvImGLJdi/9y
+	 ZbbCYxOjlIMKE6rBgHSy/SPizBkt3fH2X38MA9uIY5/ZS6fZVARJJ8cNjeWOXDhaMfdKF
+	 QlNUZbIYrdk/a7cl30YuIkiNb/TPdYemfTqD/D/M/kPKMcuAbkvj0dkhh9SwYcIYbqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMhnRgW+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
+Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4442B606A31D
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 18:29:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1308C606A333
+	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 18:31:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1308C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOSZj4vr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4EFD1F0092B;
-	Tue,  8 Dec 2026 18:29:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796754587;
-	bh=UsEGv8JGnU3YZOJ74lGiVD5L02PMpGUcdxJretmTkOw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BOSZj4vrxLq9C+clOfU8pvGj90QXZppT2F3ZAlUdDr/5RznLOjEQ7edtGaXfJr3g6
-	 CwtfoSnqdr/BG6JzapewiElSWmLs+X1kUfbo9Q5t1O+evb51jAstpCDEk6MP2SeXmR
-	 KmenejcRA7hSCj5YmMNbZ1GcythNnGgUmBs8W8cynk0Zc3fqY1sG9xAuRLnf7UsANb
-	 ZjlVwrR4quvqGt6Lr78KK4sorxnvV3EfCphZaPh+jfoEbpLrxhA+3J6rOMURCvN+hK
-	 GC1YsKreKqsbYh0908O/pNoKwHPiSq1BL3o3OFPRP89XvQZ32hncrKmq2jKEVEn45s
-	 9EAsSBERYkUAw==
-Message-ID: <sashiko-outbox-257253@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/7] serial: core: add atomic framed transmit execution
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
-References: <20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com>
- <20261208-submit-serial-framed-tx-v1-v1-2-07c7754dbdee@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMhnRgW+
+Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99e740a7131so10132241.2
+        for <linux-serial@vger.kernel.org>; Tue, 08 Dec 2026 10:31:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796754698; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ew0oD1uoR2ZhSuPDsdD6x8UnehRvWWYOe+90e5Btf5Ej6v4Zt0jokyB0jd+VozsSBQ
+         COHD+nmWNdvk+0hHeuaiKAQMbc5OO3QZKSi+svwBwD8azxhvqkGM0C1bNN8s2Jn/Jag2
+         X4raVWSiAvi8VOOIMMlCXfrCKRIyiVf0lXgnWZMnvke9jq+c1/HWHYPKNVtpk73/szzn
+         LmjYzZY506tgK7zIhbIb7nBswuM/I5YYoRdo2RyA9Z2dqDlbYJTY298Pk4gnEzQrd5dB
+         VChUDOHTzMZr2nJupTzoPATfFIFm7oHzqe4aCgnOi69WRzZJnhZvT/u0WN2J2eZIDjBR
+         SKUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
+        fh=aavOvtV619L5J0WGfOljogjhvORVtYnNbCxm7jv96OE=;
+        b=JnQKWC4vk+z/x4yd3+TYIHzir2naiQgrfCxG+3KweDcj3AXvMyMR7w/Ui57K9NesKK
+         kMF+cQTTkefvgNLvUrFxQvE7OLrolZYuqoSBU0mt76R/byQpmy9FDcUckZv8+BgFb0Vc
+         S00w0wAYKH5CZBMze5OUUQlWMig1DcYIwhLJYKWkAqH/G+1W72H6yOnSuBbvQ0/ZWeWZ
+         GVKHd5TZSlTdOcO8sZKghgxms2EcM9MNglB6c0gmJ1uzjyUoqjnLise6D/u3VtOPxARQ
+         m+ILzNJZSP3+SiyUz5pJ6GhYRhc8kxtyJmFqiSCMvAHCyZqqT8LTBUHEAPyDfqDqH8mG
+         HmDg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796754698; x=1797359498; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
+        b=hMhnRgW+cVT3SOMgOTZp73cy+dNeRkFKHluxwA608euM6gfkM8GDYbDV4o9XDeQAyc
+         lI76xclnaWJdbDN+9dwIbRffW6o/bVqJCJ1x+7220sTZX4Z3b8u27QNPK3yDuRToeEio
+         NesAn8U14n/qpLygxszHJWEDgxaZbZectaCz5qpgpUHEf2ZR+Cwj+TSEboQAmskc1+xt
+         l87J5fDmINgsKLP+QrCZOGWbrX+D2Qn+PSpr5FUkRMCtWBGN285LIA91IG0cAWbQhjE6
+         ecUyyc8dZPHrFTiJ9uwrz1L3AzDGnH9v3hbuZ2lKaVboChEqWCOna5unPxUCf4mdEFjW
+         cVMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796754698; x=1797359498;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
+        b=IpBZRSscjuuh31KAX0QhI2m8k2dNZIQW3ciujIpn5tEqBnADEc/zhQKGbcjbt/ZhGS
+         VsFIVHQdxvGhBpUCoEff6Jy56mZNKgLjM8CpmMv6SSw8CBSTCSH309DKGdZWkVBh75Bq
+         uzvX8HPnETsg/EgGfs5T/bOvjuJ6X3AiffppXFsMzmN0q6OY6faiQjhSxCX3VlPb0Es3
+         c9iSSyIAbiBJRm5gy/soqW5k8QBFMllrFQnuckuMo8CPagA6Aqe+x5GxLvFDqy5YQBN/
+         LREc6BeLug9Mj61NZl3pvy0mrqdozQ+qPdHtigXveOeQX1hId8aX27cNgjLuZjl1sdT1
+         c/Mw==
+X-Forwarded-Encrypted: i=1; AL+hErGzR2Fm+eMzr0LdNnFsIa4Jdz1fu218HFQ6YavTmE3AG1c2tbjwxa8RG9xqonAgzP2NDIGTxix+gNxqaso=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHg9PgKeUwas02nJa6H3okfbs7Sq9ud4WIZbNKn4zOfFllwOFkl
+	AjHt599FZNTnQT9CwzquOUbJrC8In23jD1BJwAE3dyLqQs50JEgFSok8t1rvIupxvM1BUaV/FUC
+	blaleAZpSVl+VdvekwMwQbc1hbz9BLXU=
+X-Gm-Gg: AZFdTZfYStwRxxk5A8mgJhJcxnb5gz4ML0swjv6AOav6jrrj0LJValaYQsA9/6ey+MT
+	ERVy07oloM4v3ccUzKM98aHgiHLup3d7RpIj69lB/OLzyjMJ3TMYDkk6tO6ve+3BqLlPoseDHYX
+	Cs6oIz2F0WCXs8f9qtByVUPNtxC5q9a+Rz1hafIdSuIV//55+/uUEB4UvUZnIWJiGTY3qf073cW
+	zj0TPotCvwMjngnBqXEXDMnfZZVgqJHMPPYpCZ17tjdn+pCsxfZUkdWKqDno3UbDMBen1Gg/UkE
+	nZjutsHRoQPZeKZ6tLNdgq6KZ0O+I6twGcc9UWASaRuhQ2tCkurLTuDXnw1ycClqgHzWWbpQ7Fl
+	430nnAbhyx/5dPXI9gQX1cCwjYldM0I1MvlCHHZuYftvvY2mAMymJb6AqB0LezooQLdlHozo+9i
+	YRzUHX5Vk9XpzxqqHUXGtRWSD0CNAF8q3bcITDya8JXJOm3dIwYl+cFeuBxqkeEifV8W5UUvztv
+	WkhxFs8TiH3skbduzur7/cjGVHuW68=
+X-Received: by 2002:a05:6102:6cf:b0:7d8:7198:9ff with SMTP id
+ ada2fe7eead31-7db48ac8f3cmr61428137.5.1796754697899; Tue, 08 Dec 2026
+ 10:31:37 -0800 (PST)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,441 +106,90 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:29:47 +0000
-
-Thank you for your contribution! Sashiko AI review found 14 potential
-issues to consider:
-- [High] serial: core: up to 62s TASK_UNINTERRUPTIBLE waits in
-  uart_framed_send()
-- [High] serial: core: TIOCSERWRITEMSG missing FMODE_WRITE check on
-  O_RDONLY fd
-- [Medium] serial: core: false -ETIMEDOUT after final transfer in
-  uart_framed_send()
-- [Medium] serial: core: RS-485 pre-send delay ignores deadline in
-  uart_framed_send()
-- [Medium] serial: core: fixed 1s TEMT slack in uart_framed_send()
-  wedges long frames
-- [Medium] serial: core: holding TTY and port locks across 60s framed
-  transmit waits
-- [Medium] serial: core: order-4 kmalloc via memdup_array_user() in
-  framed TX
-- [Medium] serial: core: framed_tx_active lockout bypassed on resume and
-  CTS changes
-- [Medium] serial: core: recovery close() stalls when framed_tx_active
-  is stuck true
-- [Medium] serial: core: uart_framed_wait_empty() polls xmit_fifo with
-  high-rate hrtimers
-- [Medium] serial: core: uart_framed_send() busy-spins up to tens of ms
-  without resched
-- [Medium] serial: double-counted wire_ns in uart_framed_send() deadline
-  check
-- [Low] serial: core: uart_framed_send() restarts ioctl after
-  finish_frame() failure
-- [Low] serial: core: uart_get_framed_caps() mishandles detached or
-  hung-up ports
---
-
-commit 45f6a3429d769d0dc4bf47f39bb47de417f8dc04
-Author: James Hilliard <james.hilliard1@gmail.com>
-
-serial: core: add atomic framed transmit execution
-
-This commit implements the TIOCGSERMSGCAPS and TIOCSERWRITEMSG ioctls in
-serial core to execute an atomic sequence of UART frames separated by
-post-TEMT guard and start-to-boundary intervals.  It also adds optional
-write_frame(), prepare_frame(), and finish_frame() uart_ops callbacks and
-exports tty_write_lock() and tty_write_unlock().
-
-> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
-_core.c
-> index 98c78e2c7e875..3098a70855e7d 100644
-> --- a/drivers/tty/serial/serial_core.c
-> +++ b/drivers/tty/serial/serial_core.c
-
-[ ... ]
-
-> @@ -1057,6 +1078,556 @@ static int uart_set_info_user(struct tty_struct *=
-tty, struct serial_struct *ss)
-
-[ ... ]
-
-> +static int uart_framed_copy_transfers(struct uart_framed_message *messag=
-e)
-> +{
-> +	unsigned int count =3D message->header.transfer_count;
-> +	struct serial_ioc_transfer *transfers;
-> +	size_t total =3D 0;
-> +	unsigned int i;
-> +	u8 *buf;
-> +
-> +	transfers =3D memdup_array_user(u64_to_user_ptr(message->header.transfe=
-rs),
-> +				      count, sizeof(*transfers));
-
-[Severity: Medium]
-Can memdup_array_user() trigger order-4 allocation failures here?
-
-With UART_MSG_MAX_TRANSFERS set to 1024 and sizeof(*transfers) at 48 bytes,
-this requests up to 48 KiB of physically contiguous memory while holding
-tty->ldisc_sem and tty->atomic_write_lock, exceeding PAGE_ALLOC_COSTLY_ORDER
-on 4 KiB page systems and risking -ENOMEM or direct reclaim stalls under
-fragmentation.
-
-Since message->transfers is only read by the CPU, switching to
-vmemdup_array_user() and kvfree() in uart_framed_message_free() would match
-message->tx_buf.
-
-[ ... ]
-
-> +static int uart_framed_sleep_until(ktime_t expires, bool interruptible)
-> +{
-> +	for (;;) {
-> +		s64 remaining_ns =3D ktime_to_ns(ktime_sub(expires, ktime_get()));
-> +
-> +		if (remaining_ns <=3D 0)
-> +			return 0;
-> +		if (interruptible && signal_pending(current))
-> +			return -ERESTARTSYS;
-> +
-> +		if (remaining_ns <=3D UART_MSG_BUSY_WAIT_NS) {
-> +			ndelay(remaining_ns);
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Can a multi-frame message on a fast UART busy-spin for tens of milliseconds
-without yielding?
-
-At 1 Mbps or faster (frame_time <=3D 10 us), uart_framed_wait_empty() sets
-poll_ns <=3D UART_MSG_BUSY_WAIT_NS during its 50 us fast-poll window, so sh=
-ort
-1-byte transfers with guard_ns <=3D 10 us stay inside this ndelay() path for
-the wire wait, TEMT polling, and guard interval.  Because uart_framed_send()
-loops up to 1024 transfers with no cond_resched(), a single ioctl can spin
-uninterrupted for 20 to 70 ms on CONFIG_PREEMPT_NONE or
-CONFIG_PREEMPT_VOLUNTARY kernels, delaying RCU grace periods and scheduling.
-
-[ ... ]
-
-> +static int uart_framed_software_empty(struct uart_port *uport)
-> +{
-> +	guard(uart_port_lock_irqsave)(uport);
-> +
-> +	if (uart_tx_stopped(uport))
-> +		return -EBUSY;
-> +	if (!uport->x_char && kfifo_is_empty(&uport->state->port.xmit_fifo))
-> +		return 1;
-> +
-> +	uport->ops->start_tx(uport);
-> +	return 0;
-> +}
-> +
-> +static int uart_framed_wait_empty(struct uart_port *uport, ktime_t deadl=
-ine,
-> +				  bool include_software, bool interruptible)
-> +{
-> +	ktime_t fast_poll_end =3D ktime_add_ns(ktime_get(),
-> +					    UART_MSG_FAST_POLL_NS);
-> +
-> +	for (;;) {
-> +		int software_empty =3D 1;
-> +		s64 remaining_ns;
-> +		u64 min_poll_ns;
-> +		u64 poll_ns;
-> +		ktime_t now;
-> +
-> +		if (include_software)
-> +			software_empty =3D uart_framed_software_empty(uport);
-> +		if (software_empty < 0)
-> +			return software_empty;
-> +		if (software_empty &&
-> +		    (uport->ops->tx_empty(uport) & TIOCSER_TEMT))
-> +			return 0;
-> +
-> +		now =3D ktime_get();
-> +		remaining_ns =3D ktime_to_ns(ktime_sub(deadline, now));
-> +		if (remaining_ns <=3D 0)
-> +			return -ETIMEDOUT;
-> +
-> +		min_poll_ns =3D !include_software &&
-> +			      ktime_before(now, fast_poll_end) ? 1 :
-> +			      UART_MSG_FAST_POLL_NS;
-> +		poll_ns =3D clamp_t(u64, uport->frame_time,
-> +				  min_poll_ns, UART_MSG_MAX_POLL_NS);
-> +		if (uart_framed_sleep_until(ktime_add_ns(now,
-> +							 min_t(u64, poll_ns,
-> +							       remaining_ns)),
-> +					    interruptible))
-> +			return -ERESTARTSYS;
-> +	}
-> +}
-
-[Severity: Medium]
-Why does draining xmit_fifo poll at single-character intervals with
-zero-slack hrtimers?
-
-When TIOCSERWRITEMSG runs after ordinary writes, uart_framed_wait_empty()
-ignores the queued byte count and wakes every 50 us to 1 ms via
-schedule_hrtimeout().  Draining a full 4 KiB xmit_fifo at 115200 baud
-triggers roughly 4096 hrtimer interrupts, IRQ-disabling uport->lock
-acquisitions contending with the UART ISR, and redundant ops->start_tx()
-calls.  Waiting on tty->write_wait or scaling the sleep by kfifo_len() would
-avoid the polling storm.
-
-[ ... ]
-
-> +static void uart_framed_end(struct uart_port *uport, bool safe_boundary)
-> +{
-> +	guard(uart_port_lock_irqsave)(uport);
-> +
-> +	/*
-> +	 * Keep the port exclusively owned if the transmitter failed to reach a
-> +	 * physical boundary. Closing and reopening the port performs recovery;
-> +	 * allowing normal output here could append it to an incomplete frame.
-> +	 */
-> +	if (!safe_boundary)
-> +		return;
-
-[Severity: Medium]
-Is the framed_tx_active lockout bypassed on suspend/resume and CTS changes?
-
-When a failed boundary leaves framed_tx_active set until close and reopen,
-uart_resume_port() calls ops->startup() directly (skipping
-uart_port_startup()) and unconditionally invokes ops->start_tx() without
-checking framed_tx_active.  Similarly, uart_handle_cts_change() and
-uart_change_line_settings() call ops->start_tx() or ops->stop_tx() without
-checking framed_tx_active.
-
-On 8250 DMA ports, serial8250_start_tx() takes a runtime PM reference and
-asserts RS-485 RTS before serial8250_tx_dma() bails out on
-uart_tx_stopped(), leaking the runtime PM reference and leaving RTS
-asserted.
-
-[Severity: Medium]
-Will closing the port to recover from a stuck framed_tx_active stall for
-closing_wait?
-
-While framed_tx_active stays true, normal writes and N_TTY echo still queue
-bytes into state->port.xmit_fifo that can never drain.  When the last fd is
-closed, tty_port_close_start() only flushes for tty->flow.tco_stopped and
-then calls tty_wait_until_sent(tty, port->closing_wait) while holding
-tty_lock(tty), hanging for 30 seconds by default (or indefinitely if
-closing_wait is 0).
-
-[ ... ]
-
-> +	for (i =3D 0; i < message->header.transfer_count; i++) {
-> +		const struct serial_ioc_transfer *transfer =3D
-> +			&message->transfers[i];
-> +		const u8 *buf =3D message->tx_buf +
-> +				message->header.completed_bytes;
-> +		u64 wire_ns =3D (u64)uport->frame_time * transfer->len;
-> +		u64 frame_ns =3D wire_ns + max3(transfer->guard_ns, after_ns,
-> +					      transfer->min_interval_ns);
-
-[Severity: Medium]
-Does frame_ns double-count wire_ns against min_interval_ns?
-
-When write_frame() populates *start at submission time (such as PIO ports),
-min_interval_ns is measured from start rather than after TEMT, so the actual
-transfer duration is max(wire_ns + max(guard_ns, after_ns),
-min_interval_ns).  Adding wire_ns on top of min_interval_ns and using
-frame_ns as a hard pre-send deadline check rejects valid explicit-timeout
-requests with -ETIMEDOUT or aborts multi-frame messages mid-sequence even
-when plenty of time remains before deadline.
-
-[ ... ]
-
-> +		ret =3D uart_framed_prepare_frame(uport, deadline);
-> +		if (ret)
-> +			break;
-> +
-> +		ret =3D uart_framed_sleep_until(ktime_add_ns(ktime_get(),
-> +							   before_ns), true);
-> +		if (!ret && ktime_after(ktime_add_ns(ktime_get(), frame_ns),
-> +					deadline))
-> +			ret =3D -ETIMEDOUT;
-
-[Severity: Medium]
-Should before_ns + frame_ns be checked against deadline before calling
-uart_framed_prepare_frame()?
-
-As written, when less than before_ns + frame_ns remains before deadline,
-this asserts RS-485 TX direction control and sleeps the full
-delay_rts_before_send (up to 100 ms) past deadline before returning
--ETIMEDOUT without sending any bytes, spuriously keying the half-duplex bus.
-
-[ ... ]
-
-> +		if (ret) {
-> +			if (uart_framed_finish_frame(uport))
-> +				*safe_boundary =3D false;
-> +			break;
-> +		}
-
-[Severity: Low]
-If a signal interrupts the before_ns sleep on transfer 0 and
-uart_framed_finish_frame() fails, does this return -ERESTARTSYS on a wedged
-port?
-
-The finish_frame() error is discarded while *safe_boundary becomes false,
-and the post-loop check only converts -ERESTARTSYS to -EINTR when
-completed_transfers is non-zero.  With SA_RESTART, the kernel restarts
-TIOCSERWRITEMSG onto the now-locked-out port and fails with -EBUSY instead
-of reporting the finish_frame() failure.
-
-> +
-> +		/* A started frame always reaches its safe boundary before return. */
-> +		estimate =3D ktime_add_ns(start ?: ktime_get(), wire_ns);
-> +		uart_framed_sleep_until(estimate, false);
-> +		ret =3D uart_framed_wait_empty(uport,
-> +					     ktime_add_ns(estimate,
-> +							  UART_MSG_SLACK_NS),
-> +					     false, false);
-> +		if (ret) {
-> +			*safe_boundary =3D false;
-> +			break;
-> +		}
-
-[Severity: Medium]
-Is a fixed 1-second UART_MSG_SLACK_NS too tight for long frames with normal
-baud-rate tolerance?
-
-A long transfer near UART_MSG_MAX_TIMEOUT_NS (for example 256 bytes at B50,
-or a 4 KiB DMA frame at B1200) takes 34 to 51 seconds on the wire, where a
-normal 2-3.5% slower clock divisor adds over 1 second beyond the nominal
-estimate.  Timing out here sets *safe_boundary =3D false, skips finish_fram=
-e()
-(leaving RS-485 RTS asserted), and wedges normal TX until reopen even when
-the caller's deadline has not expired.
-
-[Severity: High]
-Can a single slow frame put the caller into TASK_UNINTERRUPTIBLE for up to
-62 seconds while holding TTY and port locks?
-
-Once write_frame() succeeds, uart_framed_sleep_until() and
-uart_framed_wait_empty() sleep uninterruptibly for wire_ns plus slack,
-after_ns, and guard_ns while holding tty->ldisc_sem, tty->atomic_write_lock,
-tty->termios_rwsem, and state->port.mutex.  An unprivileged user with port
-access can configure a low baud rate such as B50 and trigger a non-killable
-wait that exceeds the 20-second task freezer timeout (failing system
-suspend), stalls port hot-unplug on global port_mutex, and can trigger
-hung-task warnings.
-
-[ ... ]
-
-> +		message->header.completed_transfers++;
-> +		message->header.completed_bytes +=3D transfer->len;
-> +		if (ktime_after(boundary, deadline))
-> +			return -ETIMEDOUT;
-> +	}
-> +
-> +	if (i =3D=3D message->header.transfer_count)
-> +		return message->total_bytes;
-
-[Severity: Medium]
-Should this deadline check be skipped on the final transfer?
-
-When normal baud tolerance or TEMT polling jitter pushes the last frame's
-boundary past deadline by even 1 ns, this returns -ETIMEDOUT even though all
-transfers, bytes, finish_frame() calls, and post-frame guard intervals have
-finished, which can mislead callers into retrying a completed message.
-Guarding the check with i + 1 < message->header.transfer_count avoids the
-false timeout.
-
-[ ... ]
-
-> +	scoped_guard(mutex, &state->port.mutex) {
-> +		uport =3D uart_port_check(state);
-> +		if (!uport || !uart_framed_supported(uport))
-> +			return -EOPNOTSUPP;
-
-[Severity: Low]
-Should !uport return -EIO here and also re-check tty_io_error(tty) under
-state->port.mutex?
-
-Conflating !uport with !uart_framed_supported(uport) reports -EOPNOTSUPP on
-a detached port, and checking tty_io_error(tty) only unlocked in
-uart_ioctl() lets a concurrent hangup return 0 instead of -EIO, unlike
-uart_framed_run() and the main uart_ioctl() path.
-
-[ ... ]
-
-> +static int uart_framed_run(struct tty_struct *tty,
-> +			   struct uart_framed_message *message)
-> +{
-> +	struct uart_state *state =3D tty->driver_data;
-> +	struct uart_port *uport;
-> +	int ret;
-> +
-> +	ACQUIRE(rwsem_read_intr, termios)(&tty->termios_rwsem);
-> +	if (ACQUIRE_ERR(rwsem_read_intr, &termios))
-> +		return -ERESTARTSYS;
-> +	ACQUIRE(mutex_intr, port_lock)(&state->port.mutex);
-> +	if (ACQUIRE_ERR(mutex_intr, &port_lock))
-> +		return -ERESTARTSYS;
-
-[ ... ]
-
-> +static int uart_framed_write(struct tty_struct *tty,
-> +			     struct uart_framed_message *message)
-> +{
-> +	struct tty_ldisc *ld;
-> +	int ret;
-> +
-> +	ld =3D tty_ldisc_ref_wait(tty);
-> +	if (!ld)
-> +		return -EIO;
-> +	if (ld->ops->num !=3D N_TTY) {
-> +		tty_ldisc_deref(ld);
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	ret =3D tty_write_lock(tty, false);
-
-[Severity: Medium]
-Is it safe to hold tty->ldisc_sem, tty->atomic_write_lock,
-tty->termios_rwsem, and state->port.mutex continuously across up to 60
-seconds of framed transmit waits?
-
-While tty->termios_rwsem is held for read, any concurrent writer (such as
-TIOCINQ or TCSETS) queues behind it and causes rwsem writer-fairness to
-stall n_tty_receive_buf_common() and n_tty_read(), dropping incoming RX
-bytes.  Holding port->mutex and ldisc_sem for that long also stalls
-uart_hangup() on system_wq and blocks serial_core_unregister_port() while it
-holds global port_mutex across all serial ports.
-
-[ ... ]
-
-> @@ -1598,6 +2169,10 @@ uart_ioctl(struct tty_struct *tty, unsigned int cm=
-d, unsigned long arg)
-> =20
->  	if (tty_io_error(tty))
->  		return -EIO;
-> +	if (cmd =3D=3D TIOCGSERMSGCAPS)
-> +		return uart_get_framed_caps(state, uarg);
-> +	if (cmd =3D=3D TIOCSERWRITEMSG)
-> +		return uart_write_framed_message(tty, uarg);
-
-[Severity: High]
-Does TIOCSERWRITEMSG allow an O_RDONLY file descriptor to transmit on the
-wire?
-
-vfs_ioctl() does not enforce FMODE_WRITE from ioctl direction bits, and
-tty_ioctl() forwards TIOCSERWRITEMSG to tty->ops->ioctl() without checking
-file->f_mode & FMODE_WRITE or passing struct file * down to uart_ioctl().
-An unprivileged process with only a read-only fd can therefore transmit up
-to 1 MiB of arbitrary data and hold the port's write and termios locks for
-up to 60 seconds.
-
-In addition, uart_framed_write() acquires tty->ldisc_sem and
-tty->atomic_write_lock and faults user memory in
-uart_framed_copy_transfers() before uart_framed_preflight() checks
-uart_framed_supported() or console status, so an O_RDONLY holder can also
-stall writers on non-framed ports or readable consoles via a slow FUSE or
-userfaultfd mapping.  Checking !(file->f_mode & FMODE_WRITE) in tty_ioctl()
-(as tioccons() does, returning -EBADF) would close this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-submit-ser=
-ial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com?part=3D2
+References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
+ <2026120809-stubble-disloyal-f8c7@gregkh> <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
+In-Reply-To: <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 8 Dec 2026 11:31:26 -0700
+X-Gm-Features: Aa3M54pwP_ChFYes77yYFEyJHk8oNUU3pSOo_jtcQSuOnecEE-Cx7FAOnOjtRnQ
+Message-ID: <CADvTj4o=rWqqEg4Kn8muLfXRkX4ECsNqRgRczunuG0NvhAUF6g@mail.gmail.com>
+Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Shuah Khan <shuah@kernel.org>, Daan De Meyer <daan@amutable.com>, 
+	Christian Brauner <brauner@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, 
+	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Tue, Dec 8, 2026 at 6:29=E2=80=AFAM Jens Axboe <axboe@kernel.dk> wrote:
+>
+> On 12/7/26 11:12 PM, Greg Kroah-Hartman wrote:
+> > On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
+> >> Hi,
+> >>
+> >> ttys have no way of being told that a single read or write shouldn't
+> >> block. IOCB_NOWAIT is never looked at, and the files don't set
+> >> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+> >> io-wq or issues it inline once poll says the tty is ready, where it ca=
+n
+> >> then sleep in io_uring_enter().
+> >>
+> >> Patches 1-2 are prep. The line discipline read and write ops get the
+> >> kiocb rather than the file, and the read op becomes an iov_iter based
+> >> one, which gets rid of the 64 byte bounce loop and the cookie
+> >> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+> >> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+> >> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+> >> failing a nowait write with -EINTR because io_uring task work is
+> >> pending, and patch 6 adds a selftest for the io_uring case.
+> >>
+> >> One behavior change to note from patch 2: with VMIN above 64, a
+> >> non-canonical read no longer returns after the first 64 bytes.
+> >
+> > So the goal here is to use io_uring for tty connections?  While that is
+> > cool, who actually needs this?  Are people doing lots of tty connection=
+s
+> > that they care about the overhead of a normal read/write?
+> >
+> > Ok, as I write this, I guess cell modems would care as that's how cpus
+> > are tied to them for network data, but even then, the overall speeds
+> > seem quite low to require io_uring.
+>
+> The goal is not specifically to use io_uring for tty connections, it's
+> to ensure that the kernel drivers are sane and predictable and allow the
+> use of proper nonblocking IO for any device type, really. We have a long
+> history of shitty and unreliable nonblock semantics, and let's not get
+> into the historical mistake that is O_NONBLOCK!
+>
+> And while tty and model speeds are obviously low, there's no need to
+> equate io_uring usage with only being for the fastest and lowest of
+> lateancies. While it does do that, it's also just a generic async
+> interface that you should be able to use across any file type,
+> predictably.
+
+One rather common issue I've run into is that uart TX doesn't have
+a good way to provide frame separation, we can kind of hack around
+this issue in userspace but it's not ideal so I had prototyped using
+io_uring to allow submission of multiple opaque frames:
+https://lore.kernel.org/all/20261208-submit-serial-framed-tx-v1-v1-0-07c775=
+4dbdee@gmail.com/T/
+
+>
+> I sent out 11 short series for this, with the hopes of closing all of
+> these gaps once and for all.
+>
+> > Anyway, sashiko turned up a few issues, if you want to address them?
+>
+> For sure, I'll take a look at them.
+>
+> --
+> Jens Axboe
+>
