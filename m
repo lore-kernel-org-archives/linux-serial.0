@@ -1,93 +1,98 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796764778;
-	b=rnHMs0DToc13qL+h555sOy0QO6LUi0AX5MpqYzQOHmMB1XwrTz+vXi64fUE42+qRo/eM
-	 ZUH2sMclMDeUU1LO4Zd6d48ygmiuVt49xx6pI/Z4Ui6rkQJo7o/T5Ac+oQ5+INhC8g2KR
-	 PtowJ6/1ortLy/QOWgJFXnuMsq3VJDrMvOoHaaPso46jUSdNdex05zdtZjMYLoGeYohs5
-	 CltDrSPqvOT6jJR799iBThgrxSbQl1eLukWml8CYDbXJp086TR3DFkjXIjWltaI/OPEGB
-	 zh+z05FUCa7WPxBpizZEIBxn+2AnfzIuIgVq+oDJUHUny06Uim/HD/ZwSoVpzJwAaGA==
+	t=1796764779;
+	b=sSVzcSHiVmEYZ2QRvp6aJOLPt9mYJhG/rmz/WnqbrZsgfmumSivbgRJuhtDUHOtBpd9N
+	 E227g8QjNMzqSWWQmr52akLjkJ3dzuSRxpB0DyhXbh7fzv2cxegwa5DOtCejL3YaYNTJh
+	 Jmqv5tvmSZY4re2CC0vDNSqzMfrNYlB6sHdX4XW39986XVus7rVLk3zcnpDPaqQDdXksC
+	 Wd9WD0KfqWNrMF5S1G1TH2np6+HA//U+sMW1ix/GBvhvWYDWJFQck6/aD+Q1gfo4R02MC
+	 v7G4Gv3LzZJP9IMmvPS7PS69pmXOVDdkpJD56p7aKCxem/+kLx55wmq6bZPw79CY6YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796764779;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=ImR2i+Q8Avanbefk0mxE/fh9oCCwnUXQ6mY7AVOPxX8=;
-	b=A7oSdNkYUZITrmfjW4zPsMHwO5SbO1iHGyDIBCUpSSQMeqx+MqQhI5GLxKIQZDd1p19r
-	 MopenQb42QLsX60oddnQAprOe6OpHv1da1p2WUh3wv7jJpO9vCyBEG1u368ovnm3wRzQ9
-	 0ZwFk7VQRRtjyNK+g6sc9IcrBMFPvUHsFg44w3yBKbd486ytJzkq+SMLWUI/fWi19OrJo
-	 SNRLnR+6LKfLBn7cCCeLKUwf3iE8s31ZbNdmsFVSeOPUzvfEcCUQEQDMtpbREkv54mCNn
-	 ID3pN5HZhUaQ64VFNFOIyaneJtAdQzG+l23xnOb2dGLnQiexpABzFNKt/cNmWbVQ+QQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding;
+	bh=Jr14+txk/mx96aGf4TPu+Gcrfh7dsdLA08XzRoeaZiU=;
+	b=HrO+Ii0QvhA1ytlbwkVFjXtGqWnnjcaSTIRtu28gI3sSyZL2pGdl1DYVnCGKrw/KBMkD
+	 +NDdVbolhFN2KemOWxps+tW5vv83LD5uaHff7XyjEi4xnpS6C+kqXVpn9gMxHlAhaFzWR
+	 s7lvdjB+5RIZfQfJQ1goHEyrN753+Ur2qRG8tjbZ6MxmwPmpqMyYuSjLWC/UCD2A0Z1y2
+	 PC+YaWZ+HjUuoeNijb9r+ybodZU0hokO3wNRbO9JyNuucJuy4ZuQCyZvlDZsXp3K4/N3m
+	 pLaLBjO1ljITRH29AyTVKbSHIw+i0kOKqCmTdtHjYPHiZkojjlS3wrvbbwq6vbxhMow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nKppLPZO;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TBxpGRRI;
 	arc=none smtp.remote-ip=209.85.221.43
 Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60CAB606A32D
-	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 21:19:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60CAB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FFF606A33C
+	for <linux-serial@vger.kernel.org>; Tue,  8 Dec 2026 21:19:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49FFF606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nKppLPZO
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso314077f8f.0
-        for <linux-serial@vger.kernel.org>; Tue, 08 Dec 2026 13:19:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TBxpGRRI
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso314095f8f.0
+        for <linux-serial@vger.kernel.org>; Tue, 08 Dec 2026 13:19:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796764776; x=1797369576; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ImR2i+Q8Avanbefk0mxE/fh9oCCwnUXQ6mY7AVOPxX8=;
-        b=nKppLPZO1cVlq5lyZs4qj0UHHJBk/BaoVFBfNCpDRwDB7PAERuYfghkCOgKq8sd/L+
-         WB4hU0+OJWKrx/crB2mG+lWu9pB/7jMlZEZWEJy0KgQtTGegTjx+GWyqipnVJwF1L1u6
-         fCVAlnekLscGHjXnOeXlsMAJ/JhYGvFpR763s5AmObtPrdazNS+p1gTfb7RpYSEl9rH0
-         IOVPXJq+6iDLT5FOdxa0jzS3VgWI3zm/S1X4yl8Zr7DCObDGcXnk+pUbEediT33pCD6q
-         IkYJ4YhgrLLZ20ROZglNxJepvO9kBySzKdFtGM3r2sz74uU6X31C3EfgNrib76FOwOnU
-         z0GA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796764776; x=1797369576;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=baylibre.com; s=google; t=1796764777; x=1797369577; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ImR2i+Q8Avanbefk0mxE/fh9oCCwnUXQ6mY7AVOPxX8=;
-        b=WzApt+pWXqFjEFEW0HnBW2OnTgnCns4g5yTEIh3lSUzMQbiTYCrUBGTsPHTGvH8Uin
-         As2N9zLwFXphml05iT+IjT5IKhBJvM+Z1PhalgWgnUvFCaeUecqJxtSPo5BTvgVQvJfh
-         xPHRUGOVguNFZRx4F+I0WsPQh9qFCf0kiz/I7C4HiMbKl23DY6fm69i5Ptw+484i1DVV
-         bWCVe7+y9+kAgzFsrbLlItFWVzjgtxckhl7X2JvQ7dCDQLczDE9swlAtAN95GmwXQAuT
-         hx/Xp40xYhfK5rW2LiynZl14YFhWRgUhePp6WaXKHgA/kLV0itOPpRGXlj7iR8jhBWN4
-         u/7w==
-X-Forwarded-Encrypted: i=1; AL+hErEYynmagrpfcD9lxesOJlEiLeES9/gqPHDNOb/w42cMtlAZEZm778qdOy25sn32SKfugzOZUPMb3SjmK24=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4sl772+MnRbLU7nG+3bLZZ2hASPIgENsvuvSVWDI4eUmYaDRH
-	NBQ5xKDQsUFnGjmjKEqWcNTkFqtuLScmQ6jeJaQ9Mh3UHP/mzXG4klZ0fY9tK7FjVKw=
-X-Gm-Gg: AZFdTZfOT0B/sXsapeuuLDsxuUbkRFsdp2VsnvKr3kdt6IWSNSneL02gjpn34OhFzIH
-	pa7q2J0hjbQRIsCCmLO3hDz6miI0JKreRheI7t1u8wORecWVvBoR4NfDqERR3thlgwKLJyfwHwi
-	0q/ZOICkblS9YzIAJ8+8bQL7+A+5oTlwGbWxEiPDOHQyWxm/wBobru76+k6PbGeg1hNdvwsb360
-	wKpKlN/szZyM9fZLJKziEJGU8ve8IaV8OobGbk3tTnZkXhjk9NLgJrkh+FHpuWK8Vx5eNuLy8m0
-	hf1xOTL1ZkXpPIsF2bySJCOnc0Yf53i8RsRLHQU8gxaoxFZTw4m7SWeuc5El4khmtnQykY99Z0k
-	I0wCKFdNSQF00a2tcHP8+tjLEoqkeJDhIH54dZ6n2S74VtRzhKuxK9RIwu2/Giy4xsf4PRcToKR
-	ybl8jpyQSC+Ua0KxbrDoUpFRGsHk6gE9X2WR7Bz1NE8bxdMbFHE+RJ3hDsqvRJs1Vu4R/YdCHWJ
-	OmRtOWGb7bBU4LLcLotStu9H4FTYzst8rD2Oa15ZGPC0LE0nWo7oQePgOsfaozff6UjIqL0AMGo
-	vyT/IFjuKOOBX7s6QyAZUy3f3BIDiW7KY/hGn9MLSSYrJSivURPg4Ho=
-X-Received: by 2002:a05:6000:2997:10b0:48e:3bc4:a367 with SMTP id ffacd0b85a97d-4e04940bdbamr965143f8f.33.1796764775723;
-        Tue, 08 Dec 2026 13:19:35 -0800 (PST)
+        bh=Jr14+txk/mx96aGf4TPu+Gcrfh7dsdLA08XzRoeaZiU=;
+        b=TBxpGRRI03xzMfA+CGfdznCn4ibgmvkCxlhAExT8ncYexiRQ+KmCgPtkZVTG3ww8pM
+         eTpKxMw4bAp7K7D8GxthGra0Nzlv62DOBxaztFCDC6gKsDwI79R9EcwHvjXq1rViyC1x
+         NCRmEoVG100vKq+9cF/L/lWoOtyXGKQ6v21g+rvaQX3i8FyAa8F6BGODDJyonZpdjh8p
+         Re05/GEuW1jaYGOdn8kAsyFVWgpoO4WBLmFlg4DetKs+e0Cm6cHgQ4Bz5wwLw64qDs3b
+         VHmOiTCq2n1GKYoBy0CHIQV4lmMV2m8/URXB39MK/xblDbfki9CZtyprUCp6U8d5z174
+         tXBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796764777; x=1797369577;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jr14+txk/mx96aGf4TPu+Gcrfh7dsdLA08XzRoeaZiU=;
+        b=aznqNkJdvOfyYb33i9NeGIPl0GsWR5ATEYg+D4EjrCKPFaU5jeA6YG8k/3qBFeg5ie
+         blYiboatO4PwbRUgj3Mh09WkVwluyHZ/X9RhCefwm+klPSKibpdcdj21+QTR+T4qPsKU
+         YhYF8JkJ6TGsMyjlMFz1EI4vG73DZvwyNuFYakXmLul9v8x29qlqYElDf2TSVIv0sphF
+         zW0B2tJsTKc6dqtF+ys48PTUut1g1j+wKzhFlIGjVJyLQcHztDpX2AdwT1PXavG+Wmn8
+         xADMEbLUxCFr0JPhrfnaEz9YadoMJTb9pRvrY+tH9TNU81WBOl1zodVwVJ5xjCqMd7ad
+         Nc3g==
+X-Forwarded-Encrypted: i=1; AL+hErFkm9IH0IhmxYEu/fYqVlm6efBTRNPTHw8AO6ltoTm1NdLGf3X2fnb/Bg5xevkMnrWF+leXvvlwTRtpG50=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFchvxK6v2TXkQDmhS/DNIuNEq1etYDOqQus91wFR5VagM5DN58
+	iYNe8WHGgvQzQDXiMVEAFs0VkCxeDVO9bADkdrd36J04X2rh/lHJgOL9LkeQYGoxyW6a9l+IWPh
+	6n8sizEs=
+X-Gm-Gg: AZFdTZdp1iU7iPJs1dZjBtHVy2xhgAFfZnqARvABDH35/2+KjUwT/LFzTU49siThpb9
+	WpPrtj/KHe3nDJNb+mXBppZCaGGyQooW6/amIBAGdSeCSPhrlADJ2qWD4a7JQ3iQQxWbsMg9X52
+	elIT4OEVFTFDwhzQoNWIggJkhDNp9beUPW9Vo9XOvJ8hEK1LYq+A0CM3jefp8xYNU/Tu99w8sLh
+	gUyuPU0184UOx8i23CewbsudpR9o4HpJdpidC+uMZ4wzNKK5XZ/MM5gpX59/nNd604CqUTRHGpE
+	QMTJye1TXfJVn+17xJ1Qt1XTRCjZ/HMMzb8vFrkDQypQqjpG/JWuQu58seqzf95uwk/lOUKAVrS
+	30yqSCQgAx5sxWHVWTN9+0B8LsCfAxaEqIUHVapdkA+6DG6LCw8hZDz44aM/T5JfW7SEOTW1F/v
+	oW6UgfIWkNsZG+DMsFsC7lBiNTnfyxxIbR1Vwb6dnlkvTiEkjEuVTFLJ67A6NU7aNtXYAVj8qGW
+	mzCMJIgWQz+L0a19hmgYsoTJk9nWYyRmkkyhei9745vnjIVVRj1NfN99m+te1lAM29i4U3kyOOz
+	owakfYAT7thh86cyOIm+QIK7OzQeSeDVwg==
+X-Received: by 2002:adf:f9c6:0:b0:4dd:46df:f17d with SMTP id ffacd0b85a97d-4e049f8a500mr892728f8f.40.1796764777605;
+        Tue, 08 Dec 2026 13:19:37 -0800 (PST)
 Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e0291f1608sm1421263f8f.40.2026.12.08.13.19.33
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e0298adfc2sm1477072f8f.48.2026.12.08.13.19.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 13:19:35 -0800 (PST)
+        Tue, 08 Dec 2026 13:19:37 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>,
 	Hugo Villeneuve <hugo@hugovil.com>
 Cc: linux-kernel@vger.kernel.org,
 	linux-serial@vger.kernel.org
-Subject: [PATCH v2 0/2] serial: sc16is7xx: Two simplifications
-Date: Tue,  8 Dec 2026 22:19:20 +0100
-Message-ID: <cover.1796764294.git.ukleinek@kernel.org>
+Subject: [PATCH v2 1/2] serial: sc16is7xx: Drop usage of <linux/mod_devicetable.h>
+Date: Tue,  8 Dec 2026 22:19:21 +0100
+Message-ID:  <18e011af96593ce97741af455795c290ef54a282.1796764294.git.ukleinek@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796764294.git.ukleinek@kernel.org>
+References: <cover.1796764294.git.ukleinek@kernel.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -98,35 +103,53 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=788; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=gjDrLNiWA1W1ojinr8FdnrlK6A4POowM81YFVJ5orOU=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrGHRYICXHrivT1PHeqFm8gd05DW3ebDEdeFN0w R1/sJEtfPCJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxh0WAAKCRCPgPtYfRL+ TlvdCACkFAeyLpGW6kAt784hSIgX2oI8FOgLVdWd/5Hd/BxAwmysK7QL/2irMpfMuvTRPKeA7ns SvmBrR0BuijHEIG8Bg5UCHZ8+68GYGGrMFdHOmPxkdnV761ZnhVG8bgfySFysjfmij8vUeygRhc lj0lgBUz9EaRXqJz6RP+EPMCsbNpFckA7v4Gz9/GWEQtF2GPW8ObiRKNpQHfouy2MwRj21MCas0 1t1naw4gy0zNLa7dAIcbYaypnpGtCYQlSvkjFBUN0Spe4Min5ydyJuyGeLykaAP1pF3JcuOCnkM DV71GOqM215MR1x6Ooh7L2SAkinZn69OCbjX/iAO4su82sM/
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1634; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=ZEbCT23GAc0Mngsa5xzwrTlalBpQsGBUg3SoCmJYLtI=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrGHRb/L+F0zBMwpBZ6Pi4hFOGQhhQfUkN26BSd 1K8Rq89SfeJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxh0WwAKCRCPgPtYfRL+ TpiaCACwBbZSOfV+ertWPTTngbxwZq3HFUNdGhHnNejY4MUeByYGK8q20acHthDMWeEyhR+C2CP 2fGbir6uKQxUZ/H3kM7dGh+32bNpRLY4tntmONbxfmVHv3MeuYPAUbs37DZ/e05TepY7bX50ItN lKIKxBIlM18F0Yt8Qe1BZKNVTI1E70+fboNv32gDV2arBNOZbn1wn3sKlJPt1n7sKkQU5LpIUgs 1NED+jM1kAfFWfp7anzDnlcF/cXZvyFuD/oT/53L6GgKLx5HCZB2h6SOqP4Qn0Trc4J9JnpgfBA 2OssZtpy2i+4tFUDsUEfEV8+/d0yBCfyHWgv7u0vyk3sU1MS
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 
-Hello,
+drivers/tty/serial/sc16is7xx.h only used of_device_id from the various
+structures provided transitively by <linux/mod_devicetable.h>.
 
-Changes since v1
-(https://lore.kernel.org/linux-serial/cover.1795601260.git.u.kleine-koenig@baylibre.com):
+The consumers of drivers/tty/serial/sc16is7xx.h (i.e.
+drivers/tty/serial/sc16is7xx{,_i2c,_spi}.c) only use of_device_id,
+i2c_device_id and spi_device_id. The latter two are already provided by
+<linux/i2c.h> and <linux/spi/spi.h> respectively. So it's enough to
+replace the broad #include by <linux/device-id/of.h> in the header.
 
- - Fix a duplicate word in commit log (Hugo)
- - Added R-b for Hugo
+This reduces the amount of transitively included headers (and thus
+useless build dependencies) a lot. (Supporting statistics on top of
+next-20261124 for an x86_64 allmodconfig build:
 
-Hugo also pointed out that a few other drivers could benefit from
-dropping __maybe_unused, I created a separate patch for that, see
-https://lore.kernel.org/linux-serial/20261208210550.4155398-2-u.kleine-koenig@baylibre.com/
+	before:
+	$ wc -l drivers/tty/serial/sc16is7xx.i drivers/tty/serial/.sc16is7xx.o.cmd
+	  71313 drivers/tty/serial/sc16is7xx.i
+	   1387 drivers/tty/serial/.sc16is7xx.o.cmd
 
-Best regards
-Uwe
+	after:
+	$ wc -l drivers/tty/serial/sc16is7xx.i drivers/tty/serial/.sc16is7xx.o.cmd
+	  70392 drivers/tty/serial/sc16is7xx.i
+	   1330 drivers/tty/serial/.sc16is7xx.o.cmd
+)
 
-Uwe Kleine-König (2):
-  serial: sc16is7xx: Drop usage of <linux/mod_devicetable.h>
-  serial: sc16is7xx: Drop unneeded __maybe_unused
-
- drivers/tty/serial/sc16is7xx.c | 2 +-
+Reviewed-by: Hugo Villeneuve <hugo@hugovil.com>
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+---
  drivers/tty/serial/sc16is7xx.h | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+diff --git a/drivers/tty/serial/sc16is7xx.h b/drivers/tty/serial/sc16is7xx.h
+index 9c584d6d3593..fb3b23ae2aff 100644
+--- a/drivers/tty/serial/sc16is7xx.h
++++ b/drivers/tty/serial/sc16is7xx.h
+@@ -4,7 +4,7 @@
+ #ifndef _SC16IS7XX_H_
+ #define _SC16IS7XX_H_
+ 
+-#include <linux/mod_devicetable.h>
++#include <linux/device-id/of.h>
+ #include <linux/regmap.h>
+ #include <linux/types.h>
+ 
 -- 
 2.56.0.rc1
 
