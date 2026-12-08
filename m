@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796709809;
-	b=dIaMhBxsm/tup6fA1yxhuvlSFrZsOgVYmLZHeGUI5PMRI2m62PIiYzzkEJ7SQwNN/4BR
-	 cFLCX7IDGoYLyDOz3BqLTOwgIhhdXWDHJpzPBdkmGDXe5zpB6c9DNmshvbH0dLL2aucL5
-	 odPIpfe1nHU+7dBjhde+IHAEq5IjwT9l/LLHd0zc4YWh+wnzeXkWrMV7ol9e/JzZmtnto
-	 azefNVRlTWex8wiJDWPhMhBfgvSXT+FIG8NOBIehdOtXRHrEgv403Zm2I4GcjXrL5Alxy
-	 YreIw71xRbwt3G9s2roLfjwGBqQVZ248+Zs6yQJ7LXevDX6QEN17gr95Q6ElcyoSWTg==
+	t=1796710379;
+	b=hz+c0nYs6M5RoitLLNEr76iGz/fBOxwDPQkrcqLSys2DhMvh/3C1TH+ItY0QIx9yilgy
+	 DgH3VfuXh8/a72nqGP+U7HB2H+V3qVirB49N0wFuSM4kjBgTDrVMaLS3EcBpq7a24/qeR
+	 CwM1B9XXvHVhd8d3Jwd5pEACiAHSV8qCwzno7pTIKDQilVB1C2Mz4B4wQaNQUWR/wttHL
+	 XQEY9XU87FdfZ7SyxI0tnhYH7+lQGcKMPeMaK9dm+pFveOiZ5EIrS3ZSNGFd60mT9jQyd
+	 XLnpzeltU5PNeQpltb/O+ae0WkEq6OpH2BPHUSIfUxlalAGBuPWyVJfl2CfRsldnkkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709809;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Iw+0RPp88vPG9YWpeWFgOCs1K4js9ftFZ9TBN17mpRo=;
-	b=iBfATSZ7LjqXhGXmfvTiZRVtyZCyg8Pu6ee78bHuni8YaoDMT4BqlnRkDYVBU9UDafIX
-	 MBAdn2FXgmrUTA69eQM4wpufxZ+BTj09rc58wb5gvRd3kRoWsuE5yoH2CGzjkvTizCvYv
-	 xKXvrfVbBQjsxlhjWEQguFBk/vWLO92V2dEn3p1PHWcFdaSZCTTmPxasmH4T7h0SPNNJW
-	 SYZyF89tCOz1xH4HbFGs0BEfV6DMpGxyWjKVpFFnzySIdJUkUQhRfY1g+QfB16fV57KSc
-	 J1vN5biufOUrtBp6SsopZVylOT7msBHk3GJAmr1QI38BfAWuotWFm+MH4P9QEUQY80Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710379;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PfVlKXsIBkXmuBFbMBsBtdOCZ/C4mY8trExO1ILsRuk=;
+	b=26n45sWjF17fmAGd5OqlZgC7HCYcrUlvUP1VFb4qJzL5Yq4Z1eM7jXgyjss3mTOHNMBe
+	 bQudfavWqqWcw+byc1JQejOAELchWwxz6Gcd/3ruDj2zoYkaSisCFDRzg34/pGnON1O9M
+	 TboyQGtxBjxqYyXXFfkQtAmXKzYHbkugMaa/JonPncxlboLYlvD/zwvLHzsYxv/AK2+hA
+	 Jm92GlWMQ7GZomu4S402kKB50M7YnZyfqrA0/aUEKHC72CK1Fy07wuLdw/ykajB+WPBqh
+	 Sq7FtnfOwyf4/RfdZIayoO/DLqjfEHXYzLVOLLOgt10zsh8ma4TUBjoZMUHmEOxzB/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG5JGfkb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGuNbgSa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9322A606A31D;
-	Tue,  8 Dec 2026 06:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33AA0606A32D;
+	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG5JGfkb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135CA1F0092B;
-	Tue,  8 Dec 2026 06:03:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796709809;
-	bh=Iw+0RPp88vPG9YWpeWFgOCs1K4js9ftFZ9TBN17mpRo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NG5JGfkbNSXLBPEaYB6CU84CCt7vYsqf2pVDQj4qQYgexd7DM1RYKvitaYe0Fqx8/
-	 TYFGA7AyomorWLQPPVyobKPM+MkT5hGoVTtpnXg6Y/ZevmX1gK9MPbLbVH77tSFbFY
-	 MYx9MmajLHWz4bg+n4p5Sj+OMyB9XxloD6cuUsby6N1woqE1jiGsD5d0pfWdXShF6m
-	 1LW61UnstRrPf1h5TKJc8rLDJALZmCt9lWXrK8GBNjXPeQs3uP4/bFYHArvpoahY1q
-	 i538IeOhDytVxPaG2XTNM72C8fogZBDxH+DBbJTKN1W5wFTE2bXxDAAe1eVW2wc3GZ
-	 qtn/ZKfeIB0UQ==
-Message-ID: <sashiko-outbox-255840@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/6] tty: turn the line discipline read op into a
- read_iter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Axboe" <axboe@kernel.dk>
-Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261207-nowait-tty-v1-2-ecbf614149f9@kernel.dk>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGuNbgSa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EFD81F0092B;
+	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796710378;
+	bh=PfVlKXsIBkXmuBFbMBsBtdOCZ/C4mY8trExO1ILsRuk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bGuNbgSaD+rV96a1Ty1rtUf3T2bPrX7/lNq6HYBM29H0vT+hLZsvio/NfIIM/mBm2
+	 /I+0iQ5LGOdep6LcyRQVc04D/SB16u4UInY7QDJA2kF438D1OvCjh3NQBMAFK4Jah7
+	 DzCNGMwJQCkt2Qe3M8XSZMOyH06D8zoe4xKhcGDc=
+Date: Tue, 8 Dec 2026 15:12:53 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Daan De Meyer <daan@amutable.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org,
+	linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+Message-ID: <2026120809-stubble-disloyal-f8c7@gregkh>
 References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <20261207-nowait-tty-v1-2-ecbf614149f9@kernel.dk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -61,172 +67,41 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:03:28 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] tty: n_tty: n_tty_read() skips n_tty_check_unthrottle() on
-  full/early exits
-- [Medium] tty: n_tty: n_tty_read() can block after flush during
-  unlocked copy_to_iter()
-- [Medium] tty: per-64-byte termios_rwsem churn and read_wait queuing in
-  n_tty_read()
---
+On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
+> Hi,
+> 
+> ttys have no way of being told that a single read or write shouldn't
+> block. IOCB_NOWAIT is never looked at, and the files don't set
+> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+> io-wq or issues it inline once poll says the tty is ready, where it can
+> then sleep in io_uring_enter().
+> 
+> Patches 1-2 are prep. The line discipline read and write ops get the
+> kiocb rather than the file, and the read op becomes an iov_iter based
+> one, which gets rid of the 64 byte bounce loop and the cookie
+> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+> failing a nowait write with -EINTR because io_uring task work is
+> pending, and patch 6 adds a selftest for the io_uring case.
+> 
+> One behavior change to note from patch 2: with VMIN above 64, a
+> non-canonical read no longer returns after the first 64 bytes.
 
-commit 91151f1516b794a8d8790808a45e5b311f301176
-Author: Jens Axboe <axboe@kernel.dk>
+So the goal here is to use io_uring for tty connections?  While that is
+cool, who actually needs this?  Are people doing lots of tty connections
+that they care about the overhead of a normal read/write?
 
-tty: turn the line discipline read op into a read_iter
+Ok, as I write this, I guess cell modems would care as that's how cpus
+are tied to them for network data, but even then, the overall speeds
+seem quite low to require io_uring.
 
-This commit replaces the tty_ldisc_ops read() kernel-buffer and cookie
-continuation interface with an iov_iter-based read op, moving the 64-byte
-bounce loop into n_tty_read() and letting n_hdlc_tty_read() copy frames
-directly into the iterator.
+Anyway, sashiko turned up a few issues, if you want to address them?
 
-> diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
-> index 0279ad5f0db9a..dadce16e16b53 100644
-> --- a/drivers/tty/n_tty.c
-> +++ b/drivers/tty/n_tty.c
+thanks,
 
-[ ... ]
-
-> @@ -2232,11 +2199,34 @@ static ssize_t n_tty_read(struct tty_struct *tty,=
- struct kiocb *iocb, u8 *kbuf,
->  	old_tail =3D ldata->read_tail;
-> =20
->  	add_wait_queue(&tty->read_wait, &wait);
-> -	while (nr) {
-> +	for (;;) {
-> +		if (!nr) {
-> +			size_t n =3D kb - kbuf, c;
-> +
-> +			if (copied + n =3D=3D count)
-> +				break;
-> +
-> +			/*
-> +			 * The kernel buffer is full but the read isn't, hand
-> +			 * it over first. atomic_read_lock stays held, so the
-> +			 * read still returns contiguous data.
-> +			 */
-> +			up_read(&tty->termios_rwsem);
-> +			c =3D copy_to_iter(kbuf, n, to);
-> +			down_read(&tty->termios_rwsem);
-> +			copied +=3D c;
-> +			kb =3D kbuf;
-> +			if (c !=3D n) {
-> +				retval =3D -EFAULT;
-> +				break;
-> +			}
-> +			nr =3D min(count - copied, sizeof(kbuf));
-> +		}
-
-[Severity: Medium]
-Can a concurrent buffer flush during this unlocked copy_to_iter() cause
-n_tty_read() to block indefinitely after already copying data to userspace?
-
-Once 64 bytes have been copied to kbuf and handed off to copy_to_iter()
-with tty->termios_rwsem dropped, n_tty_flush_buffer() or isig() (which only
-take exclusive termios_rwsem, not atomic_read_lock) can clear
-ldata->read_buf:
-
-CPU0                                CPU1
-n_tty_read()
-  down_read(&tty->termios_rwsem)
-  copy_from_read_buf() /* 64B */
-  up_read(&tty->termios_rwsem)
-  copy_to_iter(kbuf, 64, to)
-                                    n_tty_flush_buffer()
-                                      down_write(&tty->termios_rwsem)
-                                      reset_buffer_flags(ldata)
-                                      up_write(&tty->termios_rwsem)
-  down_read(&tty->termios_rwsem)
-  copied +=3D 64
-  !input_available_p(tty, 0)
-  n_tty_wait_for_input()            <-- blocks despite copied >=3D minimum
-
-Because the !input_available_p() path does not check whether copied already
-satisfies minimum (or copied > 0 in canonical mode), the reader sleeps in
-n_tty_wait_for_input() while holding atomic_read_lock and ldisc_sem instead
-of returning the bytes already copied.
-
-In canonical mode, if another line arrives later, it is silently
-concatenated onto the prefix of the flushed line.
-
-[Severity: Medium]
-Does this loop introduce a performance regression on streaming reads larger
-than 64 bytes by churning tty->termios_rwsem every 64 bytes and keeping
-wait queued on tty->read_wait?
-
-Previously, n_tty_continue_cookie() drained all remaining chunks under a
-single termios_rwsem acquisition after removing wait from tty->read_wait.
-Now a 4KB read performs 64 down_read()/up_read() pairs on termios_rwsem,
-bouncing its cacheline against concurrent n_tty_receive_buf_common() and
-n_tty_write() readers.
-
-Keeping wait on tty->read_wait across the entire copy loop also causes
-concurrent producer wakeups in n_tty_receive_buf_common() to invoke
-woken_wake_function() and try_to_wake_up() while the consumer is actively
-draining buffered data.
-
-Using a larger copy chunk or a copy_to_iter_nofault() fast path, and
-deferring add_wait_queue() until actually waiting, would avoid both
-regressions.
-
-[ ... ]
-
-> @@ -2263,26 +2253,36 @@ static ssize_t n_tty_read(struct tty_struct *tty,=
- struct kiocb *iocb, u8 *kbuf,
->  		}
-> =20
->  		if (ldata->icanon && !L_EXTPROC(tty)) {
-> -			if (canon_copy_from_read_buf(tty, &kb, &nr))
-> -				goto more_to_be_read;
-> +			if (canon_copy_from_read_buf(tty, &kb, &nr)) {
-> +				/*
-> +				 * The read filled up mid-line. If the line
-> +				 * was pushed with EOF, eat it here so the next
-> +				 * read doesn't return 0.
-> +				 */
-> +				if (copied + (kb - kbuf) =3D=3D count)
-> +					canon_skip_eof(ldata);
-> +				continue;
-> +			}
->  		} else {
->  			/* Deal with packet mode. */
-> -			if (packet && kb =3D=3D kbuf) {
-> +			if (packet && !copied && kb =3D=3D kbuf) {
->  				*kb++ =3D TIOCPKT_DATA;
->  				nr--;
->  			}
-> =20
-> -			if (copy_from_read_buf(tty, &kb, &nr) && kb - kbuf >=3D minimum)
-> -				goto more_to_be_read;
-> +			if (copy_from_read_buf(tty, &kb, &nr) &&
-> +			    copied + (kb - kbuf) >=3D minimum)
-> +				continue;
->  		}
-> =20
->  		n_tty_check_unthrottle(tty);
-
-[Severity: High]
-Will these continue paths bypass n_tty_check_unthrottle(tty) when the read
-finishes on the next iteration?
-
-When canon_copy_from_read_buf() returns true (including after
-canon_skip_eof() consumes a trailing EOF) or copy_from_read_buf() returns
-true with copied + (kb - kbuf) >=3D minimum, continue skips
-n_tty_check_unthrottle(tty).
-
-If the next iteration then breaks out because copied + n =3D=3D count,
-copy_to_iter() faults, or a PTY packet status change arrives, the post-loop
-cleanup only calls n_tty_kick_worker(tty) and never calls
-n_tty_check_unthrottle(tty), unlike the removed n_tty_continue_cookie().
-
-As a result, a read that fills its buffer while draining
-chars_in_buffer(tty) to TTY_THRESHOLD_UNTHROTTLE or below can leave a
-serial TTY permanently throttled or a blocked PTY writer never woken via
-tty_wakeup(tty->link).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nowait-tty=
--v1-0-ecbf614149f9@kernel.dk?part=3D2
+greg k-h
