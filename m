@@ -1,98 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837185;
-	b=Xhab/o/NJIC+ovYQsO0za5CB56dpiLa8TbNbjFzfql2uhhNq4sys3MlVFB83Cx7YVbow
-	 cFcHCnPgO+W0VNuo+EoloQWv2kgueEgaClhti2XY8i6Wx2txwv+iEspWy9jNYh1ENJ+wC
-	 xoenXiRfrnIKsSLWvskSo9I5/Z4If97qKcLYpBc4RpfulRuORjtHMvyyP16Bteqfrm3gM
-	 XO0U7S9qdVlwLcqMI8q6c5u2FdeaacgFb2ksEntNAQ8zByNu6bBLqtN6u+BHtyIeQ0SDE
-	 pjtRHDmowFmw+xd8B/4/Xa8HQpII8k0cNZ/2s5zwCKbMeu7irv2fT37Hf6cOo4LfjhQ==
+	t=1796841327;
+	b=0tBiALUMnJ6pynQn7jW/gIOPlYDdZmOKnnYCewdd7Gs5GC2bUQnv+rNEGCKIPWHSbm7B
+	 kJzmu+iqIj38s5NXOuC/pXlP4kSPuqKhUFlIwLkxiRm+AIad+ln/pil4iObSRqDgeRg+z
+	 oyXHUrDtVjylb/RU0PxGYQgw3b8oowsfugEF8ZcYYgDPhnyWWiV+0LCeT2QsqSNa/fqp+
+	 /mlzRMgQD63vF+WDH0iS5Qrw+KNsLWQQvNxzpsi3vC9IuPXzvVc5MeOxiFh4MxvBybXsZ
+	 rFJQ+Ywr9XFv5st+1zFITrmvlJ0+TiCMJD5Jao5XSCPrDJhHziyz7UKr2s2tAiilAtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841327;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=LUJHhm6b+RFGMu8jkELmp7NUgxrFhjfoB4rzIuQIzT8=;
-	b=MQa5lGpjgqrCblO1Q5zd6KzVn7nG1mTQ5+Ky+aRJ9NaELcd4JelXR/jjU5riIkzpav+l
-	 ht0Gc1WziUTHMFqE6dj9s7ntmxa09OWosbdvvFK+h8dX+nYHRKhRViclNd41XD4wgcEUS
-	 3Z+sQtlXniWa02XWuMqVUrEEq5TXsiDIxfZNmO99cIN1gT6dxqfy1oJ8beXX5UD+vGOyB
-	 1FzjBQnWDbubdTlLggXucTNOz06X/sVcuXtDl258RMThks4zF/qKsg+IjNay8JAthTfMu
-	 MhrFC2++1BKVqPqtNHCh2u1n/8j4zJ7P/pOqL7pZFMOQDAqAnYFUcuY1Rnx9PxkNOAg==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=V4zSYoeFqyBFiPlp4RxiQHgzwn3JO/9fuzUtyULO0eY=;
+	b=auWIRwh9pcDEig3z/63XV9VgqCgzkzJh7bs9BcyZO0UOLnHfQZqJw3DqPfkPPpvUvnE/
+	 tmribAd9fRdUuzxCltglgDsU+xkv/cORBFH+tH7tc6dW1CKOqVL7sp0pzeWc/lGgkRbkL
+	 hfOhuWsMBPdOwWKSsLlFcl6RLwP5/bOdl/14n9N+ZoMCeD+36PJqXw/kAHBfsic3vlhsP
+	 jmI9RpAEI0SE2OFAzhW+tTej4QHKyt1qXmCJMjT8xySTC6ftPApvVC41lR1CiyEOJFDSz
+	 eUtZ9TWsFxog48lhHMyVzyIlhi5KL3Y9ZmSgWhSMbK5/YbwxS/rnW3n7IJ7AY2Jo0gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OJPbfO9j;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=DrDaNubL;
+	arc=none smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45B78606A32F
-	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 17:26:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45B78606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1433606A33C
+	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 18:35:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1433606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OJPbfO9j
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso8725825e9.3
-        for <linux-serial@vger.kernel.org>; Wed, 09 Dec 2026 09:26:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=DrDaNubL
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-6ddef424972so1071525eaf.3
+        for <linux-serial@vger.kernel.org>; Wed, 09 Dec 2026 10:35:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796837182; x=1797441982; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LUJHhm6b+RFGMu8jkELmp7NUgxrFhjfoB4rzIuQIzT8=;
-        b=OJPbfO9jkNi7mJtS5/qJX6VeZ4LI9zRo2cgij7lLxBEH7CLuRJue6cM9DypXQf8RxK
-         pLcqittyzsf6mmN3qgNSL9bS5FdEeLHXswQzmFfRoP5TFgjWJY2/xYesuZQECP4Bd8ed
-         QFsQ01OkGDv6p0HVPWhaFwuoMzuteDCuX/MHSWItZ9pJF9e7B26Ofr3DwlESCquQJLQt
-         o5uVLi6mfwnrwP/lLhGbjphgEOv8jRQkmnPLeTYQ2xTNHw/OC4r72DNaYjgnP5kqOFuO
-         CBFptcPPGUEmjlz5fbaoweyztrEIp72qMCWX1/b7Lu/1GicgV03iqJroQc0A2ipBUTSU
-         /1sQ==
+        d=kernel.dk; s=google; t=1796841325; x=1797446125; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=V4zSYoeFqyBFiPlp4RxiQHgzwn3JO/9fuzUtyULO0eY=;
+        b=DrDaNubLjchtFQ/Q44EKYp402+aAIMPrhKsr1/yrdMp6c5lhnI4bKdOoEnKJYE8/Nw
+         KGPtWPI75N4ww+jjRnGC9AlaIfPSLn7zJQ/52bhINuReljSm5ajV87vYEewN4+wAMuf1
+         /WpUlU/1uk/1HDlJRBPX5RmY/4137VNeWXnGsC5kAkBltSiN+o8Qmsqbsscf9cmNNyaF
+         FsDTEq2Cb4hGWBv3dsPdrX/1fMESGTHeDoc9TLoFLA0uDILT6OAsCKFvWiG2XNT7UZRm
+         X8Wse5xpDLsG/4pMmpbNzLjlAPMxInd41bsAxK5zCXT4JbhsqXfPdVkQitmJFR9kupdu
+         esnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837182; x=1797441982;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LUJHhm6b+RFGMu8jkELmp7NUgxrFhjfoB4rzIuQIzT8=;
-        b=EjV5FK8sZu902Sk2ILB6SJluLy+RLFEu7xA3lfi+czIZGNn6wKA3Zo6hbSeM/LyXKb
-         NPnXHe9Eer6v37n68hXWfekxvGQADdRh3TJ8db9Ovnw6zu7hzFCJNpuwTykLT7FwQrW2
-         brF76KjfPJa75tFXFKqpAF9MrdjqImg1H8mcH1S+aPsqh+wCa8XmVrO7TdLCo9fae+UH
-         6qFXKXR1EoFxLqev6GvrqYpIVNm7syNHgX9W7AtYWdakei5jnQlpb2e7XNltRgc4C+Hp
-         Ng0t8RTwVmY1eCZHAUODDxjyq7WJvU1msUFo2Sgt5y2FGE7E9+poNkfv16ZuNTtBNgdZ
-         GWFg==
-X-Forwarded-Encrypted: i=1; AL+hErFzjD3sDzyDxH7KpfGQf1R9V9pCctfxnCQR7FFNd5MVwNnZ/5OvfVo6v51/LThxxce437NUgC5A3vOes3s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xILXAaXc/WmqMEY+rHR8m+s2QIov7wA1Bf9pjz5ed5zsNvw1u
-	lK/NL5uFu1ZXjFr4LLOsWX8zg67Obo+5wONGrLFF3Xl3e+QjSJM7v/IUgntZ3kLxlu8=
-X-Gm-Gg: AZFdTZcmCBnlVN0WAdH4kkgzSANmBL6rZ6WQRBjKn88Q2uMCgjSKoHaFPth7KlDNwav
-	CkUY8s0yTUEGQ6EHC8yJ5FHmPu57yFnPCVMaSqCejJU7H5kx8a85W0afIzPdOIJNDmqdqO3TIWW
-	jp6sF0TkMmByn27eYcLHFM5NNbJI0tDxv30af7Ca6bck0gEiMO/Ws1hYBz115EbF/Id5784TdS4
-	ogsqE+5uAofjLXl4kJBUNyj3ziwBoFSTaHWrKHEe/jacWlXFUd+tKF5dI6/S4BBfms9hb0cAKpS
-	nh5odspzmXjOmlhQs2+uGyYkHh7boXQ6kYyaCTZGEYaYS0/4sY0kg6fhQRqwQlQNL8b2wgAKQQV
-	/mwJuQi52zMG7nzAZuW4s7pcFLLWxXRdbTlbpyBk7l1Byo3F/Z2Xg56cKFbDXzX7nebYwuWYpY1
-	1Xv3fWybxs9XxQ26nBps1gTwCeFsh2Gk8c3PT1vvUVRvrHdXG5AGtnrf3fKCJnLwD5oYD8y6UqZ
-	4b16MN6uNsbKf8uDVdYBzrqgPARe/yUwn4qsWVx9At8cLfozzUquXbN82D21V187xbXb4Ez+CUV
-	pRg4GwdGe/q3DXUymUM=
-X-Received: by 2002:a05:600c:8b6c:b0:4bb:6de4:2f7c with SMTP id 5b1f17b1804b1-4bc0ed5295bmr63830265e9.20.1796837182651;
-        Wed, 09 Dec 2026 09:26:22 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19fe9e3esm2590545e9.11.2026.12.09.09.26.21
+        d=1e100.net; s=20260707; t=1796841325; x=1797446125;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=V4zSYoeFqyBFiPlp4RxiQHgzwn3JO/9fuzUtyULO0eY=;
+        b=yFhLI/qC55VTYsM22XUmcIT5keGrHtLmnpHSiRS9/7Ddo6Jo6QiKrZYwMjdE+aqltr
+         d1Y3LUGlP11oVerNKdh8tctBFUPpcboDsukreScPMhCPxtk/f/LTmU44hzAWquOkyDAj
+         KWPiF3Ga5YxKDmeCXeXzjeE2YJdzBG9KoI7PoA/on7xz4vroSizuU8RKgn0g26E22cZT
+         dvw6JybW9KdfKiLmfX7U0IlQ92d6u1Wkip9za9rqCqDHitJkJWtBsnP0afGVdrYkEtCg
+         peEPhrkIowe/b+Ju3nhGK9MOhhkr3G8kaayesHRnb/fZRYUSmNbDbUvcAlsS1LLwhO0S
+         iJAA==
+X-Forwarded-Encrypted: i=1; AL+hErHHN1GXrtv5nvSrawuGkKwRf21YkUDXgy/6xF+vSG2FPFwv1SHdFtHhVjBrvzKgrr+LiDkTUfnSBZqxNs0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ipzOfpXauwe4HnZjx1+ziF//k9t5rjJbAK3d6+8wef8xjTzDp
+	vr9cO1OQ9KsGSu2lJgeU0dr+WtRGPW4MdcQ/PvexpUTpT9eKxswtZOiwQ0J85gUw3CE=
+X-Gm-Gg: AZFdTZc3XCumSBIL5SRsBVUUP689EkkwQTuCFLCbRn7Bnc64tXUJxqVxd7hCjsP2OJi
+	QBxNLr/g06YI9/4NQzmNigxYYgR88fjG6wfhIyX/k2HqiYwDQCBJ9GtSaHnVAXAXQUC55QQotbL
+	sXw0HADbgtjBi91mECLyBjsgr7miPI+hAeufvJ3zIyW10OqqNRz4M1X7nF7VlHMAKLcIwTwPvGU
+	2ICKGGQLwCn4twj+zuaWzhIvxOpHbpXiMT4DhO/D164DK4Sb/5ZPHse72cIUbqeNcduOTb6p0cQ
+	ySv09kL5Atxwx/+JMD5Pnxic2XqIMVaFWeHJcDg6AWU6glp+VmIFM4y3eQz1i8EIQD03vQr6/Ek
+	v6OvmNcy1DtqS4GWWE06MerN7Blgqa1shfI2kTT50GfzdPAz8vCTWHPQylWXKsdtuuzx3SASQap
+	TFZ00P4Oyi/UsXR4OpjjNIMTS+cS9TK/nkNYqYXBbfRd/tVyWk+0+HLUrbQ5YhG+hc+weK3rAIh
+	ABF/Kj+Ja43ivB1JJDXH3O/sWuphafctCoZuZy4vQAX1L7BrEtcY9N5o/bs97arKffmDQMcYyMK
+	hNGrVtKSauMyXI8hx8OCAvxtm15HEz4aH7Xx9v5Ck/us2PqGrVxATXUpAeRzktc7XWP/JfyIV3N
+	rmcjh1w7NzpebBL6AyYzbBr28oMXB2+wqj+yHGG5gRforID4=
+X-Received: by 2002:a05:6820:3398:20b0:71a:e6e4:553d with SMTP id 006d021491bc7-71c29b84c9dmr1992558eaf.69.1796841325224;
+        Wed, 09 Dec 2026 10:35:25 -0800 (PST)
+Received: from [192.168.0.102] ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac68b6esm2974259eaf.4.2026.12.09.10.35.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:26:22 -0800 (PST)
-Date: Wed, 9 Dec 2026 18:26:19 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Eliav Farber <farbere@amazon.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: John Ogness <john.ogness@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	printk@lists.linux.dev, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] serial: core: Don't spin for nbcon ownership with the
- port lock held
-Message-ID: <axmPO4BD95aaZC1v@pathway>
-References: <20261202092712.18975-1-farbere@amazon.com>
+        Wed, 09 Dec 2026 10:35:24 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH v2 0/6] tty: support IOCB_NOWAIT for reads and writes
+Date: Wed, 09 Dec 2026 11:35:22 -0700
+Message-Id: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -102,56 +92,103 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202092712.18975-1-farbere@amazon.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NwQ6DIBAFf8XsuTRADMae+h+NB8Clbm2wAaQ1h
+ n+v2muPk8ybt0LEQBjhUq0QMFOkyW8gTxXYQfs7Muo3BsmlEpI3zE9vTYmltDDjrGqMEo22HLb
+ BK6CjzxG7dT+Os3mgTXthNwaKaQrL8ZbF7v0NZ8E4Q2ucErWoW9deRwwen+d+hK6U8gUHLJm2t
+ gAAAA==
+X-Change-ID: 20261207-nowait-tty-bfc67b617ac0
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+ Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-bluetooth@vger.kernel.org, 
+ linux-input@vger.kernel.org, linux-ppp@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-serial@vger.kernel.org, 
+ oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-On Wed 2026-12-02 09:27:12, Eliav Farber wrote:
-> uart_port_lock() and its variants take the port lock and then spin until
-> they own the nbcon console context, which synchronizes port->lock users
-> against the write_atomic() callback. During a panic on another CPU the
-> only acquire still allowed is a reacquire by the context that lost
-> ownership, see commit 571c1ea91a73 ("printk: nbcon: Allow reacquire
-> during panic"). The wrapper's acquire is not one, so it is always
-> refused and the spin never ends.
-> 
-> A panic on another CPU only has to land between taking the port lock and
-> acquiring ownership. The CPU is then left holding the port lock, and in
-> the _irq and _irqsave cases with interrupts disabled, so it stops
-> answering the stop IPI from panic(). Triggering a panic from a shell on
-> the serial console reproduces this: a CPU enters the wrapper while the
-> tty is transmitting and never leaves it. On an 8250 console the panic
-> output slows to tens of milliseconds per character and never reaches the
-> reboot.
-> 
-> Fix this by retrying with the port lock released and interrupts
-> restored. __uart_port_using_nbcon() is re-tested on each attempt because
-> the console can be unregistered while the lock is dropped. A caller that
-> already has interrupts disabled still spins, but no longer holds the
-> port lock.
-> 
-> This message and change were written with the help of an AI coding
-> assistant. I reviewed everything, corrected a few things, and tested
-> the result on arm64 hardware with an 8250 console.
-> 
-> Fixes: 4126f149c48b ("serial: core: Acquire nbcon context in port->lock wrapper")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eliav Farber <farbere@amazon.com>
-> Reviewed-by: John Ogness <john.ogness@linutronix.de>
+Hi,
 
-Makes sense:
+ttys have no way of being told that a single read or write shouldn't
+block. IOCB_NOWAIT is never looked at, and the files don't set
+FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+io-wq or issues it inline once poll says the tty is ready, where it can
+then sleep in io_uring_enter().
 
-Reviewed-by: Petr Mladek <pmladek@suse.com>
+Patches 1-2 are prep. The line discipline read and write ops get the
+kiocb rather than the file, and the read op becomes an iov_iter based
+one, which gets rid of the 64 byte bounce loop and the cookie
+continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+failing a nowait write with -EINTR because io_uring task work is
+pending, and patch 6 adds a selftest for the io_uring case.
 
-Now, the question is how to get this patch into the mainline.
+One behavior change to note from patch 2: with VMIN above 64, a
+non-canonical read no longer returns after the first 64 bytes.
 
-I could take it via the printk tree like I did with the original
-commit 4126f149c48b ("serial: core: Acquire nbcon context in
-port->lock wrapper").
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+Changes in v2:
+- n_tty: call n_tty_check_unthrottle() when the read is done, the loop
+  doesn't get there if the read filled up (Sashiko)
+- n_tty: return what was read if the input is flushed while
+  termios_rwsem is dropped for a copy, rather than wait (Sashiko)
+- n_tty: don't skip the pending input flush for IOCB_NOWAIT. poll does
+  it anyway, and skipping it could return 0 with VMIN and VTIME both 0
+  or lose the last pty output on close (Sashiko)
+- n_tty: IOCB_NOWAIT on a file that isn't O_NONBLOCK doesn't return
+  less than VMIN when VTIME is 0 (Sashiko)
+- n_tty: wake waiters if input is left when atomic_read_lock is
+  dropped (Sashiko)
+- Reword the FMODE_NOWAIT commit message (Sashiko)
+- selftest: add read_with_vmin, don't rely on a sleep in
+  write_without_room, skip on -EACCES, use KHDR_INCLUDES (Sashiko)
+- Link to v1: https://patch.msgid.link/20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk
 
-But it touches serial core code so that it would be nice to
-get at least an ack from some serial core code maintainer.
-I am going to wait few more days...
+---
+Daan De Meyer (2):
+      tty: n_tty: don't fail IOCB_NOWAIT writes on signals
+      selftests/tty: test that io_uring doesn't sleep on a pty
 
-Best Regards,
-Petr
+Jens Axboe (4):
+      tty: pass the kiocb to the line discipline read and write ops
+      tty: turn the line discipline read op into a read_iter
+      tty: honor IOCB_NOWAIT like O_NONBLOCK on read and write
+      tty: set FMODE_NOWAIT on tty files
+
+ drivers/bluetooth/hci_ldisc.c                   |   7 +-
+ drivers/input/serio/serport.c                   |  10 +-
+ drivers/net/ppp/ppp_async.c                     |   6 +-
+ drivers/net/ppp/ppp_synctty.c                   |   5 +-
+ drivers/tty/n_gsm.c                             |  15 +-
+ drivers/tty/n_hdlc.c                            |  60 ++---
+ drivers/tty/n_null.c                            |   6 +-
+ drivers/tty/n_tty.c                             | 226 +++++++++++-------
+ drivers/tty/pty.c                               |   1 +
+ drivers/tty/tty_io.c                            | 112 +++------
+ include/linux/tty.h                             |   8 +-
+ include/linux/tty_ldisc.h                       |  16 +-
+ net/nfc/nci/uart.c                              |   7 +-
+ tools/testing/selftests/tty/.gitignore          |   1 +
+ tools/testing/selftests/tty/Makefile            |   4 +-
+ tools/testing/selftests/tty/config              |   1 +
+ tools/testing/selftests/tty/tty_io_uring_test.c | 296 ++++++++++++++++++++++++
+ 17 files changed, 538 insertions(+), 243 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-nowait-tty-bfc67b617ac0
+
+Best regards,
+--  
+Jens Axboe
+
