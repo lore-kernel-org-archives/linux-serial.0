@@ -1,56 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796785529;
-	b=KiKWjLV4C3qZyoiVpXLSCG6DVXe5DqKn3tq0OQsEZT+AL6KCoc0rMgY6oM1N2LhxYZsP
-	 +1b21NBuRHCy9fsOi+DNiwsPTPGv9xDDY6Opr9w/IeBKFa3kXE690Ns/vofvkVWoNjraX
-	 Zc/72sv8C34wmypMeDP3sJPDXl3eJXtzUmYIJL1Kthih2r7sXjLElRtzWWlC4YSsECpZG
-	 Y8/i40f2xhB4fNP/sPikagnhVmXVclpyCRv9iJnMv0AC+s5MfMXXmVcOsHkQnGiHFwDWN
-	 pTl+pGPQ1Sp5nAoP5aZTWjiqKwPvxHSAIhaHAQ1Z5YXNADVAAJuVun26LVGXcm7JZ5g==
+	t=1796789552;
+	b=hUp6/YbYlfbK3LtfCannb5rcwEEJ6h5BV3PlhRO/R3CMR71tuvxI+kxds45hTGB01M1T
+	 nz5MJ2Eyu8dxKqhoqEKApBpKE1sj5Geoyly9GSVTkIpe+7N7HOjm40Qcr5H5LNXCk67V6
+	 9BJzkOG4o2msyKw4KmUYsdH6MRzU20jwEKbgnwEbebgzhdvlgS41gw67QF5KYiZz42a13
+	 uO46zpqdK8QBklqnA/hBlLuj9trG3orrgBMzWJj9hlbvOl+YNT53QuXudFlAncbSY3cb7
+	 e+ODpE30pLGnOWEP0+P/LG6xkfymRTigf2R9WlQmPieEmuhWEpyDP2E6+ffI4d56zCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796785529;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9+6WinSeWh//iExr8f4BzrPOcdNfQq3+OL9VVNKQd/Y=;
-	b=fN9qkwaJO0K1Lu8iTjMznv1Tsuv3wuLbJlkJGcOMjawNu5gGxkVEXhyM8a3C3PKo2zEA
-	 G12Pv7+JBEGucxxaTkiREhkQJBbS5FlFmF1+Rx2eI2LoRXZLgOH83yw7tLL6EhIHoJfVO
-	 2zWJbCpYoNJmvaAYa7vicjJjndb0gpe18CMpvpiIQWic97iWz5A/fhSCpPbFWqSurv8o2
-	 7gB3qoZNRXdpBjfzRvKpHvKpf8hFqOxJoGP85oQFVZKZynb6Vng/5tKMde95e31ZwNCJY
-	 F14lbTECKDkqxgFpLhJP1TTjGR9zYuR6SmXVJnbBwnd06z+RxrZO9WU22gq488ZePUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789552;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=95fmICGiuUs/9DstVpH7DeAHdE+WBDA2VBfr3hZYu3M=;
+	b=lwhFlY8D3Qoit+Np/Orf71wQH0wJVRa2ytwjSZRVmQ6xvi++DuhjzHK3oK9I69z4fI+K
+	 cPuweMn0LHNEEFa92dG6MTp8aTmC8hbnffiD7UZReBxuuw9T7HzT50v/3LX4drZEUGkAm
+	 sN1MsYKMAIbydkp3rO1xfi63/oar0Ky8xqSyw9RPm+20tRT0+DmvK3QE3c7qXCCzmQGPg
+	 UzQ1lugIv3Nquyp51GOqfvApgRm3nAW9UmoRlTLxfGpXnnn9vSUcI4x+D1Wtv/S+39T7X
+	 uuyRPPvXEgwwf4apclBUVV6IJFsXv67hqD5EyLl4DZOTr0+LE4t5YlB070gpOFP6Osg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gt31JCHg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UyuT0XNq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE7F606A31D
-	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 03:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2EB606A31D;
+	Wed,  9 Dec 2026 04:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gt31JCHg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 677051F0092B;
-	Wed,  9 Dec 2026 03:05:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796785528;
-	bh=9+6WinSeWh//iExr8f4BzrPOcdNfQq3+OL9VVNKQd/Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gt31JCHglrz2BTtJ85VHulq2FxLiOlOk+1DejzW2Ac7aWomIUGcnosYqtwboeSnKA
-	 /eOJnClp0Dq1dJLRnxpFrofAmdV8Wgx1E2sD+Hr5eW5xjrZdh37HgZ5CQIEDtwRIso
-	 utlAI9u+rK3LfDmydYChqk3K/YQgfRBL/FZe60kc0XNc3E2zD08vBpPtMna13i1qzg
-	 B2GN7h5OMohyz28yh0GAf8O06I48jYRsgmjlSheIKkGaaSTBuklcio2+1GLtWhuxTk
-	 ixMjWkJU19nR5gxndYRTdsVCwxDMBghY2Sk/o424vSRUwimumE7y6svdAlSoEUj4qr
-	 /6Vgh2FO4aViA==
-Message-ID: <sashiko-outbox-257956@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] serial: 8250: always disable IRQ during UART_BUG_TXEN
- startup test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anubhav Gupta" <anubhav.gupta@rubrik.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261209-fix-uart-bug-txen-race-v1-1-4a900343d70a@rubrik.com>
-References: <20261209-fix-uart-bug-txen-race-v1-1-4a900343d70a@rubrik.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UyuT0XNq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B50CA1F0092B;
+	Wed,  9 Dec 2026 04:12:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796789551;
+	bh=95fmICGiuUs/9DstVpH7DeAHdE+WBDA2VBfr3hZYu3M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UyuT0XNq1X2HAf3aUscsupXfaxEoWWIESRc7FUKD7zLKvboh+cYeJFeXTmeQkFP0e
+	 0KfvCcvmBQqbgKL2u1P6+ZEikQZ03Xxr/4ecP2sff67Ny2ewpyAZGaBkp1yQ13qLc6
+	 i0JeTWWwxpksheqglBYjDFSdviaZchvDh9EWByvo=
+Date: Wed, 9 Dec 2026 13:12:19 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Daan De Meyer <daan@amutable.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org,
+	linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+Message-ID: <2026120953-twitch-sleet-e5ed@gregkh>
+References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
+ <2026120809-stubble-disloyal-f8c7@gregkh>
+ <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,94 +69,55 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 03:05:27 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] serial: 8250: Fixes tag cites 039d4926379b instead of
-  55d3b282b906
---
+On Tue, Dec 08, 2026 at 06:28:32AM -0700, Jens Axboe wrote:
+> On 12/7/26 11:12 PM, Greg Kroah-Hartman wrote:
+> > On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
+> >> Hi,
+> >>
+> >> ttys have no way of being told that a single read or write shouldn't
+> >> block. IOCB_NOWAIT is never looked at, and the files don't set
+> >> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+> >> io-wq or issues it inline once poll says the tty is ready, where it can
+> >> then sleep in io_uring_enter().
+> >>
+> >> Patches 1-2 are prep. The line discipline read and write ops get the
+> >> kiocb rather than the file, and the read op becomes an iov_iter based
+> >> one, which gets rid of the 64 byte bounce loop and the cookie
+> >> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+> >> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+> >> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+> >> failing a nowait write with -EINTR because io_uring task work is
+> >> pending, and patch 6 adds a selftest for the io_uring case.
+> >>
+> >> One behavior change to note from patch 2: with VMIN above 64, a
+> >> non-canonical read no longer returns after the first 64 bytes.
+> > 
+> > So the goal here is to use io_uring for tty connections?  While that is
+> > cool, who actually needs this?  Are people doing lots of tty connections
+> > that they care about the overhead of a normal read/write?
+> > 
+> > Ok, as I write this, I guess cell modems would care as that's how cpus
+> > are tied to them for network data, but even then, the overall speeds
+> > seem quite low to require io_uring.
+> 
+> The goal is not specifically to use io_uring for tty connections, it's
+> to ensure that the kernel drivers are sane and predictable and allow the
+> use of proper nonblocking IO for any device type, really. We have a long
+> history of shitty and unreliable nonblock semantics, and let's not get
+> into the historical mistake that is O_NONBLOCK!
 
-commit 6ee141731ef670d1c35aac0eefbcbb94254d29b3
-Author: Anubhav Gupta <anubhav.gupta@rubrik.com>
+Agreed!
 
-> serial: 8250: always disable IRQ during UART_BUG_TXEN startup test
->
-> Commit 039d4926379b ("serial: 8250: Toggle IER bits on only after irq
-> has been set up") ensured port->irq is registered and enabled before
-> serial8250_do_startup() runs its hardware self-tests. Commit
-> 24b98e8664e1 ("serial: 8250: always disable IRQ during THRE test")
-> subsequently added unconditional disable_irq(port->irq) / enable_irq()
-> around serial8250_THRE_test() because the live interrupt handler races
-> with the test's UART_IIR reads on SMP systems.
->
-> However, the second startup self-test immediately below it --
-> serial8250_iir_txen_test(), called from serial8250_initialize() --
-> toggles UART_IER_THRI and reads UART_IIR in the exact same way without
-> disabling port->irq:
->
->         serial_port_out(port, UART_IER, UART_IER_THRI);
->         lsr_temt =3D serial_port_in(port, UART_LSR) & UART_LSR_TEMT;
->         iir_noint =3D serial_port_in(port, UART_IIR) & UART_IIR_NO_INT;
->         serial_port_out(port, UART_IER, 0);
->
-> guard(uart_port_lock_irqsave)(port) only disables interrupts on the CPU
-> calling open(), while serial8250_default_handle_irq() on the IRQ-owning
-> CPU reads UART_IIR before acquiring port->lock:
->
->         iir =3D serial_port_in(port, UART_IIR);
->         return serial8250_handle_irq(port, iir);
->
-> When open() runs on a CPU other than the IRQ owner, enabling
-> UART_IER_THRI legitimately asserts THRE and fires port->irq. If the
-> IRQ-owning CPU executes its lockless serial_port_in(port, UART_IIR)
-> before the startup CPU reads UART_IIR, that read clears the pending
-> THRE interrupt in hardware (0xc2 -> 0xc1). The startup CPU then reads
-> UART_IIR_NO_INT (0xc1) with UART_LSR_TEMT (0x60) and falsely sets
-> up->bugs |=3D UART_BUG_TXEN for the remainder of the boot.
->
-> While spurious UART_BUG_THRE merely arms a backup timer, spurious
-> UART_BUG_TXEN is fatal on Supermicro X11DPT-B servers with an Aspeed
-> AST2500 eSPI virtual UART (ttyS1, 0x2f8, IRQ 3): writing THR before
-> UART_IIR is read (~1.04% of write-first bursts: 1,872 stalls across
-> 300,000 Workaround-Mode bursts, 100% with internal IIR=3D0xc2 pending, vs.
-> 0 / 150,000 stalls in normal read-first mode) leaves the edge-triggered
-> eSPI Virtual Wire stuck HIGH, permanently silencing IRQ 3 and blocking
-> PID 1 once the 4 KB console xmit buffer fills.
->
-> Empirical hardware verification on Supermicro X11DPT-B / AST2500:
->   - Startup probe (different CPU, IRQ 3 enabled): 146 / 10,000 (1.46%)
->   - Startup probe (same CPU as IRQ 3):              0 / 10,000 (0.000%)
->   - Startup probe (with IRQ 3 disabled):            0 / 30,000 (0.000%)
->   - Full OS reboots (unpatched, bugs=3D0x0):          0 /  6,026 hangs
->   - Full OS reboots (bugs=3D0x2, natural + forced):  79 /    136 hangs
->   - Full OS reboots (patched, warm + cold soak):    0 / 10,118 hangs
->     and 0 / 10,118 false UART_BUG_TXEN flags (7,107 warm + 3,011 cold).
->
-> Disable port->irq around the scoped_guard(uart_port_lock_irqsave, port)
-> block in serial8250_initialize(), matching serial8250_THRE_test() in
-> sleepable open() context.
->
-> Fixes: 039d4926379b ("serial: 8250: Toggle IER bits on only after irq has=
- been set up")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Anubhav Gupta <anubhav.gupta@rubrik.com>
+> And while tty and model speeds are obviously low, there's no need to
+> equate io_uring usage with only being for the fastest and lowest of
+> lateancies. While it does do that, it's also just a generic async
+> interface that you should be able to use across any file type,
+> predictably.
 
-[Severity: Low]
-Should the Fixes: tag cite 55d3b282b906 ("[PATCH] Serial: Mobility's 16550A
-ports need a helping hand") instead of 039d4926379b ("serial: 8250: Toggle
-IER bits on only after irq has been set up")?
+Ok, makes sense, thanks for doing this cleanup work.
 
-Before the latter commit, up->ops->setup_irq() already ran before the
-UART_BUG_TXEN test in serial8250_do_startup(); it only moved setup_irq()
-ahead of the THRE test.  The race with the interrupt handler reading
-UART_IIR before acquiring port->lock has existed since the test was added.
-
-Because this patch carries Cc: stable@vger.kernel.org, citing the later
-commit can cause stable backport tooling to skip affected pre-6.1 stable
-kernels.  The opening paragraph of the commit message could also be adjusted
-accordingly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-fix-uart-b=
-ug-txen-race-v1-1-4a900343d70a@rubrik.com?part=3D1
+greg k-h
