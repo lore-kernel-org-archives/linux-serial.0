@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810339;
-	b=pXScQPlGffT0aF/QblAcIdS3UwjRqaixhUDVXksJ5NFQV7MMW8PhG59IxyjuR0HMTDiR
-	 AoC7Mnh2OKvMARRIg1oMqfytqYnyGFjT+dsjK8HNoFFHAalWDEsjjSOqNZATEfrJbfo+P
-	 XsOj4kaRwUhY4HaNbhh0cG08flJOB33mtSlLsu8g2nY/VCBkXVWkJ+f6qfvCvLTokcyOx
-	 Bd+DkqSeoT79JJeEfSoDH3uV1x+t3B/G/NoBk1oM9Kyi/ElBI7LyzxQRHpn/HFm3h4KvK
-	 tzg1X/iDkdT7OVPLz1zhQPUsaP05OWEfNZrO8I7M50GSHC0ZCvG33TVX72/EMXumswg==
+	t=1796810340;
+	b=SifshO+hLEnVclpqkePFaKLdjnHpYLm35KSgowwa17Gz5eJlwk2Ba0RU2+YzCo+1Tawv
+	 dszCTJugPhlpzi8Uw4WuSaXlN2nnk40nd05xyS59hzIPJBxkxJb8ZsPH7bet2+MHSGK5Z
+	 swnL2mzpkeXByknmrUJcRsBVcuWRBoN+BCHpr8YZvop/gq4ao7t5fuj2+4kWc9wzj0vL8
+	 /QBNvyX8MA2declBHhDnWjYA8ZDlxQ4QJV8G1F+cB+efXH4GaSWVo8XI9Gto0sAC1mqg7
+	 qX4Kswr32gKtsElrlc+Zrp7g5cF+Qt9UaHQFm6x5nJ4EfG6HW9uEu54UbNvz9DIklkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810340;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Z2UGxXIGTnXoCZww7szhLeUWBFuV0FNr51MRrwVm8V8=;
-	b=xTzZzDzihYQ86XlEgczaqcadivbjwff75Uvil03NgbTHvnbPRx9ZVrvgvOBDOf1Gv3ii
-	 a9+ug656R/4wvWjSEof/lybLz9AH/pAGr7awkW0DaM9FxcAKurshFTfCTsZ/FUH54Ya4P
-	 12WSoeVMDofZFEgBCbEFxKDtdOYp7CQZjaP7P//Z3KwYHEKX/8t5KkmOUR4elojRHVpMT
-	 sJYWV+IrN+1w7oKnL0DwTloY/DlLu1HxcHIkgd1mDovxos8YNvgVeyEpOw/WbpKFshSbo
-	 lPb9dimsvrdg1jtY5VRfjSdLeVjcFbcfaYC4DV0Z5xH+XlhURryMOtIQ1Kmu8RW0ntA==
+	bh=b8XodC0kVhcfgl90HCsD7ABk4NZa16b6JGQ1MyUuEkw=;
+	b=VcK7OFarow/6GQCFewZWBqLziZE8BjvQDaRYBS3Lly/pcvCa+tlmzjjfl1WokNMSYbih
+	 gad04sW7Q4uXPxRb0W0jFrkI06yX3S8yJA89bJ1oDM+VteMABLRB93rLx3sPXWbEynb4z
+	 NZGAp55vtqd84R8/IPH8GZMeT4PcV2QcWnJMWezQErU+0Ru39Z6R3QWgBBjaVz7unMHY0
+	 fKFqRbTrj2PibsZACx9gxLx2aYXx8ljELtZdMrJqi7IVv2VP5eee1kDWWzUjDmb6fvJnG
+	 epi7v8dO9YYnFiS2k4AFJY1rhruFeJUkLo3v2dOEF8I2wIb7wXdXFmqQh2klUsRUT4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoAhnrxh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwZ7rOwc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F48B606A31D
-	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 09:58:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE30606A31D
+	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 09:59:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoAhnrxh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B6B41F0092B;
-	Wed,  9 Dec 2026 09:58:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwZ7rOwc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFF661F0092B;
+	Wed,  9 Dec 2026 09:58:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810339;
-	bh=Z2UGxXIGTnXoCZww7szhLeUWBFuV0FNr51MRrwVm8V8=;
+	s=k20260515; t=1796810340;
+	bh=b8XodC0kVhcfgl90HCsD7ABk4NZa16b6JGQ1MyUuEkw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WoAhnrxhMtn5za/35aqVRORctuBaKe0iTOYSgbTdVvZQ3MDgPC72ewDaj37OGofYf
-	 cKy+x68iOsPe2nVM0qzcw6p/bsoIOG8FMosBE3MJIARZLkYQzx27EvcQ/wvtIJxhhT
-	 A+kiZWgOzoDczaukmijLkQJ//vJtwvdrR4FF/CcOddj7YDkGL0whK+8Toy7eq3D/u1
-	 rpYDWiFV4hjNcCmm0x4lxQuXRYq+/a8pC//20o+9suiE8QTKO+LmTtLiB7OJcui0SV
-	 wIIZfqQNqzGrM+utnNK0lcIBmcpfPaPYXorgGgA7nhocYUGSRaVni+uq6SojvIiAXV
-	 MTAGfBkh84NBg==
+	b=mwZ7rOwcR43H/qN4WZojyK7t0H/7N7EyUJc0yPaa6lzqorWraGFj3GLMntcqp+DHa
+	 qydVTEGdE1ykNRZ3G6X9LYpStIfkMCaAzPM56H4W/XkdGOlgQkAHYlVScgLNCSTRNA
+	 /2Bqglo549UTrbPlVxfsJqwSspVaLGowjR4tjM5MRExgNpD9CLrJIcl+z3P0x97cM1
+	 bRqkYk8y3c8OcxdEK+OmWOj5R+Jt69C+mQiL96gqpoKT4irXaMrTT+Gh7w5awrc0dd
+	 lwh75emKULML6shLeNGsEzZBKEUZiQNu8Nbq0oPGJcJ0CrVDmVD1lf90BxKzkW9HqU
+	 4JuGHqKCYYheA==
 From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: linux-serial@vger.kernel.org,
 	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: [PATCH 09/10] tty: use tty_lock() where no reference is needed
-Date: Wed,  9 Dec 2026 10:58:38 +0100
-Message-ID: <9cb5a8d2ffa2b6803f5e1b7efeb1779103470f96.1796810085.git.jirislaby@kernel.org>
+Subject: [PATCH 10/10] tty: make tty_lock_ref() & co. private, drop tty_lock_interruptible_ref()
+Date: Wed,  9 Dec 2026 10:58:39 +0100
+Message-ID: <a760709671a1ec96fefb7364de57d943a6905903.1796810085.git.jirislaby@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796810085.git.jirislaby@kernel.org>
 References: <cover.1796810085.git.jirislaby@kernel.org>
@@ -60,223 +60,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Convert all tty_lock_ref() users where the tty is guaranteed to stay
-alive by other means to the no-reference variants introduced in the
-previous patch:
+After the previous patches, tty_lock_ref() and tty_unlock_ref() are used
+only by the tty core: tty_lock_ref() by tty_init_dev(), tty_release(),
+tty_lock_slave() and __tty_hangup(); tty_unlock_ref() by these,
+tty_unlock_slave(), the open paths (tty_open(), ptmx_open()) and
+tty_kopen_finish(). Kernel users of ttys open and close them using
+tty_kopen_finish() and tty_close(), respectively, and other users were
+converted to tty_lock().
 
-* tty_close(): the kernel user holds the tty from tty_kopen_exclusive()
-  or tty_init_dev().
-* tty_fasync(), tiocsctty(), tty_set_ldisc(): called on an open file or
-  by a kernel user holding the tty.
-* disassociate_ctty(): the tty is held via get_current_tty().
-* tty_port_block_til_ready(): called from ->open() with the tty locked,
-  so the tty is held by the opener. Here, the unlock and relock around
-  schedule() only needlessly juggled with the reference.
+So unexport both. With no exports left in tty_mutex.c, drop its
+<linux/export.h> include too. And move the declarations of
+tty_lock_ref(), tty_unlock_ref(), tty_lock_slave(), tty_unlock_slave()
+and tty_set_lock_subclass() from the public include/linux/tty.h to the
+private drivers/tty/tty.h. These are all used by tty_io.c, tty_mutex.c
+and pty.c only.
 
-tty_release() is kept with tty_lock_ref(), as is tty_lock_slave() in
-there. In a non-final close, tty->count is decremented in the locked
-section, so after that nothing else holds the tty: a concurrent final
-close of the other end of a pty pair can free it as soon as it obtains
-the lock. But mutex_unlock() may still touch the mutex after another
-task obtained it (see Documentation/locking/mutex-design.rst). The
-reference dropped only after mutex_unlock() prevents that
-use-after-free.
+tty_lock_interruptible_ref() is now unused -- tty_open_by_driver() uses
+tty_lock_interruptible(). Drop it.
 
-__tty_hangup() is kept with tty_lock_ref(). The synchronous callers hold
-a reference (tty_vhangup_self(), tty_vhangup_session(), drivers via
-tty_port_tty_get()), but the hangup work (do_tty_hangup()) does not. It
-is flushed before the final put in tty_release_struct() and
-tty_kclose(), but a driver can still schedule it by tty_hangup() later
-(racing with the final close) and drop its own reference before the
-work runs. The reference taken by tty_lock_ref() then at least keeps
-the tty alive for the locked section. Fixing the hangup work lifetime
-properly is out of scope of this series.
-
-The open paths need special care, as they return the tty locked and
-tty_open() unlocks it by tty_unlock_ref(), i.e. drops a reference:
-
-* tty_open_current_tty() took a reference by tty_lock_ref() and
-  immediately dropped the one from get_current_tty(). Instead, just lock
-  the tty without a reference and pass the one from get_current_tty() to
-  the caller.
-* tty_open_by_driver() did the same with the reference from
-  tty_driver_lookup_tty(). Now it keeps that one too, and drops it
-  explicitly in the error paths.
-* tty_init_dev() stays with tty_lock_ref() as there is no other
-  reference to pass to the caller.
-
-Update the stale note in the tty_open() kernel-doc accordingly. It
-talked about unlock/lock cases without a reference being safe due to
-tty_mutex, which does not hold since the tty lock became per-tty.
-
-The net effect on the refcount is zero in all cases. But now it is
-clearly visible that only the open, release and hangup paths need a
-reference to be taken along with the lock.
+tty_lock() & co. and the tty_lock guard already live in
+drivers/tty/tty.h, so nothing tty-lock related remains in
+include/linux/tty.h after this.
 
 Assisted-by: LLM
 Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 ---
- drivers/tty/tty_io.c      | 27 ++++++++++++---------------
- drivers/tty/tty_jobctrl.c |  8 ++++----
- drivers/tty/tty_ldisc.c   |  4 ++--
- drivers/tty/tty_port.c    |  4 ++--
- 4 files changed, 20 insertions(+), 23 deletions(-)
+ drivers/tty/tty.h       |  6 ++++++
+ drivers/tty/tty_mutex.c | 14 --------------
+ include/linux/tty.h     |  9 ---------
+ 3 files changed, 6 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index bc9ebf4c7d41..5cb8083dd188 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -1688,10 +1688,9 @@ EXPORT_SYMBOL_GPL(tty_kopen_finish);
-  */
- void tty_close(struct tty_struct *tty)
- {
--	tty_lock_ref(tty);
-+	guard(tty_lock)(tty);
- 	if (tty->ops->close)
- 		tty->ops->close(tty, NULL);
--	tty_unlock_ref(tty);
+diff --git a/drivers/tty/tty.h b/drivers/tty/tty.h
+index 5caa9cfd231a..d31e3692c5d7 100644
+--- a/drivers/tty/tty.h
++++ b/drivers/tty/tty.h
+@@ -60,6 +60,12 @@ static inline void tty_unlock(struct tty_struct *tty)
+ DEFINE_LOCK_GUARD_1(tty_lock, struct tty_struct, tty_lock(_T->lock),
+ 		    tty_unlock(_T->lock));
+ 
++void tty_lock_ref(struct tty_struct *tty);
++void tty_unlock_ref(struct tty_struct *tty);
++void tty_lock_slave(struct tty_struct *tty);
++void tty_unlock_slave(struct tty_struct *tty);
++void tty_set_lock_subclass(struct tty_struct *tty);
++
+ /* Values for tty->flow_change */
+ enum tty_flow_change {
+ 	TTY_FLOW_NO_CHANGE,
+diff --git a/drivers/tty/tty_mutex.c b/drivers/tty/tty_mutex.c
+index a71626f1a012..b90d70ab729f 100644
+--- a/drivers/tty/tty_mutex.c
++++ b/drivers/tty/tty_mutex.c
+@@ -1,6 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/tty.h>
+-#include <linux/export.h>
+ #include "tty.h"
+ 
+ /* Legacy tty mutex glue */
+@@ -20,18 +19,6 @@ void tty_lock_ref(struct tty_struct *tty)
+ 	tty_kref_get(tty);
+ 	tty_lock(tty);
  }
- EXPORT_SYMBOL_GPL(tty_close);
+-EXPORT_SYMBOL(tty_lock_ref);
+-
+-int tty_lock_interruptible_ref(struct tty_struct *tty)
+-{
+-	int ret;
+-
+-	tty_kref_get(tty);
+-	ret = tty_lock_interruptible(tty);
+-	if (ret)
+-		tty_kref_put(tty);
+-	return ret;
+-}
  
-@@ -1908,8 +1907,7 @@ static struct tty_struct *tty_open_current_tty(dev_t device, struct file *filp)
- 
- 	filp->f_flags |= O_NONBLOCK; /* Don't let /dev/tty block */
- 	/* noctty = 1; */
--	tty_lock_ref(tty);
--	tty_kref_put(tty);	/* safe to drop the kref now */
-+	tty_lock(tty);
- 
- 	retval = tty_reopen(tty);
- 	if (retval < 0) {
-@@ -2086,9 +2084,9 @@ static struct tty_struct *tty_open_by_driver(dev_t device,
- 			goto out;
- 		}
- 		mutex_unlock(&tty_mutex);
--		retval = tty_lock_interruptible_ref(tty);
--		tty_kref_put(tty);  /* drop kref from tty_driver_lookup_tty() */
-+		retval = tty_lock_interruptible(tty);
- 		if (retval) {
-+			tty_kref_put(tty);
- 			if (retval == -EINTR)
- 				retval = -ERESTARTSYS;
- 			tty = ERR_PTR(retval);
-@@ -2096,7 +2094,8 @@ static struct tty_struct *tty_open_by_driver(dev_t device,
- 		}
- 		retval = tty_reopen(tty);
- 		if (retval < 0) {
--			tty_unlock_ref(tty);
-+			tty_unlock(tty);
-+			tty_kref_put(tty);
- 			tty = ERR_PTR(retval);
- 		}
- 	} else { /* Returns with the tty_lock held for now */
-@@ -2129,7 +2128,8 @@ static struct tty_struct *tty_open_by_driver(dev_t device,
-  *  * @tty->count should protect the rest.
-  *  * ->siglock protects ->signal/->sighand
-  *
-- * Note: the tty_unlock/lock cases without a ref are only safe due to %tty_mutex
-+ * Note: tty_open_current_tty() and tty_open_by_driver() return the tty locked
-+ * and with a reference. Both are dropped by tty_unlock_ref().
-  */
- static int tty_open(struct inode *inode, struct file *filp)
- {
-@@ -2274,15 +2274,12 @@ static int __tty_fasync(int fd, struct file *filp, int on)
- 
- static int tty_fasync(int fd, struct file *filp, int on)
- {
--	struct tty_struct *tty = file_tty(filp);
--	int retval = -ENOTTY;
-+	guard(tty_lock)(file_tty(filp));
- 
--	tty_lock_ref(tty);
--	if (!tty_hung_up_p(filp))
--		retval = __tty_fasync(fd, filp, on);
--	tty_unlock_ref(tty);
-+	if (tty_hung_up_p(filp))
-+		return -ENOTTY;
- 
--	return retval;
-+	return __tty_fasync(fd, filp, on);
+ /**
+  * tty_unlock_ref - unlock a tty and drop a reference to it
+@@ -45,7 +32,6 @@ void tty_unlock_ref(struct tty_struct *tty)
+ 	tty_unlock(tty);
+ 	tty_kref_put(tty);
  }
+-EXPORT_SYMBOL(tty_unlock_ref);
  
- static bool tty_legacy_tiocsti __read_mostly = IS_ENABLED(CONFIG_LEGACY_TIOCSTI);
-diff --git a/drivers/tty/tty_jobctrl.c b/drivers/tty/tty_jobctrl.c
-index a4698a02bde4..37929fb56174 100644
---- a/drivers/tty/tty_jobctrl.c
-+++ b/drivers/tty/tty_jobctrl.c
-@@ -304,14 +304,14 @@ void disassociate_ctty(int on_exit)
- 	if (tty) {
- 		unsigned long flags;
- 
--		tty_lock_ref(tty);
-+		tty_lock(tty);
- 		spin_lock_irqsave(&tty->ctrl.lock, flags);
- 		put_pid(tty->ctrl.session);
- 		put_pid(tty->ctrl.pgrp);
- 		tty->ctrl.session = NULL;
- 		tty->ctrl.pgrp = NULL;
- 		spin_unlock_irqrestore(&tty->ctrl.lock, flags);
--		tty_unlock_ref(tty);
-+		tty_unlock(tty);
- 		tty_kref_put(tty);
- 	}
- 
-@@ -366,7 +366,7 @@ static int tiocsctty(struct tty_struct *tty, struct file *file, int arg)
+ void tty_lock_slave(struct tty_struct *tty)
  {
- 	int ret = 0;
+diff --git a/include/linux/tty.h b/include/linux/tty.h
+index 43e5a76aaa3c..62b835959f91 100644
+--- a/include/linux/tty.h
++++ b/include/linux/tty.h
+@@ -507,13 +507,4 @@ int vt_ioctl(struct tty_struct *tty, unsigned int cmd, unsigned long arg);
+ long vt_compat_ioctl(struct tty_struct *tty, unsigned int cmd,
+ 		unsigned long arg);
  
--	tty_lock_ref(tty);
-+	tty_lock(tty);
- 	read_lock(&tasklist_lock);
- 
- 	if (current->signal->leader &&
-@@ -407,7 +407,7 @@ static int tiocsctty(struct tty_struct *tty, struct file *file, int arg)
- 	proc_set_tty(tty);
- unlock:
- 	read_unlock(&tasklist_lock);
--	tty_unlock_ref(tty);
-+	tty_unlock(tty);
- 	return ret;
- }
- 
-diff --git a/drivers/tty/tty_ldisc.c b/drivers/tty/tty_ldisc.c
-index 23bb923734b1..27fe8236f662 100644
---- a/drivers/tty/tty_ldisc.c
-+++ b/drivers/tty/tty_ldisc.c
-@@ -525,7 +525,7 @@ int tty_set_ldisc(struct tty_struct *tty, int disc)
- 	if (IS_ERR(new_ldisc))
- 		return PTR_ERR(new_ldisc);
- 
--	tty_lock_ref(tty);
-+	tty_lock(tty);
- 	retval = tty_ldisc_lock(tty, 5 * HZ);
- 	if (retval)
- 		goto err;
-@@ -591,7 +591,7 @@ int tty_set_ldisc(struct tty_struct *tty, int disc)
- 	tty_buffer_restart_work(tty->port);
- err:
- 	tty_ldisc_put(new_ldisc);	/* drop the extra reference */
--	tty_unlock_ref(tty);
-+	tty_unlock(tty);
- 	return retval;
- }
- EXPORT_SYMBOL_GPL(tty_set_ldisc);
-diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
-index 659a41de7f22..4ca4796d1309 100644
---- a/drivers/tty/tty_port.c
-+++ b/drivers/tty/tty_port.c
-@@ -591,9 +591,9 @@ int tty_port_block_til_ready(struct tty_port *port,
- 			retval = -ERESTARTSYS;
- 			break;
- 		}
--		tty_unlock_ref(tty);
-+		tty_unlock(tty);
- 		schedule();
--		tty_lock_ref(tty);
-+		tty_lock(tty);
- 	}
- 	finish_wait(&port->open_wait, &wait);
- 
+-/* tty_mutex.c */
+-/* functions for preparation of BKL removal */
+-void tty_lock_ref(struct tty_struct *tty);
+-int  tty_lock_interruptible_ref(struct tty_struct *tty);
+-void tty_unlock_ref(struct tty_struct *tty);
+-void tty_lock_slave(struct tty_struct *tty);
+-void tty_unlock_slave(struct tty_struct *tty);
+-void tty_set_lock_subclass(struct tty_struct *tty);
+-
+ #endif
 -- 
 2.56.1
 
