@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811593;
-	b=uZ681WYcKRWyL1SA2PQd0NpQWzknoI/+HdxTXXcOrWSzMk0U3PIU1Q7qBPkOWxcU6cqB
-	 BpjwbZy5/JbVw+3+0CwGK3GCFhWI3Htqaqow3jc/QBasZ0ZtawBQ2m3nsn/7SOIeBHtnB
-	 8GG7fZFxTBbADV3D76SAer2ZmVSVznbS5QXEYk9TMFEPVYExH3VdfC1mLDPJkDM70pbJ9
-	 j5HGmZew9592fEEkufBqDdn8VRv7JTpVTJYttYlUiBbMBoIjFAzIoBrwTSXKm98M6Qwf9
-	 6PI98FQPhi055EMPZD2WK9yfUwyn96gKI7dsfUimFw/FkF2os2Mj9pNzhJ8OVZIdO7w==
+	t=1796816208;
+	b=PRkHlmxix5wBx26U2PHxekpfLEhBzIiAPQuZufRCJKJnPTXZXfQwnariFEQu8HAdJI3B
+	 KoSvTN0QyK/PGGuJolzAlYEas0+yiwa3m0KbY4ckn3VQzi8c8Ta3Cz7isJynIRWXPqlyy
+	 iDUqrS2vWGzfCCAd7DKZ8JXQP8lu5PEHtG0KZZ1V3TQ22bsikXvhnf16YCHTa1SdB7AHJ
+	 qxa7a1QAEJE3W6b51Hjq3JXz5z8lX2wEOZkEnlWCs3I6PCh6u+XSCKOyNOcTd6MbG0tna
+	 5uB4FDVVqW5eVQgbm1ZZdcIBrLxa0uXljvvSeajhDL8dtn6Dsyoep3IU7SRPJAY8VSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811593;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1FoDl6U3MaTy02ZOS0sr4oxLhduaeWS3yf680MhCU9s=;
-	b=wtOKJN74wFCud6uv+1WDrK7AhP27PemT88jlvIZZTlOcvYzuoE1leHhM1sm5xE371NCQ
-	 QyqYpLFtges9T3m93qQMJiBjHK2OgiA+3DGZeSf9LRFd29vLzeqvlNcnzvGJUgg+BzeQc
-	 fqzDKWnIk/r7yHH+lwy1mFv4ka0bRkTOqmYzl6C98o45pbfPrJBaLuZFeXwyj39Ef9uZI
-	 4K0NEFoD3clfzYyWGY2h7QdiwT88fMtrn/IV+LuGr8fddhU4qRA7LB21l5QJnLZE5TiHY
-	 M8C3mbL+OOa2MLcPxYYQtNXcIWzsCw1X+qobabzbuuy/ZZzdUE2Dryt62Rzd+wnIxwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816208;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/J9EmsES8xjnD1bh7qoBfa/xGDG0q3yhD1nmAVI5Eks=;
+	b=gx6wjN8y7J7zGyCpslTSSLRoNCDQ/XUCTqDjoQrL551gbOx++Sxqpxhozs0nMlwXsh/x
+	 10WoNUtg8OGCkiWEpWeMm6enLbTMCDMYfKdP+tT5aTRB2bQOgG0J1bxC3BXCUbMPFYZx7
+	 EddztNq+qR/ktvvH0bwvMJVgqpe8revnPMEPMN7C0h4QfD5xiHjglzgk/hdTxXNG6RWDl
+	 uzKzvaNrZab2LAJr9m4MBd0TZbaPOAPpW4NW8gkxNajEK5ArjFlhmVf/pcEcrOn803y8C
+	 xJkU++xT46QzWZ8vGa5r/rQdodMpR2khdHArcwhb7vb+/ZqUoOpmJ6h3hUNZ57NVReg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mS/nYaXH";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ozz9BoWn;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A56606A334
-	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 10:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75086606A31D;
+	Wed,  9 Dec 2026 11:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75086606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mS/nYaXH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F3D1F00936;
-	Wed,  9 Dec 2026 10:19:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811592;
-	bh=1FoDl6U3MaTy02ZOS0sr4oxLhduaeWS3yf680MhCU9s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mS/nYaXHezeix88MxOrkQUu4S0RgZeAH3qy0jpaDM80wW7s3yoyGtNkMMDafcrJcM
-	 UW5VaYon9Y1XlzVUHIjhtXfaPWPfMGVKQtp6xXH0rrpjm3KHV/ePDoWx/uA2nQ7HcT
-	 rTcX1b3ixN8FcoYZmA1USkTmSzyECobd7OmuurFhi25jMD9U8O1L7lIBuJ/BZYwDW3
-	 qOFlLnM5SAKk9B7xdwFL1O2qKNQDzQwmKEUpGG4G5aval1hvsiek5Qm9anir83jtS2
-	 naGe7aW1nszvWEtpkfR/opp9nViYHmvxSCyO6NEIB/QszVq7rK+mcu0IjO8q/UFyFe
-	 7lxs5S+A0Gr9A==
-Message-ID: <sashiko-outbox-258494@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 00/10] tty: make tty_lock() reference-less and private
- to the tty core
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SmlyaSBTbGFieSAoU1VTRSk=?= <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <cover.1796810085.git.jirislaby@kernel.org>
-References: <cover.1796810085.git.jirislaby@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ozz9BoWn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/J
+	9EmsES8xjnD1bh7qoBfa/xGDG0q3yhD1nmAVI5Eks=; b=ozz9BoWnccJYIkqBni
+	eHQTP7lmgZLlm3g0+GY77MiMDyY7gKti6rvhl7lWvJD1uAIuh8Qaco0dHER0noh0
+	lmwb64ejRyzzPH7HE1Q4jsEnOAt7JE73eMaF7jQZxV+JmhUsLw8PREBYftfooNCt
+	0BNT3C7KPS4201Uy7NDXtcyyQ=
+Received: from LUOBO-DINQG8T.hobot.cc (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgAXqgkgPRlrgzHCKA--.49285S2;
+	Wed, 09 Dec 2026 19:36:07 +0800 (CST)
+From: Rui Wang <wr574332525@163.com>
+To: ilpo.jarvinen@linux.intel.com,
+	gregkh@linuxfoundation.org,
+	jirislaby@kernel.org
+Cc: andriy.shevchenko@linux.intel.com,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Rui Wang <wr574332525@163.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] serial: 8250_dw: Handle fractional divisor rounding carry
+Date: Wed,  9 Dec 2026 19:35:59 +0800
+Message-ID: <20261209113600.446-1-wr574332525@163.com>
+X-Mailer: git-send-email 2.53.0.windows.2
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,16 +64,55 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:19:52 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgAXqgkgPRlrgzHCKA--.49285S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CrW7Aw43CryrGr45trWfGrg_yoW8AFykpF
+	s0kr1qyr10ga15C3WIv3y7tayrJa1xGFW29rnFkryFqa1avF1IyF18Ka4jvr4DCrs3AF1Y
+	vF13urZ8Ca4jyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEqjgnUUUUU=
+X-CM-SenderInfo: lzuvlkittskjqv6rljoofrz/xtbC1Ah6E2sZPSjKvQAA3l
 
-Sashiko has finished reviewing this 10-patch series:
+The rounded fractional divisor can equal BIT(d->dlf_size), which is
+one greater than the largest value supported by the DLF register. The
+driver writes this value directly to DLF without carrying into the
+integer divisor. Since the extra bit is outside the implemented field,
+the fractional part becomes zero while the integer part stays too low.
 
-- Patches 1-3 and 5-10: no issues found.
-- Patch 4 ("tty: amiserial: eliminate tty_lock()"): 1 potential issue (1
-  Medium)
+For example, with a 29.4 MHz UART clock, 921600 baud and a 6-bit DLF,
+dw8250_get_divisor() returns an integer divisor of 1 and a fractional
+divisor of 64. The effective divisor programmed into the hardware is 1
+instead of 2, resulting in 1837500 baud rather than 918750 baud. With a
+14.6304 MHz clock at the same requested baud rate, both divisor fields
+become zero instead of programming an integer divisor of 1.
 
-A detailed review has been sent as a separate reply to patch 4.
+Carry into the integer divisor and clear the fractional part when the
+rounded fraction reaches BIT(d->dlf_size).
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796810085.gi=
-t.jirislaby@kernel.org
+Fixes: 701c5e73b296 ("serial: 8250_dw: add fractional divisor support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rui Wang <wr574332525@163.com>
+---
+Arithmetic boundary checks cover DLF widths of 4, 5 and 6 bits,
+including the rounding carry boundary and integer divisors of zero and
+one. No hardware testing has been performed.
+
+ drivers/tty/serial/8250/8250_dwlib.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
+index 9bb02a4ab11f..b7defc6d10a7 100644
+--- a/drivers/tty/serial/8250/8250_dwlib.c
++++ b/drivers/tty/serial/8250/8250_dwlib.c
+@@ -32,6 +32,11 @@
+ 	quot = p->uartclk / base_baud;
+ 	rem = p->uartclk % base_baud;
+ 	*frac = DIV_ROUND_CLOSEST(rem << d->dlf_size, base_baud);
++
++	if (*frac == BIT(d->dlf_size)) {
++		*frac = 0;
++		quot++;
++	}
+ 
+ 	return quot;
+ }
+
