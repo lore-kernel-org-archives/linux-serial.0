@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843934;
-	b=gDdRAJRv1TrQOBLw1bdIVZD9KqpXTyWKmNtX0ynbN0tfu54FSDbdkYIyzGWhFl8Hv1uF
-	 1RF1gF9mkR9xhmg6Rd0QkVt3npUJIhP5DwTka0zD9MDbyLqC3Y1oiB/KPpVZVBGJHi+qH
-	 1gsG+WxAlF0mCcxQ4Z1o8RWwjhjSaIR6dB9FqM4Na0EenK+l+C6/u4Wk+qNhxBCf4dlzE
-	 XeCOP7IaomhAzfYpxg4XwDhFu8ksLkf4GJN2Jdx23UxscCN1TM6Kw+dA9oN3expC8les3
-	 YKUhBK0yEsi2dVwXzE2g6v/t2VYOhi10pAankitTlCARpJ21ICBs/cPeoyzQVNxuVEw==
+	t=1796843935;
+	b=Ir1lSywRjsDbnjygJwtXSET/fnfz6Ng4oEW6RCmk5rc5YrlIpJdC7hYszZUe9kStsydM
+	 a5Epwn4FLOfQBdZLTgYlv/X4JJ057LIr4x45G0YmI0IKOwKVcSFJ3PJHU+xjWL9vl8hop
+	 xRgVRtgGe3A18S6220EzP3LXbS3bwgslFOCWpF3cu9TKU5Tb0BP9e8agYGd93yiHPS6i+
+	 8O1Ob3/AOXwxYHjkFZlZ6sRrUW5mjz5QebmB5W7p2SruV2qzi+Np0oHK3tZzqUNxljrUu
+	 0kIfFwkWco2Ruh1iDnI3MXHolnHeO/if3AFtltH3xTTj4Mp5XiQpKQcMgu+jT0/G94Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843935;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Date:Subject:Message-ID:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=1oXn6COoLlHWLymYC1QK2KVkGCupQSh8eKbI72fqZ58=;
-	b=HGWKhV1IRu7rfn9Zgh77Q3CSSBBAvlOndLxOIxgNQprN1ZM4yJ8vleVMyHUxkaYQlqjJ
-	 Wgh/iLdqnW6j/9Iw5Rg3yOzRVBmJOnSMCALJndP46NiZG6bBYI7XYIdtCwynNqEcsC6Y3
-	 Er+ek3EymEsWb4VOtNkjhC/EqSdkq+E6n2qQUnrae6ER8Y9aQGEPfnTrPg/Pa2QeoIkZd
-	 15IY7fAfzABugNMI5EUQhYNINTLdomCn0H0eFxVgqUT344/BTUtRWre8l6L1buN8NPaPS
-	 d8cWbLIOoVrOQCxJ//XghJDAroDPBb6sVusKzm/ZHzRCi6EtTUTUJL+wcmDHPcZBxbA==
+	bh=epTEJR0uALUAyct1kWYJe07ilcEHpbfYB2iSLn721GA=;
+	b=z6U4zjQUCMPJEoLInRSBkvx3l6OZ6wY8/+VBJtXJiZGQuDRdmXLHsrRB4UEK/prndTJT
+	 WxpG8PZOPXzdDqZnGG75Nv42IpR4Lj6WBnLU5iygEXhUe1s83Jn4Ts8L25n2sTVM8JmCG
+	 Vcs6ob8ydIKkrvNcqdAwfGbmo2UZ3nfJVo9/K5fRei4tCwYf2JvsEdgHrEG+KbLaRGpBO
+	 xVPinqHNTwjl7w5bUwQgAQWsJFvItILsRHD3VXSxyBqdhNMPASkw1bUoW/cz9sEvNr9UG
+	 +KcMF5/lDskl04GEZCSRzTGE0ydev7lWtkpUdETSmF1Nu7elcHCuTt0EeYhzrkLCGJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MRsbr5+9;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aO1Vd80Z;
+	arc=none smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5100B606A334
-	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 19:18:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5100B606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C76606A6A5
+	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 19:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29C76606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MRsbr5+9
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3aff917a861so11436551fa.2
-        for <linux-serial@vger.kernel.org>; Wed, 09 Dec 2026 11:18:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aO1Vd80Z
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3aff917a861so11436941fa.2
+        for <linux-serial@vger.kernel.org>; Wed, 09 Dec 2026 11:18:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843931; x=1797448731; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796843933; x=1797448733; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=1oXn6COoLlHWLymYC1QK2KVkGCupQSh8eKbI72fqZ58=;
-        b=MRsbr5+9SD+O2RF9xRPhZIFX7VYFoZWJv5M6j80A9gzVi1Wt4zNZnO8bX5P+3GS7/0
-         /n8e2XVsAj17VNli9n227P0qGGnnkwnLUWinJp/aqdLJPdgzu+AjrgBbUILgfOQHTSzu
-         78IteVDWC4y/1SkDkguudWssjZcZBeef4Dh4HjuoOb8oPX6SypZibR/hR+DtP/QqurN2
-         eSK3m3+NNRJiDnAmCD40PNjFKrJoAvxtEBZnQmdYSXK+XM48NYJOHa1yXLY7s0A7+qVO
-         chQQu6BnFS6Z0/uSo0NxRZw7c2S4NCNiV6X4sNks5t3RtmbMyISFGp1YDN6s1maGvJj6
-         iosw==
+        bh=epTEJR0uALUAyct1kWYJe07ilcEHpbfYB2iSLn721GA=;
+        b=aO1Vd80Zxb04/HSafBHXExZ/sOrIChaJNOI4x1AZrTPIeQ0BMaxCrwxsevA8u3CkNX
+         HRFgvTyxTNaHWReJyphsGwrjtbTbvpGU6n7do3Yk5dr2eG2dJDbwq32bKv4gSQMO78Rk
+         81bMWwHl71hcmpvQzeEwHMj505Xb+DLZOnkpRRqCmEwGFJetOpaAwZBwMeONVgC/tXDI
+         QQTtQ8luBGD9+Ah7GDD4LGqSGzLkU4e4EM8hBOeTWf3McOURST7KKM7mWi6xKx8yZd0Z
+         VtNhsaSn8F1cXNAdvRE1N0OqUKFHZTFYEQn3ni4m3oKNanB69uVLXfo/FB2UC0P5e3mK
+         AX4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843931; x=1797448731;
+        d=1e100.net; s=20260707; t=1796843933; x=1797448733;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1oXn6COoLlHWLymYC1QK2KVkGCupQSh8eKbI72fqZ58=;
-        b=Qpq5XNiM6HPSlst1TOPaFfYK5HgKIerJfyatJUDdPAmUxoNdBEaUmHXkeLefP1P4dr
-         tkxDN3A9mF5WPCOM/CNmz1E+OrgFlK2tfkYJzAFhCQcUBjtvr/mIvgPxhaVV0xaS0k6D
-         o0VqEO3c1Nng5h/3OcekVqI0aFjFgf9I54MDxvSkjJpdU2uNPN9dOJd9sKETasN5RIaU
-         l714d2ftCTr3fnUuVnCPmpLNcadoNB28ZgoHEWfBK1dDbmIyV3Kb9NYS/xI1RvyWTIvC
-         ZZuqz1LKuhZnwFV96mBPqLoEnTv8HUvBc5+HeulX2pVbZZRqVSpj/gFhIhLJil14Ffg5
-         Hzag==
-X-Forwarded-Encrypted: i=1; AL+hErEs97BaSQRCngBc4icjZF1A83oJXSiIW3fDFyi1mbGTDPOL5MADJKluLTjGz/UY5v45vlUTzYAQ7gJKc74=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFriFxYFARZIK+Z8V5BlZX6B64vMqRV5aIyyKaj1Xd08J8NG4oo
-	EYbtsBDoAjBcKiHA+KsWosekabxieViw7fIx/hNlKENSoa5m+fNsxooc
-X-Gm-Gg: AZFdTZcGplOKz+JvygUXeCKFzqfCJcW5kkEM2J9X1dUuZTSCzfMhdJPUqK7iU6KsZg2
-	F/dmd9wx6WRCpYv//Yh4+0uxvKbg21FJn39XEfab34R7kBrbxI86RTiFtCo8WLOYk9sz8A4KjnU
-	Do+y8U/74QfjybEvr4S54e/oYFtXdj6vJQabJO1V/RJWkuH9R0LNlaetYh8WXkP7R921P3FDUQl
-	Ga8uI9neG94dVWacyNHz0Opb4eADZ188kUDNDcllpd9GWgEYUPrkg7fqS5m4cujgjiE8crEWDFV
-	CJ8bDhoOexY6wvKHCQFVx2uyUyaIvv6UTbY5ye1qYJoXvJSkS5O/jK7WrMlPNlHItf3sbw3dMTu
-	zxI2rSGKpMFJ3bd5wZnklKFqqU+UQxrxlaXtUNSWvVz4B+POWCtP4OWpIIJSnhscUMd6d4ZacXq
-	0J0LP5MrVH7rIwoWW95+GQnQe4O12EsZalCmsX/cDhLf+zOL6a0XImH0IcAhMdtJuoaN69lc0yN
-	9Jw2ssKsoIddsCLlOlgKFBe+s90hGAJ/g/VO//vv8GRHVQxFIU+8ZlYMZTAgAKRoqCYXtXNHqL3
-	cATVQqqiMfCVFGCSSG332PPl2LjIJI0NdhSWhXovvTDXSrII5ZhH02I=
-X-Received: by 2002:a05:6512:3502:b0:5c1:56a1:9549 with SMTP id 2adb3069b0e04-5c3b4b2c956mr878204e87.11.1796843930996;
-        Wed, 09 Dec 2026 11:18:50 -0800 (PST)
+        bh=epTEJR0uALUAyct1kWYJe07ilcEHpbfYB2iSLn721GA=;
+        b=lGd1PKswsZooXb6mtb7pEwE2jUoBTJqO8kq1yM7b4Ts+XPD9AKNgFW8yMcdZoJdn9n
+         kcImf8ILfRY072HFp96ta8RetxiGErKANtIOC1TPXtegbqdjOuuZN7bqwOJ7PuIs1awF
+         +U6lTva1VsYPFCj9xy/8/jBZJGOGfg47+wlaYjb6/Ptkd6Rl2jaCsNbumFS47EXzQheW
+         FHKEWOM7aW68zjo3JG394GpCEJiSdkJyzhfeE4W4BtrIH59eZPVU1RIU/MPVr2XkyZha
+         JAWKIxDf/V6F4nNcTsT+PDAOUckSWZWQf7vx/0AwvBWRwOA6Y8HYswmAvU+a3mOKCeyl
+         XUgA==
+X-Forwarded-Encrypted: i=1; AL+hErFn2+syv2QnRb1w5B065fHr8gy4baOcx/55SviN1w/5+PbopZsIoSdaL5gAnCa1t797S76h1AB36dirA5A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcYCs6Vr7DCRbL6WF36gcnmb6zs+WsC904a28qxQGOth+AVH4r
+	A7qJhpDOFksDsDMw8F+lkyz+IqROXcUPbAxrFVGV5/N0ERsQ8DBmenbv
+X-Gm-Gg: AZFdTZfuT4jQYec3Y9LB0V2zxXGL8xPenekgFjDUhnkGxHw/tk1cZCQDXWiGdv5iu7M
+	Z78VkrIdItCPbkzUbPhRgNWGTT/w2nezeKxv3OBBThfiYmsZ0nL+zZ7Sb/SZhHGGAy1FBdkWXZB
+	u9QZQwZPb0Vlvv1B6Qr8l3F2Y+eCLUxpghoGKoBzp0f9Z9m2pftoQWCloPkecOVY1b+mrFX2O7K
+	5yr4oJ5JU9I3wKLOX471hNJg9AbECE4erLHha58CBOT2pMkkkCbVZnClG5fAA0jPeOWATwDijwO
+	R//FlhcDrrN8gFrwsalrTMF+Z/wYwwzTMjXayqxGM4XOQ0AmhjTzwJw4yLyqriF7Stv0AmPkviB
+	0sUiDgFFwF4K9484Q+bJJdsSNsGsShnZpXomJEhUq0hMHMMOr7mPcOZ/LAS8EsUsLOZNc2KDwdC
+	HGnRo7O3IfuG5AlaIj4nBavn3Bz/zr0+taNR7E3t975kIPGf2wTzF0/CpEr/+NhUPMUtW/0bUwB
+	H1YasrXoc9+r4nGEbKuhQZjx8/455TkY0LrYdJ0Ogu7zoPdNYkklmN34uYSgzza3yZNBGIHBBVa
+	wdzfRsD0OP7WLHMmVqWEBg0qHXYsclrVgviJqCO5ew+4CM2M2nuKjlBMwVGEk4WZlgklISn7/Gf
+	1
+X-Received: by 2002:a05:651c:41d7:b0:3b0:2bbb:e7ee with SMTP id 38308e7fff4ca-3b0447bcdcemr8680151fa.6.1796843933224;
+        Wed, 09 Dec 2026 11:18:53 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45c30f0sm741581e87.46.2026.12.09.11.18.49
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b04583a08bsm5666281fa.7.2026.12.09.11.18.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:50 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:53 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
  Krzysztof Kozlowski <krzk@kernel.org>
@@ -95,9 +96,9 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Fil Dunsky <filipp.dunsky@gmail.com>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Date: Wed, 09 Dec 2026 22:16:10 +0300
-Subject: [PATCH v10 08/10] ARM: dts: cortina: Add CS7542 SoC and Securifi
- Almond+ board
-Message-ID: <20261209-cs75xx-platform-v10-8-157c730d7a41@gmail.com>
+Subject: [PATCH v10 09/10] ARM: multi_v7_defconfig: Enable Cortina Systems
+ CS75xx support
+Message-ID: <20261209-cs75xx-platform-v10-9-157c730d7a41@gmail.com>
 In-Reply-To: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -112,237 +113,33 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Add a minimal description of the Cortina Systems CS7542 SoC: the two
-Cortex-A9 cores, SCU, GIC, global timer, private timer and watchdog,
-PL310 L2 cache controller and the four on-chip UARTs.
-
-The peripheral clock (APB) runs at 100, 150 or 170 MHz depending on the
-boot strap pins. Until there is a driver for the global control block
-that reads the straps, model it as a fixed clock whose rate is provided
-by the board.
-
-The Securifi Almond+ is a touchscreen Wi-Fi router with 512 MiB of DDR3,
-512 MiB of NAND flash, a QCA8337 switch, QCA9880 and AR9580 Wi-Fi and an
-ASM1042 USB 3.0 controller behind the SoC PCIe root ports. For now,
-describe the memory and the console UART, and reserve the top 64 MiB
-of RAM which the vendor firmware hands to the packet engine queue
-manager.
+Enable the Cortina Systems CS75xx platform and its UART driver with
+console support, as used on the Securifi Almond+ router.
 
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- arch/arm/boot/dts/Makefile                    |   1 +
- arch/arm/boot/dts/cortina/Makefile            |   3 +
- .../cortina/cs7542-securifi-almondplus.dts    |  46 +++++++
- arch/arm/boot/dts/cortina/cs7542.dtsi         | 127 ++++++++++++++++++
- 4 files changed, 177 insertions(+)
- create mode 100644 arch/arm/boot/dts/cortina/Makefile
- create mode 100644 arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
- create mode 100644 arch/arm/boot/dts/cortina/cs7542.dtsi
+ arch/arm/configs/multi_v7_defconfig | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/arm/boot/dts/Makefile b/arch/arm/boot/dts/Makefile
-index 28fba538d552..cf4433001dda 100644
---- a/arch/arm/boot/dts/Makefile
-+++ b/arch/arm/boot/dts/Makefile
-@@ -12,6 +12,7 @@ subdir-y += broadcom
- subdir-y += calxeda
- subdir-y += cirrus
- subdir-y += cnxt
-+subdir-y += cortina
- subdir-y += gemini
- subdir-y += hisilicon
- subdir-y += hpe
-diff --git a/arch/arm/boot/dts/cortina/Makefile b/arch/arm/boot/dts/cortina/Makefile
-new file mode 100644
-index 000000000000..93be6c9aedfb
---- /dev/null
-+++ b/arch/arm/boot/dts/cortina/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0
-+dtb-$(CONFIG_ARCH_CORTINA_ACCESS) += \
-+	cs7542-securifi-almondplus.dtb
-diff --git a/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts b/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
-new file mode 100644
-index 000000000000..e3152fd1dbf4
---- /dev/null
-+++ b/arch/arm/boot/dts/cortina/cs7542-securifi-almondplus.dts
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
-+/*
-+ * Device Tree Source for the Securifi Almond+ router
-+ */
-+
-+/dts-v1/;
-+
-+#include "cs7542.dtsi"
-+
-+/ {
-+	model = "Securifi Almond+";
-+	compatible = "securifi,almondplus", "cortina,cs7542";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x00000000 0x20000000>;
-+	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		/* Reserved for the packet engine queue manager */
-+		qm-buffer@1c000000 {
-+			reg = <0x1c000000 0x4000000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&apb_clk {
-+	clock-frequency = <150000000>;
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
-diff --git a/arch/arm/boot/dts/cortina/cs7542.dtsi b/arch/arm/boot/dts/cortina/cs7542.dtsi
-new file mode 100644
-index 000000000000..29b0b7da8667
---- /dev/null
-+++ b/arch/arm/boot/dts/cortina/cs7542.dtsi
-@@ -0,0 +1,127 @@
-+// SPDX-License-Identifier: (GPL-2.0-or-later OR MIT)
-+/*
-+ * Device Tree Source for the Cortina Systems CS7542 SoC
-+ */
-+
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
-+	interrupt-parent = <&gic>;
-+
-+	/* Rate is selected by the boot strap pins, set by the board */
-+	apb_clk: clock-apb {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-output-names = "apb";
-+	};
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu@0 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a9";
-+			reg = <0>;
-+			next-level-cache = <&l2>;
-+		};
-+
-+		cpu@1 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a9";
-+			reg = <1>;
-+			enable-method = "cortina,cs7542-smp";
-+			cpu-release-addr = <0 0xf00000b8>;
-+			next-level-cache = <&l2>;
-+		};
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		ranges;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		uart0: serial@f0070110 {
-+			compatible = "cortina,cs7542-uart";
-+			reg = <0xf0070110 0x30>;
-+			interrupts = <GIC_SPI 6 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&apb_clk>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart1: serial@f0070140 {
-+			compatible = "cortina,cs7542-uart";
-+			reg = <0xf0070140 0x30>;
-+			interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&apb_clk>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart2: serial@f0070170 {
-+			compatible = "cortina,cs7542-uart";
-+			reg = <0xf0070170 0x30>;
-+			interrupts = <GIC_SPI 8 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&apb_clk>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart3: serial@f00701a0 {
-+			compatible = "cortina,cs7542-uart";
-+			reg = <0xf00701a0 0x30>;
-+			interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&apb_clk>;
-+
-+			status = "disabled";
-+		};
-+
-+		l2: cache-controller@f5010000 {
-+			compatible = "arm,pl310-cache";
-+			reg = <0xf5010000 0x1000>;
-+			cache-unified;
-+			cache-level = <2>;
-+			arm,shared-override;
-+			arm,tag-latency = <1 1 1>;
-+			arm,data-latency = <1 1 2>;
-+		};
-+
-+		scu@f8000000 {
-+			compatible = "arm,cortex-a9-scu";
-+			reg = <0xf8000000 0x100>;
-+		};
-+
-+		timer@f8000200 {
-+			compatible = "arm,cortex-a9-global-timer";
-+			reg = <0xf8000200 0x20>;
-+			interrupts = <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
-+			clocks = <&apb_clk>;
-+		};
-+
-+		timer@f8000600 {
-+			compatible = "arm,cortex-a9-twd-timer";
-+			reg = <0xf8000600 0x20>;
-+			interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
-+			clocks = <&apb_clk>;
-+		};
-+
-+		watchdog@f8000620 {
-+			compatible = "arm,cortex-a9-twd-wdt";
-+			reg = <0xf8000620 0x20>;
-+			interrupts = <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_EDGE_RISING)>;
-+			clocks = <&apb_clk>;
-+		};
-+
-+		gic: interrupt-controller@f8001000 {
-+			compatible = "arm,cortex-a9-gic";
-+			reg = <0xf8001000 0x1000>,
-+			      <0xf8000100 0x100>;
-+			#interrupt-cells = <3>;
-+			interrupt-controller;
-+		};
-+	};
-+};
+diff --git a/arch/arm/configs/multi_v7_defconfig b/arch/arm/configs/multi_v7_defconfig
+index 069d5a49f01c..23f14435998c 100644
+--- a/arch/arm/configs/multi_v7_defconfig
++++ b/arch/arm/configs/multi_v7_defconfig
+@@ -45,6 +45,7 @@ CONFIG_MACH_BERLIN_BG2CD=y
+ CONFIG_MACH_BERLIN_BG2Q=y
+ CONFIG_ARCH_DIGICOLOR=y
+ CONFIG_ARCH_EXYNOS=y
++CONFIG_ARCH_CORTINA_ACCESS=y
+ CONFIG_ARCH_HIGHBANK=y
+ CONFIG_ARCH_HISI=y
+ CONFIG_ARCH_HI3xxx=y
+@@ -396,6 +397,8 @@ CONFIG_SERIAL_FSL_LPUART=y
+ CONFIG_SERIAL_FSL_LPUART_CONSOLE=y
+ CONFIG_SERIAL_CONEXANT_DIGICOLOR=y
+ CONFIG_SERIAL_CONEXANT_DIGICOLOR_CONSOLE=y
++CONFIG_SERIAL_CORTINA=y
++CONFIG_SERIAL_CORTINA_CONSOLE=y
+ CONFIG_SERIAL_ST_ASC=y
+ CONFIG_SERIAL_ST_ASC_CONSOLE=y
+ CONFIG_SERIAL_STM32=y
