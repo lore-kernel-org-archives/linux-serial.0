@@ -1,89 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841338;
-	b=QUSDelmLmmAAxuqHO4V+8gr6rGbOG4eUrQdEmvQ4uuMiKq60naiqvCPWPi3lmBH11iE7
-	 8bNI0Vil9z5EorRrwBdiqYaslU6mEpA3bwaaZqFuj0tlzVWAi5PM5Tn5vEwI0XZQkPhNP
-	 cbioSnOe3ZpuXOKhEjB8QGjWu21JgBzRGxlhhQyFOuQ9MKbKXPPJA58YqWpxKkyXswnhR
-	 fCO0AmxQkCf54SLo2WpNrL/lmgkndQWlLhWYpnELkOGNGEn3qsRBnXCz+/lXoIEH/pNMA
-	 MHbyCER8ingjlDqmRLgS9tT3yI/ysER3AewVeOiO2j5DcGOJmVSP19NxufeFnCDEAeA==
+	t=1796843911;
+	b=Erpo9IfSdU1ngt18JUy4OiR6n4XO6jQbxLgnczxqzg41gCkWBOybnadjdgnvhS1QxN1O
+	 84e5kIITxANw1+mVA0qhIGJCjMMErJY8eHOd7C22HlGTYPntO9NoVRTfzdaFneUk0yCCI
+	 udXwVi3JgdJxqYL4Lw7QfHhuc/nbhdx9cuQLMyhvykaNCV2PxMSbhj2cVsJW+XYNV4LXA
+	 fdjEV54GYabJjWxvg0v/qu4KSrZw4sL+q7XaetDxBDTjE8kBa1ANlVxflLabAsImdJ3w3
+	 EO+5fqeBf25aTcTXMfMPQ0agW7kse0mz2b0sKTuf4Be8VuehlY02EBFwDKSds/NkHeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843911;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1Oxt8YrkQ+09US9bKvHt2gw9I8u7GnszsvAmUnsaqh0=;
-	b=P4h4guNq8B2ml0L3uvoiAZ4qYIEbv/rmf+Zmg+hVMTOSfZ8BLG85Tl6XuzWRMK0m53so
-	 nlayzt0bSQPazYChnOjVuQ9y7YR6ukKNSWeIgc4RYmWcnzsXF4eak5BAY+TiOazAQFe5O
-	 AFZQz4+7KCh0GqFZyBFZ8A1AhHW/pFouh2LioqNMh4Ccm8EJZih3R2cKJGhhbtayoYDpm
-	 liMhWUOtWm5odQqO1VVFUs1oYqXgyP9BHxHEEOJRkK+itFebFORsmMWUuMVzvoBHcIXql
-	 VM6a4Ot+U1KyOUhHi7Y/X5j21kHreysa4yh8e3tQjgNVWx6RfOEl1ytxQRrHogDizgQ==
+	 From:To:Cc:Date:Subject:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=jo6Z3oxfOFACHvoGxiGejTtN8+cjdW1+3jPjc+6d/Yw=;
+	b=zUdha39ETuTk3dx3HYB5LNZqXxKENeD/Cwxju8siDfpLn5R3nsR+/sRuQLs7dH6EwNVI
+	 XUkYI/RKHyPFxTcvkSOIDQWEc0IGsxM8DA1FEObrKxhcOxT4ltOZQnHwE82HREXHECe3h
+	 1xQWoHtYIWZzUazOiUaVLB/R4xFXvYtiNVEzb7FrJZcqZ9lP5iThvHaEH0xUZXRo47UuK
+	 zdoHa+m3rV4HKRa4yzX4g3QDGLRE/qlYadN68oQPhRzunzfxQ0cboxlkqEe8UHzXDvOPS
+	 5DcyDUS6ry621ueuTY3IiKakXiHcOkvm8xuTuHa8qMZZR4WsXKn1AbybREuHYSQw2CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VLY5Zd53;
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0R9YCy2I;
+	arc=none smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12403606A338
-	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 18:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12403606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82501606A31D
+	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 19:18:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82501606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VLY5Zd53
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-71b7b706946so551106eaf.3
-        for <linux-serial@vger.kernel.org>; Wed, 09 Dec 2026 10:35:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0R9YCy2I
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b00573377eso8495001fa.1
+        for <linux-serial@vger.kernel.org>; Wed, 09 Dec 2026 11:18:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796841337; x=1797446137; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1Oxt8YrkQ+09US9bKvHt2gw9I8u7GnszsvAmUnsaqh0=;
-        b=VLY5Zd53SY+i+r/1j1MNrhK6rUeQYI5E1LXI7lAzOvuEV+iuxbi62RySNE07dgszm2
-         zYalueZUdASqI2iuZqck937INPCZ/gP0sgUJIJuvSpz7cc5LDziFvF2knyTxDkVIPbR5
-         kRyKY49IMcpoGR/vQQD2kzZI54R0lATjSqQG1mMKhvYgjzK7IAo2ZbOg5i4l6KRF0CUy
-         bd3Q8qRbIkiZsMNGPqwHoagENWZCC03Sn5DpylngvrAjaarwHygt5yYfyLd7CW1fGOIo
-         RHXyBu2F8nuY7GWSsaklKgFze83hRu40izb46+1Xgt5BrArJz9KD87k1cQ+nn29b157B
-         fDyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841337; x=1797446137;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796843910; x=1797448710; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :subject:date:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1Oxt8YrkQ+09US9bKvHt2gw9I8u7GnszsvAmUnsaqh0=;
-        b=wq5waJoROoouqQubn/R5dyjwV6t5ILVIE2l49pj5D47LDydCd7+/bxsrQMmlXU77B0
-         DPngAxJqdYf4xWHoRc4HfakT234Mit+cS3PdPxUncg28KK2YsicM4hSUh6+ANW77cx0g
-         3p4y88bKwba2oMRvdpR8tCnAS6lfbg7993KYk21zM+XceyvQd+5d8bZOXDfgxksTPx5o
-         2awT2vrK3gcWFnWazI4k3J0kErjcwvDfrGfoINkjXCKAb6/ReS544rsVt/LzcUWLT418
-         B2EkgeFsRM/5XxhB0HpwfVzCWnd1ObJt3uNoM/pDbinxzZ3iJSZ7IwbZkAEBBNzsuQqM
-         kiYw==
-X-Forwarded-Encrypted: i=1; AL+hErEoNV9na+VLSWeoBRiyFK+JhpBK5A6OYfkjCSHsAHuSKeNZ6VU89D53LwP9V2WQZ2Dznlqo88zQ6qn/lfU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bSLMAH+EawgunbTcD3ZVW9X+hDHB9sDHE0QwF6hP0ck/oxn7u
-	ZNHL9uGRNNl/2yHUP+uo/AQSFu2wlpoIYRZIMJxewzsdFlJyMkyeJMzPkArthe/593c=
-X-Gm-Gg: AZFdTZdmHRA8Ze+pM97tZjJtKBXh7vdEbpMpXU5ywjZwU30IM1Qg8nD6H+V4HyrnFpn
-	qqmtycbe7ADBuLBUvUgabfY6DFJpJR//albXDmGyjxe5FTyEG8Hn6OqNbGCc+hHIKCTEboRfSu/
-	wkVws3BejX46upq04Nz4UCf6Hd815nZu8+0PoE+VxJu8O2Xx8Pr/7WEq0Z+mgCcfCSsAamD3A1K
-	OnrFHXMNnJRtSbTGdubJGdQKz6K0HpPha+/Pt2xzK1uZpbqano0cA18omGyQw7O9UIxpVfg6FAH
-	Igd5Jmclfw+QsGADT9ASLtpK3i/ix8Lj1JPptzKjEj/ukp4/MCnBS66FSxBSSi7LNYSVSXA4ir0
-	rMLAHLXkGCPnuD3jazUxsh4xWgCzPojlA6XpfJr9W64+XAxKnH+kwLCasF8fQlXJhZS1MMMK866
-	8DRa7ahe7V9iQVqv8kjhxcIixO+4jfPxxbOKfn2DwR9HLu65ChzjY/SmjhnweNeSjZNvkrbNf9O
-	VszGNTPwZPNV7tEgvg33cOiGxx86MQTY7OApdRmVAHdElM6sn0EsoDQCDsfphaRVJK6Q3Kl1CQ6
-	i52QnXGq33DXV8nfOySIeXd4utFt3yduqAgjqHlJu8+ZdKZGjiGniOyw2YMpBbGNxcNKwPZozb0
-	iFcK3pef4oQq8wPK3EILcBOWSa3SqdAS+i90IOcQFtslsWak=
-X-Received: by 2002:a05:6820:1c87:b0:6f6:96f1:1b5 with SMTP id 006d021491bc7-71c299a24c0mr2698792eaf.18.1796841336989;
-        Wed, 09 Dec 2026 10:35:36 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac68b6esm2974259eaf.4.2026.12.09.10.35.35
+        bh=jo6Z3oxfOFACHvoGxiGejTtN8+cjdW1+3jPjc+6d/Yw=;
+        b=0R9YCy2IGKrBn4MoWAmrcR9Qlu7irk3o3YXr7R2byb6SFgTDV0yqIAz49wrj7oQxZ9
+         KccTezDbrtBD+AjK3VGf6KIrZAy3oV71nHc6bFy8w+0I2maK4lffX8mlgiECXCgQx5ZA
+         m9xx9vHUD1nUBv9UggYCw0y5+LLdIeOgZavbpF/Y5+mTLZfY2KVoKb6xu8sFTA5qI5Qj
+         1eBPvhiRueV2sFFPxScHxPYLyYdBiBqGVU6TzP7wzJam8KtKMGXj9o4KFzXDwAJwOLdE
+         ivwFMPvbA1F0EcN7zwi1WyK6BEsLCalKy9OmHIBzwg2AwGxKzJ8Smh3+PczFQLdZ8obh
+         BpzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843910; x=1797448710;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :subject:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jo6Z3oxfOFACHvoGxiGejTtN8+cjdW1+3jPjc+6d/Yw=;
+        b=R8NW+UvDTVbiebSb81fxrZUJiaZeBiWrAYWCRq5FIb8QuSB4pQHO+N0MpMx96Zn6/R
+         KdV8GL3QkRdR6mXow0de5BXS+F0cTTsiiUoHsMEkV+IhvYDG0KVAGzdLt8plEhMFRunh
+         a5hhuUY3rH/KEIa1oHdtvupmlNFNFRSb+VYWoqKsRRApCUu1tf1nJ4l5KxvwOP+TOBnG
+         pszrV3227rswV38/g/JxWVUotH3RWGpHbrll7CYb1CfKf8LDi0mqHZXo2Kp6VhfdQ/lC
+         9f+2LN3uMRwIObGhC/v5ggtzRBPeoZ25vcXTMItwbwaOjbhkCYzuJ/HiIee1RS+ignLj
+         vjfA==
+X-Forwarded-Encrypted: i=1; AL+hErHzcWZYgEc0I/rCfkcy+4k8/c1fXFggb2M4lodMHu/wHNIKyyrIu5Yc/jpN+mR2Nag1jbABWLNRTU//SjY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmoCVSDXdKlWJqOmJshBCcyltvWoJJgpRQQlvlW1kTdGz6yQXX
+	fzkJhgHVZlbYvfOyDCt30XEks94Q45QHhqudPsNffRp7dtrE2FGLgewK
+X-Gm-Gg: AZFdTZdKnk8UfF3+Ar4yjMHnaPHIZ6Tu1JEIaKx0vDcu0h5rCq9qoFyxc4vsmbb4ZQC
+	fvjtAdqxeExzTrBuGjp2eHoonx83oVJBZVfoTV6pcmQgBLK5Q8akVYeniZHX1WQPO+K9wdQtcxL
+	zhRz1mL9mXsC+yAzGNEPOFJNNoichGiiWQ/mQ5X/ueZ9Plvh9ORhV34t0bER4P2Gek6Ks+kRqNC
+	9cndRgwmSsEtlfJk57tBZvTFPB2Q/KzTa89KO1bN+YF+/qMYt5jlsC0p8iMa3yOXKPt9yqhwEmf
+	GYSND+ClI61ydXrFTfeI5A5+Ffv4xl7NtSyx3bltBfxsDY5LzcQ3IrhvXuJRs3TbT3OeNwJtC2U
+	pcPEwWMKnYWp5P8rd1jZ7wg6fX+O5w+/OYlkKVpfjU+v3XzXIu0MgGnD08NYx7TZvlcl57MYKl8
+	UFdXOME82/Al7M3CZkBOQRcG8etXy5OiFATR7P3L4U71Ba8mt5G5EokBQIn8hLYM+be0oDN4CNt
+	Uo85Hv2mwzT1n27yoYjMDp0KxJLV7Te90NomrbrwKoUHCXqxScUVLbhG72vVxpfk1/khZANAULe
+	ttKxB/yBi6Wk+1IJRIAPj+ISJIHYkD0Wsm83Rcb6TIwI9bL6urLNZS0=
+X-Received: by 2002:a05:6512:2521:b0:5c3:9bc4:366f with SMTP id 2adb3069b0e04-5c3b4ca9838mr998233e87.57.1796843909501;
+        Wed, 09 Dec 2026 11:18:29 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b461956esm716951e87.73.2026.12.09.11.18.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:35:36 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-Date: Wed, 09 Dec 2026 11:35:28 -0700
-Subject: [PATCH v2 6/6] selftests/tty: test that io_uring doesn't sleep on
- a pty
+        Wed, 09 Dec 2026 11:18:29 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Drew Fustini <fustini@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+ Jason Li <jason.li@cortina-access.com>,
+ Conor Dooley <conor.dooley@microchip.com>,
+ Fil Dunsky <filipp.dunsky@gmail.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Date: Wed, 09 Dec 2026 22:16:10 +0300
+Subject: [PATCH v10 00/10] ARM: Add support for Cortina Systems CS75xx and
+ Securifi Almond+
+Message-ID: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -93,389 +108,64 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-nowait-tty-v2-6-7a3d24c4a141@kernel.dk>
-References: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
-In-Reply-To: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
- Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, 
- Willem de Bruijn <willemb@google.com>
-Cc: Jens Axboe <axboe@kernel.dk>, linux-serial@vger.kernel.org, 
- linux-kselftest@vger.kernel.org
-X-Mailer: b4 0.15.2
 
-From: Daan De Meyer <daan@amutable.com>
+This series adds platform support for the Cortina CS7542 and the
+Securifi Almond+. The UART driver supports the regular console, earlycon
+and polling output. The board keeps its existing serial alias and
+console settings.
 
-io_uring issues a read or write to a blocking tty inline once poll
-reports the tty ready. Let's check that io_uring_enter() returns at once
-for a write larger than the room in a pty, for a write without any room,
-and for a non-canonical read with VMIN and VTIME set. Without IOCB_NOWAIT
-support in the tty layer, the first and the last test sleep in
-io_uring_enter() until a SIGALRM interrupts them.
+Since v9 the UART receive path uses serial core to count characters and
+hardware overrun markers that the TTY buffer cannot accept. The marker
+still follows the characters drained from the FIFO. Polling output now
+returns when the hardware continues to report a full TX FIFO at the
+timeout. A subsequent putchar checks the FIFO again.
 
-Also check that a read with VMIN set and no VTIME doesn't complete with
-less than VMIN, as it's done on a blocking file.
+The changes are confined to the UART driver. Host tests exercised the
+actual receive and transmit functions, including parity, framing,
+ignored input, a full TTY buffer and a stuck TX-full indication. The
+driver compiled for ARM with warnings treated as errors in the native
+kernel and the OpenWrt 6.18.66 build environment. The FIFO timeout was
+simulated. Codex assisted with the review, fixes and tests.
 
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: linux-kselftest@vger.kernel.org
-Cc: Daan De Meyer <daan@amutable.com>
-Cc: Christian Brauner <brauner@kernel.org>
-Signed-off-by: Daan De Meyer <daan@amutable.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[axboe: add read_with_vmin, don't rely on a sleep in write_without_room,
- skip on -EACCES, use KHDR_INCLUDES]
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Based on Linux v7.4-rc5. The serial patches are intended for the SoC
+tree together with the platform support.
+
+Previous revision: https://lore.kernel.org/all/20261122-b4-cs75xx-v9-0-1fc1b90bd097@gmail.com/
+
 ---
- tools/testing/selftests/tty/.gitignore          |   1 +
- tools/testing/selftests/tty/Makefile            |   4 +-
- tools/testing/selftests/tty/config              |   1 +
- tools/testing/selftests/tty/tty_io_uring_test.c | 296 ++++++++++++++++++++++++
- 4 files changed, 300 insertions(+), 2 deletions(-)
+Fil Dunsky (10):
+      dt-bindings: vendor-prefixes: Add Securifi
+      dt-bindings: arm: Add Cortina Systems CS7542 and Securifi Almond+
+      dt-bindings: arm: cpus: Add Cortina Systems CS7542 enable method
+      ARM: goldengate: Add support for the CS75xx SoC family
+      ARM: debug: Add Cortina Systems CS75xx UART0 support
+      dt-bindings: serial: Add Cortina Systems CS7542 UART
+      tty: serial: Add Cortina UART driver
+      ARM: dts: cortina: Add CS7542 SoC and Securifi Almond+ board
+      ARM: multi_v7_defconfig: Enable Cortina Systems CS75xx support
+      MAINTAINERS: Add entry for Cortina Systems CS75xx
 
-diff --git a/tools/testing/selftests/tty/.gitignore b/tools/testing/selftests/tty/.gitignore
-index 2453685d2493..47ab63f51f07 100644
---- a/tools/testing/selftests/tty/.gitignore
-+++ b/tools/testing/selftests/tty/.gitignore
-@@ -1,3 +1,4 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+tty_io_uring_test
- tty_tiocsti_test
- tty_tstamp_update
-diff --git a/tools/testing/selftests/tty/Makefile b/tools/testing/selftests/tty/Makefile
-index 7f6fbe5a0cd5..426a6b51dd1d 100644
---- a/tools/testing/selftests/tty/Makefile
-+++ b/tools/testing/selftests/tty/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
--CFLAGS = -O2 -Wall
--TEST_GEN_PROGS := tty_tstamp_update tty_tiocsti_test
-+CFLAGS = -O2 -Wall $(KHDR_INCLUDES)
-+TEST_GEN_PROGS := tty_tstamp_update tty_tiocsti_test tty_io_uring_test
- LDLIBS += -lcap
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/tty/config b/tools/testing/selftests/tty/config
-index c6373aba6636..7e63e1cf3e8f 100644
---- a/tools/testing/selftests/tty/config
-+++ b/tools/testing/selftests/tty/config
-@@ -1 +1,2 @@
-+CONFIG_IO_URING=y
- CONFIG_LEGACY_TIOCSTI=y
-diff --git a/tools/testing/selftests/tty/tty_io_uring_test.c b/tools/testing/selftests/tty/tty_io_uring_test.c
-new file mode 100644
-index 000000000000..42a8edd17571
---- /dev/null
-+++ b/tools/testing/selftests/tty/tty_io_uring_test.c
-@@ -0,0 +1,296 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * io_uring issues a read or write to a blocking tty inline once poll
-+ * reports the tty ready. The inline attempt must not sleep in
-+ * io_uring_enter(), even when the request can't complete at once.
-+ */
-+
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/io_uring.h>
-+#include <signal.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/syscall.h>
-+#include <termios.h>
-+#include <time.h>
-+#include <unistd.h>
-+
-+#include "../kselftest_harness.h"
-+
-+#define WRITE_SIZE (64 * 1024)
-+
-+struct uring {
-+	int fd;
-+	unsigned int *sq_tail, *sq_mask, *sq_array;
-+	unsigned int *cq_head, *cq_tail, *cq_mask;
-+	struct io_uring_sqe *sqes;
-+	struct io_uring_cqe *cqes;
-+};
-+
-+static int uring_setup(struct uring *r)
-+{
-+	struct io_uring_params p = {};
-+	void *sq, *cq;
-+
-+	r->fd = syscall(__NR_io_uring_setup, 4, &p);
-+	if (r->fd < 0)
-+		return -errno;
-+
-+	sq = mmap(NULL, p.sq_off.array + p.sq_entries * sizeof(unsigned int),
-+		  PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, r->fd,
-+		  IORING_OFF_SQ_RING);
-+	cq = mmap(NULL, p.cq_off.cqes + p.cq_entries * sizeof(struct io_uring_cqe),
-+		  PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, r->fd,
-+		  IORING_OFF_CQ_RING);
-+	r->sqes = mmap(NULL, p.sq_entries * sizeof(struct io_uring_sqe),
-+		       PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, r->fd,
-+		       IORING_OFF_SQES);
-+	if (sq == MAP_FAILED || cq == MAP_FAILED || r->sqes == MAP_FAILED)
-+		return -ENOMEM;
-+
-+	r->sq_tail = sq + p.sq_off.tail;
-+	r->sq_mask = sq + p.sq_off.ring_mask;
-+	r->sq_array = sq + p.sq_off.array;
-+	r->cq_head = cq + p.cq_off.head;
-+	r->cq_tail = cq + p.cq_off.tail;
-+	r->cq_mask = cq + p.cq_off.ring_mask;
-+	r->cqes = cq + p.cq_off.cqes;
-+	return 0;
-+}
-+
-+static void uring_queue(struct uring *r, int op, int fd, void *buf,
-+			unsigned int len)
-+{
-+	unsigned int tail = *r->sq_tail, idx = tail & *r->sq_mask;
-+	struct io_uring_sqe *sqe = &r->sqes[idx];
-+
-+	memset(sqe, 0, sizeof(*sqe));
-+	sqe->opcode = op;
-+	sqe->fd = fd;
-+	sqe->addr = (unsigned long)buf;
-+	sqe->len = len;
-+	sqe->off = -1;
-+	r->sq_array[idx] = idx;
-+	__atomic_store_n(r->sq_tail, tail + 1, __ATOMIC_RELEASE);
-+}
-+
-+static bool uring_reap(struct uring *r, int *res)
-+{
-+	unsigned int head = *r->cq_head;
-+
-+	if (head == __atomic_load_n(r->cq_tail, __ATOMIC_ACQUIRE))
-+		return false;
-+	*res = r->cqes[head & *r->cq_mask].res;
-+	__atomic_store_n(r->cq_head, head + 1, __ATOMIC_RELEASE);
-+	return true;
-+}
-+
-+static double now(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec + ts.tv_nsec / 1e9;
-+}
-+
-+static void on_alarm(int sig)
-+{
-+}
-+
-+/*
-+ * Submit the queued request without waiting for it. A kernel that sleeps
-+ * in the tty would block here forever, so a SIGALRM interrupts the sleep
-+ * after two seconds.
-+ */
-+static double uring_submit_timed(struct uring *r)
-+{
-+	struct sigaction sa = { .sa_handler = on_alarm };
-+	double start, elapsed;
-+	int ret;
-+
-+	sigaction(SIGALRM, &sa, NULL);
-+	alarm(2);
-+	start = now();
-+	ret = syscall(__NR_io_uring_enter, r->fd, 1, 0, 0, NULL, 0);
-+	elapsed = now() - start;
-+	alarm(0);
-+	return ret == 1 ? elapsed : -1;
-+}
-+
-+FIXTURE(pty) {
-+	int master;
-+	int slave;
-+	struct uring ring;
-+	char buf[WRITE_SIZE];
-+};
-+
-+FIXTURE_SETUP(pty)
-+{
-+	struct termios t;
-+	int ret;
-+
-+	self->master = posix_openpt(O_RDWR | O_NOCTTY);
-+	ASSERT_GE(self->master, 0);
-+	ASSERT_EQ(grantpt(self->master), 0);
-+	ASSERT_EQ(unlockpt(self->master), 0);
-+	self->slave = open(ptsname(self->master), O_RDWR | O_NOCTTY);
-+	ASSERT_GE(self->slave, 0);
-+
-+	ASSERT_EQ(tcgetattr(self->slave, &t), 0);
-+	cfmakeraw(&t);
-+	ASSERT_EQ(tcsetattr(self->slave, TCSANOW, &t), 0);
-+
-+	memset(self->buf, 'x', sizeof(self->buf));
-+
-+	ret = uring_setup(&self->ring);
-+	if (ret == -ENOSYS || ret == -EPERM || ret == -EACCES)
-+		SKIP(return, "io_uring is not available");
-+	ASSERT_EQ(ret, 0);
-+}
-+
-+FIXTURE_TEARDOWN(pty)
-+{
-+	close(self->ring.fd);
-+	close(self->slave);
-+	close(self->master);
-+}
-+
-+/* Drain the master until the request completes, for up to five seconds. */
-+static bool drain_until_complete(int master, struct uring *r, int *res)
-+{
-+	static char sink[WRITE_SIZE];
-+	double start = now();
-+
-+	fcntl(master, F_SETFL, O_NONBLOCK);
-+	while (now() - start < 5) {
-+		if (read(master, sink, sizeof(sink)) < 0 && errno != EAGAIN)
-+			return false;
-+		syscall(__NR_io_uring_enter, r->fd, 0, 0, IORING_ENTER_GETEVENTS,
-+			NULL, 0);
-+		if (uring_reap(r, res))
-+			return true;
-+		usleep(10000);
-+	}
-+	return false;
-+}
-+
-+/* The write is larger than the room in the pty and the master isn't read. */
-+TEST_F(pty, write_larger_than_room)
-+{
-+	double elapsed;
-+	int res;
-+
-+	uring_queue(&self->ring, IORING_OP_WRITE, self->slave, self->buf,
-+		    WRITE_SIZE);
-+	elapsed = uring_submit_timed(&self->ring);
-+	ASSERT_GE(elapsed, 0);
-+	EXPECT_LT(elapsed, 1);
-+
-+	ASSERT_TRUE(drain_until_complete(self->master, &self->ring, &res));
-+	EXPECT_GT(res, 0);
-+	EXPECT_LE(res, WRITE_SIZE);
-+}
-+
-+/* Without room, the write waits for the master to be read. */
-+TEST_F(pty, write_without_room)
-+{
-+	double elapsed;
-+	int nb, res, i;
-+
-+	nb = open(ptsname(self->master), O_RDWR | O_NOCTTY | O_NONBLOCK);
-+	ASSERT_GE(nb, 0);
-+	/*
-+	 * The tty flip buffer work moves written data to the master after
-+	 * write() returns. That frees room in the pty a moment later, and the
-+	 * io_uring write below then completes at once. Fill the pty again if
-+	 * that happens, the master ends up full and the room stays gone.
-+	 */
-+	for (i = 0; i < 100; i++) {
-+		while (write(nb, self->buf, sizeof(self->buf)) > 0)
-+			;
-+		ASSERT_EQ(errno, EAGAIN);
-+
-+		uring_queue(&self->ring, IORING_OP_WRITE, self->slave,
-+			    self->buf, 16);
-+		elapsed = uring_submit_timed(&self->ring);
-+		ASSERT_GE(elapsed, 0);
-+		EXPECT_LT(elapsed, 1);
-+		if (!uring_reap(&self->ring, &res))
-+			break;
-+		EXPECT_GT(res, 0);
-+		usleep(10000);
-+	}
-+	close(nb);
-+	ASSERT_LT(i, 100);
-+
-+	ASSERT_TRUE(drain_until_complete(self->master, &self->ring, &res));
-+	EXPECT_EQ(res, 16);
-+}
-+
-+/*
-+ * With VTIME set, poll reports input after one byte, while a blocking read
-+ * waits for VMIN bytes until the inter-byte timer expires.
-+ */
-+TEST_F(pty, read_with_vmin_and_vtime)
-+{
-+	struct termios t;
-+	double elapsed;
-+	int res;
-+
-+	ASSERT_EQ(tcgetattr(self->slave, &t), 0);
-+	t.c_cc[VMIN] = 4;
-+	t.c_cc[VTIME] = 20;
-+	ASSERT_EQ(tcsetattr(self->slave, TCSANOW, &t), 0);
-+	ASSERT_EQ(write(self->master, "a", 1), 1);
-+	usleep(100000);
-+
-+	uring_queue(&self->ring, IORING_OP_READ, self->slave, self->buf, 4);
-+	elapsed = uring_submit_timed(&self->ring);
-+	ASSERT_GE(elapsed, 0);
-+	EXPECT_LT(elapsed, 1);
-+
-+	ASSERT_EQ(write(self->master, "bcd", 3), 3);
-+	ASSERT_TRUE(drain_until_complete(self->master, &self->ring, &res));
-+	EXPECT_GT(res, 0);
-+	EXPECT_LE(res, 4);
-+}
-+
-+/*
-+ * Without VTIME, a blocking read waits for all of VMIN, and poll doesn't
-+ * report input before that either. The read must not complete with less.
-+ */
-+TEST_F(pty, read_with_vmin)
-+{
-+	struct termios t;
-+	double elapsed;
-+	int res;
-+
-+	ASSERT_EQ(tcgetattr(self->slave, &t), 0);
-+	t.c_cc[VMIN] = 4;
-+	t.c_cc[VTIME] = 0;
-+	ASSERT_EQ(tcsetattr(self->slave, TCSANOW, &t), 0);
-+	ASSERT_EQ(write(self->master, "a", 1), 1);
-+	usleep(100000);
-+
-+	uring_queue(&self->ring, IORING_OP_READ, self->slave, self->buf, 4);
-+	elapsed = uring_submit_timed(&self->ring);
-+	ASSERT_GE(elapsed, 0);
-+	EXPECT_LT(elapsed, 1);
-+	EXPECT_FALSE(uring_reap(&self->ring, &res));
-+
-+	ASSERT_EQ(write(self->master, "bc", 2), 2);
-+	usleep(100000);
-+	syscall(__NR_io_uring_enter, self->ring.fd, 0, 0, IORING_ENTER_GETEVENTS,
-+		NULL, 0);
-+	EXPECT_FALSE(uring_reap(&self->ring, &res));
-+
-+	ASSERT_EQ(write(self->master, "d", 1), 1);
-+	ASSERT_TRUE(drain_until_complete(self->master, &self->ring, &res));
-+	EXPECT_EQ(res, 4);
-+	EXPECT_EQ(memcmp(self->buf, "abcd", 4), 0);
-+}
-+
-+TEST_HARNESS_MAIN
+ Documentation/devicetree/bindings/arm/cortina.yaml |  31 ++
+ Documentation/devicetree/bindings/arm/cpus.yaml    |   2 +
+ .../bindings/serial/cortina,cs7542-uart.yaml       |  52 ++
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ MAINTAINERS                                        |  11 +
+ arch/arm/Kconfig                                   |   2 +
+ arch/arm/Kconfig.debug                             |  16 +-
+ arch/arm/Makefile                                  |   1 +
+ arch/arm/boot/dts/Makefile                         |   1 +
+ arch/arm/boot/dts/cortina/Makefile                 |   3 +
+ .../dts/cortina/cs7542-securifi-almondplus.dts     |  46 ++
+ arch/arm/boot/dts/cortina/cs7542.dtsi              | 127 +++++
+ arch/arm/configs/multi_v7_defconfig                |   3 +
+ arch/arm/include/debug/cs75xx.S                    |  37 ++
+ arch/arm/mach-goldengate/Kconfig                   |  19 +
+ arch/arm/mach-goldengate/Makefile                  |   2 +
+ arch/arm/mach-goldengate/platsmp.c                 |  72 +++
+ drivers/tty/serial/Kconfig                         |  24 +
+ drivers/tty/serial/Makefile                        |   1 +
+ drivers/tty/serial/cortina-uart.c                  | 611 +++++++++++++++++++++
+ 20 files changed, 1061 insertions(+), 2 deletions(-)
 
--- 
-2.55.0
-
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20260930-b4-cs75xx-033a2c047508
