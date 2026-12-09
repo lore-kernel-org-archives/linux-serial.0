@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843922;
-	b=q+3Hm39wWOhRRSgV8nGMuVoPAt6wurpHk5RXosybNRVBtJxLk85o+8/p9Nlz00JclV82
-	 28jBWJEj/XQwgijzmSQVzUSCL63fkpq9j4HFr/purFFpo4jmYqRs56oNmwgZNKOorPMh7
-	 IQDSUEzRNUvs+chwbgVS+rH5JnN8xZXpEijCoImuh+fvXhW0Z+door6EtGS+nC4WY/tdy
-	 5Wy9m+CGwH22irSblzy9JlXqoxnQzoZOX/RB3C9ia/9QHcLbcbz314/wNbtvUQNJ4mmAG
-	 x9mfCQDQD0JPdGtBS7rbyhM7lyS1ZKguU+e7pUNIPg5qM9AFs2PwyhaXtSV/BrJLq0g==
+	t=1796843924;
+	b=fOFQCXCrthYXNA/vBiI7WsepMv0F9NLzIL1bz5W989yjPmwnpgOmibXcPwp8Ka//CaJC
+	 YDJdT3nKwq5iuLs7i9yu5gLKU7PX9vrjTo1riOsymzHjChnxtjNBSzGlQYwleRyEr6330
+	 Y9JuSpyN7C0jRYe9+uMo37gQJafUA8gjzQlU9D/CpjJO2/YzchNSpJH+ygRIfPpRqZ6uX
+	 78rt6lJX7DVnORrZRQ2QZxu7orVqv7OnJxeImosx3RmaG60i8hLJBp8S9rSuYhCyPgLYd
+	 M3KIPSmMaM8m9+tx11HgNYvcRnqD3m3pCx1SMUZqQdmwcTU4E8hUHqfJEwyf5K1g8pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Date:Subject:Message-ID:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=dUCcxtTnVrHfJzgvyKTBUOQ6V8tIBlbDVhCqwR/96+U=;
-	b=h9UyUP64dit4V0MuwvDgyyZLZgi66OBhE2/NUoopd584lvPp2ZzGcEdqEDQqCW5DYWZW
-	 Lr1f4vOfxMEanwC61Loc6iF6v8Ov6eyrEmcVQGf+1zprO9KwdtD8XHV7xIPg+BX1zxZps
-	 0PTK3K6L8pj6MWN9iTfoScJedGIG0CqECW2irqD6IiEs59tTFuumUzUHAkUSMCvqi/ESQ
-	 kRjaruhnxzCqo1jT7viPTpNN3PnSs2SuC/eJV0zDu9lQ10Z7Wi3XjG13vd/osnk5B4Ahh
-	 YY+Cz0e/yh80cc+Frg0jYZcJvWmzZW378FTBnE0XqJebAs+ot5pjMnYb6P055q5m4pA==
+	bh=Llictjab5f/B5nE0ERAtE6YTAJb5kfSgBdK7i4T14GU=;
+	b=f4vyXr5ZZQHaOt3vdsNDLXsYeFL3kdr1l4nRdol6GV9cs76oM9gBPOVdQPa65/J6wKZN
+	 zJrcYQHPyPXtBy4dG8uIZAbiiDqTjui4RAQG/xgnym7esSZG4UkVTB3aFY3y/S95WRGa9
+	 83oivJqOhVx8wKvkwsXR35fgPkab1JYn/7fWSV7f3chZ5ukNZKJQ589B2rgr/fYs2XQsu
+	 8ufnsCdmTxm8j2yjH9Dnzmzf4z7ShB1KI7dw8svtSL17ZxoxXGk69ZfFMy4uLgp/z16DJ
+	 g1q5j0eU3tMIUDQhkPBt6eU+pdNg3DegBKZzaPgTGrQBh8gptrdiRpodgqooPREdw0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJFLXvVv;
-	arc=none smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=spnBqonO;
+	arc=none smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C92606A692
-	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 19:18:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C92606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F51F606A69B
+	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 19:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F51F606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJFLXvVv
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so897287e87.0
-        for <linux-serial@vger.kernel.org>; Wed, 09 Dec 2026 11:18:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=spnBqonO
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b03b687cbcso11175721fa.2
+        for <linux-serial@vger.kernel.org>; Wed, 09 Dec 2026 11:18:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843920; x=1797448720; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796843922; x=1797448722; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dUCcxtTnVrHfJzgvyKTBUOQ6V8tIBlbDVhCqwR/96+U=;
-        b=MJFLXvVvBa8BHvNksij3B4XskwwTCnPUxF7TZUvSX+ydJJEv9niWYj9a/h69wCl+U2
-         1T+NmVNMf0MLy4oODGfCs0yOSaH8rF/sjPe59yKDuJg6fKCxu/9lXIsL3rsvaF9sZ2vm
-         PrKDefMYp+bWAZGR1LYt6VnOoXp5GsBavYHL+MNhOJ7BGgx+uw5OyWLsXdc3t05PgWTG
-         5UDZiDBUPiZt5MH0OMRSNAq9UVcWCJEwmC3uQfP6sB+XUlSlKSXWQKVQZ4XIT8ut9VM9
-         LI3HCceCql9WB9YgV8GBVzqM3J93cQUUoCDRpCH6kA/JB7jF/OlQTn/Xe4FSXpRIpoul
-         Rl4g==
+        bh=Llictjab5f/B5nE0ERAtE6YTAJb5kfSgBdK7i4T14GU=;
+        b=spnBqonOPXbbEc6wMIfZivYrFqeVjE4QZAVOCU1E1lngVQ9nuJGsZyhm2KZFtNp4qJ
+         kFHTXQCPvFu6sp1NXjNFYIt8ewkoOqIpBchSVV9YKfxXQrKy0hs87WMwsisj5AZ165AY
+         tTZZzlbl6QUaXByNoMQlSQwG3OyTJOpXyqyuJbTliIRdolOXkTsXi9mo+a6+3kP00Qzm
+         Vo8by1qn4W2tOmVpHGy0WO5biD3PWn2vZxFWXxFeX5Juvj9TULdl27APATGB1P1YgOx3
+         cQaV5eFxMcVpoxp9V3fch3fTVUO52KfcZWXq08kkdNl+bTwYGpnkFRVi7SqegUdTrZlA
+         Lbgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843920; x=1797448720;
+        d=1e100.net; s=20260707; t=1796843922; x=1797448722;
         h=mime-version:content-transfer-encoding:content-type:references
          :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dUCcxtTnVrHfJzgvyKTBUOQ6V8tIBlbDVhCqwR/96+U=;
-        b=ajEQo6tuMr3kgAWSHNxVZA12M7V8XbupcpW/n1yKFlhLsJxhS1YU+8k3X4gthbwVPz
-         ovmSZb7jHpY9k8NeVaFK5dsUPM6f2UatWPoVUXqJ0POzyjiymrdDK7kK9O1V4yoj500V
-         KKxdYwVAnBAr7GhHAJyuX1kgCB5IKKlid0v6nf3U46DZoaSpJa5WlkJv7LV26B4nXun5
-         4asBzxv0qqnyAHfnXhQ78PTrL++oE6XhEkFmiMehJPtRrtiaFdK4FpDyRx5mfjI1LcXI
-         nG8fTKDAwbuu4CGc6MqCIul9t6+FvwQd2RFfrna1FrJDIzpo2ciEcW806LLWGEr3z7X4
-         IwjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEAd56AoPc5qHiUX/fs4UNL86eOO3hXHrKfA6Mxj3mzc0u8bDkbYWAOUh3ztJJU1D9YHGXDVOFS7tz+4EE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEF9jZ9qgXV1qzjILh3XXVF/MkpuYM6MoJstC8dzWY1/Q4KqBo1
-	gQ5YbICbRe476IqTFsFYVamCXKwcQODj7qs0o5Dggs1xDAY+EQhe/z5e
-X-Gm-Gg: AZFdTZdpdO74lIgupB+IdKX9vlLigGIEQxdgxW8CxnkeJLxHz5s7G9c0iRIK4fwTi/c
-	bWxXfz8Cn9lKDBlfUmWZsqqsf8r/ZBrtYU52oJtV6RtfcY8Tzvn2nUYYYVHcU7pho18kpp5bm6Q
-	QIjY2+ZY7TR+Y3xahsy5ZlOfhj9DtZhxig7poB0wlYr8SqhzWjY/aGgleUnrwrPkpT5qYx9SPkv
-	Tf4wNFyxCSWIx5+M9eT1PfuKt3d4dYh6DsZLyt0adEyHoKl3Pz14oF0kDVl/qHs4G5Kikuey0PU
-	DoUYYWgpSyNBX18uZ16HKK7iMvNaG2wvJzxUNoICX7P0PSQwHbMWgEfhzWfGrt7vC9B0XdlDx+z
-	38IfrwI/svj3AvD5x5hsqWUVYRCQAa143gFD/Ir2rbFfEmOK0MQzdP5z4Zy8wbpfdev2ReSS8zs
-	bGilF5VlnCzQnPMdWuknvY4639GO674OMyLrGHo5b4y+D/AnOK9FulJdOTpMyW9d4YAwX+Sh7FC
-	6kWWYCZXgXTMtYOHoFIFceeNjDbIugG6hP5l2a6U0wn210ogDGnTHrDgzUChrqpMJJFtwRRD9jt
-	nJx78x//Y2IfpOTw/1vHXCMfLK8OQQ2T2CbNmQb+mkLj4U5QdyaSM1c=
-X-Received: by 2002:a05:6512:3a86:b0:5c0:bcb:bcf9 with SMTP id 2adb3069b0e04-5c3b4bf9650mr854274e87.50.1796843920023;
-        Wed, 09 Dec 2026 11:18:40 -0800 (PST)
+        bh=Llictjab5f/B5nE0ERAtE6YTAJb5kfSgBdK7i4T14GU=;
+        b=E5GBiCS98EI6juR2g2pCHqM49nc1mjryjGlphX+dUFZuxfq1fj0YB0S80NCfMl6ud4
+         3WYHfm5K05jJQ+szE8qn3FKHBqyfOeOSwEkpWQ1xU/oy8bqiHClU/WOUjIWdmUNGmoM/
+         OqsmEDxPCIyHvFJbZqwxM1elAbLcLbMLQ+MhdCm9oBP8uig3h1IZVGeqUzdmhTyjk8ei
+         HxerVzo/t76zkleWiggjEIDRAmY/Lyr5+h6kjto3I6NVK+7LSCf1ZGA+AWL3a2O3e4e6
+         HIyHZcHfQL5UNWtiDYYO/ugbWylVrCinzG8SyJ+ZaFpPwYzsjaEnSM8WK3VT1E+D7oT/
+         VOrw==
+X-Forwarded-Encrypted: i=1; AL+hErG726HiBQN3fJRjxUzY7BqXyVHxfIVFqdAJ9SDjJoAM0+M88pMFPIZ7GKVdICtoGd9gLowHgXyrWt2l0zU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNO2wKw1SS3VUW0f7A7qCl90uPNTKIpo61SpkdmlzCuQYIcJK/
+	iYodcjpW3R7s4cYQPjB8fvFH9wemZ55G6wYFUO6MiMzwFdgwotgtcEup
+X-Gm-Gg: AZFdTZd3xqOdOa2u7om9Njf7q3loQ0HE+EBPfJwEyzKM19CUcTCu0J1MbCFgusWnAEj
+	5o6u/0YmGtnJ3QBq5EX29iljSqftNKbABPmt2iGc7S+k98L62sv3xOjoKdqiSOTCCzaOgjOwDTe
+	yZFg+k36zsQ+/g1UPAKkHB1YM7vuy+GLKymU/aRwOMImykqB4IuHB+/FYCJfXg+ddGduQ7YE58N
+	Ufa9QmCwb+IJpDuswby4Oq5v9dLY/3p8ua42BtI4xslonhio8m43jQrmPYqNn0kkS1wykWZjXv6
+	3U+3BeKDfLH6YWlccsFV4SZ1MPLBbr/FgTslQdEg0MfeAC4IJtTjALTHedYd8l2emDy+NjK6Krs
+	dTbCIfndVJXz6FjY2eeh/9Y04b7WOJ5dFGJc3JGzUkkpES4C85YS4MouWHLH3fEgZiC5sWg66Zh
+	JDLGGTODjf7Q1yZIhbNC/RcxN52KwGK21h0NnIZxsKb3diBNH7DkpFRiYAnmZTpTn7EZVXdeLBC
+	DtRd+4Eh4ktdxNKsRXpodFLJjoCPZru8X/7EuTSG4fRoVNXdzVStWMLW4qWb7Kqgc0oWT+GeVEa
+	iMxZ93CvVqbVXia02zkjAOOkDn9x/1SquVoZevQ/pN+ef0SOF2Eu28U=
+X-Received: by 2002:a2e:bcc2:0:b0:3b0:3f97:daf9 with SMTP id 38308e7fff4ca-3b044a6f23cmr10865361fa.29.1796843922244;
+        Wed, 09 Dec 2026 11:18:42 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b4468e4esm736164e87.6.2026.12.09.11.18.38
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0458775cdsm5833761fa.30.2026.12.09.11.18.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:39 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:42 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
  Krzysztof Kozlowski <krzk@kernel.org>
@@ -96,8 +96,8 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Date: Wed, 09 Dec 2026 22:16:10 +0300
 Subject:
- [PATCH v10 04/10] ARM: goldengate: Add support for the CS75xx SoC family
-Message-ID: <20261209-cs75xx-platform-v10-4-157c730d7a41@gmail.com>
+ [PATCH v10 05/10] ARM: debug: Add Cortina Systems CS75xx UART0 support
+Message-ID: <20261209-cs75xx-platform-v10-5-157c730d7a41@gmail.com>
 In-Reply-To: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -112,180 +112,120 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-The Cortina Systems CS75xx ("Goldengate G2") are network processors
-with two Cortex-A9 cores, an SCU, GIC, the Cortex-A9 global and private
-timers and a PL310 L2 cache controller. The family includes at least
-the CS7522 and the CS7542; the CS7542 is used, among others, in the
-Securifi Almond+ router.
-
-Apart from the vendor this has little in common with the Cortina
-Systems Gemini (SL3516/CS3516) supported by mach-gemini: Gemini is a
-single ARMv4 FA526 with Faraday peripherals (FTINTC010, FTTMR010,
-FTGPIO010, a 16550 UART) built for ARCH_MULTI_V4, while the CS75xx is
-an ARMv7 MPCore whose UART, GPIO, interrupt controller and NAND
-controller are different blocks. It therefore gets its own directory,
-named after the Goldengate codename like in the vendor kernel. The
-Kconfig symbol, ARCH_CORTINA_ACCESS, covers the whole family and is
-named after Cortina Access, which last sold these chips and also makes
-the newer 64-bit parts.
-
-The generic DT machine is sufficient for the platform, so only the SMP
-bring-up needs code: the bootloader parks the secondary core in a WFI
-loop that polls a global software register, so boot it by writing the
-physical address of secondary_startup to the register named by the
-cpu-release-addr property and sending it a wakeup IPI.
-
-The CPU is a Cortex-A9 r2p1, so select the errata workarounds that apply
-to that revision and can be enabled on a multiplatform kernel. The PL310
-is r3p1-50rel0 (CACHE_ID 0x410000c7), select the workaround for its
-erratum 769419 as well.
+Add low-level debug output through UART0 of the Cortina Systems CS75xx
+SoCs. The UART is mapped at a fixed virtual address by the generic
+debug_ll_io_init(), so no platform map_io is needed.
 
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- arch/arm/Kconfig                   |  2 +
- arch/arm/Makefile                  |  1 +
- arch/arm/mach-goldengate/Kconfig   | 19 ++++++++
- arch/arm/mach-goldengate/Makefile  |  2 +
- arch/arm/mach-goldengate/platsmp.c | 72 ++++++++++++++++++++++++++++++
- 5 files changed, 96 insertions(+)
- create mode 100644 arch/arm/mach-goldengate/Kconfig
- create mode 100644 arch/arm/mach-goldengate/Makefile
- create mode 100644 arch/arm/mach-goldengate/platsmp.c
+ arch/arm/Kconfig.debug          | 16 ++++++++++++--
+ arch/arm/include/debug/cs75xx.S | 37 +++++++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm/include/debug/cs75xx.S
 
-diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
-index 0cc289a7184a..87ff65256481 100644
---- a/arch/arm/Kconfig
-+++ b/arch/arm/Kconfig
-@@ -391,6 +391,8 @@ source "arch/arm/mach-footbridge/Kconfig"
+diff --git a/arch/arm/Kconfig.debug b/arch/arm/Kconfig.debug
+index abcf14f10276..c43fe288b981 100644
+--- a/arch/arm/Kconfig.debug
++++ b/arch/arm/Kconfig.debug
+@@ -308,6 +308,15 @@ choice
+ 		  Say Y here if you want the debug print routines to direct
+ 		  their output to the second serial port on these devices.
  
- source "arch/arm/mach-gemini/Kconfig"
- 
-+source "arch/arm/mach-goldengate/Kconfig"
++	config DEBUG_CS75XX_UART0
++		bool "Kernel low-level debugging messages via CS75xx UART0"
++		depends on ARCH_CORTINA_ACCESS
++		help
++		  Say Y here if you want the debug print routines to direct
++		  their output to UART0 of Cortina Systems CS75xx SoCs. This
++		  is the console port on the Securifi Almond+. The UART is
++		  expected to be set up by the bootloader.
 +
- source "arch/arm/mach-highbank/Kconfig"
- 
- source "arch/arm/mach-hisi/Kconfig"
-diff --git a/arch/arm/Makefile b/arch/arm/Makefile
-index 573813ef5e77..21d7a443cf7a 100644
---- a/arch/arm/Makefile
-+++ b/arch/arm/Makefile
-@@ -187,6 +187,7 @@ machine-$(CONFIG_ARCH_DOVE)		+= dove
- machine-$(CONFIG_ARCH_EXYNOS)		+= exynos
- machine-$(CONFIG_ARCH_FOOTBRIDGE)	+= footbridge
- machine-$(CONFIG_ARCH_GEMINI)		+= gemini
-+machine-$(CONFIG_ARCH_CORTINA_ACCESS)	+= goldengate
- machine-$(CONFIG_ARCH_HIGHBANK)		+= highbank
- machine-$(CONFIG_ARCH_HISI)		+= hisi
- machine-$(CONFIG_ARCH_IXP4XX)		+= ixp4xx
-diff --git a/arch/arm/mach-goldengate/Kconfig b/arch/arm/mach-goldengate/Kconfig
+ 	config DEBUG_DAVINCI_DA8XX_UART1
+ 		bool "Kernel low-level debugging on DaVinci DA8XX using UART1"
+ 		depends on ARCH_DAVINCI_DA8XX
+@@ -1531,6 +1540,7 @@ config DEBUG_LL_INCLUDE
+ 	default "debug/vt8500.S" if DEBUG_VT8500_UART0
+ 	default "debug/zynq.S" if DEBUG_ZYNQ_UART0 || DEBUG_ZYNQ_UART1
+ 	default "debug/bcm63xx.S" if DEBUG_BCM63XX_UART || DEBUG_BCMBCA
++	default "debug/cs75xx.S" if DEBUG_CS75XX_UART0
+ 	default "debug/digicolor.S" if DEBUG_DIGICOLOR_UA0
+ 	default "debug/brcmstb.S" if DEBUG_BRCMSTB_UART
+ 	default "mach/debug-macro.S"
+@@ -1632,6 +1642,7 @@ config DEBUG_UART_PHYS
+ 	default 0xe8008000 if DEBUG_R7S72100_SCIF2 || DEBUG_R7S9210_SCIF2
+ 	default 0xe8009000 if DEBUG_R7S9210_SCIF4
+ 	default 0xf0000000 if DEBUG_DIGICOLOR_UA0
++	default 0xf0070110 if DEBUG_CS75XX_UART0
+ 	default 0xf1012000 if DEBUG_MVEBU_UART0_ALTERNATE
+ 	default 0xf1012100 if DEBUG_MVEBU_UART1_ALTERNATE
+ 	default 0xf7fc9000 if DEBUG_BERLIN_UART
+@@ -1670,7 +1681,7 @@ config DEBUG_UART_PHYS
+ 		DEBUG_RMOBILE_SCIFA4 || \
+ 		DEBUG_S3C64XX_UART || \
+ 		DEBUG_BCM63XX_UART || DEBUG_BCMBCA || DEBUG_ASM9260_UART || \
+-		DEBUG_DIGICOLOR_UA0 || \
++		DEBUG_CS75XX_UART0 || DEBUG_DIGICOLOR_UA0 || \
+ 		DEBUG_AT91_UART || DEBUG_STM32_UART || \
+ 		DEBUG_STIH41X_ASC2 || DEBUG_STIH41X_SBC_ASC1 || \
+ 		DEBUG_STIH418_SBC_ASC0
+@@ -1708,6 +1719,7 @@ config DEBUG_UART_VIRT
+ 	default 0xf7000800 if DEBUG_S3C64XX_UART && DEBUG_S3C_UART2
+ 	default 0xf7000c00 if DEBUG_S3C64XX_UART && DEBUG_S3C_UART3
+ 	default 0xf7020000 if DEBUG_AT91_SAMA5D2_UART1
++	default 0xf7070110 if DEBUG_CS75XX_UART0
+ 	default 0xf7fc9000 if DEBUG_BERLIN_UART
+ 	default 0xf8007000 if DEBUG_HIP04_UART
+ 	default 0xf8009000 if DEBUG_VEXPRESS_UART0_CA9
+@@ -1772,7 +1784,7 @@ config DEBUG_UART_VIRT
+ 		DEBUG_QCOM_UARTDM || \
+ 		DEBUG_S3C64XX_UART || \
+ 		DEBUG_BCM63XX_UART || DEBUG_BCMBCA || DEBUG_ASM9260_UART || \
+-		DEBUG_DIGICOLOR_UA0 || \
++		DEBUG_CS75XX_UART0 || DEBUG_DIGICOLOR_UA0 || \
+ 		DEBUG_AT91_UART || DEBUG_STM32_UART || \
+ 		DEBUG_STIH41X_ASC2 || DEBUG_STIH41X_SBC_ASC1 || \
+ 		DEBUG_STIH418_SBC_ASC0
+diff --git a/arch/arm/include/debug/cs75xx.S b/arch/arm/include/debug/cs75xx.S
 new file mode 100644
-index 000000000000..302e248419f6
+index 000000000000..967821add0cb
 --- /dev/null
-+++ b/arch/arm/mach-goldengate/Kconfig
-@@ -0,0 +1,19 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config ARCH_CORTINA_ACCESS
-+	bool "Cortina Systems CS75xx (Goldengate G2)"
-+	depends on ARCH_MULTI_V7
-+	select ARM_ERRATA_754322
-+	select ARM_ERRATA_764369 if SMP
-+	select ARM_GIC
-+	select ARM_GLOBAL_TIMER
-+	select CACHE_L2X0
-+	select CLKSRC_ARM_GLOBAL_TIMER_SCHED_CLOCK
-+	select HAVE_ARM_SCU if SMP
-+	select HAVE_ARM_TWD if SMP
-+	select PL310_ERRATA_769419
-+	help
-+	  Support for the Cortina Systems CS75xx (Goldengate G2) family of
-+	  network processors, such as the CS7542 used in the Securifi
-+	  Almond+ router. These SoCs have two Cortex-A9 cores with a PL310
-+	  L2 cache controller, a packet processing engine, PCIe, NAND and
-+	  the usual low speed peripherals.
-diff --git a/arch/arm/mach-goldengate/Makefile b/arch/arm/mach-goldengate/Makefile
-new file mode 100644
-index 000000000000..b839201c9802
---- /dev/null
-+++ b/arch/arm/mach-goldengate/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+obj-$(CONFIG_SMP)	+= platsmp.o
-diff --git a/arch/arm/mach-goldengate/platsmp.c b/arch/arm/mach-goldengate/platsmp.c
-new file mode 100644
-index 000000000000..d9285297bf67
---- /dev/null
-+++ b/arch/arm/mach-goldengate/platsmp.c
-@@ -0,0 +1,72 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/arch/arm/include/debug/cs75xx.S
+@@ -0,0 +1,37 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
-+ * SMP support for the Cortina Systems CS75xx SoCs
-+ *
-+ * The bootloader parks the secondary core in a WFI loop that polls a
-+ * global software register and jumps to the address found there once it
-+ * becomes non-zero. The register is described by the cpu-release-addr
-+ * property of the secondary CPU node.
++ * Debugging macro include header for the Cortina Systems CS75xx UART
 + */
 +
-+#include <linux/io.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/smp.h>
-+#include <asm/smp_plat.h>
-+#include <asm/smp_scu.h>
++#define CS75XX_UART_TXDAT		0x10
++#define CS75XX_UART_INFO		0x18
++#define CS75XX_UART_INFO_TX_FULL	(1 << 2)
++#define CS75XX_UART_INFO_TX_EMPTY	(1 << 3)
 +
-+static int cs75xx_boot_secondary(unsigned int cpu, struct task_struct *idle)
-+{
-+	struct device_node *np;
-+	void __iomem *release;
-+	u64 addr;
-+	int ret;
++		.macro	addruart, rp, rv, tmp
++		ldr	\rp, =CONFIG_DEBUG_UART_PHYS
++		ldr	\rv, =CONFIG_DEBUG_UART_VIRT
++		.endm
 +
-+	np = of_get_cpu_node(cpu, NULL);
-+	if (!np)
-+		return -ENODEV;
++		.macro	senduart, rd, rx
++		ARM_BE8(rev \rd, \rd)
++		str	\rd, [\rx, #CS75XX_UART_TXDAT]
++		ARM_BE8(rev \rd, \rd)
++		.endm
 +
-+	ret = of_property_read_u64(np, "cpu-release-addr", &addr);
-+	of_node_put(np);
-+	if (ret) {
-+		pr_err("CPU%u: missing cpu-release-addr\n", cpu);
-+		return ret;
-+	}
++		.macro	waituartcts, rd, rx
++		.endm
 +
-+	release = ioremap(addr, sizeof(u32));
-+	if (!release)
-+		return -ENOMEM;
++		.macro	waituarttxrdy, rd, rx
++1001:		ldr	\rd, [\rx, #CS75XX_UART_INFO]
++		ARM_BE8(rev \rd, \rd)
++		tst	\rd, #CS75XX_UART_INFO_TX_FULL
++		bne	1001b
++		.endm
 +
-+	writel(__pa_symbol(secondary_startup), release);
-+	iounmap(release);
-+
-+	/* The secondary core waits in WFI, wake it up */
-+	dsb_sev();
-+	arch_send_wakeup_ipi_mask(cpumask_of(cpu));
-+
-+	return 0;
-+}
-+
-+static void __init cs75xx_smp_prepare_cpus(unsigned int max_cpus)
-+{
-+	struct device_node *np;
-+	void __iomem *scu_base;
-+
-+	np = of_find_compatible_node(NULL, NULL, "arm,cortex-a9-scu");
-+	scu_base = of_iomap(np, 0);
-+	of_node_put(np);
-+	if (!scu_base) {
-+		pr_err("failed to map SCU\n");
-+		return;
-+	}
-+
-+	scu_enable(scu_base);
-+	iounmap(scu_base);
-+}
-+
-+static const struct smp_operations cs75xx_smp_ops __initconst = {
-+	.smp_prepare_cpus	= cs75xx_smp_prepare_cpus,
-+	.smp_boot_secondary	= cs75xx_boot_secondary,
-+};
-+
-+CPU_METHOD_OF_DECLARE(cs7542_smp, "cortina,cs7542-smp", &cs75xx_smp_ops);
++		.macro	busyuart, rd, rx
++1002:		ldr	\rd, [\rx, #CS75XX_UART_INFO]
++		ARM_BE8(rev \rd, \rd)
++		tst	\rd, #CS75XX_UART_INFO_TX_EMPTY
++		beq	1002b
++		.endm
