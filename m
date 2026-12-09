@@ -1,131 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820180;
-	b=paFKXl4f8gnJ8cr4aMhNy41zHRPjrk1/LCI1FLMm8RqFghYnkxBjrYrK4UqaQgiAXS1S
-	 7vgrrjKmRsxnRAx5CqFfWo7nqMKgZiIMmx8uCUK7fIOcvZmwXObm03f42c9gyRJOKPqcD
-	 5Ds2bZS3BsiMPi49d+uZckpG+bl4LU5ZGFcNWtFhsHRlwsJF2uosA4asQ0wg3Ggwy8g/d
-	 Wzyp/BZFzx7XnmOSx8q/uMTlyuofIaGTPH3rEnTas0Y5yDZ61XM3M2DNZOSsEvffILZ6i
-	 qlj0vrN70+hNYWcWkIpUQYtIoLqku+CRjOk49adpl5VVOrOVvV5SUYxyBt0xzaTrF+w==
+	t=1796822504;
+	b=12DkVz7tWpdmmC3Z0TyuAVix9ks9+8BDN5OvxK/t54NtX8VbeA3C6SlEUmiO5daPyydd
+	 HQheh+r4F91gFwJc8EQe9/HAgyDsedGTHFDBjZDdfhwjGUicIXeqUHqh2fzEXN/PywMNQ
+	 Yp20pLWIdX4K/43BfhCDbWLNDwHk2Iqx9w2L6FBTd0/vmE8zUTfgmg609vKEKU97W2NDt
+	 fFEY3P64szesle8STfvSN8UP2CDDHCWuMCTxEmmPEBdALBALU8TcnDPHrdA7NuxOPhs11
+	 rLq1Gup/w1XjRPefp+m2W35fc2eioxj3PqNyhR7E3Tv5cKqeIK/xb6NYVYku84eLdDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820180;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=dlfHULElsNBQqFvZDpbOiCszfM0Xe8pMxW7GQFacAM8=;
-	b=c4qBx1DvwXs6XgfxYxXBLa271+D3zM+XyjrqJ+VCDO7f/Rx54dhNSvsCDinUlixhzRST
-	 YVVC3ELSi2300gd0LDFUu4pWrJcZYFcGVQAM9IQl17cS1cNJ4y8+pGIP958iuzCs5tKmD
-	 j0WRQ0V1AIHAUlwM1KOXCuThvlKlzjMnfLmK4CHOoJm/T+ywLJ5mEDAUqpwkM+g3R1D9D
-	 gKKbTS0fXHCCBpSRDXo2y9NKLynnq7hqK0XUk+cKRBIUz5jgsdbNyYIxyCirEoZ4XioMb
-	 mqn2uH5Tg8k4ST/moHIuwRk6go4RSIcj1gqzl8su0xJ3H6XJ6Vx/jtmJS3yrCJnIcOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822504;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
+	b=HjKv4r1QgaIN9ewTof/ap/U7WUJnCCL3xaaxMeX3skZf0XvAzJDqyN1EKf2UeG2q5G4m
+	 uczg4slYvWx+ImM6CDaUDfiRqAyjAvbaSAPz/cCoX6Ywpuhq+yDOjkBX0EuZgRWHvSN8O
+	 lQbgECt9gUHNa7jPd4Fdag/ko5zON/1bxJqCrTFSgU1gf5vD2sQjp6arS/2fkEczQFZGg
+	 EkrZ1/9g45we7GGs68Pq8yY0DV1EspUcQsOZgiPjZsFkXPRKfNh5JEdqx2lyx7Hl+0+in
+	 tVLvBNKm2whtQndGKS+PTkEPoFT88ozf/QYuFYRoHaLGjx27BBylWvO6g2Xm8flwN/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=JtOjrHdd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iwIjIZVf;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B4X8lJ/t";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BBD606A334
-	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 12:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BBD606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD51606A31D;
+	Wed,  9 Dec 2026 13:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=JtOjrHdd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iwIjIZVf
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id DB7D77A031F
-	for <linux-serial@vger.kernel.org>; Wed,  9 Dec 2026 07:42:58 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 09 Dec 2026 07:42:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796820177;
-	 x=1796906577; bh=dlfHULElsNBQqFvZDpbOiCszfM0Xe8pMxW7GQFacAM8=; b=
-	JtOjrHddHRzwF35oOn0NQMC8JO85reMZIWHU1zGZjD2kQ+FMNM/zqhedRPIZvJ3Z
-	k7Rd9SspO8XxH8Izb5bRUCDZjyIfnXwYxb8s9GdcFCEMpGuRi6RhkUqDUpg/zsBa
-	WbMm8cGy8Pr2c3wvQzM/2CyaE3fmckpqw3CsI9p8cHFQmVdxhQzeZH8QwbmyQl3v
-	JdcbCXGt6X3j6T83qGL0G2H3++yd1ZZPo8S+2S3IdfaIWunpHAQWyXKOU0hDQKGD
-	JZinCpJyY12iCwAmhiDuC8ehLUw9tiN7vUNo9s52rbtmwv87Epiqq6EQfrEw9IhS
-	QrZ5HG3yVCRY65tpanZE6g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796820177; x=
-	1796906577; bh=dlfHULElsNBQqFvZDpbOiCszfM0Xe8pMxW7GQFacAM8=; b=i
-	wIjIZVfVOEY13CMIYg86uLyl9Bg36JsQauDnqRlBFXnQNUBoH/PZymsrNfVpx3lc
-	1fwDjVjM4/tF0nWLkrauTl54lGZwX6ElcmX7fxni3skuv8uUC3/FEsKa2DPUNhsi
-	+D9A2N3q+LJn93y8TZ0FlFbqTkLrSi2Hskl4/e+su0Ry77nIG3Z5yiTZGV+8+Izb
-	Ka+1TEF0S9WGFbtG2V62tbJwP7Dq9qaJFOGHrWTkNENDxHM+2/CJfLyNVp/WY/Vt
-	X75+aa0VXuqiA7Ar79nlGSYKw/77QiyvsoQ7RtT8dsU8sXKt3ttIH7BUJMMtjDJ/
-	5uwqFFUQ21UeYzSSr6tUw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796820177; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:pAv7atwBI05w6AkVVUKp7shbCLpg8R9qaYA4N2oz35ty2lZ
-	/GelHxHdgIszdpyrdtS7yb5Mc+YtIC41wkC1LSFJFZIGmINWG7g5fL0RamAxpnDB
-	apAFjENE4Ls7g8Zxv1sA6wW1CxmTjxBXKNQ/Jbc9MPUQTb7RnXmtYyh2KV89s+e0
-	WG3HcGrFCfWfJignUCm2HIw46Rh6EuetI5E7UQatXK8Vmzs1MDzGo1OeMLbIXkyi
-	m2rP6kv3BD5cWkpqvGBc8v6GeHlEKw35+fnKGMmGwAu/3xuhwuHZBGh0wsqBMCpT
-	BoSPeOd9Sg/VEV9B/jTVbXzChcvhyJDrkk9FEjw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:J3edaZuTqR0cppeAFRnFYP6SlviDnLEv6xtSZF7HSHA=:5TqKSAXFOIVMv8e9DbxJXymMhLYFuoNObjuBpr2+a6c=;
-X-ME-Sender: <xms:0UwZaySoSMiblADBU5TliYtivJt_iAjm8Z5U_SyybZ-7WOEtHsOYMw>
-    <xme:0UwZa5GgAWWpbA43xzrtricMOB03tYi6UN2V2u34AH803cvVx9F6lODpbsvl2UHzR
-    H6OLHh1Sm_v7d1TaTmRRjIwdQWvlj5d8VXCu3_2Nz5EbRi1Vgs>
-X-ME-Received: <xmr:0UwZa0eoztYuY9VY-IAdpmrpBEzKGr-zj8KsHG14yzI17nX6bsXMj2PsGHo4nq_hVu-OEumGvNyyn65mjejmryG02IE>
-X-ME-Proxy-Cause: dmFkZTGxmqPE7XK9m/+o81pc3PnEk9tKBk73Gc/0k/qiRrsHnpCoUvVYqNdPCuMcUUYIYS
-    ViCsNdLA6UeNcy3PeeX//p72UCVDEpU6KnBhP1cH0g49QBEKh5CQHR2goT+WkoMVS0PlT3
-    YJipPzKbUo8UYHOaW5smBNX/b35HnqrYkWGwOgdBUGQQUmoIbX1YlZOxbJBpE7GaEpiqPM
-    IS2tspvCxj1s0PbRV188L5O5Dk41l3bG9v++539ZThTLGM4ssVjN1xcDi3gysVXOzk/w7Z
-    YDAsbJtmhcPFWTulvo1K2mqgh1s+enyD+p8RRQruUJYWalZIPZyCpFDh8f7h2z/dJ68Hr5
-    //QHJrSrddpaIQ1u2fAzG9V1EFMXxTafkTK8/fAbEyUCOn8hxzz9re9h19xk8C0jDJ9d9I
-    pruMbAoy+KKw62WOyuPvEscNNvHNKrNTDnZJOm7q6ItZR29Dly4b8GetASeExnueVUyXED
-    YbkUqmW0k+1watP6TPQkuJsOMKTJm/b87kaNEX3T9HOuZk/1zG9niOaJsh0O1CJCsgCsjD
-    D6zwIYKfRN95xhvJoiNG8vpYmdetIqKlynYc5RNNE7jZNrzHdqKSHjzQ31Eu+JaMD+VVkO
-    bxF37fmeqm3t7YIW3vuwnoHTmdPvitEmLO5l6Pas0t9sNeJ65RSAc2KaexRQ
-X-ME-Proxy: <xmx:0UwZawsYXX-2qjuwIdRi2PnioEtd2dtHI3GqcmdgjqiD6Ng-cOUrIA>
-    <xmx:0UwZaye8htiVrPOEDgcKHxMCFEeRttUF75AIxResST6mchiPWDZpfw>
-    <xmx:0UwZa8rtyZ_7332zkhuiBr9wp6c9BzDnB4X3-p9yM0o3TZwoo_Zw1Q>
-    <xmx:0UwZa4_-k6v2KSZtUJmS_QzTmnCSNujDICy5OWXHIZfS5eS40xRDHw>
-    <xmx:0UwZaw0ktICkeJEdIojdE3QFJLKiZ6GeEOJYNVoY23JIZf5V0UPsNORe>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 07:42:56 -0500 (EST)
-Date: Wed, 9 Dec 2026 21:42:51 +0900
-From: Greg KH <greg@kroah.com>
-To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Nicolas Schier <nsc@kernel.org>, Sasha Levin <sashal@kernel.org>,
-	Mark Brown <broonie@kernel.org>, ChunAn Wu <an.wu@canonical.com>,
-	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: linux-next: build failure after merge of the tty tree
-Message-ID: <2026120913-primate-smooth-1dfd@gregkh>
-References: <axbnubwZEwq3UnyG@sirena.org.uk>
- <20261207205946.962696-1-sashal@kernel.org>
- <2026120839-debunk-ducktail-ce82@gregkh>
- <20261208144949.2562130-1-sashal@kernel.org>
- <axg1EsXcg5uv1Cud@monoceros>
- <axhXwbxl2zFsK0yj@levanger>
- <2026120938-crease-earful-1602@gregkh>
- <axkHistG7qn2a3JX@monoceros>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4X8lJ/t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29F11F0092B;
+	Wed,  9 Dec 2026 13:21:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796822504;
+	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=B4X8lJ/tjpagycjvn8W7w3QBFxLP5iTbuHD9RdBiHq84JnbbbQ7/VU6nktEro8zuE
+	 e/tY0upcgZuyonKimV64fdYgV/+FhKts5bLnVfNZNyXmCGgY+p0khmmbGlgeTA1ZbR
+	 1LMXjL2BcBH9WdXyBDcKaOzD3FoDqbHegmATvPhVoWb68enMMU/lcfMJ0MAV4VYebR
+	 21KG0IHoAcnsiMXQ5riPcHp2oyha2PiYlIxmnjZa4q9pj3tE0CedkBdoGEDS4vOiFX
+	 p+nnsm6vFK5T3JYjEIKi98AYyXMxsh8x9tnNmSSeFHDpBBg1j+OulW5jbtKDvK0873
+	 DAjIbLI12+nbg==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Markus Probst <markus.probst@posteo.de>, Danilo Krummrich
+ <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka
+ <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Uladzislau
+ Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
+ <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?=
+ Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
+ Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Christian Brauner
+ <brauner@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Dave Ertman
+ <david.m.ertman@intel.com>, Leon
+ Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>, Serge
+ Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan
+ Kara <jack@suse.cz>, Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar
+ <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen Boyd
+ <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
+ =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Pavel Tikhomirov
+ <ptikhomirov@virtuozzo.com>, Michal Wilczynski <m.wilczynski@samsung.com>,
+ Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Johan
+ Hovold
+ <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Christian
+ =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Dave Jiang
+ <dave.jiang@intel.com>, Jason
+ Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang
+ <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ driver-core@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
+ Mangold <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>, Uwe
+ =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+In-Reply-To: <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
+ <20261116-unique-ref-v22-4-12029383206d@kernel.org>
+ <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+Date: Wed, 09 Dec 2026 14:21:23 +0100
+Message-ID: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -135,74 +96,69 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axkHistG7qn2a3JX@monoceros>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 08:52:59AM +0100, Uwe Kleine-König wrote:
-> Hello,
-> 
-> On Wed, Dec 09, 2026 at 03:51:59PM +0900, Greg KH wrote:
-> > On Tue, Dec 08, 2026 at 08:17:21PM +0100, Nicolas Schier wrote:
-> > > On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-König wrote:
-> > > > On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
-> > > > > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
-> > > > > > So I shoudl apply this to the tty tree, right?  Let me go do that,
-> > > > > > thanks!
-> > > > > 
-> > > > > Sorry, I should have said: it won't apply to tty, Uwe is right. The
-> > > > > list of device-id includes in scripts/mod only exists in the kbuild
-> > > > > tree. tty still has the mod_devicetable.h catch-all there and builds
-> > > > > fine by itself.
-> > > > > 
-> > > > > It's only needed once the two trees meet, so it has to be a fixup in
-> > > > > Mark's merge, and a note to Linus in whichever of the two pull requests
-> > > > > goes in second.
-> > > > 
-> > > > Alternatively if one of the two commits is considered stable (or can be
-> > > > made stable) that one can be merged into the other tree to reduce the
-> > > > burden on Linus and the one creating the PR description because then git
-> > > > gets it right by its usual magic.
-> > > 
-> > > Thanks for the suggestion!
-> > > 
-> > > Greg, I pushed tag
-> > > 
-> > >   kbuild-mod-devicetable-deprecation-cont-7.5
-> > > 
-> > > to
-> > > 
-> > >   git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
-> > > 
-> > > which could be merged into your tree and then Sasha's fix can be
-> > > applied.
-> > 
-> > Very cool, I've taken this in my tty tree now, along with Sasha's fix,
-> > so all should be good going forward.
-> 
-> The history looks as follows there now:
-> 
-> 	$ git fetch https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-> 	...
-> 	$ git log --oneline --graph --decorate --boundary next/master..FETCH_HEAD
-> 	* 0fc23d8d9db8 Fix build failure after merge of the tty tree
-> 	*   eadf17512399 Merge tag 'kbuild-mod-devicetable-deprecation-cont-7.5' of ssh://gitolite.kernel.org/pub/scm/linux/kernel/git/kbuild/linux into tty-next
-> 	|\  
-> 	| * 89e9e9d94b9d file2alias: Include the needed device-id headers instead of the catch-all
-> 	| * 011c25a11656 devicetable-offsets: Include the needed device-id headers instead of the catch-all
-> 	| * 019f9dc4b0d2 Move struct cpu_feature to a <linux/device-id/cpu_feature.h>
-> 	| * 44b3ba9aa197 s390/pkey: Include <linux/device-id/ap.h> for struct ap_device_id
-> 	* | 5bcb6363c45c serial: sunzilog: remove unused linux/circ_buf.h include
-> 	* | c7aad0a0dc0a serial: sunsu: remove unused linux/circ_buf.h include
-> 	...
-> 
-> So eadf17512399 still has the build failure. IMHO the build fix by Sasha
-> should be squashed into the merge commit to make every commit buildable.
+Markus Probst <markus.probst@posteo.de> writes:
 
-Understood, but as the tree is now public, I can't rebase it sorry.
-Let's live with the "merge point can not build" problem.
+> On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
+>> From: Oliver Mangold <oliver.mangold@pm.me>
+>>=20
+>> There are types where it may both be reference counted in some cases and
+>> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may =
+be
+>> unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+>>=20
+>> Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
+>> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
+>> conversion is sound for the type. A type that implements `Ownable` may
+>> only implement the marker trait if it allows an `ARef<T>` to exist
+>> together with an `Owned<T>`.
+>>=20
+>> - Rename `AlwaysRefCounted` to `RefCounted`.
+>> - Add a new unsafe trait `AlwaysRefCounted`.
+>> - Implement the new trait `AlwaysRefCounted` for the newly renamed
+>>   `RefCounted` implementations. This leaves functionality of existing
+>>   implementers of `AlwaysRefCounted` intact.
+>>=20
+>> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+>> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+>> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
+>>   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
+>>   safety comments. ]
+>> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
+>> Acked-by: Danilo Krummrich <dakr@kernel.org>
+>> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+>> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
+>
+> I haven't unterstood yet what use case this has, so I am trusting the
+> other ACKs here. Maybe a precise example would help?
 
-thanks,
+There are types that may be both reference counted in some cases and
+owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
 
-greg k-h
+For instance, in block we want to have both `Owned<Request<_>>` and
+`ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
+in this case, so it should not co-exist with the `ARef<_>` kind.
+
+Before applying this patch, it is always possible to obtain an `ARef<T>`
+when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
+would be possible to obtain an `ARef<Request<_>>` while holding an
+`Owned<Request<_>>` via the deref on the latter.
+
+So we split up the trait to allow types that opt in on the `&Foo` ->
+`ARef<Foo>` conversion, and types that do not. To do this, we rename
+`AlwaysRefCounted` to `RefCounted` and add a new trait
+`AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
+ARef<T>` for the new trait so that only types that implement both the
+traits get the conversion.
+
+Does that make sense?
+
+Best regards,
+Andreas Hindborg
+
+
