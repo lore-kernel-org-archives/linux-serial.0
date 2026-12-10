@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938897;
-	b=NtPr03WZg8DUFbnLIsfFz5iAFlX/0e5OUkelrvS8y0pLLitcEembb5s8W5RQR6H6GLWG
-	 Lwi/a7zYHgJQCSP8dXR07x/hDiLDjheSqkewuDvCBRU+hNw57wm1nQ5OZxmisrpp1H5vr
-	 YrbjZNYqXvguDPYIYKtmR996/L5FmVZSYG6P8BWvqpAVcOi2DE4w5D2UnbsstwrR4iph7
-	 e0yP88Afk3j9ZEb0UnDLSKx/FzoO70O7KTOvNtVS/2hOsmtn4hPB0tDoc6MqkSTX9ODIF
-	 rKV4l7HO0QUAaMfkHHP3d4M+Cw9xML7hmn/I3vQxFM7OduIAwxTHu+2hBMe5l2RShjA==
+	t=1796939845;
+	b=p9HYjZvr1/XBWaPmbtMcwKdelAYAu/TecnZZgUWnMZz66f7HIeEowofbfvmcgm0lgGiJ
+	 6FHvwiGvFqoWB1evA5GCbvANcTPHTg0Axa54kvksXfStT5CIB58SJJYd4jPNy+drQG1tN
+	 PfXGpP1NoCygEXaQG+ENDjZTfdJABOLxO7pwd4c7r+z/xVE+h13iG99D+2tRI4XeM8SsO
+	 DBfZ7V3+PM5S5RkYPLgCau1dBCQqbmlmT1SFPkP4jPnHVpHNP0MPa5S3pLnLP0jNKBerw
+	 IGo2v3u9IsQCw44/Chl4AqtCURbqOQMEiMu0El45SLRXr1DgS6aFi1Fa0qgucXU2rlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938897;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=DNr/w/pIJDWRI3+3V7V2Pf5HS3/rQzFFazB6v0MWY08=;
-	b=JJgi+KtdisQGSqnQPP7mFEJcynPSVFoXPoBxyIJpHec+Ks0TAvniUBh3k4xT8BARuAkP
-	 6XJXeTCAOipt2k3iHgCHao9NUDkK/XHWHPSPDEFAHFRt5b7HzrfP3gOuzx+/Ek9TZWDIt
-	 4UM7abSR1wxlNPgNX42jNHqo00ny9TrYtXpBC8m2/ELgW3HtPEAn4IcfLDLKisaJqrYkg
-	 puzD0xe7kXUvJi97/K8IdhhiKB1rlzjUFat+LJUFo1rmPziQyLix9DGP+LG4u778Tw5G7
-	 3Hffht++7YuUeBEnC501BrpJM2RvqZA9E73J4Mpvqquq55NpFBQhhxxjnkz2fwXZzEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939845;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cCyGb4RLb1mO97TsXCzMNDgCyVwuKSw+Y258pKeMnVg=;
+	b=Ty/XkIaGmFiBC2AqzEKR4woVW33+oygYqGNFaGulQk5/Dsi0GmOvj2ATE3bH4Bx28FYV
+	 y89U4TfjiYoL34gKwMSPo77sm/kVtForYDMB0dq68uassBOGckjbnXj6c8lJrEsozB55j
+	 cXXxtqZhAWvBvdx02/OJgkKSxv6xpuEbS+pSqdHVzIKXIFJoRAbp6HzRV3+Jg9HBZSwFz
+	 XjtuJ/yxal1BQGTM6QmnBz97DsfpTHRAuZTuP1DztQhEyphChNglrAkVtr7k1EHELG+52
+	 VUgTKSEvnlU1RJnySRuckleMJ7r5C0fKyLw1zAZD5SE0DOYIrkLOwc1ygY/lhWazQOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HolSsEWS;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUlnpaFX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D976606A31D
-	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 21:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D976606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FE2606A31A;
+	Thu, 10 Dec 2026 21:57:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HolSsEWS
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ffcf1681so430283c88.1
-        for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 13:41:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796938896; x=1797543696; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DNr/w/pIJDWRI3+3V7V2Pf5HS3/rQzFFazB6v0MWY08=;
-        b=HolSsEWSD5OnU5c7WJs4XdCQivzGVthzkEOV1NMPAmX/sUFK/r13rbbsKb9nMzCSmn
-         oDeHc1ujf/Dwu1Wlv7owXK+6NlqJXsWc3xh0o/ej+XEMx0YTLvYtsRMv6opE28zTsWKc
-         3qOCD6w1Sg1G8Q3awZIYIt6SXQNR5un76EWlrv+/NsPzJI5ghag9N0KrP9cqIJjaE3fJ
-         Fn4PsfkEU1cpf7CR1+W1d5VcgcPDYiIWoN9SNtTGmf7ZME9EoB3AMJ/lRuX0M28tTLRd
-         XI84TRobH53y3dG9rnD4/ObJ95sP6ab1p3b68kW7lGnzFEdydAkhT2IH2ExrkZaK508e
-         4C0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938896; x=1797543696;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DNr/w/pIJDWRI3+3V7V2Pf5HS3/rQzFFazB6v0MWY08=;
-        b=c4tx7OJhWPESZRlrR4DlsDtEwgVllv5nFxs5/bFdpzn6/iY48+X0I7sP9OPe48mBdT
-         DY6QFgtc9xDsfStDspxgsp7wKAETJGpQhGqUrOvc3jHS5wGhfD5m7hpazHZQCKBEEuBO
-         vVitJ3dkACGQCaArGZNpXD0uFNbhd7z6KTSqbR88WwfrDF9HBYC96QpDp/9GYBCzOkYI
-         yrMgWXlmCpLDn+0kTqO88UphzVoJHl1hMh+RqLcdMQCQtwvsrHVk7aivCFy95UbXGmwl
-         1VxFF/CZdHFGJXb/52hnp/1/Hjam4yozDy3EEo0wlzPq3Ng6DbE5K4i4qmN4s5ec6+LP
-         MBLw==
-X-Gm-Message-State: APuU4Z8Bvo4LK2648sIwsl9Tw3q5GUisf2gOQ6Yzbbswibq4/Xxm5OEl
-	nctsrdEaeyrUVB19w9uXJUlOxI0huLuvLiUaf5Oil2yhEKehIoz14ihHzKs3wPGY1oJ6bfPv30w
-	5fHxRbxI=
-X-Gm-Gg: AZFdTZf1Pe90PI0r9rOdhPjoksDIsJ+AwVxb/+EMw+kMbE3sJIMTjgIeh8jgOuNCY74
-	Ycz+z1jDTvY1r2l74tt7sQvPK3/+S054rC2E5NpX5z2r2b1U4CL9TrY0DaAvJ9yvV+tOnMcXTzB
-	GkbkaPnfJOJVDwQ0Hk3YZpd2AzRokLZj6DRKP0iFTPbquXMg/ZTefJ1VtdqYTsTU+9RJBceRrwD
-	+8eJueNZFU5YzAsN7zZFjvJ+1zm00N5+O/cz2XVS9SSezC+2x0ug6bYHmvQT0PfDQm/WnzxV5AH
-	CTicFotLchtiDpknpdONZp3fBqCzt+LP3ZK+6MriRXA9BCVaIMfXk/tPF8MWp87uRC+tDTMd481
-	5OvBkch7z42yKxtl6BH7gk/C+B9lWVQeTUcUKOEUnASB72UHa28GoZKd8QMwrAz8V5p8Kek9HAN
-	Xj1JkNI2cmUzrcRM37e2GsXS68jcABm6MAHXKBGJg54xR24Lb9ZtCY591WADCkAm71gVoJMHl5U
-	kEgD1B2qWAYE0n0NsZ1ODpdkNTxf1bOxmNwQkI/TBFvKFk7X1gJ2Z7DjcxAJnHQKa6mKcdkh2IH
-	zF6B6322DcWyT1tNnN/hccNQRU4XdSiuvGiIuW5l5qfI/BMwq4PX8Xe/QhJQWfk8rYeVEKD5AGA
-	237454wOoWIm2PNzZt1hl9ID2YYQTAyfZOSkJUQaS5IDlPX6V39bnjgg/mQahgPYLAG4VnqA=
-X-Received: by 2002:a05:7022:b052:20b0:1b5:f642:c9a8 with SMTP id a92af1059eb24-1b614dc7fdbmr717593c88.24.1796938896245;
-        Thu, 10 Dec 2026 13:41:36 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b6168cbc24sm766208c88.9.2026.12.10.13.41.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 13:41:35 -0800 (PST)
-Message-ID: <11b43b64-8b24-46c3-b224-b33dc665d5a3@kernel.dk>
-Date: Thu, 10 Dec 2026 14:41:35 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUlnpaFX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4839C1F0092B;
+	Thu, 10 Dec 2026 21:57:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796939844;
+	bh=cCyGb4RLb1mO97TsXCzMNDgCyVwuKSw+Y258pKeMnVg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HUlnpaFXpk6XZ4GVCZdC9w88VSSyCTuaTuLwoyneb8gha6FsO0QeeHWbOeRKycrcD
+	 rAd5WPs1wQb9aJmiEJE010Zs7iyG6F/pUIsEAs1b+iRHZA+REuHQaVvCNlZdnL+WUt
+	 IEdKCfxlOME0dSdTeZb+xc7k340LkMn1EdzEYPS8i8CjIRnrWxJtHFAQ201ImfkZhW
+	 I6y5MHnE1nwdiZeGzGIleGvy6+bzZiuO7Zo3WnGBHJAK08zppZwSQz9KHyq9I3/0ei
+	 n/7/7k+740p8v4dnbZEWPc3lWq57DQGazSlD3n2wAdkAHl7Dy+KvV7885RS1Yw1YjL
+	 ZRXBrG/YHlHzw==
+Message-ID: <sashiko-outbox-262130@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 2/8] serial: serialize asynchronous write wakeups
+ with the port lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
+In-Reply-To: <20261210-submit-serial-8250-dma-cancel-v1-v16-2-1c9fbfa68c5e@gmail.com>
+References: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
+ <20261210-submit-serial-8250-dma-cancel-v1-v16-2-1c9fbfa68c5e@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -92,54 +61,76 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/6] tty: set FMODE_NOWAIT on tty files
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-serial@vger.kernel.org
-References: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
- <20261209-nowait-tty-v2-4-7a3d24c4a141@kernel.dk>
- <sashiko-outbox-260593@kernel.org>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <sashiko-outbox-260593@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 21:57:23 +0000
 
-On 12/10/26 1:57 AM, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can exposing IOCB_NOWAIT on PTYs strand a concurrent reader on
-> tty->read_wait when a peer close or TIOCPKT status event arrives while
-> another reader drains the last buffered data?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: atmel: ATMEL_TX_SYNC_BATCH caps non-coherent TX
+  DMA/PDC to 512 bytes
+--
 
-> [Severity: Medium]
-> Does n_tty_read() need wq_has_sleeper() after
-> mutex_unlock(&ldata->atomic_read_lock) to avoid a lost wakeup on
-> weakly-ordered architectures?
+commit 4466d9e92340a7ba7841a85bcce735cb9e28d5d7
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-> [Severity: Medium]
-> Can n_tty_poll() cause a busy-spin now that blocking ttys accept
-> RWF_NOWAIT and inline io_uring reads, since it reports EPOLLIN while
-> ldata->atomic_read_lock is held?
+serial: serialize asynchronous write wakeups with the port lock
 
-Ignoring this repeated bs, already addressed.
+This commit acquires the UART port lock around asynchronous
+uart_write_wakeup(), modem-status, and transmit paths across multiple serial
+drivers, and caps non-coherent TX DMA/PDC spans in the Atmel driver.
 
-> [Severity: Medium]
-> Will setting FMODE_NOWAIT cause pipelined io_uring writes to a full tty
-> or pty buffer to ping-pong through 128 retry rounds before falling back
-> to io-wq?
+> diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel=
+_serial.c
+> index 9c40ccee0c82e..a5ce9d2092d8f 100644
+> --- a/drivers/tty/serial/atmel_serial.c
+> +++ b/drivers/tty/serial/atmel_serial.c
+> @@ -37,6 +37,9 @@
+>  #include <asm/ioctls.h>
+> =20
+>  #define PDC_BUFFER_SIZE		512
+> +#define ATMEL_TX_SYNC_BATCH	512
+> +/* Maximum number of PIO RX characters processed with interrupts off. */
+> +#define ATMEL_PIO_RX_BATCH	32
+>  /* Revisit: We should calculate this based on the actual port settings */
+>  #define PDC_RX_TIMEOUT		(3 * 10)		/* 3 bytes */
 
-It takes multiple writes going at the same time to a tty that's full to
-get there, and it's bounded. They end up in io-wq, where they wait for
-room like they would have before. That case is not worth doing anything
-about.
+[ ... ]
 
-> [Severity: Medium]
-> Should tty_open() avoid setting FMODE_NOWAIT on VT and VT-backed console
-> devices (/dev/ttyN, /dev/tty0, /dev/console) whose write path sleeps on
-> console_lock()?
+> @@ -915,6 +919,18 @@ static void atmel_release_tx_dma(struct uart_port *p=
+ort)
+>  	atmel_port->cookie_tx =3D -EINVAL;
+>  }
+> =20
+> +static unsigned int atmel_tx_dma_span(struct uart_port *port, dma_addr_t=
+ addr,
+> +				      unsigned int *tail)
+> +{
+> +	unsigned int limit =3D UART_XMIT_SIZE;
+> +
+> +	/* Bound cache maintenance under the port lock, not coherent transfers.=
+ */
+> +	if (dma_need_sync(port->dev, addr))
+> +		limit =3D ATMEL_TX_SYNC_BATCH;
+> +
+> +	return kfifo_out_linear(&port->state->port.xmit_fifo, tail, limit);
+> +}
 
-I'll have it clear FMODE_NOWAIT in con_open(), then it should be the sme
-as today.
+[Severity: Medium]
+Does capping atmel_tx_dma_span() at ATMEL_TX_SYNC_BATCH regress bulk TX
+performance on Atmel/Microchip SoCs?
 
--- 
-Jens Axboe
+Atmel/Microchip USART devices are not marked dma-coherent, so
+dma_need_sync() always returns true.  Both atmel_tx_dma() and atmel_tx_pdc()
+now split a 4096-byte transmit buffer into up to 8 transfers instead of 1.
+
+Each 512-byte DMAengine chunk pays a submit/complete cycle under
+uart_port_lock_irqsave, including atmel_complete_tx_dma() ->
+dmaengine_terminate_all() (which runs runtime PM and busy-waits for channel
+disable) and a tasklet_tx reschedule; PDC TX similarly multiplies IRQs 8x.
+
+Since dma_sync_single_range_for_device() already avoids cleaning unused byt=
+es
+on short writes, keeping UART_XMIT_SIZE would avoid fragmenting 4 KB bursts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-submit-ser=
+ial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com?part=3D2
