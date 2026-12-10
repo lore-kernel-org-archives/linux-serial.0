@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946576;
-	b=ww+cWbOWDqWYhLS6uOBb0HU6W/+ud5kxUr5KJgxQSsfFjZuWTln32XWBKm84DSYmvHOu
-	 o4Izn+ix2d4rjY3hdXjazBfQHqH0ch9uXC7pKfh0PybPkB0eyFi4+5lRwK9y0j+PBguSa
-	 s55/pl3kfkUm/eyzm5OYAQWbD/qPOeiBCagXYFa3wip3dha8EMpPRZq6brDIZu1MtL5iZ
-	 100qXvvVdujAgNHyYad3p3MCVmFSsYT4Tva7kzaLL97s0QAt8A0IHSbSne1pck16DZyTP
-	 DY/XB6Cdd4DtV2Wl/6kKvuYnksj47NJwTTqyV8MSWxx7l6IymNgQNaOnjkFvx9KHD1A==
+	t=1796946577;
+	b=dUemUVxwSY5JUZ9cKunCf9hDdjmSwvdvgGxmICnXKFbiCSRD6/ojQ+4JA84KOeFxQo1Q
+	 01jcyNDGkM+NcTejE13mWaEJqm62n4acDj03WbtboJUE1hKAcgn6t1LUKsrTkNpEEcFGq
+	 Eu3Ct1wbtq9llO3Ad/Qol4Fh1+QqrZ9vjgbvxYf6iCfGTWBR0voMFCarJ2SfIFg24rxrF
+	 pIPPTIvZ36RHp5epQ4vTTkg2emlc6aCVgv9wW7o3gvZNhiaZ4tdpmDK2vhG6hlHlPLpj5
+	 /Zyh/uurAtqPEwh8PQar1x0U+He9GIuQ3ElQmG5tlV7UJ634G63dQEV5PNEOrQ+LXtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946577;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=d9Kxe6AJochZ+/AhQtKNZVEfDQQoX0FLANtkiCOmNII=;
-	b=INuoYr/zzIUXsBztXQl0CHYo0XnDSiXf7AIRAVxSn8Xn/5vjxGs9nYFo0ERZx1bfA+r1
-	 Sbm3kfVlGEns384/7JezCDk2vXbZz2gzkprmr82aHiXw5qXdZ09WmOs1/yHhtdjTkuHMr
-	 RJhZygnYRbHMesNPg1nRrM7wgnKd2NPoiP9bdcCWG3/PM2rEWnbY7wMTIWyWhPKcBPVz0
-	 Dxss9HyUGc7KIS2Qw9riLFeh0UMbJEgpUtb1KD01m06V1xJLTTF6h78am3HptcDiujPKH
-	 V1Tbm7YVWZ/x4T02eZ7xp7p8Lm/lIBBBr4XUTA785fhI4l9mxxYIotSBwWKyOzXXNIA==
+	bh=RANLf9W4p7c7JCLeEs3lcxf1oeLbrz7a6ugGN4Shmi4=;
+	b=XhukFqp3G4eU5S7WKY6xQR3db8/qyOHPJsbWb3h8wkD2kN+ZeFZBHiLSRz23Di4b+JCV
+	 i4T6YfLEaAXdzG+ntxLvypjI2nqlg33cHqTwuv+TQ37CTUJ1iM89GssfrYs97d2PTXOn5
+	 QmhlhluIBXSmgnGptTC3VlaDYYdyTCYzVJPXJmSgAaYhEf0QEcbd0H83CkyHOvSZqV9vu
+	 VA7MHfur0/8/aHI8y1QtPoQqu8huCpa2/b0ypp6l73m6e6cqBpW6mdcStYhCJnor55Hvq
+	 4t6FUW2c4WVIaWjIeloakZMrEaEouBOAKCCJqy8oklloWmQs3GiAGLuZOu+XEl1BqYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HiO+infS;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyARVUgM;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B8F606A331
-	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 23:49:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B8F606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5EE606A682
+	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 23:49:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5EE606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HiO+infS
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-862b98b2e47so206094a34.2
-        for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 15:49:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UyARVUgM
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-847ac7ccd85so55973a34.3
+        for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 15:49:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796946575; x=1797551375; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796946576; x=1797551376; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d9Kxe6AJochZ+/AhQtKNZVEfDQQoX0FLANtkiCOmNII=;
-        b=HiO+infSiNFU/D/iyf4lehXRk7wWqGqo2NelxtuZSJhVKBkLehhAUTXMutGHJi5Ob2
-         BWGcmtBzzkLsy5Leg3bz1kOTBvI8JL/TQ/TmpaMF66u34h8kc7wSEaZK6xxCmcrAXui1
-         nLmew+OtzS+15ecvEjw24d89F1wgpUqG8ou3UtjyodTQbImpxbtczBPx+p0jkwtL3Qzr
-         z9X1b1YKjPOpOJROUWFgFqJsrmomoNOr4Jquub/Yaekk7kiiBNPdYIlouB+QjEM7oECh
-         eOHJAhQxZItrb1Xdi5zX+fJR8t5nPHkqtAikY/F0elaJUEFZQ3AJLWfAUosqNqlvdnGF
-         0vBg==
+        bh=RANLf9W4p7c7JCLeEs3lcxf1oeLbrz7a6ugGN4Shmi4=;
+        b=UyARVUgMo68wjJCTTmOwcTjDfV+FSFDeCI4sx2Ao9D/gZPMvE6RgkdA3iF53sU6pGR
+         U5SYON/LDDtww/WeLBqEkVGCI14iLff+7iApabhbxT8fa5nmkeGWZMhMHgApBq+rVdbM
+         W5kIoNU/Y1TIxxudVXAMFKp+/JLbABEsB/6OjO0hfwOMPP5QzYrB+fE3bYDwbmFENpWP
+         DuxfywK/Rqz+YkYJt4Apj7nKdafvzIhJA1n4euEWmAti7Qw2vzEhH18Do2BONWxYwcbC
+         RkT/GW9yJ2GnBMktNtDwsChE77eT9aeO1uvGEPa7+KESwNDOEc0Kc+zm2AyayDk0GL/Y
+         fKHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796946575; x=1797551375;
+        d=1e100.net; s=20260707; t=1796946576; x=1797551376;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=d9Kxe6AJochZ+/AhQtKNZVEfDQQoX0FLANtkiCOmNII=;
-        b=Z3AdP8I9rHxjffov9OSNB0OpSPgdX+QAX+aaBKxnlzIYtV/54WrTpI+MB/ru1OjMEC
-         EfF3hRk0jYTDt1//KtxxwmDiVZJMDYk54eV4fllK9NavDB1UQc0OFvJ0kSyA1N2nLT3z
-         n0/PZNB4vg3GwJNEZI5UZmZ2wdsmDna8UtN5dgeScc/FuyZykhCtk73JI869fL2v3QOT
-         6zUZjXC1H6ZhWaqOkrrdcf7fWF7o0MvF5LK1JGnURD4hcZ8pITOtKvQbGiaPF7ieHwJO
-         O4qYZy20APs2NFYsum4IVk5dbvSmKk2eWgNsnj7oDH5t/zp1U0oOFwInSNlYb2uHn5Cp
-         ZVNQ==
-X-Forwarded-Encrypted: i=1; AL+hErGw8+p4n4Et612EX4xqXGUpOw6x6ZWeQEyHqgrVEW4USEDy8/s6nTDAVszqTC/ORCQn8e6c4z2oib4Rw/M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/7jfSEvM3zuFVrUrBz8epLRhi4SvRmYKFmxgJZ8vqZJOTAOVIU
-	RlWIiPR4Q8WCOf+hlAkKTfIvBhgFiKPSkwG4YHBMsEpr8Kq1nhJElizw
-X-Gm-Gg: AZFdTZcGiUtTMS3POP+nQ9oZzK72Dqks8L3GAauPh9UDOBxG32RCnh4phZRbOpDr4uB
-	l9zm+qMHswdckkibMmLfymXfTzbIIAP6O6mLJVedGWhGoj2t9kpNMxB55XHkuVw5X17qynvkHtM
-	wJJcWRLfBtkBs73kETd1jDF2CPMa8WMvgEN/Zhli9bHv3DaE+7TX7wj2RBzIQ0eCQ1Q1mZUKTEZ
-	5A6rowTEk4EmTkZMyFXmHfQco32p+twsOMaeJ/DWRV/tdGdkzc1e5sm8IYKrJ+Kowjo99qNKuea
-	MTo1WdXGqZCVs3l8wkP38AfFHXvCu315qKYwzTneG0d2NnqtGo7Ltcexv8LDVIyTLBl9WF8uZxr
-	23R0KQOK8Mc6miuU9mkjuarNK8VheTXR9Tfw55HWmcko3KsjUQ5E9HZMpxqvW1yAUXThIb3r/W8
-	IcXO3JzPs483AvyefQ8DWunmq1dwXlL81ezOxNnDQsCvqqyTJkKeq1Y+Ibo0C0m5XwTWQIIzeWd
-	VzIU1ArprBdKB6D2M1ZMPJ1XJRiU3oG3zI2YA9hjhYxO/iWRL4HGry3GVHBfoM3ewPOZ5MUHJVg
-	9wB0wNLCvpoZYuKmLjlLYTXIgb3prXGx22lcEoTSAuDDR2vgCRKpubup58orMwZiF3AZ6jLkJ5Y
-	01n2W4l339PqR6Mi35NChsBVE9+dWURlL/LpHrD+lSZCfK9KDThLp2ZVKi4wIFtld4XTEQD2xoz
-	qAZqq35VwA3ToO73fV9qVhXlYuF84Hq3AiEvz/Bxe6Sc2Zc/zaqB1WHwpbdCbafKGeg7TPiuGfz
-	aeD
-X-Received: by 2002:a05:6830:4424:b0:864:440e:dd47 with SMTP id 46e09a7af769-8645bfdc592mr1249536a34.22.1796946575130;
+        bh=RANLf9W4p7c7JCLeEs3lcxf1oeLbrz7a6ugGN4Shmi4=;
+        b=2t+noqUyQiYpCsthym7ornKiF4aZlI3iqCGHLzpzJQJw/sKW0JLZBX4RY0nBdjMe4X
+         MawvDbPvWcb7MwdCnJqJvWHFYzIQCOPzeGDbMyZA3P0O4x0ZyyU9hFqrHtTtRoGPgZCG
+         bQNUX8yStKsWSHGoisGqrfSfj1Ikoji5V+S3HRdqAAgpf5ldQY5e3GrXlH7Bl1a6H0MW
+         wD/y80thaWcPY5YiW+6IHlhLJZAkmpVxHhw1jnIN3ETrtwszllEIKeQnlCPmxIhWc1M1
+         y2IyMBQGHdtpnl++Br7N88AeDjvM05mwBW3n+Yjg42jpIYJHOZ13jMxaFUVveJf5JkRU
+         I+TQ==
+X-Forwarded-Encrypted: i=1; AL+hErFc0KS45ctr3DWFhkyIyNXQeerlON2l7aNIdi/175wCqAyRP5eA4pikqGLlALIUjyZi7bIhkGE5VUdXWUk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8K7KFd0WcrF5jA/kRDIdCDIMRVjD97jNEgK81OTEYnXopcZiXi
+	D7qXtQh/wLFfhPsvAame7620ILz/Vo8jccK4xTiq+o2o3+/Zs1pz/yb1
+X-Gm-Gg: AZFdTZds4hAotPta6bzLnYjz7FLxRh/Akt5R1bs7zifzmlwXqLaLuaYBEnR4SGQdRow
+	ZucSmaWKgCPFh5S+pI/mKPrKm+CvYWRr+dEQ/A7BpuOrLL1EEsFiijnIioUkZ8AwPECnu2f/trq
+	/lXqSgN40nSJHM+BljpaWvlq7zGbjBPg/FAHQjzoLVS58Rt2zybbj93bLzrQZwdL1XbFIctXmfM
+	oL56yDdLnz76mNqhZ5k/yoT80XROLo0h+1gzGgOJZTAXOy/sjszI2NeV61vOs0DFs06WDJhahOA
+	X8yPPJEdMjHcmw7oSqmYum4WV/8Z3Hd8MC0ODSaepxxXJvvtnPQRW4FKqOMnRecYUwNE/miyO0f
+	qL6/q88z7k5/5/8PYZ2NwjWbTYztjFt3pCFgRkrR0bWIjb9HevMqjwz+sDm4RPO2hxHjS9AraaC
+	mD9cGEcG0MPTQfFSj3IbX97z1S62/gU+dsAcMFuuBkHHswxYWsepNUFhnWGtafG+ke6glts6vVo
+	Wuc7VVu6A8T4Pmnd8NRpYPIyvjfyrQ8wJUY6rMQlCfoxtEZazYs6Uu0JktXmdE6a9P9Fzx+AubX
+	W7Nj9QBvo3ekGIOSUUtN18do7vbnFR/vJoLbZN2E+Y+7/zsZ+fRuFnhcbiE912Qxqm6xDKWvsjZ
+	okJ9kkWn26zGZ3WoIH6ADtnaHaoCJvZJRNTMTyrRwTMRVaLqEmH/ssLtx2nFBmjHhtBf38FwFhS
+	0JDjUxClrd6QFV3jXKpzMMaTruGWA2isjx1BRzbTfFSR+A30BNoVwNrlKx44PQ3jGGtuE8wr/ld
+	84=
+X-Received: by 2002:a05:6830:43a7:b0:85c:4897:f2fa with SMTP id 46e09a7af769-8645bf9e31dmr1373337a34.28.1796946575917;
         Thu, 10 Dec 2026 15:49:35 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8645db2932dsm356619a34.12.2026.12.10.15.49.34
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8645db2932dsm356619a34.12.2026.12.10.15.49.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 15:49:34 -0800 (PST)
+        Thu, 10 Dec 2026 15:49:35 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 16:49:05 -0700
-Subject: [PATCH v4 1/2] serial: 8250: calculate TX length before preparing
- DMA flow control
+Date: Thu, 10 Dec 2026 16:49:06 -0700
+Subject: [PATCH v4 2/2] serial: 8250: limit peripheral-controlled TX DMA to
+ one block
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -96,8 +96,8 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-8250-dma-tx-length-v1-v4-1-e955a693166c@gmail.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261210-submit-serial-8250-dma-tx-length-v1-v4-2-e955a693166c@gmail.com>
 References: <20261210-submit-serial-8250-dma-tx-length-v1-v4-0-e955a693166c@gmail.com>
 In-Reply-To: <20261210-submit-serial-8250-dma-tx-length-v1-v4-0-e955a693166c@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -110,44 +110,74 @@ Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
  stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-The Renesas RZ/N1 preparation hook programs the UART DMA block size from
-dma->tx_size. The generic TX path calls that hook before calculating the
-length of the new transfer, so it programs zero on the first transfer and
-the previous length on subsequent transfers.
+When the transmit FIFO wraps, the Renesas RZ/N1 UART can signal the
+end of a DMA block too late. The UART is programmed with the sum of
+both FIFO segments, but the DesignWare DMA controller uses a separate
+block for each segment. A transfer can therefore run past the end of
+the first segment and stall before completing the second.
 
-Calculate the scatterlist length before calling the preparation hook so
-the UART flow controller and DMA descriptor use the same transfer size.
+Prepare one contiguous FIFO segment when the peripheral controls the
+transfer. Limit its length to the DMA provider’s maximum segment size
+so the controller need not split it into smaller blocks. Arm the UART
+after descriptor preparation succeeds and before issuing the transfer.
+The completion callback advances the FIFO by that block and submits
+the remainder, including any bytes at the start of the ring.
 
 Fixes: 1788cf6a91d9 ("tty: serial: switch from circ_buf to kfifo")
 Cc: stable@vger.kernel.org
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250_dma.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/tty/serial/8250/8250_dma.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 1da605cc8601..2dc47adafec0 100644
+index 2dc47adafec0..a0330c6e3b39 100644
 --- a/drivers/tty/serial/8250/8250_dma.c
 +++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -110,8 +110,6 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+@@ -91,6 +91,8 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+ 	struct uart_port		*up = &p->port;
+ 	struct scatterlist		*sg;
+ 	struct scatterlist		sgl[2];
++	unsigned int			nents = ARRAY_SIZE(sgl);
++	unsigned int			size = UART_XMIT_SIZE;
+ 	int i;
+ 	int ret;
+ 
+@@ -110,18 +112,21 @@ int serial8250_tx_dma(struct uart_8250_port *p)
  		return 0;
  	}
  
--	serial8250_do_prepare_tx_dma(p);
--
- 	sg_init_table(sgl, ARRAY_SIZE(sgl));
+-	sg_init_table(sgl, ARRAY_SIZE(sgl));
++	/* A peripheral-controlled UART signals the end of one DMA block. */
++	if (dma->txconf.device_fc) {
++		nents = 1;
++		size = min(size, dma_get_max_seg_size(dmaengine_get_dma_device(dma->txchan)));
++	}
  
- 	ret = kfifo_dma_out_prepare_mapped(&tport->xmit_fifo, sgl, ARRAY_SIZE(sgl),
-@@ -122,6 +120,8 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+-	ret = kfifo_dma_out_prepare_mapped(&tport->xmit_fifo, sgl, ARRAY_SIZE(sgl),
+-					   UART_XMIT_SIZE, dma->tx_addr);
++	sg_init_table(sgl, nents);
++	ret = kfifo_dma_out_prepare_mapped(&tport->xmit_fifo, sgl, nents,
++					   size, dma->tx_addr);
+ 
+ 	dma->tx_size = 0;
+ 
  	for_each_sg(sgl, sg, ret, i)
  		dma->tx_size += sg_dma_len(sg);
  
-+	serial8250_do_prepare_tx_dma(p);
-+
+-	serial8250_do_prepare_tx_dma(p);
+-
  	desc = dmaengine_prep_slave_sg(dma->txchan, sgl, ret,
  				       DMA_MEM_TO_DEV,
  				       DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
+@@ -139,6 +144,7 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+ 	dma_sync_single_for_device(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
+ 				   UART_XMIT_SIZE, DMA_TO_DEVICE);
+ 
++	serial8250_do_prepare_tx_dma(p);
+ 	dma_async_issue_pending(dma->txchan);
+ 	serial8250_clear_THRI(p);
+ 	dma->tx_err = 0;
 
 -- 
 2.53.0
