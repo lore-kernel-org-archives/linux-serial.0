@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893867;
-	b=Xl6RzRLZ2/FI5rOJeR2fDZrhSgqw1aVfyzKouuq7UwLP8WmxTswyY2EO1m+jRl/ZQDaw
-	 QAOM0CILfVS2I4V73uVi3/gerlSJQw+zBEHJ79cF6Q8f025rbi0bEL5Gww+rOPrlpTiqy
-	 wRvk85viPZbxomgh5xMsbHfxPSNbNMZ2EtatFiB4G2xAcI8iNmlk6CYRIp3OaGmZFG8Lq
-	 H+AWHESISdcC44+XjRweeHT3BavtWcaKO1Dfre1ZvpnYOHiN1CDZ2FjjWCAITGHlx6nXE
-	 GV6YVbujphA6SwkPd9SHUXhjGzwSR2zNKOyJW1fYgGWS8yF7UN4W5oq3IVVC7hI8nhw==
+	t=1796894180;
+	b=1cptc9SEq9MXDBAzddpXS/0ZpV1pkfM8M7zM+FFn4ghdfREjdweGsokKm+FMO5OLdT59
+	 UBGOOnrP6/hVWDHLcLIZ/YMnxbLZfKnjWwPNnEL4AFQ2yEYZ1fcnfcUvCsPZ7CR5NTiwr
+	 dwBpYsZXCEhiHMQaOuPHqxR6BnmrICio7Dha4gcaSqqSida+mO5a16SY8MELYzFYT45TI
+	 XAO8xPZH2EJb+wpUuTqnX6pyXGM63oshJA68X8Ug3ounL0RdrHJbS069hmwIOk8l4dtgE
+	 uQTHXB5L9i/b7aIYwFmbf36w5z5l1mb9q4iKGj75CVa2dTRSJl8ixLOtxKB4foqRX/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894180;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8xV8x4xgwKoeYmybi2nz96jzXot5Ct0gkY3zN7l7ehM=;
-	b=Paxxg/E48pUbg7qx6yfysHEpz3PBKheuc6meKO/m33IuVkhwJSAxb2ZsuhHYe2MgsQdU
-	 8/xNzPjYewKg2Gj95VBE2VMWTI8ntP12AKaPjbS4TxYVWJdW9NMtmM8h/a+tcvTvxnu2Q
-	 Khz2VbggQJgYwrO8Z0WcoDctITqB5L9jaWFWvKw+gZOAmAr1J80dBiJLM3Eh40zXoOaQT
-	 tFNIK2jq06snON94XyIfSUpWdtVnPVjHoO4aHeyP/v24TJ5JXJfeLtU00ZHM3xzyMvMjR
-	 8kQ4lunFcGR0XKaJUPR8eiOgn4x/+IjQpDXMY8BM5DorN6h/aVmGejPQqXaNAdEmqhw==
+	bh=lUdyLwXx0a1SFbbKOdAFXRW2XK7ktwwvSSWi2UACbTw=;
+	b=LGnahjUzL+XSB2aeV2FO974sbJEhK2W72k6N/Hk0Jyc4LCsLEZGwQlV1e1IN6pnQZTvX
+	 jBW72t1EMqWTaKLlo806EgtPbcOAUbsLeUjxRYPxorshvCHKJWM8afJnPjA9sI/3Lle7Z
+	 tlUiuYJf6iCRd5x9bdgen2L65vl2uGaYaf4grOaZWuz4WHMaPV0WmxWXs6lipynS6Xm16
+	 BWgjUqBjO1ut0Blg9Cxr3CiG2J96Y5AVJ8S27CUEG1D1BTRR0q/xNxE33IEkpeNpigXe4
+	 cwe3mZxFMCuw/EFxc7Sl+KdMOe1Y2/scMBZUJ1Ln11j5RK3eE1OttZWi1fXKar+KJNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jo6/J39Z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GdkniF/U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F36B606A31A
-	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 09:11:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEAE4606A31A
+	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 09:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jo6/J39Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A1271F0092B;
-	Thu, 10 Dec 2026 09:11:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdkniF/U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35D7B1F0092B;
+	Thu, 10 Dec 2026 09:16:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893867;
-	bh=8xV8x4xgwKoeYmybi2nz96jzXot5Ct0gkY3zN7l7ehM=;
+	s=k20260515; t=1796894180;
+	bh=lUdyLwXx0a1SFbbKOdAFXRW2XK7ktwwvSSWi2UACbTw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jo6/J39Zv/eo43kATQom51I2/wt1AF9Mq8Jjy++8FBoXsAMfv61J44R6gv0AUI6Oi
-	 tC7K9HwjN0gnQWuo+/bcq1kDxN8VMi/EbL5sqFTrur1SWvCZVEp1V5Mif+pkZXXU+f
-	 ySY4R3GmZkhe1tun3FhVjHqoldTgnUV98lkZ2+kR9hMjlXYdSghYzmTev2wTmW1eyl
-	 krPJZb+4fP/33lfjN9mQ5Oxf1eNjE3qkcuJZnHyCPg52G43iuUA7fRmAh0+gtCnIlm
-	 kQd5JCrMf5cgKY7Ym2nLY4uqVj3UqOf1fsWaCxpmKhazItFERzj+zWd8evUYtSO4as
-	 amkwExlKxXlvQ==
-Message-ID: <sashiko-outbox-260634@kernel.org>
+	b=GdkniF/Um6u7dDXkwLvBlBTbVBJZd1FWdCpzCqtQf/CVhPJKURl82Zducb2+pqUUj
+	 XjVyfEooyEqWr+0CWXVJDBVUqi3n5lXQ8k57moiX0LjeNZgJjVC1cSkbauIu2jWFvH
+	 6dDnd9ZyuAIdjy+XYxGvGyxemXJZOdWiWhZwmsZy/j+uQ5h+Ly5njX6n9npWIkakNt
+	 UXt3xhprJHN+cQJeRXafCy7OYKmDfGD2vwZcY0PUM+siF63HZyd3J2VWvTIQxiuWmB
+	 rtno8z2KcYaU4d0Emb1zXRYlX5Be4mGSrnLoDkRzTmnzNpBRLqcVppkNGKcIvRxzEi
+	 zzEE1kLLRt2aA==
+Message-ID: <sashiko-outbox-260647@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] serial: 8250: clear RX trigger callbacks when
- removing a port
+Subject: Re: [PATCH v2 05/11] tty: amiserial: eliminate tty_lock()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
+To: =?utf-8?b?SmlyaSBTbGFieSAoU1VTRSk=?= <jirislaby@kernel.org>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com>
-References: <20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com>
+In-Reply-To: <d14f74d54178ad106c673f56d51b24063753ece3.1796890694.git.jirislaby@kernel.org>
+References: <cover.1796890694.git.jirislaby@kernel.org>
+ <d14f74d54178ad106c673f56d51b24063753ece3.1796890694.git.jirislaby@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -60,31 +60,69 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:11:06 +0000
+Date: Thu, 10 Dec 2026 09:16:19 +0000
 
-> serial8250_unregister_port() removes the device supplied by a driver and
-> normally re-registers the persistent slot as an unknown legacy port. The
-> slot retains its RX trigger callbacks and sysfs attribute group, so the
-> replacement rx_trig_bytes attribute can still call the removed driver's
-> code. Reading or writing this attribute does not require opening the
-> port. Unloading the driver therefore leaves sysfs able to call into freed
-> module text.
->=20
-> Clear both callbacks after uart_remove_one_port() has drained the old
-> sysfs users and before registering the fallback port. Its RX trigger
-> attribute then uses the generic handlers, which reject a port without
-> FIFO capabilities.
->=20
-> Also copy the callbacks unconditionally during registration. A replacement
-> port without custom handlers must use the generic implementation instead
-> of inheriting callbacks from the previous owner of the slot.
->=20
-> Fixes: 8a6c543cf8b3 ("serial: 8250: allow UART drivers to override rx_tri=
-g_bytes handling")
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tty: amiserial: set_serial_info() mutates state before
+  !port->tty -EIO check
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit e338acf1cafd7bdbc418bfea74266c97233308ed
+Author: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+
+tty: amiserial: eliminate tty_lock()
+
+This commit replaces tty_lock() in amiserial's get_serial_info() and
+set_serial_info() with port->mutex, and takes that mutex around port
+startup and teardown in rs_open(), rs_close(), and rs_hangup().
+
+> diff --git a/drivers/tty/amiserial.c b/drivers/tty/amiserial.c
+> index 6bcdf2e508cfd..18445eb29428b 100644
+> --- a/drivers/tty/amiserial.c
+> +++ b/drivers/tty/amiserial.c
+
+[ ... ]
+
+> @@ -974,14 +968,14 @@ static int set_serial_info(struct tty_struct *tty, =
+struct serial_struct *ss)
+>  				dev_warn_ratelimited(tty->dev, "use of SPD flags is deprecated\n");
+>  			change_speed(tty, state, NULL);
+>  		}
+> -	} else if (!port->tty) {
+> -		/* closed or hung up meanwhile? */
+> -		retval =3D -EIO;
+> -	} else {
+> -		retval =3D rs_startup(tty, state);
+> +		return 0;
+>  	}
+> -	tty_unlock(tty);
+> -	return retval;
+> +
+> +	/* closed or hung up meanwhile? */
+> +	if (!port->tty)
+> +		return -EIO;
+> +
+> +	return rs_startup(tty, state);
+>  }
+
+[Severity: Medium]
+Should the !port->tty check happen before set_serial_info() modifies
+port and state?
+
+By the time this check runs, set_serial_info() has already written
+port->flags and state->custom_divisor (and baud_base, close_delay, and
+closing_wait for CAP_SYS_ADMIN).  If TIOCSSERIAL races with rs_hangup()
+or rs_close(), it returns -EIO but leaves those changes on serial_state.
+
+Because tty_lock() is no longer held here and rs_close() unlocks
+port->mutex before tty_port_close_end(), a racing set_serial_info() can
+also write port->close_delay and port->flags while tty_port_close_end()
+or a woken tty_port_block_til_ready() reads them without port->mutex.
+
+Checking if (!port->tty) right after acquiring port->mutex, matching
+uart_set_info() in serial_core.c, would prevent both.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-submit-ser=
-ial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796890694.gi=
+t.jirislaby@kernel.org?part=3D5
