@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891818;
-	b=bu426HQpmxHlPmgcaTOApccBhTVo76sNMxHRyaPlVeYg9WQhhhVJ2b0OsLOfbPkayNM2
-	 g4sqMrndOIF+BLgu/MJC6OfI+wKbIs8423rt5JPP59tKF7rrOW2Yx5IDMJ6HllT7AA44T
-	 vFEKHmRn0y5O7oZqBCzR7BTj+iGN+rxP8ynRhiaVYQSy27BbR8rx7Ph3refAPAE0iNvQP
-	 fnP7SqiOOJbvb3T4R8JFy+TPX9VeCD5Dxovdo44vUfKrIeSoIgGu7FIPNwu89tEJfQjen
-	 wgN+i3hBgtMjLgm8pWO9JZcXLnlu7Ry1zSdlCKsn6mLPO3ySwqmVpa08Z+XubkcADTQ==
+	t=1796891873;
+	b=Je+uKkOYJz41GR88af7cIx7RIpthvLVLCvYvGRxEp4himibAOoRUjpRzl5cYM6NfI83l
+	 0pwc4L6ZGKqzcZZVKZhQrXlHN6p2SsSj3zy5Vb0WzT/dkPJEfb1qNe0Xc+S2mmLpxqqSL
+	 jPfzA5xFMJokW2BDE+AJgdFXv6Y+1hTA4/trtH0/HzTn7JJDWO0RLYIzBY1EfPSl6iS6a
+	 BoPpLKpGwmFAc1tEakSSRQzU3lg4xy5dQvjTfwrVbO/oWLXo/D94a+NOxR/NyuXJ4Kxlw
+	 cVGOeQnEcl0nUB9IMeX2dFv1PRqCFNvWCmm46AdiOsGlLhso0whRXefCgl2oxI4tB4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891818;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=CVA231nk6MlScBSX9rGcn2LJ04acMAQJPqHcQN0UF78=;
-	b=bexueo80tUYJf7lm4oP5MGUsPtRlub2WiO9ARoJhO8tn5NAqa96eGX3wVFwJNhUv6yHD
-	 acIrzHEbtgzv0lXIrWF2Wpin2/dfOOhj4sY7uL+HhA8SbIZXjmf5P3IhdYbX+R5duaYXm
-	 yw8anDJJI+aUeFsU0sa2Xw8//RPkG9X1mjsP+yKmZaqXcmOSHdCXKqc48QtLMOmNj1KAx
-	 EyO8qpqHGP4s+o+Q0O2BXzd+LwgUBUUAFi71Q9fcctZVTIa3kPc1RVxHAjivjVw3+bDCj
-	 zaDBnZ2apAxJ+bL2FQGwzWyJAv9Wygc32dPRs7YjRJe3OGQcxOsEm3SsQOSCe8XRGuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891873;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Lw7noInlgZb8hYo/qv8zaxCeHQBBX18t8X51voosoks=;
+	b=0+9JmGxgEyAVIg1Eo3ioY/bEGidbbRvWT8ICVKVdcq/znde0o/oTOF8uBi6SwuscxKMg
+	 7HTqTTxTa+N5NX1XIquRskV01QZYUA+I/hEDcRWpX6POlTDIraBbAfAV1gztNAX77idst
+	 oWT1dZapZiP1wYEhul8G994LAjdZRXowlkhgrsPpC7g62wizrI1dEAiEIWhZuPG/fLHOV
+	 rGIYX8NXnWmPPYDVf9HQ1Z3IwbqgyBRclZ3whOgNwYYwKUdo8Kj/BlQy+jiPMQHOMMiaW
+	 mkFF86RD1olLHbVJaSwN9erXca2Ui+OCmZvkQMl0FbzwquL2GVF3lizGD3ybeKn3UtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=NQYeyUjU;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=EtpEDcx5;
-	arc=none smtp.remote-ip=23.251.234.2
-Received: from e234-2.smtp-out.ap-northeast-1.amazonses.com (e234-2.smtp-out.ap-northeast-1.amazonses.com [23.251.234.2])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSJI2M0s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E52E606A69E
-	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 08:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E52E606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11994606A323
+	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 08:37:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=NQYeyUjU;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=EtpEDcx5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796891817;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=CVA231nk6MlScBSX9rGcn2LJ04acMAQJPqHcQN0UF78=;
-	b=NQYeyUjUPR3k+jrmYz8fMIjXNR/IEjfXgGfdlj4ViBDYNj63zsd0oQRVOnJIWNwt
-	zzed4eoX83P7SwCAUlo5a92jRsr3AfMPVfSBhs3BAQM2go3wzVCbt/W8UcxQaPdX0Wb
-	+tz9l491+4SGYXAhxLWw6OPV3jNB8j13dn6KdYx3vbRtz2PqKqE2WgomkVHprBUSss1
-	PqiY1w4mhJb7CvHDHTrmKeqIBFndkkdZzZZ6EPYWyM/mpI0/mFFF/9sqXXinAODFsGS
-	mYzM7b9G3fWov2TttDpq5RpFqiBPZBgMaCPvv2KRJmyxZBVnhe+Bld2EJIHYK5kbBfF
-	u4uRoegsLA==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796891817;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=CVA231nk6MlScBSX9rGcn2LJ04acMAQJPqHcQN0UF78=;
-	b=EtpEDcx5d9HRBxaAwCjRBQgNroSeubGW80iQzkUqM0ILxed0NtcV/3cfvPG7T96/
-	ZOPXQEQdrPiT/xJkv+aUKejcd6rV/LrYAyUJZoQrG/8gg88Gdns9jpWX0piGAMZkW/O
-	vkoRzC3oEcIreH4GHx2j4ZLu86b5mwz1C+kiVZkQ=
-From: Customer Care <care@chinamailservice.com>
-To: linux-serial@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8D=E2=80=8C?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSJI2M0s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 976381F00A1E;
+	Thu, 10 Dec 2026 08:37:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891872;
+	bh=Lw7noInlgZb8hYo/qv8zaxCeHQBBX18t8X51voosoks=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DSJI2M0sLEfp1i8BIRLXW/M7gj/FlisceVeyvRQF7+pvBajYpAUr1CT4m2/giQ1yp
+	 JUK47PiNtolptG5RcRJ4K7+TvlEOh/HHFeEfFzSJgTMpoRFr3qC0lcEkjsdyUQ9K9F
+	 dx7qwEqhFgOUs5sSvQmwFDxlmsCC/PaajSuv7uj7WVyJXy5rqFLk49mGnB9Td3/aLy
+	 fvlkujBOgjXQZvXliaMeGQXjPamcJ+w173mopbDun+/M2RJxTsJRlv6Ew/ZjrijkdH
+	 fHwSNXq+k2Jhl8WkNehljWRXcK43NbBcqGEgNeAg2FRtYDlNnzyv+XIwERgYDbFq4u
+	 0NEBcEVWSBHMg==
+Message-ID: <sashiko-outbox-260546@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 01/11] tty: amiserial: do not start up a hung up port
+ in set_serial_info()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?SmlyaSBTbGFieSAoU1VTRSk=?= <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <b285de77b4f3652d6a4ae51beeb9f0592c0cd66d.1796890694.git.jirislaby@kernel.org>
+References: <cover.1796890694.git.jirislaby@kernel.org>
+ <b285de77b4f3652d6a4ae51beeb9f0592c0cd66d.1796890694.git.jirislaby@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -65,24 +61,55 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f1934f1-9721b012-50ea-4fd2-b251-76ca2d1744a9-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 08:36:57 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.2
+Date: Thu, 10 Dec 2026 08:37:52 +0000
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] tty: amiserial: set_serial_info() mutates state before
+  returning -EIO
+--
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+commit 35c12417c1ed58ea6d22cf9f2fef974ec0a4d9f6
+Author: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+tty: amiserial: do not start up a hung up port in set_serial_info()
 
-Kind regards,
-Customer Care
+This commit prevents set_serial_info() from calling rs_startup() when
+port->tty is NULL, returning -EIO instead so a hung up or closed port is
+not restarted.
 
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8D=E2=80=8B
+> diff --git a/drivers/tty/amiserial.c b/drivers/tty/amiserial.c
+> index 60f6060b893dc..6bcdf2e508cfd 100644
+> --- a/drivers/tty/amiserial.c
+> +++ b/drivers/tty/amiserial.c
+> @@ -974,8 +974,12 @@ static int set_serial_info(struct tty_struct *tty, s=
+truct serial_struct *ss)
+>  				dev_warn_ratelimited(tty->dev, "use of SPD flags is deprecated\n");
+>  			change_speed(tty, state, NULL);
+>  		}
+> -	} else
+> +	} else if (!port->tty) {
+> +		/* closed or hung up meanwhile? */
+> +		retval =3D -EIO;
+> +	} else {
+>  		retval =3D rs_startup(tty, state);
+> +	}
+>  	tty_unlock(tty);
+>  	return retval;
+>  }
+
+[Severity: Medium]
+Does placing the !port->tty check at check_and_exit allow a failed
+TIOCSSERIAL ioctl to modify persistent port state?
+
+Before reaching check_and_exit, set_serial_info() already overwrites
+port->flags and state->custom_divisor (plus baud_base, close_delay, and
+closing_wait for CAP_SYS_ADMIN).  When hangup races with TIOCSSERIAL,
+those changes persist in serial_state for future opens despite -EIO.
+
+Checking !port->tty right after tty_lock(tty), as uart_set_info() does,
+would reject the hung-up port before any fields are modified.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796890694.gi=
+t.jirislaby@kernel.org?part=3D1
