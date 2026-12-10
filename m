@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940081;
-	b=tw76aq/1rqVNy9oNYxfooy5NQJXvWd4ugomrqN7jvPEf8vwhhdGf0gGUYXQKsBX8uqXE
-	 N5bqPTy/RQbcuL+tazhssYZ/esbY0/JzuiC8S3YVx6pENZxcE1AXMUs7E6hMQiUNUgdbo
-	 08+EUIR37S6COr/Pr1gm1j1m8GVOdwH0v528ySyQt1eTM8hEy7ZNCubjF0w1E/LGXI113
-	 kpRGXr4yzYdDoHZiSebnTcSb4vV6M/9nt28tzXUiBo++2mLZEIIcgpfNI4cGlXPyktu53
-	 QbJ1t+i4m/JntE5gVx/Mu5q7SZi8UqehHVQn1woZv84nH+eQ2AYJ4hy7MKYgtdZQ2Vw==
+	t=1796940128;
+	b=3xbBEF9US7KspiGb9GOBPKGtGIjsU6L9X9rIF+eDOARYj7gvl6PQk7MiPNUj3LbLTKSS
+	 xNOYVzSpL+s/XOqP21F2CoXyEBXuiCFsspnToEva61I5d0SnlQwEq5R5jSf7HSbEXeKOH
+	 bWl4NBtKvTJocw4xJgGDl3AaXCAsP3wEQpC3i8OGPKl4cj5QxGTA9mFJ0z/kBa7FqdLjO
+	 X8S9aN8wrQk3YiKpRNo+HHYRYe08ai1yxiKZln4UmLYQBCbeITwVx6zPSWnwzSM+S+K9x
+	 VzrR36qfItCNr07ob2Ft3EzJltWf2Sm67bbvCx5MwamjbsQjahx5KVLZkGMstkD+qrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796940128;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LvemWknTla2iQf3XeN++EniMRZSQu1cqj/N8pDpvJfA=;
-	b=IHWJIys+wMGiX3QfjRmUxMGAeuZp/B8csNaCkIU045LSkc3/wR+XiijJ64zAbOmBbTTi
-	 Hu8N455wq2kD0ypfJ1IhnuJTYQz2gKO5rgUZZ9Qd/cR0LnztwM1A7xCHgEiuwEiyQXcZM
-	 5r70QaCPQM10g0ilyBna+oMosU+6KDeQYuHSjJYlzqMzPyzcgzKdV47ji3CwDdMyPWI/X
-	 dWz87P9gIMcLwaVYrLMOtx5f+iNoiJPXTdtOUbCXV0/T/Lj/qtLvgYifCR3DJ5cta4ZfI
-	 3vFs77ImBfqaBP6+GIc518PxuR8TdWN/Hl7uGyHapf4SzWmVEdtYcxHFF0UFmvTymcA==
+	bh=vm/bsF1I83x5UrkYTj13KBozaTF9j1agYE+K9HAe0DU=;
+	b=qJmxcjxfMC9nBUTo6vkovZnWD7v1nW5fp1VHxHV2rgk4iNle/aq+xVJvTyLw4Fx1esq0
+	 7yKnGBMtk/ERnnmqFD2ZU7zfw3ryh2EtYVMnEjTNw25cRyyMyKb5XZvOP39wbwblw4J0W
+	 8+tCX5QjOSB/LXtt2ugcTlQ+dJDrMleV6BvbwxIBMJmLVOb1AAEs12chF67Q+DwS4idjk
+	 87Rd18cAmH4W/47aib+4BSdtTk76leShwyvW/j2ft3mPpMpcAOmCbe6AtG3j0S0TFWWu4
+	 bZw5S7CLQFUmubgbslpbpOqVQy9GZ8tGlJ0ksHjSbmEUgqPDjG9Z5jhmCJLd3J5yimA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtWHBKNr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIIlhOqH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69230606A31A;
-	Thu, 10 Dec 2026 22:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEBB606A31D;
+	Thu, 10 Dec 2026 22:02:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtWHBKNr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C86321F00A04;
-	Thu, 10 Dec 2026 22:01:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIIlhOqH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8701F0092B;
+	Thu, 10 Dec 2026 22:02:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796940081;
-	bh=LvemWknTla2iQf3XeN++EniMRZSQu1cqj/N8pDpvJfA=;
+	s=k20260515; t=1796940127;
+	bh=vm/bsF1I83x5UrkYTj13KBozaTF9j1agYE+K9HAe0DU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UtWHBKNrv3CkcjTe3F70DBYIt8Bxho9TrsqXMYKgRk1E8OslHojUQVkKu2wEj/K3T
-	 ycMdImgbpfmC0ivajyXBIdRwRMlZ91iANALAnUFK9HfW1Zt7hkZE8hxqWfHkkc4Wk/
-	 Xt9dRANVEWWCVdF5nuAr1902SWM9/gRVQwfu6Io+aftNcV4k+N4vEa16ePUzM9ZeQT
-	 L1lj4x4lXQLaGjjexsiTEnrJU5wA1JwJnvJiRWh7TiB8hBZNqwPeJzFU3NnKxGjUo+
-	 19faKL/GNov7zdeZYJOlhLs65jz1pbfZknJvQJcymwRvmrqrRd+hOHEgerAcD8szLS
-	 9DLsdQGsQyVUA==
-Message-ID: <sashiko-outbox-262134@kernel.org>
+	b=SIIlhOqHFZ+QCu6EYjFVLKhmGkqBpg4r4lAEXI8mCjseX5TzO7KXOFoWJVqaMq5pC
+	 nSQGCBnpF6H9RqBBNg81yf+qI268I6wfgWhakXqAqvnLHX9aELOD8wvwEgJf5jnQWf
+	 jXqsNEtBJWbeYaVcZzhBPnylWuL4EacMk+WjqDouSdUxYixi6FmBEGU815BkDJdd/E
+	 llaDZh789HuWVMDvCGhMPqxXlJWTvPgFiJl8ZK8Z49vl9KB3sjChpOE05AeU1umods
+	 py5UCQJkHAERmacDLUsNbScOUeClcogtvY30MpZ1jxYAlOGc0ADi74owMvi3DQsSRv
+	 PjrSOhbCi+PcQ==
+Message-ID: <sashiko-outbox-262137@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 8/8] serial: 8250: retain DMA resources when
- termination fails
+Subject: Re: [PATCH v16 7/8] serial: 8250: retire canceled RX DMA before
+ reusing the receive buffer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261210-submit-serial-8250-dma-cancel-v1-v16-8-1c9fbfa68c5e@gmail.com>
+In-Reply-To: <20261210-submit-serial-8250-dma-cancel-v1-v16-7-1c9fbfa68c5e@gmail.com>
 References: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
- <20261210-submit-serial-8250-dma-cancel-v1-v16-8-1c9fbfa68c5e@gmail.com>
+ <20261210-submit-serial-8250-dma-cancel-v1-v16-7-1c9fbfa68c5e@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,100 +61,80 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 22:01:20 +0000
+Date: Thu, 10 Dec 2026 22:02:07 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] serial: 8250: unbounded retry in serial8250_terminate_dma()
-  hangs teardown
+- [Low] serial: 8250: unbounded RX DMA retry sleeps queued on
+  system_percpu_wq
 --
 
-commit e46b9077b58ccbce760aa0ee33ea8c3d603dd300
+commit 5b868a08a3590053a12868da8a1b75f361e74b30
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: 8250: retain DMA resources when termination fails
+serial: 8250: retire canceled RX DMA before reusing the receive buffer
 
-This commit replaces the unchecked dmaengine_terminate_sync() calls in
-serial8250_release_dma() with a retry loop in serial8250_terminate_dma()
-that sleeps with exponential backoff until both RX and TX channels
-terminate successfully.
+This commit reserves the 8250 RX DMA buffer until a worker retires canceled
+callbacks, and adds retry and synchronous termination loops when pausing or
+stopping the RX DMA channel fails.
+
+Link: https://lore.kernel.org/r/20261109162135.906262-1-rrangel@chromium.or=
+g/
 
 > diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
 /8250_dma.c
-> index 7681938457346..bad7a0a3e5c7e 100644
+> index 02225f88fa556..7681938457346 100644
 > --- a/drivers/tty/serial/8250/8250_dma.c
 > +++ b/drivers/tty/serial/8250/8250_dma.c
-> @@ -577,6 +577,51 @@ int serial8250_request_dma(struct uart_8250_port *p)
+
+[ ... ]
+
+> @@ -259,16 +436,26 @@ int serial8250_rx_dma(struct uart_8250_port *p)
+>  	return 0;
 >  }
->  EXPORT_SYMBOL_GPL(serial8250_request_dma);
 > =20
-> +static void serial8250_terminate_dma(struct uart_8250_port *p)
-> +{
-> +	struct uart_8250_dma *dma =3D p->dma;
-> +	unsigned int delay_us =3D 1 * USEC_PER_MSEC;
-> +	ktime_t start =3D 0, last_report =3D 0;
-> +	bool first =3D true;
-> +	int rx_ret =3D 0, tx_ret =3D 0;
+> -void serial8250_rx_dma_flush(struct uart_8250_port *p)
+> +int serial8250_rx_dma_flush(struct uart_8250_port *p)
+>  {
+>  	struct uart_8250_dma *dma =3D p->dma;
+> +	int ret;
+> =20
+> -	if (!dma || !dma->rxchan || !dma->rx_running)
+> -		return;
+> +	lockdep_assert_held_once(&p->port.lock);
+> =20
+> -	dmaengine_pause(dma->rxchan);
+> -	__dma_rx_complete(p);
+> -	dmaengine_terminate_async(dma->rxchan);
+> +	if (!serial8250_rx_dma_running(p))
+> +		return 0;
+> +	/* A late interrupt must not hand a still-active receiver to PIO. */
+> +	if (dma->shutting_down)
+> +		return -ESHUTDOWN;
+> +	if (dma->rx_terminating)
+> +		return -EIO;
+> +	if (dma->rx_pause_pending)
+> +		return -EAGAIN;
 > +
-> +	/*
-> +	 * Shutdown cannot return while DMA owns storage or callback state:
-> +	 * close can free the TX FIFO and removal can release port-private data.
-> +	 * Retry outside the port lock. A permanent failure can block system
-> +	 * suspend or, during unregister, other serial port registrations.
-> +	 */
-> +	do {
-> +		if (first || rx_ret)
-> +			rx_ret =3D dmaengine_terminate_sync(dma->rxchan);
-> +		if (first || tx_ret)
-> +			tx_ret =3D dmaengine_terminate_sync(dma->txchan);
-> +		if (rx_ret || tx_ret) {
-> +			ktime_t now =3D ktime_get();
-> +
-> +			if (first) {
-> +				start =3D now;
-> +				last_report =3D now;
-> +				first =3D false;
-> +				dev_err(p->port.dev,
-> +					"DMA termination failed: RX %d, TX %d; teardown blocked\n",
-> +					rx_ret, tx_ret);
-> +			} else if (ktime_ms_delta(now, last_report) >=3D 5 * MSEC_PER_SEC) {
-> +				dev_err(p->port.dev,
-> +					"DMA termination still failing after %lld ms: RX %d, TX %d\n",
-> +					ktime_ms_delta(now, start), rx_ret, tx_ret);
-> +				last_report =3D now;
-> +			}
-> +			fsleep(delay_us);
-> +			/* Retry promptly at first, then limit sustained retry activity. */
-> +			delay_us =3D min(delay_us * 2, 1 * USEC_PER_SEC);
-> +		}
-> +	} while (rx_ret || tx_ret);
+> +	ret =3D serial8250_rx_dma_try_flush(p);
+> +	schedule_work(&dma->rx_flush_work);
+> +	return ret;
+>  }
 
-[Severity: Medium]
-As reported by Raul E Rangel on v8 [1], can this unbounded retry loop
-permanently wedge teardown when dmaengine_terminate_sync() returns a
-persistent error?
+[Severity: Low]
+Should dma->rx_flush_work be queued on system_long_wq instead of
+system_percpu_wq via schedule_work()?
 
-Providers such as at_xdmac_device_terminate_all() and
-tegra_dma_terminate_all() return persistent negative errors (for example
-runtime-PM -EINVAL/-EACCES or -ETIMEDOUT) from device_terminate_all(),
-even when no transfer is active.
+Both serial8250_rx_dma_flush() and dma_rx_complete() queue rx_flush_work on
+system_percpu_wq, which expects short-running work.  On a pause failure,
+serial8250_rx_dma_flush_work() sleeps up to a second, and persistent
+dmaengine_terminate_sync() failures keep it looping until shutdown.
 
-When that happens, serial8250_unregister_port() ->
-serial_core_unregister_port() holds both serial_mutex and serial_core's
-port_mutex indefinitely, deadlocking registration and removal for all
-serial_core UART drivers.
-
-During system suspend, blocking in uart_suspend_port() under port->mutex
-triggers a kernel panic in dpm_watchdog_handler() under
-CONFIG_DPM_WATCHDOG.  In uart_hangup(), it pins a system_wq worker under
-tty_lock and port->mutex and blocks tty_flush_works().
-
-Because fsleep() wakes every second, the thread's switch_count keeps
-advancing in task_is_hung(), hiding the wedged teardown thread from
-CONFIG_DETECT_HUNG_TASK.
-
-[1] https://lore.kernel.org/r/20261029222734.3086943-2-rrangel@chromium.org
+That pins a system_percpu_wq kworker and a per-CPU max_active slot for the
+duration of the stall.  Queueing on system_long_wq or using a re-arming
+delayed_work would avoid holding a system_percpu_wq worker across long or
+unbounded waits.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-submit-ser=
-ial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com?part=3D8
+ial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com?part=3D7
