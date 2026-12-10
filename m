@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890859;
-	b=IMpcfRuSDsyK9wb7CCXbSwAVWrqZk7RJdg0r6CK6h/DGokgDn3xwvE9dRrE3Wjzl6uRd
-	 oj44EDPhA0MxqI45CNPGr+g18fpPDRbqSYQOHIBTZgDKvimG9x3kCFfV4f7ChYKD5Hwok
-	 uAA4/ZvTR1pZOHItxOpIN9WA3fS4MNvBFEHfV3un+Nuzw36KCmRmMZOxczr57sQN6nc+b
-	 L0sz6RxlbWXAKivpBk80x+VI7n7nhbnzXnNRLAzeEzvpD6fxzgdyOxhTsUKCoxrNE03ux
-	 KnaRayxfXZ6w6QD9prvNrD6K+lSmOU56CDzTvtSdeX9RLwjD+44ZXOLlyx5eISJSQjw==
+	t=1796890861;
+	b=13SlMsiPSb4WhHisxt50QcX2rDQfS9kqKLIVc97jer0mNH5SRxEfYi40Qv2XO6zJZDLO
+	 XgpCABM9ZxmDCvxRj5Jiih/hMcjv8xZ9C+ShIX8vnOpcBM+LpKg5MtNahE3q86VKWl9Ru
+	 g3sNV5flOiuwLKT6Lb9Jqb6+M6vk0WbX9kLjMtyOIvu1ESrjOyAuvh10nwUPc2dXPpngv
+	 +WkQ794FJiZiO9jgmgp8XB6yJoxf3mpqvX6rwPN6cSGFqUEjT19jXTwr8KQ7uIL32tUpt
+	 1r8PRUDgeKfcvmYyyD0MnRQINt/EnU/plXdQdEJzq29I1lBy8aEhSdfa71btwSLSERw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WvfTGPqNGpuAVbKiS5t3bkr6xl/CCOLKzeGxLjcLcGk=;
-	b=URYzF80ZeKYHJPlyMAHlvX7dt4w6CH7xv2VF7rJIRI/mSNaZzrLLAT1KjedkVHSxRsCj
-	 X1jtnHjLWTsfPED7Yz234/LXRa4KQKa0qKshf5M8OOxKJkxLVhytXecwO0bPQyqIcxMwt
-	 5nMOYV91xhAqbgV8lGi0XJyyNYpulOxNoeF5r/AdDo171R+4nxyHNv+1KTQUG5J0avoOF
-	 8zgjrhWSH6z8QTIktMXoaPC1p1CBfl0bK1B3JmStNMOMuy24VhvqHPFJOkcYvN6lQVMRc
-	 gUooK8tnrmGOcfH7iTtUW89oOjBjIItk3/+qDY4gEJ9v8E9zkgOQPupjvt2MB13TDiw==
+	bh=3IPwMiicbIGV8+pnp41HDusvCsbBqRzf/2Pev9H8ReY=;
+	b=v9552ruYNHNwdDEN6itXRa7jNh59+oyureO6fVNGAoZhjLSOqHSBphZIozZUFtR4QcsE
+	 P3YTL9rNesBVd9jZnQIsCeEBeKcCr6sGKAvbp9jDBL1tE8wO7xwzFDpNqw4L2lcO/oVj/
+	 Nsh9PdL/ygPXyjvA/oWYw/Z+v4ex0DICeW3PvmOrYLK03NR0bIiFMmTcAHWb2Q/0w9Isn
+	 fN+eXMDGJjFZudn3jOV6/kmg4s94GZY/S+zSZgLoHvY6mgWKr3HxWLAMNz8jSeGcsVJJi
+	 CBFGK/+RaLdkElFaR76NZu95cwcpMd3Xa5KtUQk40HS3rNjLkNlQQGUQ2qqsZFNF86Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0CkCWq6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNTDuOzm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E27606A31A
-	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 08:20:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B58606A31A
+	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 08:21:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0CkCWq6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC161F00936;
-	Thu, 10 Dec 2026 08:20:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNTDuOzm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DCF41F00A04;
+	Thu, 10 Dec 2026 08:20:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890859;
-	bh=WvfTGPqNGpuAVbKiS5t3bkr6xl/CCOLKzeGxLjcLcGk=;
+	s=k20260515; t=1796890861;
+	bh=3IPwMiicbIGV8+pnp41HDusvCsbBqRzf/2Pev9H8ReY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g0CkCWq6HA1ogBGdSba8g6yOXbqm0a55vSr/oXby5R/dIsbLXr54bGcr/vy5uzPVC
-	 eJrU04uxX5ojVTFzzjbJjierBMVhBPByVpwZcKmyhcKlfCvqaYyVzeLx2EiSs+Pftg
-	 uM/dD0Uo29kEpxEaGfvxh65s63UR/oi+ckUOgoP0r/T34IHRRRjL5XCfpdb1Umrutr
-	 Ngn4GBqA7uK7sGA2AW/wQTBYLZCXHvv2oUdr4msalXf8K4lcLxqs/xJu7VjiLavyO0
-	 +eiNxErzB0IRzaq5zVxn8QZOtwihXSAvNHcIjxItYOjG9uYP3QT+IqaMIPti0QQyoj
-	 WJyodv9EHJ+1Q==
+	b=YNTDuOzmNr2ajw0qVEVrRarwqJLH6OTPs7kA8vACPNAKE1wA12p1zXEc+a/qr6sJT
+	 3coY3yhz5uo0CjsPBXQbwJ6oLZr0YkmQnEi3ERRYvD/O+df5VZXWssY9TYUYiQuHzJ
+	 uAO9IIep/GGwo/6gv/C5dXcQdiloGEtzlL0iQq9TEHu8vgTF7mIgj/awr1YW1qI83Q
+	 r6SToyUtfnUrqKj7ZtN3CuKY7uKNQemSpfUzaFiH5BnLT72v1z3VxGPrSRlS917tZl
+	 18aD4lkyRhdDVnHtj4XOooeMaFDiuyHz11u6NriWvU717RxKmVP1y78p2rJwx+yyZq
+	 Gey3WewEW4uVg==
 From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: linux-serial@vger.kernel.org,
@@ -49,9 +49,9 @@ Cc: linux-serial@vger.kernel.org,
 	Samuel Thibault <samuel.thibault@ens-lyon.org>,
 	Markus Probst <markus.probst@posteo.de>,
 	speakup@linux-speakup.org
-Subject: [PATCH v2 06/11] tty: introduce and use tty_close()
-Date: Thu, 10 Dec 2026 09:20:39 +0100
-Message-ID: <b607906e2e2509dd8aa576674d16f50dd42cd392.1796890694.git.jirislaby@kernel.org>
+Subject: [PATCH v2 07/11] tty: introduce and use tty_kopen_finish()
+Date: Thu, 10 Dec 2026 09:20:40 +0100
+Message-ID: <c83e4af4a32ff3422582eabc64393e13e87ca1c7.1796890694.git.jirislaby@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796890694.git.jirislaby@kernel.org>
 References: <cover.1796890694.git.jirislaby@kernel.org>
@@ -66,27 +66,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Kernel users of ttys (speakup and serdev) open a tty using
-tty_kopen_*() or tty_init_dev() and close it again by:
+Kernel users of ttys (speakup and serdev) obtain the tty locked from
+tty_kopen_exclusive() or tty_init_dev(), respectively. Then they call
+tty->ops->open(). On failure, they call tty->ops->close() (with the tty
+still locked), unlock the tty by tty_unlock() and release the tty. On
+success, they just unlock the tty. This mimics what tty_open() does for
+ttys opened from userspace.
 
-	tty_lock(tty);
-	if (tty->ops->close)
-		tty->ops->close(tty, NULL);
-	tty_unlock(tty);
+Similarly to tty_close() for the close path, there is no reason for
+these drivers to know about the tty lock and the locking rules of
+tty->ops->open(). So introduce tty_kopen_finish() which does exactly the
+above in the tty layer:
+* call tty->ops->open() (or fail with -ENODEV if there is none),
+* on failure, call tty->ops->close(),
+* on success, clear TTY_HUPPED (as tty_open() does),
+* unlock the tty in both cases.
+The caller is only responsible for releasing the tty on failure.
 
-followed by tty_kclose() or tty_release_struct(), respectively. This
-mimics what tty_release() does for ttys opened from userspace.
+Convert speakup and serdev to it:
+* speakup used to call get_termios() and tty_set_termios() with the tty
+  locked. That is not needed, the termios are protected by
+  tty::termios_rwsem, and TCSETS from userspace does not hold the tty
+  lock either. serdev already sets the termios with the tty unlocked.
+* serdev now checks the presence of the ->open() and ->close() hooks
+  in the driver before allocating the tty. tty->ops is the driver's ops
+  anyway. Clearing TTY_HUPPED on a freshly allocated tty is a no-op.
 
-There is no reason for these drivers to know about tty_lock() and the
-locking rules of tty->ops->close(). So introduce tty_close(), a wrapper
-doing exactly the above in the tty layer and convert all three such
-sites to it.
+Also provide a !CONFIG_TTY stub next to the existing
+tty_kopen_exclusive() one.
 
-Also provide a !CONFIG_TTY stub next to the existing tty_kclose() one.
-
-After this, there is no tty_lock() user outside of the tty core. The
-open counterpart is introduced in the next patch, so that drivers need
-not call tty_unlock() either.
+After this, neither tty_lock() nor tty_unlock() is used outside of the
+tty core.
 
 Assisted-by: LLM
 Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
@@ -98,111 +108,168 @@ Cc: Markus Probst <markus.probst@posteo.de>
 ---
 Cc: speakup@linux-speakup.org
 ---
- drivers/accessibility/speakup/spk_ttyio.c | 13 ++-----------
- drivers/tty/serdev/serdev-ttyport.c       |  5 +----
- drivers/tty/tty_io.c                      | 20 ++++++++++++++++++++
- include/linux/tty.h                       |  3 +++
- 4 files changed, 26 insertions(+), 15 deletions(-)
+ drivers/accessibility/speakup/spk_ttyio.c | 12 +------
+ drivers/tty/serdev/serdev-ttyport.c       | 19 ++++-------
+ drivers/tty/tty_io.c                      | 39 +++++++++++++++++++++--
+ include/linux/tty.h                       |  3 ++
+ 4 files changed, 47 insertions(+), 26 deletions(-)
 
 diff --git a/drivers/accessibility/speakup/spk_ttyio.c b/drivers/accessibility/speakup/spk_ttyio.c
-index 30182448f626..1353302526e7 100644
+index 1353302526e7..794c94b37c74 100644
 --- a/drivers/accessibility/speakup/spk_ttyio.c
 +++ b/drivers/accessibility/speakup/spk_ttyio.c
-@@ -203,11 +203,7 @@ static int spk_ttyio_initialise_ldisc(struct spk_synth *synth)
+@@ -155,20 +155,12 @@ static int spk_ttyio_initialise_ldisc(struct spk_synth *synth)
+ 	if (IS_ERR(tty))
+ 		return PTR_ERR(tty);
  
- 	pr_err("speakup: Failed to set N_SPEAKUP on tty\n");
+-	if (tty->ops->open)
+-		ret = tty->ops->open(tty, NULL);
+-	else
+-		ret = -ENODEV;
+-
++	ret = tty_kopen_finish(tty);
+ 	if (ret) {
+-		if (tty->ops->close)
+-			tty->ops->close(tty, NULL);
+-		tty_unlock(tty);
+ 		tty_kclose(tty);
+ 		return ret;
+ 	}
  
--	tty_lock(tty);
--	if (tty->ops->close)
--		tty->ops->close(tty, NULL);
+-	clear_bit(TTY_HUPPED, &tty->flags);
+ 	/* ensure hardware flow control is enabled */
+ 	get_termios(tty, &tmp_termios);
+ 	if (!(tmp_termios.c_cflag & CRTSCTS)) {
+@@ -184,8 +176,6 @@ static int spk_ttyio_initialise_ldisc(struct spk_synth *synth)
+ 			pr_warn("speakup: Failed to set hardware flow control\n");
+ 	}
+ 
 -	tty_unlock(tty);
 -
-+	tty_close(tty);
- 	tty_kclose(tty);
- 
- 	return ret;
-@@ -359,12 +355,7 @@ void spk_ttyio_release(struct spk_synth *in_synth)
- 	if (tty == NULL)
- 		return;
- 
--	tty_lock(tty);
--
--	if (tty->ops->close)
--		tty->ops->close(tty, NULL);
--
--	tty_unlock(tty);
-+	tty_close(tty);
- 	tty_kclose(tty);
- 
- 	in_synth->dev = NULL;
+ 	mutex_lock(&speakup_tty_mutex);
+ 	speakup_tty = tty;
+ 	ret = tty_set_ldisc(tty, N_SPEAKUP);
 diff --git a/drivers/tty/serdev/serdev-ttyport.c b/drivers/tty/serdev/serdev-ttyport.c
-index b6638f9f40d2..ece7fa15658b 100644
+index ece7fa15658b..67b2476b6286 100644
 --- a/drivers/tty/serdev/serdev-ttyport.c
 +++ b/drivers/tty/serdev/serdev-ttyport.c
-@@ -149,10 +149,7 @@ static void ttyport_close(struct serdev_controller *ctrl)
+@@ -99,21 +99,17 @@ static int ttyport_open(struct serdev_controller *ctrl)
+ 	struct ktermios ktermios;
+ 	int ret;
  
- 	clear_bit(SERPORT_ACTIVE, &serport->flags);
++	if (!serport->tty_drv->ops->open || !serport->tty_drv->ops->close)
++		return -ENODEV;
++
+ 	tty = tty_init_dev(serport->tty_drv, serport->tty_idx);
+ 	if (IS_ERR(tty))
+ 		return PTR_ERR(tty);
+ 	serport->tty = tty;
  
--	tty_lock(tty);
--	if (tty->ops->close)
--		tty->ops->close(tty, NULL);
+-	if (!tty->ops->open || !tty->ops->close) {
+-		ret = -ENODEV;
+-		goto err_unlock;
+-	}
+-
+-	ret = tty->ops->open(serport->tty, NULL);
++	ret = tty_kopen_finish(tty);
+ 	if (ret)
+-		goto err_close;
+-
+-	tty_unlock(serport->tty);
++		goto err_release;
+ 
+ 	/* Bring the UART into a known 8 bits no parity hw fc state */
+ 	ktermios = tty->termios;
+@@ -132,10 +128,7 @@ static int ttyport_open(struct serdev_controller *ctrl)
+ 
+ 	return 0;
+ 
+-err_close:
+-	tty->ops->close(tty, NULL);
+-err_unlock:
 -	tty_unlock(tty);
-+	tty_close(tty);
- 
++err_release:
  	tty_release_struct(tty, serport->tty_idx);
  	serport->tty = NULL;
+ 
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 913484fcf8f5..088e93aa29a3 100644
+index 088e93aa29a3..95f890f99ad8 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -1640,6 +1640,26 @@ void tty_kclose(struct tty_struct *tty)
+@@ -1640,6 +1640,41 @@ void tty_kclose(struct tty_struct *tty)
  }
  EXPORT_SYMBOL_GPL(tty_kclose);
  
 +/**
-+ * tty_close - closes a tty's underlying device
-+ * @tty: tty device
++ * tty_kopen_finish - open a tty's underlying device and unlock the tty
++ * @tty: tty device as returned (locked) from tty_kopen_exclusive() or
++ *	 tty_init_dev()
 + *
-+ * Calls tty->ops->close() while holding the tty lock, so that callers don't
-+ * have to take tty_lock()/tty_unlock() themselves.
++ * Calls tty->ops->open() and unlocks @tty, so that callers don't have to deal
++ * with the tty lock themselves. If the open fails, tty->ops->close() is called
++ * too, as drivers expect it even after a failed open (cf. tty_open() and
++ * tty_release()).
 + *
-+ * This is the first step of tearing down a tty obtained by tty_init_dev() or
-+ * tty_kopen_exclusive()/tty_kopen_shared(); it is to be followed by
-+ * tty_release_struct() or tty_kclose(), respectively.
++ * @tty is unlocked on return in both cases. On failure, the caller is supposed
++ * to release @tty by tty_kclose() or tty_release_struct(), respectively.
++ *
++ * Return: 0 on success, negative error code otherwise.
 + */
-+void tty_close(struct tty_struct *tty)
++int tty_kopen_finish(struct tty_struct *tty)
 +{
-+	tty_lock(tty);
-+	if (tty->ops->close)
-+		tty->ops->close(tty, NULL);
++	int ret = -ENODEV;
++
++	if (tty->ops->open)
++		ret = tty->ops->open(tty, NULL);
++
++	if (ret) {
++		if (tty->ops->close)
++			tty->ops->close(tty, NULL);
++	} else {
++		clear_bit(TTY_HUPPED, &tty->flags);
++	}
++
 +	tty_unlock(tty);
++
++	return ret;
 +}
-+EXPORT_SYMBOL_GPL(tty_close);
++EXPORT_SYMBOL_GPL(tty_kopen_finish);
 +
  /**
-  * tty_release_struct - release a tty struct
+  * tty_close - closes a tty's underlying device
   * @tty: tty device
+@@ -1648,8 +1683,8 @@ EXPORT_SYMBOL_GPL(tty_kclose);
+  * have to take tty_lock()/tty_unlock() themselves.
+  *
+  * This is the first step of tearing down a tty obtained by tty_init_dev() or
+- * tty_kopen_exclusive()/tty_kopen_shared(); it is to be followed by
+- * tty_release_struct() or tty_kclose(), respectively.
++ * tty_kopen_exclusive() and opened by tty_kopen_finish(); it is to be followed
++ * by tty_release_struct() or tty_kclose(), respectively.
+  */
+ void tty_close(struct tty_struct *tty)
+ {
 diff --git a/include/linux/tty.h b/include/linux/tty.h
-index 833bb7b97ceb..4283de471f09 100644
+index 4283de471f09..87d43ad695fe 100644
 --- a/include/linux/tty.h
 +++ b/include/linux/tty.h
-@@ -350,6 +350,7 @@ const char *tty_name(const struct tty_struct *tty);
+@@ -349,6 +349,7 @@ int __init tty_init(void);
+ const char *tty_name(const struct tty_struct *tty);
  struct tty_struct *tty_kopen_exclusive(dev_t device);
  struct tty_struct *tty_kopen_shared(dev_t device);
++int tty_kopen_finish(struct tty_struct *tty);
  void tty_kclose(struct tty_struct *tty);
-+void tty_close(struct tty_struct *tty);
+ void tty_close(struct tty_struct *tty);
  int tty_dev_name_to_number(const char *name, dev_t *number);
- #else
- static inline void tty_kref_put(struct tty_struct *tty)
-@@ -375,6 +376,8 @@ static inline struct tty_struct *tty_kopen_exclusive(dev_t device)
+@@ -374,6 +375,8 @@ static inline const char *tty_name(const struct tty_struct *tty)
+ { return "(none)"; }
+ static inline struct tty_struct *tty_kopen_exclusive(dev_t device)
  { return ERR_PTR(-ENODEV); }
++static inline int tty_kopen_finish(struct tty_struct *tty)
++{ return -ENODEV; }
  static inline void tty_kclose(struct tty_struct *tty)
  { }
-+static inline void tty_close(struct tty_struct *tty)
-+{ }
- static inline int tty_dev_name_to_number(const char *name, dev_t *number)
- { return -ENOTSUPP; }
- #endif
+ static inline void tty_close(struct tty_struct *tty)
 -- 
 2.56.1
 
