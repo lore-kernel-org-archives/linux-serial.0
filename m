@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893065;
-	b=huIWLHB3r/i8CzfTyL9GGel0XDEnVJRZHXoKwNnJcAPGg94NHALTpttzxEh00j89kg/x
-	 AkxOvcBgrsevNePz1TzKOsOXgTqY0J4W0k8ZF2xoNHQfgL4H3qobKd7Wro9YHMeExHP27
-	 ns4osfyUR77OBcXOAlNw1chb15CKMXk6M1XvVXpNXYfeXaC3q368FknCYpC/BKCOYX9p1
-	 S6WILTleu/JVvA9T4vPGEsFPGeTdBfcB4iZLiUapPujInymT0EqVFesttohtccOp+XGq/
-	 NXshkWHdeVBK42DcuU2+ZuhcdTSCc9VkHQ4ig5lucPtfJ1JxcHF1SBKlzFRKhBo3vnQ==
+	t=1796893066;
+	b=Twy1Hj0oaFP6r6WFwcbV1f+IAzeAokG4Q2Dqex73uuHjgPnUmz6TEHk+xeNnZMq82Rhg
+	 4CfqbBDLUNM/Cf7dcHbNvB0jzQd2uov8qz0aMppbkZVw7gXdgNw5GzHj8uSIIb6nazJJF
+	 FffzPujMg2Oa49PEDtZsmZ5JHQ0NlSOfP1kHHlNl++82EWijTAvMHECT4DZT1OXwFdxor
+	 3nAMI+o7U9V3H1mKtI9X5pzymqD26gDgoqdKnrF5mg09/J4kOHPqmmqQs3hBUYIGbhXUW
+	 15Zz1k+jfGoBQKA7SwEL6sPb2A8VpbzqefbeXY5fGmgrb1H1CXpKhZpdSZJ+P9gkaRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893066;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=H6zyOosgKlTAOUPVHJotVJMKNksFifInWSjs6x38LlI=;
-	b=uisb7q98ukvnzWzoyKzPTlkdhgrQD+SPOwa0dxBxO40X2e466RQL4reYPMaIiOqSzpzD
-	 tVN5DQi+C6kA/DghLvvtnZtiLwfiGjy+AXXEvOfbSa7WfvLMPWAE9Dwr38S699V40GUiw
-	 aEo2pUkpm6RCW+Ct9VbAhFd5TQcEAYu8Q3a0mF+Fu/BQUdeh6UZ87RUUEYwrUnuwJDdit
-	 3QKuNudrDJdnL7Le30OMX6C51e6yDEYu/L/t9VH/dI8NVxZHfPu1XRHhlBTa27lTsD5Nc
-	 yGoXMeutbfYdqiphvdgUz1n3G1FuzrVNGGCRbwjPRKqs53Nv7yVqqytHoQrFLZxWXQg==
+	bh=4KESig4jZMrpRueULZ27dhTuNR0CIZiiGONHcKx0Gq8=;
+	b=3auXTVq/wvTrYDzM45njQeVesAvb7/eCBxmGHWfXzzyPVZQHLKkLz8ZFlusiERqPZzYM
+	 GbX+Vf8IgVyqUM8pbmnlomjaBGNy3JtmQuCVRpYe86NxltNIX91XGayO1uoNuoPw20rYz
+	 MXKvIpSdnohaJKr7C04FKkklkKgBRyZjfP/PqTgGg+8PXpmN5B5d5gnmUXEsmmdPgm96W
+	 eE7j8inPfeQyW/rVoeyc9vtwUSb3UQ5zJo05vWmjZU9MH8Rd+tK4cFJ8gKW1ElawA6k4n
+	 kL0XxDsHf15b2ed9rF6dB+E3Tdpm5sL7HKa2C/yU3NC7Zu/azZg7ReBiGxNtlZFjvJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXtorI6x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bt7y8alB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A070606A329;
-	Thu, 10 Dec 2026 08:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E428B606A331
+	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 08:57:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXtorI6x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CF971F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bt7y8alB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC4E81F00A07;
 	Thu, 10 Dec 2026 08:57:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796893065;
-	bh=H6zyOosgKlTAOUPVHJotVJMKNksFifInWSjs6x38LlI=;
+	bh=4KESig4jZMrpRueULZ27dhTuNR0CIZiiGONHcKx0Gq8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BXtorI6x4qavCPeAxHU8l5EL89l7P+8KDA4zuUXes1krAiNKHJJ7kFHAw8tsozc5t
-	 nWl9mihuTAORmevnLG74Ef5RTBeOmLHL7pkVj6R9zbRa0Z6v7xW0ZeddjDyZ9cphkr
-	 Ge7YbXovbj6jFSHnsHfDHtoDGWmLPWYTYY0yWt/gZNbEkh3hl94c1JBRF8iNrivDKr
-	 Zg46HsChBuiz4Qb2l7Fo0DRdpdxvO+lwtKf0pG9mvWGgbkPx/K3KllkOcm6vl36OAu
-	 piOUg/cMOwh3PAZQppfrKVQE9v7MmjJ2wO5DxxfAQdB7BfA1Z3Q1pT8C/LU8OcgUSA
-	 2ynWZ/KEqf8Sw==
-Message-ID: <sashiko-outbox-260592@kernel.org>
+	b=bt7y8alBmX0Fe/y/VVZF88KJU5mc1PqSUCasxXzTDh+CjsFELd1C5tGoxEumdG29W
+	 LFH2bwEsnpt4p+SIHEt6N5TY35GyUH+n2FnVjIJDk+1KjfKkG3gLotva98faFrK4gU
+	 Is+iKBq/ottc7hx0OeDA/vMVORB+JRGQWRtAbuZhQUx71yIAqY8X1doMJLaaF8joah
+	 Ll1tZPSSMr3sdQ6KLPaY0mVhZR/BUzx5EWE28/oyV1zvfLzDvPtsy3Bpwpr8XNUVyZ
+	 alDzEGOzxRJtVZygmkfUfLc+UHoPbqcUvMEFtLvdvJjbd6fcYNSX5JnwQbI2dloWl7
+	 c+FBGDrC7PuCw==
+Message-ID: <sashiko-outbox-260593@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/6] tty: honor IOCB_NOWAIT like O_NONBLOCK on read
- and write
+Subject: Re: [PATCH v2 4/6] tty: set FMODE_NOWAIT on tty files
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jens Axboe" <axboe@kernel.dk>
-Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261209-nowait-tty-v2-3-7a3d24c4a141@kernel.dk>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261209-nowait-tty-v2-4-7a3d24c4a141@kernel.dk>
 References: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
- <20261209-nowait-tty-v2-3-7a3d24c4a141@kernel.dk>
+ <20261209-nowait-tty-v2-4-7a3d24c4a141@kernel.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,251 +60,187 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:57:44 +0000
+Date: Thu, 10 Dec 2026 08:57:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] tty: n_tty_read() breaks VMIN > 1, VTIME > 0 reads under
-  IOCB_NOWAIT
-- [Medium] tty: n_tty_read() post-unlock wakeup misses pktstatus and
-  hangup events
-- [Medium] tty: unconditional read_wait wakeup in n_tty_read() causes
-  wakeup storms
-- [Medium] tty: n_tty_poll() ignores atomic_read_lock, spinning
-  contended io_uring reads
 - [Medium] tty: missing smp_mb() before waitqueue_active() in
   n_tty_read()
-- [Medium] tty: missing read/write_wait wakeups in tty_ldisc_unlock()
-  after -EAGAIN
+- [Medium] tty: n_tty_read() unlock wakeup misses pktstatus and
+  TTY_OTHER_CLOSED
+- [Medium] tty: FMODE_NOWAIT triggers 128-round wakeup storm via
+  tty_write_unlock()
+- [Medium] tty: n_tty_poll() reports EPOLLIN while atomic_read_lock is
+  held
+- [Medium] tty: tty_open() sets FMODE_NOWAIT on VT ttys that sleep on
+  console_lock()
 --
 
-commit 6c20e70c50d17596cadaf3796c20bfa76f652fb4
+commit 515f479c60e1eb69f72deeb53e6e1427b85c4d94
 Author: Jens Axboe <axboe@kernel.dk>
 
-tty: honor IOCB_NOWAIT like O_NONBLOCK on read and write
+tty: set FMODE_NOWAIT on tty files
 
-This commit extends tty_io_nonblock() to cover IOCB_NOWAIT, makes
-nonblocking reads and writes trylock ldisc_sem and atomic_read_lock,
-holds back blocking IOCB_NOWAIT reads until VMIN bytes are ready, and
-wakes read_wait when atomic_read_lock is released with input left.
+This commit sets FMODE_NOWAIT in ptmx_open() and tty_open() so callers
+can use RWF_NOWAIT and io_uring can attempt inline reads and writes
+without polling first.
 
-> diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
-> index 4cb73c587df25..5e9f2a8cf89d7 100644
-> --- a/drivers/tty/n_tty.c
-> +++ b/drivers/tty/n_tty.c
-
-[ ... ]
-
-> @@ -2173,7 +2188,7 @@ static ssize_t n_tty_read(struct tty_struct *tty, s=
-truct kiocb *iocb,
->  	/*
->  	 *	Internal serialization of reads.
->  	 */
-> -	if (iocb->ki_filp->f_flags & O_NONBLOCK) {
-> +	if (tty_io_nonblock(tty, iocb)) {
->  		if (!mutex_trylock(&ldata->atomic_read_lock))
->  			return -EAGAIN;
->  	} else {
-
-[Severity: Medium]
-Does returning -EAGAIN here cause contended io_uring reads to spin when
-n_tty_poll() does not check atomic_read_lock?
-
-When a reader sleeps while holding ldata->atomic_read_lock (for example on a
-page fault in copy_to_iter()) with unread data still buffered, a concurrent
-io_uring IORING_OP_READ gets -EAGAIN and arms poll.  Unlike the write side,
-which checks !tty_is_writelocked(tty) before setting EPOLLOUT, n_tty_poll()
-still reports EPOLLIN | EPOLLRDNORM while atomic_read_lock is held.
-
-__io_arm_poll_handler() then sees immediate readiness, removes the wait ent=
-ry
-instead of sleeping on tty->read_wait, and retries via task_work until
-APOLL_MAX_RETRY (128) is exhausted and the request falls back to io-wq.
-Should n_tty_poll() gate EPOLLIN on !mutex_is_locked(&ldata->atomic_read_lo=
-ck)?
-
-> @@ -2196,6 +2211,17 @@ static ssize_t n_tty_read(struct tty_struct *tty, =
-struct kiocb *iocb,
->  	}
+> diff --git a/drivers/tty/pty.c b/drivers/tty/pty.c
+> index 9a37008c4e91d..97224474c2e7e 100644
+> --- a/drivers/tty/pty.c
+> +++ b/drivers/tty/pty.c
+> @@ -770,6 +770,7 @@ static int ptmx_open(struct inode *inode, struct file=
+ *filp)
+>  	int index;
 > =20
->  	packet =3D tty->ctrl.packet;
-> +
-> +	/*
-> +	 * IOCB_NOWAIT on a blocking file is an attempt at a blocking read.
-> +	 * Unlike O_NONBLOCK, it can't return less than VMIN when there's no
-> +	 * timer. Don't start on the input before all of it is there, which is
-> +	 * when n_tty_poll() reports it too.
-> +	 */
-> +	if ((iocb->ki_flags & IOCB_NOWAIT) &&
-> +	    !(iocb->ki_filp->f_flags & O_NONBLOCK) && minimum > 1 && !time)
-> +		want =3D min_t(size_t, minimum, count - packet);
-> +
->  	old_tail =3D ldata->read_tail;
-
-[Severity: Medium]
-Does gating want on !time break blocking non-canonical reads with VMIN > 1
-and VTIME > 0 under IOCB_NOWAIT?
-
-When VMIN > 1 and VTIME > 0, want stays 1 and input_available_p(tty, 1)
-reports EPOLLIN as soon as a single byte is buffered.  An io_uring
-IORING_OP_READ on a blocking tty enters n_tty_read() with IOCB_NOWAIT, copi=
-es
-the 1..VMIN-1 available bytes into kbuf, sets timeout =3D time, and loops. =
- On
-the next iteration, n_tty_wait_for_input() sees tty_io_nonblock(tty, iocb) =
-is
-true and returns -EAGAIN immediately instead of waiting for VTIME.
-
-Because copied is non-zero, n_tty_read() returns that partial count and
-io_uring completes the blocking read immediately with fewer than VMIN bytes
-and no VTIME expiry.
-
-[ ... ]
-
-> @@ -2305,6 +2340,14 @@ static ssize_t n_tty_read(struct tty_struct *tty, =
-struct kiocb *iocb,
->  	remove_wait_queue(&tty->read_wait, &wait);
->  	mutex_unlock(&ldata->atomic_read_lock);
+>  	nonseekable_open(inode, filp);
+> +	filp->f_mode |=3D FMODE_NOWAIT;
 > =20
-> +	/*
-> +	 * A nonblocking reader that didn't get atomic_read_lock isn't told
-> +	 * about input that was already there. Let it know if some is left.
-> +	 */
-> +	if (waitqueue_active(&tty->read_wait) && input_available_p(tty, 1))
-> +		wake_up_interruptible_poll(&tty->read_wait,
-> +					   EPOLLIN | EPOLLRDNORM);
-> +
->  	if (kb !=3D kbuf) {
->  		size_t n =3D kb - kbuf, c;
+>  	/* We refuse fsnotify events on ptmx, since it's a shared resource */
+>  	file_set_fsnotify_mode(filp, FMODE_NONOTIFY);
 
 [Severity: Medium]
-Is a memory barrier missing between mutex_unlock(&ldata->atomic_read_lock)
-and waitqueue_active(&tty->read_wait)?
+Can exposing IOCB_NOWAIT on PTYs strand a concurrent reader on
+tty->read_wait when a peer close or TIOCPKT status event arrives while
+another reader drains the last buffered data?
 
-On the uncontended fast path, mutex_unlock() uses
-atomic_long_try_cmpxchg_release(), which only provides release ordering.  On
-weakly ordered architectures like arm64, the plain load in waitqueue_active=
-()
-can be reordered ahead of clearing atomic_read_lock.owner:
+When n_tty_read() unlocks ldata->atomic_read_lock, it only wakes
+tty->read_wait if input_available_p(tty, 1) is true, and passes only
+EPOLLIN | EPOLLRDNORM:
 
-CPU0                              CPU1
+drivers/tty/n_tty.c:n_tty_read() {
+    ...
+	mutex_unlock(&ldata->atomic_read_lock);
+
+	if (waitqueue_active(&tty->read_wait) && input_available_p(tty, 1))
+		wake_up_interruptible_poll(&tty->read_wait,
+					   EPOLLIN | EPOLLRDNORM);
+    ...
+}
+
+If pty_close() sets TTY_OTHER_CLOSED while reader 1 drains read_buf,
+reader 2 can miss the one-time wakeup:
+
+CPU0 (reader 1)                   CPU1 (reader 2 / peer)
 n_tty_read()
-  remove_wait_queue(&read_wait)
-  waitqueue_active(&read_wait)
-    (reordered before unlock,
-     sees empty list)
-                                  n_tty_poll()
-                                    poll_wait(..., &read_wait)
-                                  n_tty_read()
-                                    mutex_trylock(&atomic_read_lock)
-                                      -> -EAGAIN
+  mutex_lock(&atomic_read_lock)
+  drains last bytes from read_buf
+                                  pty_close()
+                                    set_bit(TTY_OTHER_CLOSED, ...)
+                                    wake_up_interruptible(&read_wait)
+                                  n_tty_read(IOCB_NOWAIT)
+                                    mutex_trylock() -> -EAGAIN
+                                    sleeps on tty->read_wait
   mutex_unlock(&atomic_read_lock)
-                                  sleeps on read_wait <-- lost wakeup
+  input_available_p() =3D=3D 0        <-- no wakeup, reader 2 hangs
 
-A concurrent EPOLLET or io_uring multishot reader can miss the wakeup and
-hang indefinitely with unread data still buffered.  Using
-wq_has_sleeper(&tty->read_wait) would provide the needed smp_mb().
-
-[Severity: Medium]
-Does this post-unlock wakeup miss pending packet-mode status changes and
-hangup events?
-
-In packet mode, n_tty_read() breaks out without consuming
-tty->link->ctrl.pktstatus once normal data has been copied.  If another
-EPOLLET reader woke on that pktstatus change or on TTY_OTHER_CLOSED, failed
-mutex_trylock(&ldata->atomic_read_lock) with -EAGAIN, and went back to
-epoll_wait(), checking only input_available_p(tty, 1) skips the wakeup when
-the read buffer is empty.
-
-Even when regular data remains, waking only EPOLLIN | EPOLLRDNORM omits
-EPOLLPRI and EPOLLHUP, so a contended waiter monitoring packet status or
-hangup can stall indefinitely.
-
-[Severity: Medium]
-Can this unconditional wake_up_interruptible_poll() cause spurious wakeups =
-on
-every partial read even without lock contention?
-
-Any epoll or io_uring multishot poll watcher keeps an entry linked on
-tty->read_wait, so waitqueue_active(&tty->read_wait) is always true.  On ea=
-ch
-partial read while data remains, ep_poll_callback() re-links an EPOLLET item
-onto ep->rdllist and wakes ep->wq, and io_poll_wake() queues task_work.
-
-Once userspace drains the buffer to -EAGAIN, the next epoll_wait() runs a
-spurious n_tty_poll() that synchronously calls tty_buffer_flush_work(), and
-io_uring multishot poll produces duplicate EPOLLIN CQEs on every partial re=
-ad.
+The same happens in TIOCPKT mode when reader 1 breaks out of its loop
+without consuming pktstatus because it already copied data, leaving
+input_available_p() false.  Waking only with EPOLLIN | EPOLLRDNORM also
+omits EPOLLPRI and EPOLLHUP for waiters filtering on those events.
 
 > diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-> index 68786aad537e7..76ecc1a441770 100644
+> index 76ecc1a441770..fe57b63485599 100644
 > --- a/drivers/tty/tty_io.c
 > +++ b/drivers/tty/tty_io.c
-> @@ -823,6 +823,33 @@ static void tty_update_time(struct tty_struct *tty, =
-bool mtime)
->  	}
->  }
+> @@ -2047,6 +2047,7 @@ static int tty_open(struct inode *inode, struct fil=
+e *filp)
+>  	unsigned saved_flags =3D filp->f_flags;
 > =20
-> +/*
-> + * Get the ldisc for a read or write. Waits for an ldisc change to finis=
-h,
-> + * unless the I/O is O_NONBLOCK or IOCB_NOWAIT, then it fails with -EAGA=
-IN.
-> + * Returns NULL with @ret untouched if the tty is hung up.
-> + *
-> + * Not tty_io_nonblock(), a pending ldisc change is no reason to fail bl=
-ocking
-> + * I/O that doesn't hold the ldisc yet, and so isn't holding up the chan=
-ge.
-> + */
-> +static struct tty_ldisc *tty_ldisc_ref_io(struct tty_struct *tty,
-> +					  struct kiocb *iocb, ssize_t *ret)
-> +{
-> +	struct tty_ldisc *ld;
-> +
-> +	if (!(iocb->ki_filp->f_flags & O_NONBLOCK) &&
-> +	    !(iocb->ki_flags & IOCB_NOWAIT))
-> +		return tty_ldisc_ref_wait(tty);
-> +
-> +	if (!ldsem_down_read_trylock(&tty->ldisc_sem)) {
-> +		*ret =3D -EAGAIN;
-> +		return NULL;
-> +	}
-> +	ld =3D tty->ldisc;
-> +	if (!ld)
-> +		ldsem_up_read(&tty->ldisc_sem);
-> +	return ld;
-> +}
+>  	nonseekable_open(inode, filp);
+> +	filp->f_mode |=3D FMODE_NOWAIT;
+> =20
+>  retry_open:
+>  	retval =3D tty_alloc_file(filp);
 
 [Severity: Medium]
-Does returning -EAGAIN on ldisc_sem contention need matching read_wait and
-write_wait wakeups in tty_ldisc_unlock()?
+Does n_tty_read() need wq_has_sleeper() after
+mutex_unlock(&ldata->atomic_read_lock) to avoid a lost wakeup on
+weakly-ordered architectures?
 
-tty_ldisc_lock() wakes tty->read_wait and tty->write_wait before calling
-__tty_ldisc_lock(), while tty_ldisc_unlock() releases tty->ldisc_sem without
-waking either waitqueue:
+Setting FMODE_NOWAIT exposes blocking tty and pty files to concurrent
+IOCB_NOWAIT readers (such as io_uring IORING_OP_READ_MULTISHOT or
+epoll(EPOLLET) with preadv2(RWF_NOWAIT)) contending on atomic_read_lock.
+On the uncontended fast path, mutex_unlock() calls
+atomic_long_try_cmpxchg_release() in __mutex_unlock_fast(), which only
+provides release ordering, so waitqueue_active(&tty->read_wait) can
+reorder ahead of the unlock store:
 
-CPU0 (EPOLLET reader)             CPU1 (TIOCSETD)
-                                  tty_ldisc_lock()
-                                    set_bit(TTY_LDISC_CHANGING)
-                                    wake_up_interruptible_all(&read_wait)
-epoll_wait() -> tty_poll()
-  tty_ldisc_ref_wait() succeeds
-  n_tty_poll() -> EPOLLIN
-(EPOLLET unlinks from rdllist)
-                                    __tty_ldisc_lock()
-read(O_NONBLOCK)
-  tty_ldisc_ref_io() -> -EAGAIN
-epoll_wait() sleeps
-                                  tty_set_ldisc() (no-op)
-                                  tty_ldisc_unlock()
-                                    __tty_ldisc_unlock() <-- no wakeup
+CPU0 (reader 1, input remains)    CPU1 (reader 2)
+n_tty_read()
+  waitqueue_active() -> false
+                                  n_tty_poll()
+                                    adds to tty->read_wait
+                                  n_tty_read(IOCB_NOWAIT)
+                                    mutex_trylock() -> -EAGAIN
+                                    sleeps on tty->read_wait
+  mutex_unlock(&atomic_read_lock)
+  skips wake_up_interruptible_poll()  <-- lost wakeup
 
-When data is already buffered in n_tty (or write room is available),
-tty_buffer_restart_work() sees an empty flip buffer and exits without a
-wakeup, leaving an EPOLLET reader/writer or io_uring multishot read stalled
-indefinitely.
+Reader 2 can hang indefinitely even though unread data remains in
+read_buf and atomic_read_lock is free.  Using
+wq_has_sleeper(&tty->read_wait) inserts the required smp_mb() before
+waitqueue_active().
+
+[Severity: Medium]
+Will setting FMODE_NOWAIT cause pipelined io_uring writes to a full tty
+or pty buffer to ping-pong through 128 retry rounds before falling back
+to io-wq?
+
+With FMODE_NOWAIT set, io_uring skips its pre-issue vfs_poll() check and
+enters iterate_tty_write() directly even when the buffer is full.
+iterate_tty_write() copies up to a chunk (2 KB, or 64 KB with
+TTY_NO_WRITE_SPLIT) via copy_from_iter(), gets -EAGAIN from
+n_tty_write(), and still exits through tty_write_unlock().
+
+tty_write_unlock() unconditionally calls
+wake_up_interruptible_poll(&tty->write_wait, EPOLLOUT).  When two or
+more IORING_OP_WRITE requests are in flight on a full buffer, each
+failed attempt wakes the armed peer with EPOLLOUT, so
+io_poll_check_events() skips vfs_poll() and immediately re-issues
+io_write().
+
+The requests ping-pong until APOLL_MAX_RETRY (128) is exhausted,
+repeating copy_from_iter() and lock contention on every round and
+emitting spurious EPOLLOUT wakeups to concurrent pollers before punting
+to io-wq.  Suppressing the wakeup in tty_write_unlock() when the buffer
+is still full would avoid the storm.
+
+[Severity: Medium]
+Can n_tty_poll() cause a busy-spin now that blocking ttys accept
+RWF_NOWAIT and inline io_uring reads, since it reports EPOLLIN while
+ldata->atomic_read_lock is held?
+
+n_tty_poll() checks !tty_is_writelocked(tty) before setting EPOLLOUT,
+but sets EPOLLIN | EPOLLRDNORM whenever input_available_p(tty, 1) is
+true without checking mutex_is_locked(&ldata->atomic_read_lock).
+Meanwhile, n_tty_read() holds atomic_read_lock across copy_to_iter() for
+reads larger than 64 bytes and returns -EAGAIN under IOCB_NOWAIT if
+mutex_trylock() fails.
+
+A userspace poll()/epoll() loop using preadv2(RWF_NOWAIT) will busy-spin
+at 100% CPU while another reader holds atomic_read_lock and unread data
+remains.  A single-shot io_uring IORING_OP_READ repeats the
+n_tty_read(-EAGAIN) -> n_tty_poll(EPOLLIN) cycle 127 times, allocating
+and freeing apoll->double_poll on every retry until APOLL_MAX_RETRY is
+exhausted and it punts to io-wq.
+
+[Severity: Medium]
+Should tty_open() avoid setting FMODE_NOWAIT on VT and VT-backed console
+devices (/dev/ttyN, /dev/tty0, /dev/console) whose write path sleeps on
+console_lock()?
+
+Both tty_fops and console_fops use tty_open(), and con_open() does not
+clear FMODE_NOWAIT.  Unlike drivers whose write() callback cannot sleep,
+con_write() acquires the global console_lock() semaphore in both
+do_con_write() and con_flush_chars().
+
+With FMODE_NOWAIT set, pwritev2(RWF_NOWAIT) and inline io_uring writes
+to a VT can block on a contended console_sem and synchronously flush
+pending legacy printk records in console_unlock() instead of returning
+-EOPNOTSUPP or -EAGAIN.  Clearing FMODE_NOWAIT in con_open() would keep
+VT writes out of the non-blocking path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-nowait-tty=
--v2-0-7a3d24c4a141@kernel.dk?part=3D3
+-v2-0-7a3d24c4a141@kernel.dk?part=3D4
