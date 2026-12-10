@@ -1,91 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894645;
-	b=DE3ZpNSCA+Gkugr5oeequ9mBZiQAY7KFShKqNzQKN+5WIxO/vITnm1seHobMD4yy2Y5x
-	 17IqH8Mu/eQ467YeqJtB4pyKZgBDEBR9ghfD8rryXnJHn7N/cYNjX5+Z0xfirJAtZ1oUg
-	 DfWCSLHx9S9xnI2fi/sa4PV3CH2k2TA0Xi90vsHEJaDxWAYPwBrLrO8HKrFrK15jKtun7
-	 UHbtKghoTDEUvlxCYrzMBrl42Hym5pzAC4yfPwMDQTrhPvaIjwXJXnb9aKdmW8TWAzDiq
-	 ztZ3Y8U5zPRu73ccjdYXAtPYmXgZaN7AgQEoZsH8NuqImd/hXb5BafYJhADkPlO4nLQ==
+	t=1796895806;
+	b=BAhE3jKdO97BSeGZ0J7sQpFFqrWhoMoH1kYzv81745IX9mP3O4jLP1yJNosMEChGWhJC
+	 zORzbuZBgXPXjf5sRR84fJVvLG+hLWm9OqWaXqgiAaAzPEic6LHrT5NaXQgS/Xvhj+Zcr
+	 jlDLHdvu8pal+J5mT5JRDfldl8RPxBQGskQnLjqB3vW85MIcsB/kgywfdUf+e0dqLiT+g
+	 ekxydfehXaekk2Znlk9bQ5BXaeE9tuX50OUxsCwZNvlAsefPkVqZR7FvVLUu5gu99lJEi
+	 lQViJdP+enjBCEAvWrkL/oL1A6mQX+bHAGdQ7P5+fdLXikBIQpTSmOFaNsminTbVS5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894645;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=A1bZOCjcto4VnaxnhVEZ8z2/rdDDqGqQWUC5xnzkqLg=;
-	b=DuCTJSDDDAB6L7zs7ArkTP1maIShRNEq+2X8G7ynPf8WkwNr6mIHkAhMRLWtvyA2++xt
-	 iri0Y4tRYMHd4mkOs6b0GhoEcXF3Wq/7rs7G/tMdy5X+Vjdwmas/1tRk9UhhxKKZwnVFs
-	 7AGWZ/QFdr+5ZGzeogsXUhWT6DUdh9Ke0dVp8uApzqz27Q8BjlWkAJVzy5zGlhvOsLv2M
-	 o7YDqEzq4z9OiT7QkCloUKxRpIv/Si8U+5NPuLiImVll3yU8LHsi3zVpIHVV+qJM99Ikx
-	 B/vtthQw2QlwUcB8ubx5Ney2o21BLhAW9il/AIl5LEcH7OzdEhld3RQanLdlz/8IenA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895806;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=ylFKZJNZzjpMSdMbPp29+SX3iHj63oZVtix52AEDZI8=;
+	b=N4y4b692A4WgEQckJwWEXW4lSW7OrbCvaM8Um0m6Dg+SdEapUWV+BGtDdFrHefZX6mpQ
+	 2O5O+uv2YWi4Om5sI9CSp7GF/LS8qqgrpiuX6Otd2c1q85zDEkVZAgc+tcQAjgVXDb6Et
+	 qByEqQZlxeX2jso+C/Vs4E3Wr3Bwlp8Kj4UGccXZx76nXdY/zM+q1PRgqBHkn7RGTUhhw
+	 0oVNtprptxzx6qRXO6Y1ma51w95N45HthpIs03M14GPQAAkInqNL/phGOborvSc5DaoJz
+	 8Kzb3cnrtvJIKRz758YQyhpZENqWNA7Zhndia+J4IidffHhjL3VWMgIx+TDpu1VlCeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XyRMpRMJ;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JBgq8djj;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 436AB60A262B
-	for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 09:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 436AB60A262B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B58606A335;
+	Thu, 10 Dec 2026 09:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B58606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XyRMpRMJ
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8629c7cc36eso1177884a34.3
-        for <linux-serial@vger.kernel.org>; Thu, 10 Dec 2026 01:24:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JBgq8djj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796894644; x=1797499444; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A1bZOCjcto4VnaxnhVEZ8z2/rdDDqGqQWUC5xnzkqLg=;
-        b=XyRMpRMJD1mhyZ5XujfXa+doYpKqNZgkBGMl7PDpUaqDdRGHzNTYmsukBUDbtEuBT8
-         w+ZLSnQujSR0EzEOPiJIOjCjefY6xYG451P+l/MkcZrkZTox6TiZBA0ZXHxmhiX5lL/k
-         ut7QT1MruFgLBA0Zn07u+fKroCo31pS6O6BU7T98oY4Ovj+U/Kue20wboG+mh/M6Vs1e
-         YX4fgzIHAvporC3YEn/u9k1UGeuNTpSE3inugqpGxpu3PtK1X2fNOw9ke1MaGh+HWza8
-         2oZHOW63vH0ZIRzrfR9qYLppt831tQm1RWHyS69GLpfFkAZSpM1+2/au4+J/qCf+iTbt
-         z22g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894644; x=1797499444;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A1bZOCjcto4VnaxnhVEZ8z2/rdDDqGqQWUC5xnzkqLg=;
-        b=0FIrbShryu6NOtlQKMlxawd9BAaUB8q+7Eqmx6xDZiwYTl5gs0VqmU938+SI3BJp+6
-         RvgVFlWqlU6MiyJ0xXvsttNUwriKSn50S9jbC8m8oOVC3IrLJxk+TsVafipTuotk2U3U
-         U6z1IMY+q4fnW3lWdSMcef42zenIUS+mRgzWvSlGOg2M7JXCaJa1ME2te2VqLEvrTmVE
-         6jqL21KvkJYGZOy3QqJ7n3VeaZOHsohjmPV2yQrS2rIjq1xggdDnN6Rs3/EJ8BJgMNga
-         chT0Wr44BfJNu5Bmb69uTEXGsVcOwFrGTVxbSDfe98zPJd+xH8OfQoLFDugNCAxymenN
-         ii4Q==
-X-Forwarded-Encrypted: i=1; AL+hErHgj3eYYaermulmdLs/C6WwtdHPHFhPi7Ki1ASu7k+dg3ebqNNq9qPXEwtuU+38yhJy4dgDW3f7zU7rchQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+yrrbKcbXfc6qWapgBrdTOUHqC6Y5pybZX/EbdkCkzX7Bhuqm2
-	YC/exZ9KxTDHiDyUE7ZwcyltxiM5QdgcPmzcrCrAO8qMpd1flb4tQvSi
-X-Gm-Gg: AZFdTZcr3ol9nGtHJOCTSXVOfa6VzqWIq2IKXb8YHiCpWu+P9Up8UDBFu1ICeh0Dl59
-	2SVPd/smNgbb+lu1U31b+FSRVmRpOw3cX29WgLkiKCblnUJlk0q+pl687uOu8d2g1EOIwWbEc6O
-	HRsoPNgU6wdBo+G2OFyoAUKXIUlLDytskjROJ3jbWUN8vJlRtpCnaRv30p25rUSN64Z44kJV3Y3
-	w1RzpZrFjFX24uGqpT1B9Ao7yOBzby8FqBrYdYops+YK+3j3T0rNyUTl8TeZAazIPseaaFPo1ty
-	AvWJEIZE3OOnMxkurEExwbzUS4Ij6wzMo+nTI4UhC38ZWa9H8kW+h3zozQTLycsmCq4TrFzZ4vA
-	P4P6/UyawyRTSoxOiHw+9Fq3eJP98kdfyYTPTRED6OfEYUa/qA69b34F6Ql6kUR+Hgeogndezl6
-	3QS20H4IAdz0YCysio40PPOVmk/NaFj7u2/Y/VqY6Mss/CmKC0knW916JVDKv8jpx0W4gq4y048
-	BBIr7CK4ePn6Kvf5X0Q8h2S5+L17gS1JMjrw9Gp5rs8LE/HyayASHe51Bwo4Fox7wZ3+7rOes+K
-	F627oersB16IHG2OuIM03OvFTVmwKUU0XVCMQuycx8Rx9swrG2G8C+O2+tSwJ3HonevZQJO5GLf
-	8gPTcfsCcl+IgZ5sh/tnmBPCMRAhhwSilng070Aql4ltSFBPBCWrKiUoR1AyDstopTIByA35zj2
-	4fEYhGIEOK1dGl/whXBzxB5tGbw5VkuHT0eIXMsisEWa0OdmYrLuzQXF01quXSi5z+KTzHfhy0q
-	kw=
-X-Received: by 2002:a05:6830:4492:b0:85c:4897:f2ff with SMTP id 46e09a7af769-8643c3bd64dmr4566989a34.25.1796894644220;
-        Thu, 10 Dec 2026 01:24:04 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d55c418sm4588915a34.3.2026.12.10.01.24.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:24:03 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 02:23:10 -0700
-Subject: [PATCH v11 11/11] serial: 8250_dw: configure RX trigger thresholds
- for Octeon
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796895806; x=1828431806;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ylFKZJNZzjpMSdMbPp29+SX3iHj63oZVtix52AEDZI8=;
+  b=JBgq8djjOgrDpVhYTKcfra2yfZUg7+lQlaUfQvpLVHNvrWIMktWxqu9A
+   uGnBN794YrVmKsGAmT3e56cHuuh+uGnxW6LPI7V0nOiCF7Be2mVQHKGI6
+   FIH9rMaykjmLqSTd9DjRXR0GNc6sOLXlEBPI3z+HxTtjJ+0ZydHJumQ05
+   CEb+kJ15y3hRHAwRtRsg9WHqji5pPBANRJjR+u8PIwcC7+KvUZri05GqW
+   mIXyOgjChzuEgdUsqjqNGraxrZrY5H/hPiCguoDOUgfHEHgr4gC2uCXBQ
+   VKWnjM7xeu64wktdJ5PCaLkXfzZ/pObEPC4D7y7b7+EveAakDo/lCqIgH
+   A==;
+X-CSE-ConnectionGUID: QwlIIZalTYKG6lLYPRQd7A==
+X-CSE-MsgGUID: kh8Q5H8dQ+OY37Fa6b22vA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5829792"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5829792"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:43:25 -0800
+X-CSE-ConnectionGUID: yqrJNUBLS72KHR2NDwMr9g==
+X-CSE-MsgGUID: r9uafXDKRIez7wGN2GO1zg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15328600"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:43:23 -0800
+Date: Thu, 10 Dec 2026 11:43:21 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Rui Wang <wr574332525@163.com>
+Cc: ilpo.jarvinen@linux.intel.com, gregkh@linuxfoundation.org,
+	jirislaby@kernel.org, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] serial: 8250_dw: Handle fractional divisor rounding
+ carry
+Message-ID: <axp0OSNx3yWxPU62@ashevche-desk.local>
+References: <20261209113600.446-1-wr574332525@163.com>
+ <20261209121737.1855-1-wr574332525@163.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -95,82 +81,84 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-h616-uart-fifo-v1-v11-11-fe3dc3b3570c@gmail.com>
-References: <20261210-submit-h616-uart-fifo-v1-v11-0-fe3dc3b3570c@gmail.com>
-In-Reply-To: <20261210-submit-h616-uart-fifo-v1-v11-0-fe3dc3b3570c@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209121737.1855-1-wr574332525@163.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Octeon uses the DesignWare receive-trigger mapping with a 64-byte FIFO,
-giving thresholds of 1, 16, 32 and 62 bytes. Its setup bypasses
-dw8250_setup_port(), so it does not install the common trigger callbacks.
-PORT_OCTEON also has no static trigger table, so rx_trig_bytes is not
-exposed.
+On Wed, Dec 09, 2026 at 08:17:37PM +0800, Rui Wang wrote:
+> The rounded fractional divisor can equal BIT(d->dlf_size), which is
+> one greater than the largest value supported by the DLF register. The
+> driver writes this value directly to DLF without carrying into the
+> integer divisor. Since the extra bit is outside the implemented field,
+> the fractional part becomes zero while the integer part stays too low.
+> 
+> For example, with a 29.4 MHz UART clock, 921600 baud and a 6-bit DLF,
+> dw8250_get_divisor() returns an integer divisor of 1 and a fractional
+> divisor of 64.
 
-Supply the fixed depth from platform data when firmware has not provided
-one and initialize the common trigger table before port registration.
-This makes rx_trig_bytes available while preserving the Octeon port type
-and register accessors.
+Please, provide a code (in python, in shell or in C to confirm that).
+I see no such thing with this data.
 
-Select DMA before filling in the default depth, as before when the 8250
-core supplied that default during registration. Thus the new trigger
-setup preserves which ports attach DMA and their existing burst sizes.
+> The effective divisor programmed into the hardware is 1
+> instead of 2, resulting in 1837500 baud rather than 918750 baud. With a
+> 14.6304 MHz clock at the same requested baud rate, both divisor fields
+> become zero instead of programming an integer divisor of 1.
+> 
+> Carry into the integer divisor and clear the fractional part when the
+> rounded fraction reaches BIT(d->dlf_size).
+> 
+> The resulting integer divisor must also fit the 16-bit DLL/DLH latch.
+> For a 52428795 Hz clock, 50 baud and a 6-bit DLF, the integer divisor is
+> already 0xffff and the fraction rounds to 64. Carrying unconditionally
+> would produce 0x10000, which is truncated to zero when programmed into
+> DLL/DLH. Saturate an out-of-range divisor to UART_DIV_MAX and the largest
+> representable fractional value instead. This also covers integer divisors
+> that already exceed the latch width before rounding.
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+Try to write the commit message yourself and squeeze it to the point.
+Better to move most technical details to the comment near to the conditionals.
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index cbaf712afab8..ed1471da648a 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -663,6 +663,21 @@ static int dw8250_setup(struct uart_port *p)
- 	return dw8250_setup_dma(p);
- }
- 
-+static int dw8250_octeon_setup(struct uart_port *p)
-+{
-+	struct dw8250_data *data = to_dw8250_data(p->private_data);
-+	int ret;
-+
-+	/* Preserve DMA selection before supplying the fixed FIFO depth */
-+	ret = dw8250_setup_dma(p);
-+	if (ret)
-+		return ret;
-+
-+	p->fifosize = p->fifosize ?: data->pdata->fifo_size;
-+
-+	return dw8250_setup_rxtrig(p);
-+}
-+
- static int dw8250_sunxi_setup(struct uart_port *p)
- {
- 	struct dw8250_data *data = to_dw8250_data(p->private_data);
-@@ -936,8 +951,9 @@ static const struct dw8250_platform_data dw8250_a523_data = {
- 
- static const struct dw8250_platform_data dw8250_octeon_3860_data = {
- 	.usr_reg = OCTEON_UART_USR,
-+	.fifo_size = 64,
- 	.quirks = DW_UART_QUIRK_OCTEON,
--	.setup = dw8250_setup_dma,
-+	.setup = dw8250_octeon_setup,
- };
- 
- static const struct dw8250_platform_data dw8250_armada_38x_data = {
+...
+
+>  #include <linux/property.h>
+>  #include <linux/serial_8250.h>
+>  #include <linux/serial_core.h>
+
+> +#include <linux/serial_reg.h>
+
+Isn't it already guaranteed by the above?
+
+...
+
+>  	quot = p->uartclk / base_baud;
+>  	rem = p->uartclk % base_baud;
+>  	*frac = DIV_ROUND_CLOSEST(rem << d->dlf_size, base_baud);
+> +
+
+This blank line is in a wrong place. With the added code it's better to split
+*frac assignment from the quot/rem ones.
+
+> +	if (*frac == BIT(d->dlf_size)) {
+
+The maximum rem can get is base_baud - 1. So, with that one
+frac may be equal to dlf_size. Basically anything that is
+in a range of [base_baud / 2 ..  base_baud - 1] will give
+that saturation. That's what you should explain in the commit
+message.
+
+> +		*frac = 0;
+> +		quot++;
+> +	}
+
+> +	if (quot > UART_DIV_MAX) {
+> +		quot = UART_DIV_MAX;
+> +		*frac = BIT(d->dlf_size) - 1;
+> +	}
 
 -- 
-2.53.0
+With Best Regards,
+Andy Shevchenko
+
 
