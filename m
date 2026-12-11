@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979815;
-	b=2JezUfnIH3X5gDe0F+PG6mRCR2Qwn/2L/OiVnHZYcmtZ1Yk4c5l+rjCVP2gatFFg3CoL
-	 UgCGbsynSK4TltD7XejV3SadZRmByoUEh15A+VpnjQxZfLNWb9HVpUqnoBJLvEC61B5a9
-	 zJowuyU4Y3lWPiQb+68nEwyKPr65bawidx5R894fwe0XgvQczIqIFViadp1cB8XLpIsga
-	 D7kQTAo6D7tcSmDgsIcoH8WitK/NgKX/lm8+zPCLKXSKxTSB+kLUlS9I8ggdRLsmWIhKu
-	 CIimt38dN4jMXoxr5paFNin3Vu+yUTq0AwSrvJ2aGQciqSogWP1ZilE+SGnedlQgQow==
+	t=1796979817;
+	b=j/mM9plTJZ5RNLU3bGgNArLZWeGmlFTMSIXTzTcopl7Gm5pfOcH8MpjjeIObLino04oD
+	 Ezw/MQ0iHt4LLaBpMEZNEuJtDXtNhoxHhn+yAPZcVlXE2dTDftmg31pq7CPQWOrodaneK
+	 D7X+CtOotQgGnrb6OpsS3xe15N7zJlxmbk6yg0YvQsWd59ZZ0Z2EIoQUkG3gjzPLve001
+	 BZ3JCPV3LzgJucJOtrBzi5V1EyrD/9fKnlTwz51OHkjytzk0es1RB3JjdMFyLWghlS/Dc
+	 WQZMKBm7AVmFk+X2Y/D7su8281nXJ3XajPknBxEf7gUJasI6xP9n9MUpeiQs/J4zjhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979817;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7AkilsSK9jvslgPrgFZOCnmUBR9StxTgsnmvaSSK/wU=;
-	b=LE8RmexLPaFoWkbVV4/qWlgNok3whoXpUplF9bUGYDY6OC0QK4fLfCRqFKb0BHDN7Pro
-	 sqQzs53eG5qg4y3FwsNnLSkY8glXmkolYgxcn8x4sr/KZSBjeqW6xBkdvGHCD5huQjkEX
-	 dzN/qwdr/jSb92Bah2GXrERwhP9Zlyruqacx7EAGtQ9m+u7w243/J0lUn+IdUOsLuBymq
-	 9DjNjtgyDoUNJtYpb6Hgte5OPZoFYdZIWnj6A++Pq/kk8DIFl1uHF/FOm55pwXkEvX73+
-	 N09zZmrUJn30hBDX1g3UGbyg0oQ+qBGdtVBthZAI5Ek7eji6wyeSZnCfTk9BtkuEbcQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=MFWGKycl7sWGSJfZNFDpJKs2mnvQoX9uOJWfRBVB+Qo=;
+	b=DzKir5QkdYdgYEto8mGymz1pI1o3l09R1aoZHfqnv5KSWxKGK5+9FcoAdzRvDYhwoyJU
+	 7x5UY6XQZF1gkmDQQHPffvS1qwwKKAexQYd2r8kezTaWjA0Bbb1wdz+5qyRBY2OIHIgE8
+	 d87LAZyz7qpPNlCYCzcdUX96FfwHmawZJmPbp2rUUEEgVCuqDbChEI6moh5ZZamUxc2wU
+	 R/kWzs4JKSFyAY/BPg8bI+DLmkbhs0elNH23iMC9i25D3/MFTxiFjpEuAIle6aJoJ0/2U
+	 eu/3JpkUAP9ZJMVplTCF90bZEEtjZa3OfYRDo041QsKhmJ2LBprshuXWp5o/b2VO51Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwnTxKL1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UuTWOL/8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED00606A68A
-	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 09:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 633DF606A696;
+	Fri, 11 Dec 2026 09:03:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwnTxKL1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 977EC1F0093B;
-	Fri, 11 Dec 2026 09:03:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuTWOL/8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEB1E1F0092B;
+	Fri, 11 Dec 2026 09:03:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979815;
-	bh=7AkilsSK9jvslgPrgFZOCnmUBR9StxTgsnmvaSSK/wU=;
-	h=From:To:Cc:Subject:Date;
-	b=dwnTxKL1m7yzr+3VL61kC8bGv6Dyc/y4AU1x8bLjJ2CZ02ZN7DhD2YXHQdm7tx2Bn
-	 UBxPpC3j19VpRa5GPQO2aiF483d6VHqTY3+DSsPDlVot1HbOo6cEsPRWcCehj40Ueu
-	 zAGrtVcoh+qxRlg9rA0r80JGq50TaN8D+lI+vqlLKXSd/V1KQaqXE3r7oimzNSEVda
-	 3SKV2toqmpmRgZfeDmnK2OQzP0QSBGwGcCQG3RwSeKsn66vsfLhHEk1Wi8YD2qn8ZE
-	 Y9jb7xSjfuB8YForbSztpw/O3ivuwyz5LLSl1ueb1ZFtqa+9JitITM0UYbq4SoTNZF
-	 HZHeDOkbgvjsQ==
+	s=k20260515; t=1796979817;
+	bh=MFWGKycl7sWGSJfZNFDpJKs2mnvQoX9uOJWfRBVB+Qo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UuTWOL/8KDvsLTpIIa7mllQMKui0evn7GXoMa0pVUhBv9OVUGgj4VGU+ZWUKs2SCy
+	 TzYOm6/YAQyPBBoPdK/SeUeaLc6QhaUZF0WPfr19TDvUZvg067dLw+UsoIZWq2AcbV
+	 NlHrOnlIV7WwgbjX7tsI4JIqXfWdwnFho0TbZd0DtAOOO+Hi5NBMOUTSptUsWaixXK
+	 bW5l725kgKdGc9bjGEGwxK5eLO8J9ti6G2TXDC0Y1yfgEFPoVU9rXaah+UbekGoPd9
+	 dgR1qhTgeFu6kYJduTCTzFFB7F/ZJsKknwC7/kGkUV2kuJTDjUwXWz2LqMW2JtEj9Y
+	 0fNsrMeRkauyA==
 From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: linux-serial@vger.kernel.org,
 	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
-	Chris Brannon <chris@the-brannons.com>,
-	Kirk Reiser <kirk@reisers.ca>,
-	Markus Probst <markus.probst@posteo.de>,
-	Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	speakup@linux-speakup.org,
-	William Hubbs <w.d.hubbs@gmail.com>
-Subject: [PATCH v3 00/11] tty: make tty_lock() reference-less and private to the tty core
-Date: Fri, 11 Dec 2026 10:03:20 +0100
-Message-ID: <cover.1796975541.git.jirislaby@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH v3 01/11] tty: amiserial: do not start up a hung up port in set_serial_info()
+Date: Fri, 11 Dec 2026 10:03:21 +0100
+Message-ID: <a19f84efc5366dded7b855a0eb79feca3db8e473.1796975541.git.jirislaby@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796975541.git.jirislaby@kernel.org>
+References: <cover.1796975541.git.jirislaby@kernel.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -64,99 +61,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tty_lock() has always done two things: it took tty::legacy_mutex and a
-reference to the tty (tty_kref_get()). tty_unlock() dropped both. Most
-of the users do not need the reference at all -- they operate on an
-open file, already hold a reference, or run in a context that is
-guaranteed to finish before the tty is freed. Taking and dropping the
-reference is a pointless atomic operation for them, and it hides the
-few places that really need it.
+set_serial_info() calls rs_startup() if the port is not initialized.
+But TIOCSSERIAL can still be in progress while the tty is being hung up:
+tty_ioctl() is past the hung-up check and the thread sleeps in
+copy_from_user() in tty_tiocsserial(), for example. rs_hangup() then
+shuts the port down and clears port->tty, and set_serial_info() starts
+it up again afterwards, although nobody has it open.
 
-This series:
-* removes the remaining driver users of tty_lock(): amiserial switches
-  to tty_port::mutex, and the kernel users of ttys (speakup, serdev) now
-  use two new helpers, tty_kopen_finish() and tty_close(), instead of
-  open-coding ->open()/->close() under the tty lock,
-* renames the reference-taking variants to tty_lock_ref() &
-  co. and introduces tty_lock(), tty_lock_interruptible() and
-  tty_unlock() without the reference, plus a tty_lock guard,
-* converts all users that do not need the reference. The open paths,
-  tty_release() (incl. tty_lock_slave()) and __tty_hangup() keep the
-  reference. The commit messages explain why,
-* unexports the _ref variants and moves all the tty lock helpers into
-  the private drivers/tty/tty.h. Nothing tty-lock related remains in
-  include/linux/tty.h.
+That leaves the port initialized with port->tty == NULL. With CRTSCTS
+set, the next vertical blank interrupt dereferences port->tty in
+check_modem_status(). And the xmit buffer and IRQ_AMIGA_VERTB are
+leaked, as nothing calls rs_shutdown() anymore.
 
-Patches 1 and 2 are standalone fixes (Cc: stable):
-* amiserial: set_serial_info() could start up a port which was hung up
-  meanwhile, leaving it initialized with port->tty == NULL (new in v2),
-* speakup leaked the tty and left the port marked as kopened when
-  ->open() failed, so every later open returned -EBUSY.
+So refuse TIOCSSERIAL on a port which is not open, i.e. port->tty is
+not set, by returning -EIO (similar to uart_set_info() on a gone port).
+Do so right after taking the lock, before any of the port settings are
+modified, so that a failed request does not change them for future
+opens. port->tty is set in rs_open() and cleared in rs_close() and
+rs_hangup(), all called with the tty lock held, which set_serial_info()
+holds too.
 
-Patch 3 drops unneeded includes from tty_mutex.c.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 
-Patch 4 is a speakup cleanup in preparation for tty_close().
+---
 
-There should be no functional change apart from patches 1 and 2 and the
-amiserial locking change in patch 5.
+[v2] new patch
+---
+ drivers/tty/amiserial.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Testing:
-* Each patch compile-tested with gcc and clang (W=1) on x86_64, plus
-  m68k for amiserial.
-* amiserial and serdev were not runtime tested.
-
-[v3]
-* 1/11, 5/11: check for a hung up port in set_serial_info() right after
-  taking the lock, before any port settings are modified, so that a
-  failed request does not change them (Sashiko)
-
-[v2]
-* 1/11: new patch -- do not start up a hung up port in
-  set_serial_info() (Sashiko)
-* 5/11: hold port->mutex across the whole port teardown in rs_close()
-  and rs_hangup(), so that set_serial_info() cannot reprogram or restart
-  the UART in the middle of it. Protect port->tty by port->mutex too
-  (Sashiko)
-* the rest is unchanged
-
-v1: https://lore.kernel.org/all/cover.1796810085.git.jirislaby@kernel.org/
-v2: https://lore.kernel.org/all/cover.1796890694.git.jirislaby@kernel.org/
-
-LLM assistance was used to write parts of the code and the commit
-messages (marked with Assisted-by). All of it was reviewed by me.
-
-Cc: Chris Brannon <chris@the-brannons.com>
-Cc: Kirk Reiser <kirk@reisers.ca>
-Cc: Markus Probst <markus.probst@posteo.de>
-Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
-Cc: speakup@linux-speakup.org
-Cc: William Hubbs <w.d.hubbs@gmail.com>
-
-
-Jiri Slaby (SUSE) (11):
-  tty: amiserial: do not start up a hung up port in set_serial_info()
-  tty: speakup: release the tty if opening it fails
-  tty: tty_mutex: drop unneeded includes
-  tty: speakup: do not call tty_ldisc_flush() in spk_ttyio_release()
-  tty: amiserial: eliminate tty_lock()
-  tty: introduce and use tty_close()
-  tty: introduce and use tty_kopen_finish()
-  tty: rename tty_lock() & co. to tty_lock_ref() & co.
-  tty: introduce tty_lock() & co. without a reference, add a guard
-  tty: use tty_lock() where no reference is needed
-  tty: make tty_lock_ref() & co. private, drop
-    tty_lock_interruptible_ref()
-
- drivers/accessibility/speakup/spk_ttyio.c |  25 +-----
- drivers/tty/amiserial.c                   | 101 +++++++++++-----------
- drivers/tty/pty.c                         |   4 +-
- drivers/tty/serdev/serdev-ttyport.c       |  24 ++---
- drivers/tty/tty.h                         |  26 ++++++
- drivers/tty/tty_io.c                      |  96 +++++++++++++++-----
- drivers/tty/tty_mutex.c                   |  48 +++++-----
- include/linux/tty.h                       |  15 ++--
- 8 files changed, 193 insertions(+), 146 deletions(-)
-
+diff --git a/drivers/tty/amiserial.c b/drivers/tty/amiserial.c
+index 60f6060b893d..1a5827f5516f 100644
+--- a/drivers/tty/amiserial.c
++++ b/drivers/tty/amiserial.c
+@@ -921,6 +921,12 @@ static int set_serial_info(struct tty_struct *tty, struct serial_struct *ss)
+ 	unsigned int close_delay, closing_wait;
+ 
+ 	tty_lock(tty);
++	/* hung up meanwhile? */
++	if (!port->tty) {
++		tty_unlock(tty);
++		return -EIO;
++	}
++
+ 	change_spd = ((ss->flags ^ port->flags) & ASYNC_SPD_MASK) ||
+ 		ss->custom_divisor != state->custom_divisor;
+ 	if (ss->irq || ss->port != state->port ||
 -- 
 2.56.1
 
