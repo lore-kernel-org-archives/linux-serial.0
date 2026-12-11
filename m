@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012851;
-	b=M36mhbaU8t7i2WtYT5983DX91lw7KzM1Xr56yh4ZPxCMsnBXyQmEc84pXI0wZ/rj60AA
-	 gphmBOlldMkwqP7wY0N+xI4OWD027NrXihCVhTgCfediUCKvn/ZEyRFLMfjT8sfPJ5mqY
-	 7ioKDb/HKLFFcRw3PNQHtrz7iMnGdEqJFXOEZ+ZusstUyeWRZ4h2muAf+V5mb6XErV/it
-	 vi7nzOOWkU1IROjkml7gpZrZKEViV/ETYVofu6FWNdCVbN0VViMgnrTlTtl38cI81z6s3
-	 2zxBwHPwJO+z4PeQ6k8Rgufeq8XVe3Hf9FWtT/993sOsz5ZSOLd6Goy6jw783baQyiQ==
+	t=1797013484;
+	b=XW6jmNXzo0SXX17qH3YVJz9oXRjM+ctYN0cIqVnsrSiqLzeyF6530ks3GbkdQxLgaPtl
+	 SDs77jgAaa65EynW70+HnUNDZ3VLUsqeppFKtC6TBmpvEVkQKlXpM6wsjZQdydYv7AzV+
+	 SYKEpYUSn0ULnPqSvfvp8+xI5zowe73YHTCLlvav4oKNV6gmLW//YAF5EnHycLJogtP1C
+	 0Qs1I+lSCwEHGuCrhRmisWOX/knQEJsYzHdSwpP71UFgwnapS4PayMyfqcPVonV/DmC7R
+	 MLdQntVUF2zVaiEvycUBb7RMJIHcPWRmIywsEcxFuVMYJeiw/603hmj+s/3dK55GOAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012851;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=A1bZOCjcto4VnaxnhVEZ8z2/rdDDqGqQWUC5xnzkqLg=;
-	b=QXyYkSNTRp1iG0BVkX1kyE94BUlOopWm2v2mRh3m/z2qRQmS7VN6obl7CnGn79tkOazH
-	 BJKmM4SFdNDCsdR11A+ylYgSZ30qbrnARtcXtCdlO/u9x+wDIfHdtDYPrz0rWitHbRmsK
-	 aswRIGydVg0FGMf4ADH3UpNRS7/KKa2vIHF1OPwvvOS24Yf41LJykIzznkk3uaVC9Vk4G
-	 c68TlOthzfF/K3ww5Wyb17sAKmPpyZ+3ZOqc9AEuLfPyZanY4r9hAnrkN76ZkaQLvxZDC
-	 sx/djceYxg7pR4Xcfm/l7Yzr1yW+omizYEX+BvcqrFL3SO1P1YEzIwac2INJRieyT3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013484;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WgL9jwJJ5VCaprqNECJWfRF70lQ38rDWNSh2Ilq0lPE=;
+	b=ttKgnHZxSpKdZDY5j0/tldnZFdTUqltd0Ux/5pwtyTzkA+7YC+OxAx0P6mWUHHMQ/NJ3
+	 AXl4N3ANUISe45J8EAVijUxgzSicMW+gVu1o2v41bQQDEhdSqieoPQp+gbMufGSx6Ts/E
+	 naOqFjM3G4QSo/Kxo6bqbVIg6wSuzmcb0sIX6rTgmoAPy7PrPXSjZepxdkym8uE+xxHae
+	 P8OigRyV3zHlLvyc+VGanee06YnHD+xmxafdYoABE+1PXWLqGtiasY3mClPJMmQJVClNg
+	 oXud6oCf0WFLqHEQc3WFgtA0sdXWLMC8WsmkI+WPp+Fzoy6kEQ5bRpEYeeRgOilmyIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jjy+n07Z;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgNHJbkQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A44E60A2601
-	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 18:14:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A44E60A2601
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9CD606A31A
+	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 18:24:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jjy+n07Z
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-864496f9cffso675066a34.0
-        for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 10:14:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797012850; x=1797617650; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A1bZOCjcto4VnaxnhVEZ8z2/rdDDqGqQWUC5xnzkqLg=;
-        b=Jjy+n07ZzeR7RC1llC6cyYMwgigXmAy0iSiP5sCZq9KIZjICRhC7Np/JhOGqkpGIlK
-         Qv1PHas5DBB7OMuCI/XnjwKNzxo94q3zxuEHBFek4pcnFYghFxmRWeKyCURT2fdjL4Ve
-         m0N5M6xWlxbc/3lIcxh1YRhJxxPiulKs3JbAEe3qwTYPLiN9eR1602fwli/Rf9AbymA+
-         GiTDAJkNnNqrcWir1BmEFZYmljGo96wZ2C62BUIdGZFJ8LU3pyyu70jXoCOw96NBUx8g
-         zFxyQK6y9cCTWWdrgZKtxPmjQMi30UxQYQArV76wtly5L9J7Ci2WAqCtG0f4u9rGO62y
-         ugOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797012850; x=1797617650;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A1bZOCjcto4VnaxnhVEZ8z2/rdDDqGqQWUC5xnzkqLg=;
-        b=PQzMcSujj5qAiyybTMkWzRI+XyZEBKoxVKhsPAMxS7hmleMMYgtOchO4BZxifVDzu/
-         bc6ptTjx1gBuOuT2kgVRohjGE75o/OUh/FfGQvaDlE2BrAw00XvIo7FuEws9gGUMle4x
-         PONRDpjz+EP5RVx47LE4eWghmgmR6R9OqwHR0QKI7IuN8c9ZssuDTLjfFYKwXuTbySUP
-         rh344pQpiHfAFqFl0vF6FY8blXiQsLjVD+iCQwG74GtOnrhR3UVQtJMY6rh0PySzD9z7
-         mPqKy+m2HR8N3Y3WcEFt8yMIw//3iFIzyCZOKE1t1RAt+8E4tdkUbRg+Hcnsf30ug5j1
-         GHGA==
-X-Forwarded-Encrypted: i=1; AL+hErFLxzW6shAqf6ycqQOLfPaoZqs5j7ujzCZV/2QLEIGYTAtwSBHTWATMWf7VD1Hlp5wEM2/tUIhOvYRiRwY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lmdkEq46eN66S/lQ4Umfikgx9AsdMfctMw1m+PaWKX35Li7uF
-	WmOEFB2OXmbw8CXFTRQXA7uNzA18czFfZ0jjYZATdOfp8tv2SNppPHTp
-X-Gm-Gg: AZFdTZeEB1WHZucRbMaUgik9S9hqj+jwX2S0MuMipXBBq2IpTyOT2GAv1ew0jZyt5C4
-	Y78bm/3+dZRzbOgNJHoqa/VDMekizXmeQdevFUewysvQAJ3+gc/aoQfkXMpzTLn2GbQSULXczKP
-	Mile/d/PCGX7vHtYmWCSPIcCrYxEeIRl5mM5PwhOKLnF7Mjdah+eZsulrFWCabNwcdzr/bQesu6
-	ItYA2rYYTEEPOFJ4Z3SADGF0gwgFKko4ZchH1iiiplCTyP9SgFqkmmpV4cVyYu8UHD5DPApbLTU
-	RuYS1an7FiaXrAVDDdfEKOSjUMGirq7PEldRPiTW7tzlbbk+f73WyK5jckYUG+ye4XA7XwvcKFe
-	HgULOzAFwAh7f+B+GXeYNF3x7ze8kByiLcxwYGuIkFr+4fY/yZyCePUsjMOkRD5eGkK7zZ4x/ZT
-	mDpFmzZpryotY6I59gmxYGnCTCSgUaQuQ4TQr7BLIa1BS8dcNqlIcRsLNIr9FeLADW33dJhJwAg
-	z51zSjso8Yv+q/wVdBad/HxO8aF9LUSm/CBf2Lg9p3ooo1KbnXyqaxyxIueLx6NC+MH25lc9ZPe
-	M8H39Zog8sEf5qX+roACHdoDPWkxnNNPlNxChZcLltsJygPE1YM2tlUzCZgc5vad5nw2uzY95So
-	4vtV9KQk4ANem+jkzFVXG5KoAgxqenfvhhdY5BnPR+3mw1qb0BtFDv9pSadCBRFPbFphyEXsC+g
-	SOo7IXgUpmTMeWQHm2OnDYN7foaffass1q7Xw/nZ5sKCzk7GtHZy8gxRvslgGS+h7kz8Am4IHpL
-	uQ=
-X-Received: by 2002:a05:6830:25c2:b0:85f:6f:6c39 with SMTP id 46e09a7af769-8646bebf83dmr42115a34.13.1797012850412;
-        Fri, 11 Dec 2026 10:14:10 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646bf3dcfcsm14214a34.7.2026.12.11.10.14.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 10:14:10 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 11 Dec 2026 11:14:02 -0700
-Subject: [PATCH v12 11/11] serial: 8250_dw: configure RX trigger thresholds
- for Octeon
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgNHJbkQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36CBD1F0156E;
+	Fri, 11 Dec 2026 18:24:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797013484;
+	bh=WgL9jwJJ5VCaprqNECJWfRF70lQ38rDWNSh2Ilq0lPE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mgNHJbkQgkMFnWcJjpkbHSHWhAELL5Imj88aZXg2ENOj1ZY/LTECoaV2/kxDiNgY0
+	 GnOAgd5NSW/OIWRaGMBhDBItalY9LDbZgvx+6fa3hV9V1U317Lq0ghjGqtN3okeg7s
+	 M0Dr3jaakT/pfQ93Ee+8C8m07E/7OEcm+7/NnNmx7Vp1difCn3GXD2bZOQIu+1pK00
+	 PLStyE8zW1VAMxu0nHbnHk0tNr4flc7wn9YzDzbIgQH4DbM+sUWraLzfaT3XpUrPGk
+	 Gln+t5o+bYPmQO3PA/vFUvLYxe6lLSFiJ06bqwLQUP7YzeyD+cfxhZB7H+QPpHOnxx
+	 IGCejErFuGQog==
+Message-ID: <sashiko-outbox-264284@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/8] soc: qcom: geni-se: Add helper to set SE clock
+ rate via OPP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Praveen Talari" <praveen.talari@oss.qualcomm.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-2-7b44d4c13aec@oss.qualcomm.com>
+References: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
+ <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-2-7b44d4c13aec@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -95,82 +61,78 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-submit-h616-uart-fifo-v1-v12-11-baf5da5c300f@gmail.com>
-References: <20261211-submit-h616-uart-fifo-v1-v12-0-baf5da5c300f@gmail.com>
-In-Reply-To: <20261211-submit-h616-uart-fifo-v1-v12-0-baf5da5c300f@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Date: Fri, 11 Dec 2026 18:24:43 +0000
 
-Octeon uses the DesignWare receive-trigger mapping with a 64-byte FIFO,
-giving thresholds of 1, 16, 32 and 62 bytes. Its setup bypasses
-dw8250_setup_port(), so it does not install the common trigger callbacks.
-PORT_OCTEON also has no static trigger table, so rx_trig_bytes is not
-exposed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] soc: qcom: geni-se: OPP key mismatch in geni_se_set_rate() on
+  perf domain
+--
 
-Supply the fixed depth from platform data when firmware has not provided
-one and initialize the common trigger table before port registration.
-This makes rx_trig_bytes available while preserving the Octeon port type
-and register accessors.
+commit 38fa500e2582df16f0c235c4cb17470951e4eec7
+Author: Praveen Talari <praveen.talari@oss.qualcomm.com>
 
-Select DMA before filling in the default depth, as before when the 8250
-core supplied that default during registration. Thus the new trigger
-setup preserves which ports attach DMA and their existing burst sizes.
+soc: qcom: geni-se: Add helper to set SE clock rate via OPP
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+This commit adds geni_se_set_rate() to scale the SE source clock through
+dev_pm_opp_set_rate(), selecting the performance power-domain device when
+power domains are attached and falling back to se->dev otherwise.
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index cbaf712afab8..ed1471da648a 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -663,6 +663,21 @@ static int dw8250_setup(struct uart_port *p)
- 	return dw8250_setup_dma(p);
- }
- 
-+static int dw8250_octeon_setup(struct uart_port *p)
-+{
-+	struct dw8250_data *data = to_dw8250_data(p->private_data);
-+	int ret;
-+
-+	/* Preserve DMA selection before supplying the fixed FIFO depth */
-+	ret = dw8250_setup_dma(p);
-+	if (ret)
-+		return ret;
-+
-+	p->fifosize = p->fifosize ?: data->pdata->fifo_size;
-+
-+	return dw8250_setup_rxtrig(p);
-+}
-+
- static int dw8250_sunxi_setup(struct uart_port *p)
- {
- 	struct dw8250_data *data = to_dw8250_data(p->private_data);
-@@ -936,8 +951,9 @@ static const struct dw8250_platform_data dw8250_a523_data = {
- 
- static const struct dw8250_platform_data dw8250_octeon_3860_data = {
- 	.usr_reg = OCTEON_UART_USR,
-+	.fifo_size = 64,
- 	.quirks = DW_UART_QUIRK_OCTEON,
--	.setup = dw8250_setup_dma,
-+	.setup = dw8250_octeon_setup,
- };
- 
- static const struct dw8250_platform_data dw8250_armada_38x_data = {
+> diff --git a/drivers/soc/qcom/qcom-geni-se.c b/drivers/soc/qcom/qcom-geni=
+-se.c
+> index 06d4e8e56ecbc..b9f6183b68fcd 100644
+> --- a/drivers/soc/qcom/qcom-geni-se.c
+> +++ b/drivers/soc/qcom/qcom-geni-se.c
+> @@ -1166,6 +1166,28 @@ int geni_se_set_perf_opp(struct geni_se *se, unsig=
+ned long clk_freq)
+>  }
+>  EXPORT_SYMBOL_GPL(geni_se_set_perf_opp);
+> =20
+> +/**
+> + * geni_se_set_rate() - Set the SE source clock rate via the OPP framewo=
+rk.
+> + * @se: Pointer to the struct geni_se instance.
+> + * @freq: The source clock frequency to set.
+> + *
+> + * Applies the given frequency through dev_pm_opp_set_rate(), targeting =
+the
+> + * perf domain device when the SE has power domains attached (firmware
+> + * managed path), or se->dev otherwise (Linux clock managed path).
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int geni_se_set_rate(struct geni_se *se, unsigned long freq)
+> +{
+> +	struct device *perf_dev =3D se->dev;
+> +
+> +	if (se->pd_list)
+> +		perf_dev =3D se->pd_list->pd_devs[DOMAIN_IDX_PERF];
+> +
+> +	return dev_pm_opp_set_rate(perf_dev, freq);
+> +}
 
--- 
-2.53.0
+[Severity: Medium]
+Does dev_pm_opp_set_rate() match the OPP key space stored in
+se->clk_perf_tbl[] on firmware-managed platforms?
 
+geni_se_domain_attach() populates se->clk_perf_tbl[] with opp->level via
+dev_pm_opp_find_level_ceil(), whereas dev_pm_opp_set_rate() looks up OPPs
+by frequency (opp->rates[0] via _find_freq_ceil()).
+
+In scmi_dvfs_device_opps_add(), opp->level and opp->rates[0] differ
+whenever mult_factor !=3D 1 (it defaults to 1000 when sustained_freq_khz or
+sustained_perf_level is 0) or level_indexing_mode is enabled.
+
+Passing an opp->level entry from se->clk_perf_tbl[] into
+dev_pm_opp_set_rate() can then silently select the lowest OPP while
+protocol drivers program clock dividers for a higher rate, corrupting
+I2C, SPI, or UART clocks.
+
+Should geni_se_domain_attach() populate se->clk_perf_tbl[] with
+dev_pm_opp_find_freq_ceil() to match dev_pm_opp_set_rate(), or should
+geni_se_set_rate() call dev_pm_opp_set_level() when targeting perf_dev?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-derive_clk=
+_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com?par=
+t=3D2
