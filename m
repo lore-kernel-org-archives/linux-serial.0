@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016002;
-	b=Uvf/nDT5FT40kKPEnZScbneGdC7xzctyupLUG/1uXzDY/Zpf9f67UNZvdxIAI1HVVu4O
-	 9BURrUOw6zJLyY+7mK+RjKyILIm/Ijmogdlewoh+G61LTMd74BEpOxXSnQ68fiqheCu5v
-	 IzmYVDUJyVReJ8VykXR9R6YWsmdWPxt5rQAjqFr5Udg3z2uFE8yFydJKHk+0xA0BE+3Ib
-	 VGCOdJORV7w0TGPEmg5EyRztsauUMN1LaxMe91sxGeBVcO9wUiX1GULdhCGjvMXIaKuYa
-	 A/Z9Mw1y9S5bdY4xgtvEwQES3cGL9yYsPlo5Xv5bibaiT3uDXIL8qUNNXXaHHxqnDkQ==
+	t=1797017246;
+	b=XH4iVYLaQFHPV2SntnF0wYmthStNCM8JcDMwDj3c65cED1XPLVAvkNmgJIOhp8fnRiS9
+	 NckU8qdI0GrwFb7FhYTR6eDx1d9ZP/cESPmr90LFYrsGtyEDo1MbEVhV46NuXUMxDJrmB
+	 M+1quDXC1W1oR4wvZMoYM6N0+SoxKbCH2SjVvOHrohE+qJgHEyhdgHGxR04AcpGbdPAVE
+	 68Jz64BguP98YZYGdtR3WV60KHAHIIMHYdQGtTGPxl6iAr93GRxRd8mb4zIDhqhwW0KDL
+	 ZCJvCcGiH9Si7ZuGwBHlSo5rzjh5eOW1GFzfORQWuhCJJZUNvnn7CuAAKfTpbb7+6sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017246;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/XRPd90zoA1be9CvKAwi4om4BSUCy5s9DX8vPxnPn+g=;
-	b=Gh2RcEVb54v4ASHN5AjGQ2aYGGdodVTGWSzLBHowb0ApBKyAZHLjOURAtYrA/wC1ybfs
-	 W62zT3cD7u2OxaRukKW6VoIS0ExjRZQV7P/PGtL3x7uJ83Fx3VHA1XHZzmXpKv6znWh4X
-	 HFi/gyyDjH/bEvQxdpEe6qFJ1XQ/RXkZ+jse6jG+eo8eHmtsMGeWPolN2cuNWiZLzpfVH
-	 lOrB49TGtlVfEy5wlhKqlHdRmZHr+Him0VYXZ3sYYr7od3Hv/UqklrQJF1i6dn8Mde2jz
-	 givFNe5sjSh6SBGEwto+nifEpLaJK+0rYVjSWsLpIdtu7bZDkM78J0z/y2lLOvtBgjw==
+	bh=IGwBcc5kEDwlIUaw/HTY510p2/3qQP/BeKwSumDvVm8=;
+	b=GjGA2HqwLzOw3hNx/DoHZX0JPMhatDTNRyJwmifOafkTY61/EmJHANNH1vD5w6fonv47
+	 Tg6u3tAAk30SvmiSIYZS4Fl9akVEY6WeCW3EQzSxnhqYxEXtXT82lo/hvNBfrIsPdR6eG
+	 zk+LYp7XxHlXpqPPKWtFOlybw/rpfWP0rVyiuNE9m/69V/tCWEv7pl57F2iKdj6lbAuwy
+	 oZVNasK8vx0LZFc+7vwGmcLIB9j13DbCVJroJgPp5LpaPQAEFUpq+FEzeVJ66gEU23TxM
+	 D4kum0TK84+TYtWSyoy2iWdGvWbzNHAYT+3pcaV0hD/z3Yq8Ywr55elSAFsCGpMN75g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCZPpr4P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTXY7CRd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA825606A31A
-	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 19:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B63D6606A329
+	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 19:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCZPpr4P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74CA41F01562;
-	Fri, 11 Dec 2026 19:06:42 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bTXY7CRd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464E41F01563;
+	Fri, 11 Dec 2026 19:27:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797016002;
-	bh=/XRPd90zoA1be9CvKAwi4om4BSUCy5s9DX8vPxnPn+g=;
+	s=k20260515; t=1797017246;
+	bh=IGwBcc5kEDwlIUaw/HTY510p2/3qQP/BeKwSumDvVm8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MCZPpr4PPs95UlelnsboL9meE1ST1DRhdhUP6kCOURyBueqYcF6EOXg/2g1nrO3VZ
-	 Rdr7ou7eEr76jaqL2YsVnz6S8fv2CaOYJeDaVTh5Yq4ycL5b6XXv6yMI4TIVGFoPmJ
-	 /czqIfE85Bfhe2Oz6+D7SPuGp5Yu78mdI2BL4DyvN3q9SUEKjhWFmXwSMYu3iCXtr8
-	 IVy/cXdzoOrKXvJRkSC0NWdP2vhh7JRgyB91Dlyrg4hNm7MVflhrKsj/zv0r1NvbuW
-	 A0SttlAYWc45+nJFH5gGU4gyMHuj9C/lQztdkHyHpfLb3k/mloiAye63TCFj1S30Td
-	 /AVuh/2A/57Cw==
-Message-ID: <sashiko-outbox-264367@kernel.org>
+	b=bTXY7CRdsMEWejrIphWhf9eMouCvZsleTWxpGOg8UikAAxg/CbskUl/uiJ8IeHflF
+	 dz/0C2lvA0ZHJ0aiBgXNr8PZo+Hv0myegO4oVQL6xicsCuBvzqWAToU6CIOgNr7gpn
+	 nVaGJnk8KJgLahIV8/iCC3WCQ+OlptKsaio/252DJVg0MeJGT2MtgoeB/QP7TnRhJn
+	 4eckUwYhmZngA/36iVjTFwchc/DTdi3TroPqYKbKhiXY3dw7N3q/KiE3uEEuqpQ1jz
+	 R90CEG3QIKCSwVR51sF63tIYamZ/eYz24TzcSYgLAbAYo/025bxNhmvs+9113FGGpP
+	 BzTDYaSwApvJA==
+Message-ID: <sashiko-outbox-264403@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/8] serial: qcom-geni: Use geni_se_set_rate() for
- source clock configuration
+Subject: Re: [PATCH v4 5/8] spi: qcom-geni: Use geni_se_set_rate() for
+ setting source clock frequency
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Praveen Talari" <praveen.talari@oss.qualcomm.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-4-7b44d4c13aec@oss.qualcomm.com>
+In-Reply-To: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-5-7b44d4c13aec@oss.qualcomm.com>
 References: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
- <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-4-7b44d4c13aec@oss.qualcomm.com>
+ <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-5-7b44d4c13aec@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,137 +61,212 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:06:42 +0000
+Date: Fri, 11 Dec 2026 19:27:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] serial: qcom-geni: breaks SA8255P/SA8797P baud-rate SCMI
-  firmware ABI
-- [High] serial: qcom-geni: OPP level/freq mismatch and div-by-zero on
-  SA8255P
-- [Medium] serial: qcom-geni: caches clock rate before
-  geni_se_set_rate() succeeds
-- [Medium] serial: qcom-geni: missing power_off() rollback in
-  runtime_suspend()
+- [High] spi: qcom-geni: breaks SA8255P SCMI OPP firmware ABI in
+  setup_se_xfer()
+- [Medium] spi: qcom-geni: missing power_off() rollback in
+  spi_geni_runtime_suspend()
+- [Medium] spi: qcom-geni: missing power_on() rollback in
+  spi_geni_runtime_resume()
+- [Medium] spi: qcom-geni: OPP level vs frequency mismatch in
+  get_spi_clk_cfg()
+- [Medium] spi: qcom-geni: SA8255P uses OPP levels and allows 0 in
+  clk_perf_tbl
 --
 
-commit a8fc6220f719e14c21f95c49f09e03bec2ebc87f
+commit ade100f08a3e0d0a8fd4a595fc6b20d39ebd1124
 Author: Praveen Talari <praveen.talari@oss.qualcomm.com>
 
-serial: qcom-geni: Use geni_se_set_rate() for source clock configuration
+spi: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
 
-This commit drops the per-device set_rate callback so
-qcom_geni_serial_set_termios() always calls geni_serial_set_rate(), and
-switches source clock updates and runtime PM suspend/resume to
-geni_se_set_rate().
+This commit switches the GENI SPI driver from dev_pm_opp_set_rate() to
+geni_se_set_rate() in clock configuration and runtime PM callbacks, and
+drops the per-SoC set_rate hook so SA8255P uses geni_spi_set_clock_and_bw().
 
-> diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/q=
-com_geni_serial.c
-> index 123d1395c7ce3..88b64db0ce063 100644
-> --- a/drivers/tty/serial/qcom_geni_serial.c
-> +++ b/drivers/tty/serial/qcom_geni_serial.c
+> diff --git a/drivers/spi/spi-geni-qcom.c b/drivers/spi/spi-geni-qcom.c
+> index 6dcaa31b3304e..66885cfc6e27f 100644
+> --- a/drivers/spi/spi-geni-qcom.c
+> +++ b/drivers/spi/spi-geni-qcom.c
 
 [ ... ]
 
-> @@ -1461,7 +1460,10 @@ static int geni_serial_set_rate(struct geni_se *se=
-, unsigned long baud)
+> @@ -154,9 +152,9 @@ static int get_spi_clk_cfg(unsigned int speed_hz,
 > =20
->  	uport->uartclk =3D clk_rate;
->  	port->clk_rate =3D clk_rate;
-> -	dev_pm_opp_set_rate(uport->dev, clk_rate);
-> +	ret =3D geni_se_set_rate(&port->se, clk_rate);
-> +	if (ret)
-> +		return ret;
-> +
->  	ser_clk_cfg =3D SER_CLK_EN;
->  	ser_clk_cfg |=3D clk_div << CLK_DIV_SHFT;
+>  	dev_dbg(mas->dev, "req %u=3D>%u sclk %lu, idx %d, div %d\n", speed_hz,
+>  				actual_hz, sclk_freq, *clk_idx, *clk_div);
+> -	ret =3D dev_pm_opp_set_rate(mas->dev, sclk_freq);
+> +	ret =3D geni_se_set_rate(&mas->se, sclk_freq);
+>  	if (ret)
+> -		dev_err(mas->dev, "dev_pm_opp_set_rate failed %d\n", ret);
+> +		dev_err(mas->dev, "geni_se_set_rate failed %d\n", ret);
+>  	else
+>  		mas->cur_sclk_hz =3D sclk_freq;
 
-[Severity: High]
-Does passing clk_rate from geni_se_clk_freq_match() into
-geni_se_set_rate() mix OPP performance levels with OPP frequencies on
-SA8255P?
+[Severity: Medium]
+Does get_spi_clk_cfg() mix OPP levels with Hz frequencies on SCMI
+performance-domain platforms?
 
 In commit "soc: qcom: geni-se: Populate clk_perf_tbl with SE source clock
 frequencies from perf OPP table", geni_se_domain_attach() fills
-se->clk_perf_tbl[] with opp->level via dev_pm_opp_find_level_ceil()
-starting at 0.  geni_se_set_rate() calls dev_pm_opp_set_rate(), which
-looks up opp->rates[0] instead.
+se->clk_perf_tbl[] using OPP levels rather than OPP frequencies:
 
-On SCMI perf domains, scmi_dvfs_device_opps_add() sets data.freq to
-perf * mult_factor (default 1000) or indicative_freq * mult_factor, so
-opp->rates[0] and opp->level differ.  Looking up an opp->level in that
-frequency table picks the wrong source clock OPP while programming
-mismatched dividers, corrupting UART baud rates.
+drivers/soc/qcom/qcom-geni-se.c:geni_se_domain_attach() {
+    ...
+	level =3D 0;
+	for (i =3D 0; i < num_opps; i++) {
+		opp =3D dev_pm_opp_find_level_ceil(perf_dev, &level);
+		if (IS_ERR(opp))
+			return PTR_ERR(opp);
 
-Also, starting at level 0 stores 0 in se->clk_perf_tbl[0] if an OPP has
-level 0, making divider =3D DIV_ROUND_UP(0, req_freq) zero and causing a
-divide-by-zero in geni_se_clk_freq_match().  Populating se->clk_perf_tbl[]
-via dev_pm_opp_find_freq_ceil() starting from 1 avoids both problems.
+		se->clk_perf_tbl[i] =3D level;
+		dev_pm_opp_put(opp);
+		level++;
+	}
+    ...
+}
 
-[Severity: Medium]
-Should uport->uartclk and port->clk_rate be updated only after
-geni_se_set_rate() succeeds?
+In scmi_dvfs_device_opps_add(), opp->level differs from opp->rates[0]
+whenever mult_factor !=3D 1 (which defaults to 1000) or level_indexing_mode
+is enabled.  get_spi_clk_cfg() then matches speed_hz * mas->oversampling
+against raw levels, computes wrong dividers, and passes an OPP level to
+geni_se_set_rate() -> dev_pm_opp_set_rate(), which looks up OPPs by
+opp->rates[0] and either picks the wrong OPP or fails with -ERANGE.
 
-If geni_se_set_rate() fails, this returns early before programming the
-hardware dividers, leaving port->clk_rate holding the rejected rate.
-The next qcom_geni_serial_runtime_resume() then replays that stale
-port->clk_rate, either failing resume or pairing it with old dividers.
-
-> @@ -1499,7 +1501,7 @@ static void qcom_geni_serial_set_termios(struct uar=
-t_port *uport,
->  	/* baud rate */
->  	baud =3D uart_get_baud_rate(uport, termios, old, 300, 8000000);
-> =20
-> -	ret =3D port->dev_data->set_rate(&port->se, baud);
-> +	ret =3D geni_serial_set_rate(&port->se, baud);
->  	if (ret)
->  		return;
-
-[Severity: High]
-Does calling geni_serial_set_rate() unconditionally break the existing
-SCMI firmware ABI for qcom,sa8255p-geni-uart and
-qcom,sa8255p-geni-debug-uart?
-
-Commit abffd1e6c4f1 ("serial: qcom-geni: Enable Serial on SA8255p
-Qualcomm platforms") established that those compatibles (and the
-qcom,sa8797p-geni-* fallbacks) pass UART baud rates directly as SCMI
-perf levels while firmware configures the SE clock and divider.
-
-With existing firmware on those platforms, geni_serial_set_rate() matches
-baud * sampling_rate against the baud-rate table, picks the wrong OPP,
-and overwrites GENI_SER_M_CLK_CFG, GENI_SER_S_CLK_CFG, and
-SE_GENI_CLK_SEL, breaking UART communication and console output.
+Additionally, if firmware advertises an OPP with level 0, storing 0 in
+se->clk_perf_tbl[0] leads to a divide-by-zero in geni_se_clk_freq_match().
+Populating se->clk_perf_tbl[] via dev_pm_opp_find_freq_ceil() in
+geni_se_domain_attach() would keep the table and dev_pm_opp_set_rate()
+consistently in Hz.
 
 [ ... ]
 
-> @@ -2059,15 +2061,19 @@ static void qcom_geni_serial_remove(struct platfo=
-rm_device *pdev)
->  static int __maybe_unused qcom_geni_serial_runtime_suspend(struct device=
- *dev)
->  {
->  	struct qcom_geni_serial_port *port =3D dev_get_drvdata(dev);
-> +	int ret;
+> @@ -836,7 +834,7 @@ static int setup_se_xfer(struct spi_transfer *xfer,
+>  	}
 > =20
-> -	return port->dev_data->power_off ?
-> -	       port->dev_data->power_off(&port->se) : 0;
-> +	ret =3D port->dev_data->power_off ?
-> +	      port->dev_data->power_off(&port->se) : 0;
+>  	/* Speed and bits per word can be overridden per transfer */
+> -	ret =3D mas->dev_data->set_rate(&mas->se, xfer->speed_hz);
+> +	ret =3D geni_spi_set_clock_and_bw(&mas->se, xfer->speed_hz);
+>  	if (ret)
+>  		return ret;
+
+[Severity: Medium]
+Can routing SA8255P SE-mode transfers through geni_spi_set_clock_and_bw()
+trigger a divide-by-zero in geni_se_clk_freq_match()?
+
+Unlike geni_se_clk_tbl_get(), geni_se_domain_attach() starts at level =3D 0
+and does not reject a 0 entry, and SCMI performance-domain OPP registration
+accepts perf_val =3D=3D 0.  When se->clk_perf_tbl[0] is 0, DIV_ROUND_UP(0,
+req_freq) evaluates to 0 in geni_se_clk_freq_match() and tbl[i] / divider
+divides by zero.
+
+Previously, qcom,sa8255p-geni-spi used geni_se_set_perf_opp() here, which
+looked up OPPs by frequency via dev_pm_opp_find_freq_floor().  Switching to
+geni_spi_set_clock_and_bw() also exposes the opp->level vs opp->rates[0]
+mismatch when SCMI mult_factor !=3D 1 or level_indexing_mode is active,
+causing wrong dividers or -ERANGE from dev_pm_opp_set_rate().
+
+[ ... ]
+
+> @@ -1234,9 +1232,14 @@ static int spi_geni_runtime_suspend(struct device =
+*dev)
+>  {
+>  	struct spi_controller *spi =3D dev_get_drvdata(dev);
+>  	struct spi_geni_master *mas =3D spi_controller_get_devdata(spi);
+> +	int ret;
+> +
+> +	ret =3D mas->dev_data->power_off ?
+> +	      mas->dev_data->power_off(&mas->se) : 0;
 > +	if (ret)
 > +		return ret;
-> +
-> +	return geni_se_set_rate(&port->se, 0);
+> =20
+> -	return mas->dev_data->power_off ?
+> -	       mas->dev_data->power_off(&mas->se) : 0;
+> +	return geni_se_set_rate(&mas->se, 0);
 >  }
 
 [Severity: Medium]
-If geni_se_set_rate(&port->se, 0) fails, does this need to roll back
-power_off() via power_on()?
+Does spi_geni_runtime_suspend() leave the hardware powered off if
+geni_se_set_rate(&mas->se, 0) fails?
 
-geni_se_resources_deactivate() has already disabled clocks, pinctrl, and
-interconnects.  On error, rpm_suspend() resets the device to RPM_ACTIVE,
-so later UART MMIO hits unclocked hardware and a retry of runtime_suspend
-disables clocks and interconnects a second time.
+On qcom,geni-spi, power_off() (geni_se_resources_deactivate()) selects
+sleep pinctrl, disables clocks, and disables interconnect paths before
+geni_se_set_rate(&mas->se, 0) is called.  If geni_se_set_rate() returns an
+error such as -EBUSY, rpm_suspend() reverts the device to RPM_ACTIVE
+without setting runtime_error.
+
+Later SPI transfers then skip spi_geni_runtime_resume() and perform
+unclocked MMIO accesses to se->base, or an autosuspend retry calls
+power_off() a second time and underflows clock and ICC refcounts.  Calling
+power_on() on error, or dropping the rate before power_off() and restoring
+mas->cur_sclk_hz if power_off() fails, would keep runtime PM state in sync
+with the hardware.
+
+> =20
+>  static int spi_geni_runtime_resume(struct device *dev)
+> @@ -1251,10 +1254,7 @@ static int spi_geni_runtime_resume(struct device *=
+dev)
+>  			return ret;
+>  	}
+> =20
+> -	if (mas->se.has_opp)
+> -		return dev_pm_opp_set_rate(mas->dev, mas->cur_sclk_hz);
+> -
+> -	return 0;
+> +	return geni_se_set_rate(&mas->se, mas->cur_sclk_hz);
+>  }
+
+[Severity: Medium]
+Does spi_geni_runtime_resume() leak the resources enabled by power_on() if
+geni_se_set_rate() fails?
+
+When geni_se_set_rate(&mas->se, mas->cur_sclk_hz) returns an error,
+rpm_resume() reverts the device status to RPM_SUSPENDED while the
+interconnect paths, clocks, and default pinctrl activated by
+geni_se_resources_activate() remain enabled.  Removing the mas->se.has_opp
+guard exposes this missing power_off() rollback on non-OPP qcom,geni-spi
+platforms as well.
+
+[ ... ]
+
+> @@ -1296,14 +1296,12 @@ static const struct dev_pm_ops spi_geni_pm_ops =
+=3D {
+> =20
+>  static const struct geni_spi_desc geni_spi =3D {
+>  	.resources_init =3D geni_se_resources_init,
+> -	.set_rate =3D geni_spi_set_clock_and_bw,
+>  	.power_on =3D geni_se_resources_activate,
+>  	.power_off =3D geni_se_resources_deactivate,
+>  };
+> =20
+>  static const struct geni_spi_desc sa8255p_geni_spi =3D {
+>  	.resources_init =3D geni_se_domain_attach,
+> -	.set_rate =3D geni_se_set_perf_opp,
+>  };
+
+[Severity: High]
+Does dropping geni_se_set_perf_opp from sa8255p_geni_spi break backwards
+compatibility with existing SA8255P and SA8797P firmware?
+
+Commit b3e1d0948ca9 ("spi: qcom-geni: Enable SPI on SA8255p Qualcomm
+platforms") defined the qcom,sa8255p-geni-spi contract (used in
+lemans-gearvm.dtsi and nord-gearvm.dtsi) so that setup_se_xfer() passes
+xfer->speed_hz to geni_se_set_perf_opp() without touching SE_GENI_CLK_SEL
+or GENI_SER_M_CLK_CFG.  With set_rate removed, setup_se_xfer() now calls
+geni_spi_set_clock_and_bw(), reinterpreting SCMI OPPs as SE source clocks
+and unconditionally overwriting SE_GENI_CLK_SEL and GENI_SER_M_CLK_CFG.
+
+On existing firmware that treats SCMI OPPs as SPI bus frequencies and
+programs the SE clock mux and divider internally, this clobbers the
+firmware divider configuration and drives the SPI bus at the wrong
+frequency.  In addition, writing the sorted SCMI OPP index idx into
+SE_GENI_CLK_SEL and into peripheral.clk_src in setup_gsi_xfer() assumes
+sorted SCMI OPP indices match hardware DFS clock-select indices 1:1, which
+breaks if firmware exposes only a subset of DFS entries.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-derive_clk=
 _perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com?par=
-t=3D4
+t=3D5
