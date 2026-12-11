@@ -1,83 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003675;
-	b=yYqIsD1so8zKiAeaWwjX0+hINHbadcGYy67kHH96eeqb9SCfLOuiHYQiSNmx3mx5Bnim
-	 fYksGDAmzppMinTbuI1lTmX4vp1dwfVmghluZ63t6t8LeZzoS5WjOns+Pfr0vJHDX3BUo
-	 IcHSD+qVS2w4Z2HYQCIOGbjrVxxXPZeWphOAaAh+o+oTpdAuKbuYMkpdz2OyrfycbTpuW
-	 Bj9lUOwYElYsHgyT2kAgTDN86MzKnTG1d01clpcuh9kdy3wI7ugHMCWUKMHEAoiK9ZP6k
-	 C65VE7R3XKooT6OyjOENWYnqoLBq8Jnjs1EMPRzDsLZC61MN+DQLfLyy0L1uKz2XRDw==
+	t=1797003733;
+	b=LTg1lbUgOOR8KaHT9EaKk4h4CNv6++TpJB8ryXtBe86yNWCKodhYkIekITuhJ91q1lmx
+	 Y3fzyHdoCRsQZSD1AmtHd+lbLn7qCwDXeS7cL39MOMXJy134/+SvoD+1EytGoVimcSxJN
+	 Pl5HDowi3qOaVg0EZH/qIWn1sf/DDp8T5La0qk4ErbAUhC+jQTMZzSImdvSMVRJJIrVt6
+	 A3tlBvZnGhoPdyQWEMnxP/MA7zF3wO5ReWVm1WJ3pH4Ljv1NWij+YsnaEtxYAnFiUqOQc
+	 n+O8obLKLDlef4GM4xaj4By7W8bw3DDk2hBdsG7mYbudrVPMMjot+paGHt1nXTMroUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003675;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=L/sql7FJHFXL6IdZJtqiMOmRrJ3g1gBHsPXwwXb2Ro4=;
-	b=yNq1mmInF8caRgOLf6FJ6jd1RyUlpgE8Wq/cPKrw9wUzR4uhFVdR0Lhi9qYV0e5SPbtR
-	 W+unfj+o2QU79fYoejocr9xImYRcS7krTUZ6eY0xMKREMQxDmgbrwpMOIXJHC5y5TBNi8
-	 AYrDdzcqEkB8yu99TqIWz+hH172KbAaR3J5FFRfNtYxwBrnoajhEVQm5c57qbOzc37fGL
-	 kVkFY3YmPZgMwCYvHJgOjvkU1RH34WcjcF7zJNrPU4vGecQNTotnSEqpF3LgbukAK7pQr
-	 7yVuLwBtHJk565dxYowhaAD/b76KdAUm2NV1ueLv9mRquR0K9MKXxqOXExFiHQ/rqCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003733;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=5RX8RSv1jTcOfasLcrhDr7HGT8vgPeDxC5qAnPnGHnQ=;
+	b=U4pfQsHK6dc9yAekvyWNB4Q8nTGlCmZ6gIZBIqzbWfsgSO9hRMPKkUBCQ2QTwLiwFRwB
+	 PnFYmU4WFKmbyw/bCXUH8TzIcKmu+aagqvU5whAu3vLvokjZA6XTljGK14Ce58IeuDQTR
+	 1Ic6prZ4cvZNLdeDQlIPAhiSQRin2NBHPfB1adstOyzwwRmyOsREMKkJmKw4cDh49pF4e
+	 b51uXdij/PG6SjdEOkJfGq+LUFE/8JWvTw7AoI/3PT2EZAFgi+4IpB6rMX6Xve4dqg4Kk
+	 GyB1+KrSg6qut5RqDHCAoqTByw+e0COMPu55WrehQPwkEZe82Jb8aH8guUDRItHKwLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+jOEXlr;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnrAKsXP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37BF5606A31A;
-	Fri, 11 Dec 2026 15:41:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37BF5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4C4606A335;
+	Fri, 11 Dec 2026 15:42:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+jOEXlr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797003675; x=1828539675;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=L/sql7FJHFXL6IdZJtqiMOmRrJ3g1gBHsPXwwXb2Ro4=;
-  b=K+jOEXlrCYsHSLmXGvzYlc0g4IJtTSdFUy6Hl1sSh2u/w7ziInEOzWTV
-   v6X/0vmQE/FjD1Ig3ThmWj2LCvjtQ15lh+/KGy5X8HBxJmii4fVweORzu
-   FlnYa9Wgn5QzswCaPQSn8YweuXUk/Y7AfLGFzP5kwMeC5ItQqKGmN8KVL
-   KZCAdx6i2bM4p70AvvArVEm3L9oPJvN6vSd3D3zdPleavitPWDsjjfHbO
-   No78cIsm/8/WRDCpvUjk+ibOdYcepE6wVjDAggTwHDrWAHUE9MbIXuevI
-   253RRzuMTstEEZnW1Fuj2TTOiDKvFqbkRYLKO9eoun21CAR+xKSVmXnU6
-   g==;
-X-CSE-ConnectionGUID: EPDSoHY6QOeBLF+ATyfhPA==
-X-CSE-MsgGUID: jgmvEpaXTcaqXfXhEHS1XQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5933087"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5933087"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:41:14 -0800
-X-CSE-ConnectionGUID: X7kzD50lRM6EXmUPOwgXsw==
-X-CSE-MsgGUID: A0Z64nwdTNe9dvWdX/jv+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15795022"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:41:10 -0800
-Date: Fri, 11 Dec 2026 17:41:08 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Palmer <daniel@thingy.jp>, Daniel Palmer <daniel@0x0f.com>,
-	Romain Perier <romain.perier@gmail.com>,
-	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] serial: 8250_dw: Add MStar MSC313 quirk
-Message-ID: <axwZlCfK5b-sNO5G@ashevche-desk.local>
-References: <20261211151247.1591079-1-angelo.compagnucci@gmail.com>
- <20261211151247.1591079-2-angelo.compagnucci@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnrAKsXP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 915D01F01562;
+	Fri, 11 Dec 2026 15:42:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797003733;
+	bh=5RX8RSv1jTcOfasLcrhDr7HGT8vgPeDxC5qAnPnGHnQ=;
+	h=Date:From:To:Cc:Subject;
+	b=WnrAKsXPO6uU2/dzOzCAPfLiEV6pkfQIEhMmgZ+2CWyy3+sJCFDFZ5+LJgP3HtAY2
+	 ZijpdjrnkyCzE55HAeo2w7fDxBjt8TLosA+876igZcDzd1i3OQKgIc1iX8C48YKFms
+	 Ljt/NaPhWxJDvwQZkx90rAbYuZMOjuRew8YV/4eo=
+Date: Fri, 11 Dec 2026 16:42:10 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Jiri Slaby <jslaby@suse.cz>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: [GIT PULL] TTY/Serial driver fixes for 7.4-rc7
+Message-ID: <axwZ0omCWbVit01s@kroah.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -89,46 +54,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211151247.1591079-2-angelo.compagnucci@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 11, 2026 at 04:12:47PM +0100, Angelo Compagnucci wrote:
-> 
-> The MStar MSC313 and the later MStar and SigmaStar SoCs use a version
-> of the DesignWare APB UART with these differences:
-> 
-> - The USR register is at index 7, not 0x1f.
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
 
-IIRC the 0x07 is used as a scratch register. There should be no other
-(extended) register at offsets 0-7.
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
-> - The CPR, UCV and DLF registers do not exist, but the CPR offset does
->   not read 0. Skip the port setup that probes them, and set the port
->   type and the 32 byte FIFO directly.
-> - Gating the baud clock while the port is in use hangs the bus. Do not
->   change the clock rate in set_termios(), like for the StarFive JH7100,
->   because it gates the clock to do that.
+are available in the Git repository at:
 
-It all sounds like a really broken HW (integration).
-Where is the pointer to datasheet?
+  git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tags/tty-7.4-rc7
 
-> Add a platform data entry for the "mstar,msc313-uart" compatible.
+for you to fetch changes up to 9af3fc0f7ea64aeb53e17959d3249c6ff5ce6cfc:
 
-...
+  tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on G3L (2026-12-08 16:10:48 +0900)
 
-> +	if (quirks & DW_UART_QUIRK_MSTAR_MSC313) {
-> +		/* No CPR, UCV and DLF registers to probe */
-> +		p->type = PORT_16550A;
-> +		p->flags |= UPF_FIXED_TYPE;
-> +		p->fifosize = 32;
-> +		data->skip_autocfg = true;
-> +	}
+----------------------------------------------------------------
+TTY/Serial fixes for 7.4-rc7
 
-Can't we provide a hardcoded value of CPR instead of all this?
+Here are some tiny tty core and serial driver fixes for 7.4-rc7 to
+resolve some reported problems.  These include:
+  - sh-sci serial driver fixes
+  - raspberrypi 2 serial driver fix
+  - hangup ldisc bugfix which resolves a bunch of reported problems
+    recently, especially as numerous LLMs seem to keep tripping over
+    this and proposing totally crazy "fixes" that just aren't correct at
+    all.
+  - vt documentation bugfix
 
--- 
-With Best Regards,
-Andy Shevchenko
+All of these have been in linux-next with no reported issues.
 
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
+----------------------------------------------------------------
+Cosmin Tanislav (3):
+      tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on T2H
+      tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on G3E
+      tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on G3L
+
+Jiri Slaby (SUSE) (1):
+      serial: rp2: remove ports on IRQ request failure in probe
+
+Johan Hovold (1):
+      tty: reset ldisc to N_TTY on reopen after hangup
+
+Randy Dunlap (1):
+      vt: modify a constant prefix that looks like a ReST target
+
+ drivers/tty/serial/rp2.c    | 4 ++--
+ drivers/tty/serial/sh-sci.c | 6 ++++--
+ drivers/tty/tty_io.c        | 2 +-
+ drivers/tty/vt/vt.c         | 6 +++---
+ 4 files changed, 10 insertions(+), 8 deletions(-)
