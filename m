@@ -1,64 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008260;
-	b=jLkXaWcVWqqFKHnHWcebRHjxaWvtYoy/iKH/ijDYoJmp0AYjR1U0syL5Ez/1ft/bZ7qr
-	 CzUfm3p6uowiN0lpDMGcf+K+hHf1M+llMmNojUCRp0p43c9CDVXhSyUQx5UVGW04uUcwG
-	 MFOSHrzgLJElc+BmojvTD1OrhKGa4+eFsXkvuKGhzQuYfXCLYz+EPCKLpOgu7E62Fm6wX
-	 B+0T1ck6LtT/lCV8BIMltv8ZrYuMmUqILlBPlNFAS770UXMAfTCAHOxSpsgNtw/52Lc+2
-	 /SKqmsgx9ooLX0os688SeX+29U8pHnZZHgxABNq0bGSpBt8TARLZasEjq7mRKI1owxw==
+	t=1797011083;
+	b=A5Xzb3+XfRS26U1RnZrL5f5+ZtxfICBn+UFz3Ts6CXtL83AYpfJfoBOFJx8ZtkViJp6w
+	 pws7kk5uebDFGV8Xq3FiDUtz9ngzB+O7JcjTSPkgepPjJMxkX+iQwwVDv67eALHBkQUq0
+	 E+YPDRmPwT9e75zfKot9N0mAfT36HzVEajwoh/t3QEUG4NHt4NbwOgZT8LnjW0UbotMCK
+	 JFowB4VOt856E31fxp/k42lxtQXlI6KnnWUSDB/oSV5xw7vUdKwtRj3j2BGDZacBcPACq
+	 3h9XjOkgPtwpYXvVEh/kRq2JLZUfQyEwQavBg6qw7u2xM9aS0aIzoCr1/Thaumhp7wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008260;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=uXCh7JnUe12RaLqmeLl3gFVDrl/FOK/aFG9xBsaiZrs=;
-	b=gV2GQvP7qRPdw1fC8bvtvalcYtVxJawIgAwImEjqRBu4ueXKkYGfrVcjSqPHEERoOhNn
-	 cSjLXhiT61K+qJ0jcC+XGV1yETJ3aUR70ti2cj9/Y2soGRMVDjpw4AW8nVLrKxBnitzYC
-	 5VdR6D+Z0mKeWuOgQQu54VUnkF4MY2R1ZrKhG7FJIV0Ih2ToFq1b7H/btE0e72gZMar0I
-	 0t4q6jTen1gDYFzx47TusL+XD0c+XFEq6ljB6zpUnYJ/igNPD5R1BnJ6OjmLF/2YPl1rN
-	 spjpE/RIFYqhuYZMmO2g+vPMdRe8vDhRax6daFi2psTAI7l8Iz/daJ6S+rGwxZfB00Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011083;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ljzEvr4jjo6hj32Bwjtv3w+JG7nXXx87TNBxLnn60iA=;
+	b=RXViLJPUC51hzZq8nhUUetrWd7i3XNyPTl5ta8BgUUok6W/tdq3JtZrsb5UGxbTl0TaI
+	 iAoPlLRHryZBtsjPo4QuW+1ZaFoPMIM245/0d0ngVlpHcJsHdnn6pATnlxkAlngWJ0Gyd
+	 qdd56o++9v/Sv8xxw/osxIvvIdVWL35NiEvSUCtQaB9e6CQkXRkpd/xwEkuh0jILPeqAV
+	 c62+4zsmIRyq/T5GxXgbu8ulpp+RnqBINrJnvX6bV+XvPqCZJL02yq+S0OzFlf0LiJhpX
+	 /zrt7adbmI126zkVc2WwlZ9cFG6djwaQpsypiT7dXOH2nudyuzQ1SrgQy9eoQ4IUcSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrgIApd8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="a3J/kzHH";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JgLqzMab;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860E5606A31A;
-	Fri, 11 Dec 2026 16:57:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8632F606A31A
+	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 17:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8632F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrgIApd8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 626731F01562;
-	Fri, 11 Dec 2026 16:57:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008260;
-	bh=uXCh7JnUe12RaLqmeLl3gFVDrl/FOK/aFG9xBsaiZrs=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=RrgIApd8eL/ExAhrp5endBDLaV+pW1TqxcIF9GRxESPJTfepEA3uDzd04USyKce3Z
-	 OoidI8C3u3s9YPsHwog/dXQxdvR9aBqdeXkAB//FKpb1jDddNWVQj1bxzNBKkJjir2
-	 w2R0six72qfuT9tFVPSqGIpyf7OZSbXXFxN1BOceigPxRhKpjiOk5lY/6TvzV6/tgG
-	 bTxRF3+ttXElG+CIe36GnzhRw5FQo3D1h+beXKW1itaAjcUc0MPwvz9nF5kXX106rA
-	 NQ6B7qLIfI6a+VX8Nd8CsaahW8XaHTmp0n47pr8uJhGuk10hOV4RkDjCUI4Dcseoi4
-	 Vqryb22QzA+PQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BA1391B056;
-	Fri, 11 Dec 2026 16:57:40 +0000 (UTC)
-Subject: Re: [GIT PULL] TTY/Serial driver fixes for 7.4-rc7
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <axwZ0omCWbVit01s@kroah.com>
-References: <axwZ0omCWbVit01s@kroah.com>
-X-PR-Tracked-List-Id: <linux-serial.vger.kernel.org>
-X-PR-Tracked-Message-Id: <axwZ0omCWbVit01s@kroah.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tags/tty-7.4-rc7
-X-PR-Tracked-Commit-Id: 9af3fc0f7ea64aeb53e17959d3249c6ff5ce6cfc
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 609b219015c0351c774ad3057ea26766a0ae0315
-Message-Id: <179700825883.812748.18154647050441570453.pr-tracker-bot@kernel.org>
-Date: Fri, 11 Dec 2026 16:57:38 +0000
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Jiri Slaby <jslaby@suse.cz>, Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=a3J/kzHH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JgLqzMab
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBGuBNg787107
+	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 17:44:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=ljzEvr4jjo6hj32Bwjtv3w
+	+JG7nXXx87TNBxLnn60iA=; b=a3J/kzHH5ekqc7+7NVmlkwIJLUq/4eAmeRa8sk
+	PVvykEUogzYaH+d6xl4NK6nNzOOpB+veLX3mAEyZGo4gFF8r9xnCIMEZFDLoLGRH
+	064tE9TCl6tkEDxNUz9vcAGxedA7kZCJ7p7teNfgPA7UoTovRkCeRRTwPWyqBcyE
+	TJo1+Wzhd3EhcrXWkb1sBSxCWoDYlT852p8EU6Nh7JU14hUHFgHWOCjwoMr0f6ET
+	AqnKtdW1wqrDjn1b8t3L/z4iJIYwvY2GS8RGT9b0jgiJK1+59Vh8FPuBK8LuWlOZ
+	vQ4J4ivqLKaRm90ZMmDaoLmaPcbBpAu8iSy7e9cpFAOqEo0A==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbsv2mrq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 17:44:41 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e09abcc92aso789546b3a.2
+        for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 09:44:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797011081; x=1797615881; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ljzEvr4jjo6hj32Bwjtv3w+JG7nXXx87TNBxLnn60iA=;
+        b=JgLqzMabkoYpxFEo/7+0QNGairwQi+YxmnS5WfhUPoYL0rzuX83M3PAyiCkTxzn43Q
+         YzsDOqGfvXBy03BOmAnLMtE2/v4nNuU+ljOIgncVyOVeKkrU6tKreVNRSEF8DZJJYc5F
+         7HPx9+JWdQ/MxG72mCMFClz9KDVojUDZ7npJcfKfrMBWmhYKhdRMbxmEV3f/KX/nNP2h
+         LwPMPPgwOQQ2X8ca9AHv82YkVdENfg4yzHsI7VsFjxwikCpgs6pXyge2cmN0Psxdcd3Q
+         ZHLvyT+hqXYfCHtL3Q9AytzUaWhNiZ1M7XwVZL6ROEfF9IPE6556s/rN4zBQmbTJTkD9
+         aBaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797011081; x=1797615881;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ljzEvr4jjo6hj32Bwjtv3w+JG7nXXx87TNBxLnn60iA=;
+        b=loNgq4akN1d1dWqfSKo2IPybxAZ7S1AROkXBKB5S95hC4ka6FUQgxuBXSXOO94ksnX
+         wDnb+pTnJvWKz+FK9d2KlqJO6ufQUnUEydoTPKBA9vG2fLesgbtnpHKamXq6yVeI+bFH
+         0F4CHH5MaLTKzoH3D8tpPAufpfXt5HuR6zMOYP1oAlNxZIfkco333xZs3kVPUowFchgb
+         onyYcRJyYkXl/wkfUTT5G7UxOaizBpJddpCllfv2NrkkesP1VwFy3krIvsKeNM3C1TQH
+         sFvz+mpxb6jtXYrHY9XPW35KP2T+UFKY59Wz5Bfvj2w75ZCMOK7UNUWk60PHoIJLJ/dO
+         VqTw==
+X-Forwarded-Encrypted: i=1; AL+hErH7ZZ88esTPC1OarWY0nBKuorbjtv/tgv4pI1ak2MSzmw2TL8w2ojojMm23th0BPdnjJEk8/Z/GypnZy7Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYlKXDxK9Pv2PRNXeHm1/ecPKKV7TgGbDhBgKhNyVZ4Z84iZXf
+	Q6BVR7oT8MFN8ZK4bbQS852ypL8IDVkQAbTgltjyFFP8jvy3S72ZrP/nlGJTGg+GBqCBR5oZu0P
+	KrLaV9/Jlq9+UUg+KVmYo8lnKUCLmzMj2V8GHPbV34uwI0Hqdw0wYUW2Wxpy/YyOpyD0=
+X-Gm-Gg: AZFdTZcipWwpDq6mQTFmcBWybCpx6ZNKse2VJQVYj2W6+DEIxPy5lg4b2m5ILFci1e7
+	tWSGHcRbjyf5/nr3Z7N/PqyNOYKRBxjLgYQ1yIxPMqwlVTvpP119zHtwEDIaYegp15lpLTtdyiZ
+	NpjfcIBeqZC5ELpslkwf/ER8MWPx8gJroyTCz7gXBktPgS50dBdwa7luRdBSInEaHXu1hH03/Yq
+	VxHQDkCi3olRzyD5MMtRZoCufaHx0fkybtbpz5IcrkWd+mpkQCb8e/AGFLeB+a0MU7AfvQK4KV2
+	b2OzjuWiB05+6jWAAEQREwLNcNuUE3wi7FKh1d2DmIqcDV/HJjD1iOrIIdb2hxh8U5sYl2m9kz9
+	P7CYIsa1+rLCgOB2I0wbZJ4ME+Bc+6C2glrBF3DuXmduoggG512o99N7nTnsFDAXIpKSBZmY2Sp
+	miFN0RLpA=
+X-Received: by 2002:a05:6a00:9519:b0:874:705d:f649 with SMTP id d2e1a72fcca58-8e7c876a9abmr3314380b3a.43.1797011081077;
+        Fri, 11 Dec 2026 09:44:41 -0800 (PST)
+X-Received: by 2002:a05:6a00:9519:b0:874:705d:f649 with SMTP id d2e1a72fcca58-8e7c876a9abmr3314355b3a.43.1797011080489;
+        Fri, 11 Dec 2026 09:44:40 -0800 (PST)
+Received: from hu-ptalari-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f25506c7sm2236549b3a.42.2026.12.11.09.44.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 09:44:40 -0800 (PST)
+From: Praveen Talari <praveen.talari@oss.qualcomm.com>
+Subject: [PATCH v4 0/8] soc: qcom: geni: Derive SE clock configuration from
+ OPP table on SA8255P
+Date: Fri, 11 Dec 2026 23:14:28 +0530
+Message-Id: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -67,16 +115,148 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAH02HGsC/53PTU7DMBAF4KtUXuPKM2kdzIp7oMryz4QakjjYq
+ VVU5e44rYRYwKJsRnrS03wzF5YpBcrsaXNhiUrIIY417B42zB3N+Eo8+JoZCpTiUey5r/1C2vX
+ veqLU6dn2uktxuCUfBxNGHadJz8b2xLFDZXyDiNKwunRK1IXzFXw53HI+2Tdy86qsjWPIc0yf1
+ 4sKrL1/4wW44BKgBWPBeUfPMeftx8n0Lg7Dtg623lDwh4Lt3QpWRSiQqvWWrMA/lOZbAQH3/9J
+ UZe8NCCVx1zj1i7IsyxcCaA0N0QEAAA==
+X-Change-ID: 20260805-derive_clk_perf_tbl_from_perf_domain_opp_table-2f29ad32226a
+To: konrad.dybcio@oss.qualcomm.com, Sudeep Holla <sudeep.holla@kernel.org>,
+        Cristian Marussi <cristian.marussi@arm.com>,
+        Ulf Hansson <ulfh@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>, Mark Brown <broonie@kernel.org>,
+        Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+        Andi Shyti <andi.shyti@kernel.org>
+Cc: mukesh.savaliya@oss.qualcomm.com, chandana.chiluveru@oss.qualcomm.com,
+        arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-serial@vger.kernel.org,
+        linux-spi@vger.kernel.org, linux-i2c@vger.kernel.org,
+        Praveen Talari <praveen.talari@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797011074; l=4526;
+ i=praveen.talari@oss.qualcomm.com; s=20251114; h=from:subject:message-id;
+ bh=gwFOukTbqSk4rQUGeg8lL2ReyOCY4GDupNpX0LxBeXs=;
+ b=LJp59xTqoUmw6pi0uqJ07Jb/KuKV2KJnN0t7KYXMGiXGfJe5BJOEtUVVZo+1prZjYZPtwOCGx
+ JeXIX1SXeVeCtB5YmxUfZJhWfhh3iGii6PanZaooNRYCeWt4A5vqe/E
+X-Developer-Key: i=praveen.talari@oss.qualcomm.com; a=ed25519;
+ pk=NGK/88fjyHXgfhIKwag7+uIytOmyOypvZ/hDFaYPEss=
+X-Proofpoint-GUID: g3K0JjdYjbRlE12dWiN3KSKhybXPfo66
+X-Authority-Analysis: v=2.4 cv=EttHPicA c=1 sm=1 tr=0 ts=6b1c3689 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=2LTROXezBIF7KgQVBLEA:9 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfXxz0NIHlx/shZ
+ NqRYwZA+xit/PldyFEzSn5rmWv1JIHLJK9WfONeEGsCVFftO/pqLIIRymeSoLwV+fhwzdlHnG6H
+ DwB6Na1yFuQcSnwHCWPzUNiqpg9Tq9Udqr8QJ4RD1MYiWQyVWsN/tFNML/eBIzOScvyN7l0qA5w
+ Z7o15tBTljfJ/a5FQKxqClNEmaiS4ZS4IJ0Y+4zhqoXwXClx3zN1fNfze4dHjbESDZ658ewLHOR
+ C6yuw6DJGJ6yi1ZfEFiF42DvPfMLl6ye1mEuig146kGIkYQMtmu0F/ttx3/cfiMcNE32AAv679H
+ 5rMRcZqzMshEjY0u0Pnbtl/PactHH3mgusM5bM5k0oLfrP8Ld2c6Lys98nRjlIeGRJPqD9Q7Dkj
+ fOdhb78TpV4o/SuKb/BgKF0zQw5koRQJ86FhsfhB/TiX8Sc6g+D6PS+gWhnkxvreVBnWniMmdm0
+ +IPjW149cqxqdWXnnPQ==
+X-Proofpoint-ORIG-GUID: g3K0JjdYjbRlE12dWiN3KSKhybXPfo66
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA3MCBTYWx0ZWRfX0UdOXHKOJBct
+ kZruMvzklsRrsvr5KJK1iHqemlxbOenApHeNMFbCoGcD/DeUE7lemZB/tblbi8qFGntm3eA5jAv
+ u3CXMStyPZ/YCsby6xTMGefNjX18ma8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 adultscore=0 impostorscore=0 suspectscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 priorityscore=1501
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110070
 
-The pull request you sent on Fri, 11 Dec 2026 16:42:10 +0100:
+On firmware-managed platforms such as SA8255P, there is no Linux clock
+handler available to determine the appropriate SE source clock, source
+clock index, and divider values for a requested protocol frequency.
+However, these parameters are required when programming GSI TREs, where
+the hardware expects an explicit clock source selection and divider
+configuration for the serial engine.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tags/tty-7.4-rc7
+In contrast, platforms using Linux-managed clocks derive these
+parameters through geni_se_clk_freq_match() using the source clock
+information stored in clk_perf_tbl. Since the firmware-managed path
+lacks equivalent clock information, protocol drivers cannot reuse the
+existing frequency matching logic and instead rely on a direct mapping
+between protocol-requested frequencies and performance levels. This
+creates a separate clock configuration flow and prevents
+firmware-managed platforms from deriving the actual SE clock parameters
+required for GSI TRE programming.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/609b219015c0351c774ad3057ea26766a0ae0315
+To address this limitation, the performance-domain OPP table is treated
+as the representation of SE-supported source clock frequencies. During
+geni_se_domain_attach(), the OPP entries are used to populate
+clk_perf_tbl and related clock performance data, allowing
+firmware-managed platforms to leverage the same clock frequency matching
+infrastructure used by Linux-managed platforms.
 
-Thank you!
+With this change, protocol drivers can use geni_se_clk_freq_match() to
+select the closest supported source clock frequency for a requested
+protocol rate, derive the corresponding source clock index and divider
+values required for GSI TRE programming, and apply the matched clock
+through the OPP framework. This removes the dependency on direct
+protocol-frequency-to-performance-level mappings and provides a common
+clock selection and configuration mechanism across both firmware-managed
+and Linux-managed GENI deployments.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Signed-off-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
+---
+Changes in v4:
+- Collect Reviewed-by tags from Mukesh Kumar Savaliya on the geni-se
+  clk_perf_tbl and I2C OPP vote patches.
+- Rebase onto next-20261211.
+- Link to v3: https://patch.msgid.link/20261015-derive_clk_perf_tbl_from_perf_domain_opp_table-v3-0-5da1096243c9@oss.qualcomm.com
+
+Changes in v3:
+- Added a return check for set_rate.
+- Remove redundant source-frequency fields from clock tables.
+- Store the validated frequency in gi2c->src_freq.
+- Use it for OPP configuration and runtime resume.
+- Preserve exact source-frequency validation.
+- Simplify OPP level iteration in geni_se_domain_attach().
+- Keep level initialisation outside the loop.
+- Increment level explicitly after processing each OPP.
+- Link to v2: https://patch.msgid.link/20260827-derive_clk_perf_tbl_from_perf_domain_opp_table-v2-0-091697dbeb02@oss.qualcomm.com
+
+Changes in v2:
+- Add new patch to remove OPP rate reset from resource deactivation
+- Add new patch to vote source frequency via OPP for I2C
+- Compress the SPI, I2C and serial commit messages per review feedback
+- Drop a stray blank line before trace_geni_i2c_bus_setup() in the
+  I2C resource-initialization helper commit.
+- Link to v1: https://patch.msgid.link/20260805-derive_clk_perf_tbl_from_perf_domain_opp_table-v1-0-61171ab1cdce@oss.qualcomm.com
+
+---
+Praveen Talari (8):
+      soc: qcom: geni-se: Populate clk_perf_tbl with SE source clock frequencies from perf OPP table
+      soc: qcom: geni-se: Add helper to set SE clock rate via OPP
+      soc: qcom: geni-se: Remove OPP rate reset from resource deactivation
+      serial: qcom-geni: Use geni_se_set_rate() for source clock configuration
+      spi: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
+      i2c: qcom-geni: Vote for SE clock rate using OPP
+      i2c: qcom-geni: Use common GENI resource initialization helper
+      i2c: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
+
+ drivers/i2c/busses/i2c-qcom-geni.c    | 58 ++++++++++++++++----------------
+ drivers/soc/qcom/qcom-geni-se.c       | 63 +++++++++++++++++++++++++++++++----
+ drivers/spi/spi-geni-qcom.c           | 24 ++++++-------
+ drivers/tty/serial/qcom_geni_serial.c | 26 ++++++++-------
+ include/linux/soc/qcom/geni-se.h      |  2 ++
+ 5 files changed, 113 insertions(+), 60 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20260805-derive_clk_perf_tbl_from_perf_domain_opp_table-2f29ad32226a
+
+Best regards,
+--  
+Praveen Talari <praveen.talari@oss.qualcomm.com>
+
