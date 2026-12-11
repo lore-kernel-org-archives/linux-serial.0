@@ -1,57 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979819;
-	b=j5unPOqdkmTloWtYoXsbxZby9spXJRmDc4oL+8lu/P0rAWi3pe0gpuTUIF6t7CG8pjA7
-	 j9CDWCybZm7CmD/waykX/YPdYEyK2UqVCbOt7H9c0fdW/gKbnf0TXoWAfroLkzGPwyMwV
-	 OP5weheDV0K119WfVaFSYlYdGwQPrDsrvR4gdaz9MsGtDM7uUKJoSNGwhSHzkph/+HoKO
-	 dyrGOnfm1Ht4POt+uvRYs3XNog+1T0N36pRVvKBuZI0Sl7xClHJDBx1lZT/7yYh0WdKnZ
-	 HJJk2f5gQS6bI9BI4J768TzSyEDdZSnEZvOzFyOx8w42l9in1eAPgToZdJGvdyGKe5g==
+	t=1796979821;
+	b=kWlGmSGGD8hOGSALgOorDfxsMT92ZnPZaLy2HMYig1G4n4B0J1lc2m0xS2/ws4QNPAl4
+	 Mo8+irZffFAoxRbNTfTAFWbhzGCGYceowwX2fmlNe/vmJz1dOdzM74LLuoKsBYt9invJ7
+	 BRZG6oe5NEfTx3+Z7vA83o0ktYhtH9vyp7YUUdWeDoBkhZCmRulfQ8ZtcI8qUbVzicmxV
+	 xLq7XnzIY+cSo45Yh1zBkjINrMav/dKGZKKup2PKxA3gd50YG1vjiJW7o1wE1jOxO1T6w
+	 hWJw0IWFJ9m+mfqzvNvIb89rsHhC0Rm3A/aAyOuMKjwzrDQRwffhZ6WNZ4IGfWMfdlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979821;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GUqYapR9Ss2G2oeZyDyi1en0FbprIxazKbcQRFrbhAM=;
-	b=3FRAJABTRngvx013syLuVuXaSZa5iBFZORz+v1j3FbK6eLySJQ66Lc8NEHGEw2KijoGe
-	 to0SOLQxmeHvcASmPnRVnVKDDkkMVdgzZeQrhFKPG2IDDyP0znT/NjB9r1OZJj0sfldEe
-	 jOg2o4Uqs8muxLLDd2ZX8p1CO/wLrppEMOjvHcDqaW7gHtCDQxydOno4R0bwpCinMEisR
-	 I803LV4IYvQeXSszN6UTmZv4AJO+8KdrMvnZn/D6BuFBf/LITYVlSDexHsMfJY/RgHbA3
-	 LXych3dLy89kXB8AT9SFscXJSlipKGbq8mREJV1nPHdn7SA7jka9JkInb1T5Xe22SbA==
+	bh=jvBR13O8TV2KlzxKBYU5kZJR8ljSOh1Pt5XOelcaxdE=;
+	b=s+XpA96mV6AqTtuW4reNoLrj7W2UE7lwEmD2L8BibTIzmpcBNPu/LS0uUO2KtPsLA2da
+	 qwuvKltXFKz4qIOkCUPPCA9NhYOgIsvfBiSMrWPoJ/hCZ1aGVbmm4hlsvQ/+HVHO5uvih
+	 q2W/3EwCmK8mrwSkDsEf2mJ6SxD/zFDHOiByyyxqevQelS0Oi7Syrj1hg8TsWRRh2MwWD
+	 RqKhhs/gpFRzqk+1ylRBA/Z5crQbL+pLnkdi619DgMhSxIGWqsnmhqfLC/orb5i1a9HPO
+	 bWGLMiY9A1qn3C6vc2ygvi6P284KOaq4TUnbUD2f36UfAiaW+Xt+PAUwJoSI7LxaWQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fbMLA5Xp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMSlqAzX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72878606A695;
-	Fri, 11 Dec 2026 09:03:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA21C606A680
+	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 09:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fbMLA5Xp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68DDF1F00A11;
-	Fri, 11 Dec 2026 09:03:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMSlqAzX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA68A1F00A06;
+	Fri, 11 Dec 2026 09:03:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979819;
-	bh=GUqYapR9Ss2G2oeZyDyi1en0FbprIxazKbcQRFrbhAM=;
+	s=k20260515; t=1796979820;
+	bh=jvBR13O8TV2KlzxKBYU5kZJR8ljSOh1Pt5XOelcaxdE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fbMLA5Xp2QQjW51Sv8mIW0gLlgOJaExarnvckRKtH8gZVMkjvDzj10SXiaMFjOi2U
-	 fhAGLpWLUGhDOvd9xK2iBzzQbSvF2DlJTftELYlqaDB0bD8fmAkP60NzO674iD82jK
-	 bdmH4eUGFBTbDJ9j3GD/eA77MNug9x8wYNA3/66pn7dD7zFppj6QDaIe9ERu/8vDxK
-	 YSJAfvcQYdAAVpdx2uTrhT+dcWXAqZxq8hwNkWiaXP6uoj84EKRcq50FNXePkALXD6
-	 C0nnqMEl25MAIMC515oTyTbKn0gE5wvyRu+Qdi8FKJXvzEe/bFdru67za6h5HqSppf
-	 gdX2eHzAeQSsA==
+	b=NMSlqAzXMytxHomuK0TKf0T1c2WKky3Oa5S+ZwQmA2X00dKnkc0v+9KEPdV/9N4YQ
+	 LHu9MPnPacl+zuYg6yML+HjlUJM4zovSckAaes4J2eZAJSsSO/cTCa5SE8CyJKr2XV
+	 SGULscFcj7tSj17An40Ykvl8MjT9r4T2JVsg8Ld68Nh8R1H9J9bLhM7fn+SQzy7a3z
+	 O8ZJu8/qAsDpMj8l5OU7J+W9S/ymE8fBfKsY2x/fOjkbM460uRAWbm220sQjRsqLPp
+	 FDv29T6iviAX0MRqCGHBPsB3pkl+zQG1DAzm+M6Mzec/rmj2V7g/Lcf8r0kLX5LP3L
+	 ZOBNE8W8rO5jQ==
 From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: linux-serial@vger.kernel.org,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
-	stable@vger.kernel.org,
-	William Hubbs <w.d.hubbs@gmail.com>,
-	Chris Brannon <chris@the-brannons.com>,
-	Kirk Reiser <kirk@reisers.ca>,
-	Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	speakup@linux-speakup.org
-Subject: [PATCH v3 02/11] tty: speakup: release the tty if opening it fails
-Date: Fri, 11 Dec 2026 10:03:22 +0100
-Message-ID: <d810b4acb42d073542a78a1414d238f6858dee9e.1796975541.git.jirislaby@kernel.org>
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Subject: [PATCH v3 03/11] tty: tty_mutex: drop unneeded includes
+Date: Fri, 11 Dec 2026 10:03:23 +0100
+Message-ID: <eec311d3c126a7b909d04bb32f50b98ddc354287.1796975541.git.jirislaby@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796975541.git.jirislaby@kernel.org>
 References: <cover.1796975541.git.jirislaby@kernel.org>
@@ -66,46 +60,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When tty->ops->open() fails (or the driver has no ->open()),
-spk_ttyio_initialise_ldisc() only unlocks the tty and returns the error.
-The tty obtained from tty_kopen_exclusive() is never released, so:
-* the tty struct (and the driver module reference) is leaked, and
-* the port stays marked as kopened, so every later attempt to open the
-  tty (by speakup or by userspace) fails with -EBUSY.
+tty_mutex.c needs neither <linux/kallsyms.h>, <linux/semaphore.h>, nor
+<linux/sched.h>. And it includes <linux/module.h> only for
+EXPORT_SYMBOL(), for which <linux/export.h> is the proper header.
 
-Do what tty_open() does in the same situation (via tty_release()): call
-tty->ops->close() -- drivers expect ->close() even after a failed
-->open() -- and release the tty by tty_kclose().
+So drop the former three and replace the latter.
 
-Fixes: 1ab92da32e37 ("staging: speakup: add tty-based comms functions")
-Cc: stable@vger.kernel.org
 Assisted-by: LLM
 Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
-Cc: William Hubbs <w.d.hubbs@gmail.com>
-Cc: Chris Brannon <chris@the-brannons.com>
-Cc: Kirk Reiser <kirk@reisers.ca>
-Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
 ---
-Cc: speakup@linux-speakup.org
----
- drivers/accessibility/speakup/spk_ttyio.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/tty/tty_mutex.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/drivers/accessibility/speakup/spk_ttyio.c b/drivers/accessibility/speakup/spk_ttyio.c
-index 6bff78e3d872..0e0a6873f2ad 100644
---- a/drivers/accessibility/speakup/spk_ttyio.c
-+++ b/drivers/accessibility/speakup/spk_ttyio.c
-@@ -161,7 +161,10 @@ static int spk_ttyio_initialise_ldisc(struct spk_synth *synth)
- 		ret = -ENODEV;
+diff --git a/drivers/tty/tty_mutex.c b/drivers/tty/tty_mutex.c
+index 784e46a0a3b1..cf28c0ea3be7 100644
+--- a/drivers/tty/tty_mutex.c
++++ b/drivers/tty/tty_mutex.c
+@@ -1,9 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <linux/tty.h>
+-#include <linux/module.h>
+-#include <linux/kallsyms.h>
+-#include <linux/semaphore.h>
+-#include <linux/sched.h>
++#include <linux/export.h>
+ #include "tty.h"
  
- 	if (ret) {
-+		if (tty->ops->close)
-+			tty->ops->close(tty, NULL);
- 		tty_unlock(tty);
-+		tty_kclose(tty);
- 		return ret;
- 	}
- 
+ /* Legacy tty mutex glue */
 -- 
 2.56.1
 
