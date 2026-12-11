@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959761;
-	b=DYsz+AAcGMf6g4ymdNV6BmGaoAB7atga4LmjL/Eew61AkNkqN1lTMU6b+Xwf5OJZ4q3S
-	 p2Rnb42VL+yVUb1LPiALwwijyVcQvMC+wCuNQy/r0GajWcO5kpo7u96zmUb160z1dak2z
-	 wWF+UVIfr+d6KV/fU0IPf4SR9+pXAgx2qzNKoUk3Qh/ancQYoFSlLxDk2aaSJonDxUzv4
-	 GQMbF6dz6EQzKcJJab1NUaQQdcpJaXUlc06eQk9dKKUtSef0XsaH67zjHb1Ofdcs4zg5j
-	 /k0+CAiuGErSVZ/ZFJsiqzlpQ++0fi8T4RSCtcP+m3a8VCaHsAGhLF/QsnvJd0V/9eQ==
+	t=1796959764;
+	b=Br92xPc9ib5EZzlMyqlgnIIXb50LhCDqxsstSOOlwhREqSEIGTxS0k/+u591j8DN+5co
+	 lT5enE46I+3Il7+zbznsSA2yIvEwdT+on5n58WJG0Ns43rUywNZP+yEAnizX8B6G077MX
+	 +G91Ah0b4rrn922lH80+SFyCLwW+RASOszxvMDNocr7NQ9k9oy9Erty4s1JE+k4i88iFk
+	 RI0FdUHlwLn8I9fnHliFfD99cWFJhduupIdJQ8gCEQex9XBLYvq31hBabtdZ8f0YIRhp5
+	 hTF52HwfKS8/ENsAyufL47bnPYWRcxZx2KKLz4+rL+7FCVD5SyVNs15B1aBuxGgRPPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959764;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=eAcwqZHxwNnd+zRkVxinCNzpuLXROXYdwbrw4iepR/c=;
-	b=zrcKVZqWhxdQFRmLV0Uh7hJjopkzdtNPNmCs9KzhMOtxvdZkrhA0G8Vyw6QRVVktShZg
-	 WGdt9gAZ7qZIeESoUxOwVEN16jzLVM7simbUeGJHCknyNhBXyhhH4npQbVsPGVOX+0u3h
-	 IM+UUKabmO+5fRj5ZGdQrmt1x5DgWNr33ESbLXxMG8us1dZesXyzoLH2hNU1z1HvuwzU1
-	 D6vER7FvHj1MeAmt3otQPFj4gJQTR07E6uOByTeZgb/m1qX6P+qI9WGa8O9U6UJdVBTr5
-	 znxjpiAST9KX1YFSq1UNPTZizOXCijPUNADgeRdeXQKshxYCTHJ5OxFfEfx0X+dUUZw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ivk1ADTCkgAN+hvNKkQONddMyqYoj+i002dDzd5+SK4=;
+	b=c3a2TK3DSl4U6dYarNv3/LKS1h93HGlWhclJ5t0YH2clI+ZlFiy5aCCWTya8Aqc4NAOZ
+	 T24R4n68w+/2omxDw1Iv96ZyUAwcLecLwaaskqkKAlggXZ+xQoH8vrlwAG8tZT/FTdgzP
+	 dn5Apk/HDxFy5F6EDeeBbIUhCbT04vK3aCz6dwRdjA93OcR/JLw9qYf/H/vWeFr9jNabe
+	 0cEyUt/mw5iIS+pA1womCHfYhh2jpLJ9WgU8jBNhvzW4BKwwXluwDSUIWHxNRTF/hdYeD
+	 onIpciyfelQe52aMtSbssBW6SKuTgoPdz0Ekw7Np5AuhMztST4gct7ozab3rLGQcLyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cG5GsY1N;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="YHd9oS/3";
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2606F606A31A;
-	Fri, 11 Dec 2026 03:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2606F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEAE606A330;
+	Fri, 11 Dec 2026 03:29:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FEAE606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cG5GsY1N
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YHd9oS/3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=eA
-	cwqZHxwNnd+zRkVxinCNzpuLXROXYdwbrw4iepR/c=; b=cG5GsY1N76JtMhsMFJ
-	xVquhVvuegQQlS7aDfigcZ/asQ683jFffHB2nw6G595TNOvsvrtRmdugx/J7c0i5
-	kWDKulFUXvmC4d97FqgedPTYIhtNlRBNqkwnnwPWcIAdVaxvLusg2QCR+vr5Co1r
-	GYWesXCY3LfhgERCALNbddVU4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iv
+	k1ADTCkgAN+hvNKkQONddMyqYoj+i002dDzd5+SK4=; b=YHd9oS/3luTEEgMiIQ
+	WLZmAE5NbzNpvpX8wOrVZ7xOrC0/ZUyWCmKt300gujhxZtzGjJv216B3JFI5OhFi
+	V5JxKIakWzZNzZZ6muu8Z+0R7NWBMcJANwCJGgKs/Xw3TC/kzkN+cX6uGfig3yIg
+	M28DaROFxHoZ56x6eqHwkpArg=
 Received: from LUOBO-DINQG8T.hobot.cc (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wA3FBDvbRtrglGaNw--.16458S2;
-	Fri, 11 Dec 2026 11:28:50 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnr6_8bRtrTJKBNg--.64964S2;
+	Fri, 11 Dec 2026 11:29:04 +0800 (CST)
 From: Rui Wang <wr574332525@163.com>
-To: andriy.shevchenko@linux.intel.com
-Cc: ilpo.jarvinen@linux.intel.com,
+To: ilpo.jarvinen@linux.intel.com,
 	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
+	jirislaby@kernel.org
+Cc: andriy.shevchenko@linux.intel.com,
 	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	wr574332525@163.com
-Subject: Re: [PATCH v3] serial: 8250_dw: Handle fractional divisor rounding carry
-Date: Fri, 11 Dec 2026 11:28:46 +0800
-Message-ID: <20261211032846.631-1-wr574332525@163.com>
+Subject: [PATCH v4] serial: 8250_dw: Handle fractional divisor rounding carry
+Date: Fri, 11 Dec 2026 11:28:59 +0800
+Message-ID: <20261211032859.646-1-wr574332525@163.com>
 X-Mailer: git-send-email 2.53.0.windows.2
-In-Reply-To: <axrIr1ESIQmVjWMW@ashevche-desk.local>
-References: <20261210113646.418-1-wr574332525@163.com> <axrIr1ESIQmVjWMW@ashevche-desk.local>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -68,61 +65,87 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wA3FBDvbRtrglGaNw--.16458S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZrW5uFy5uF48WF18ury8Zrb_yoW8CFWUpr
-	Z8Kr1qkrWkKF4Ik34vyw1kuFZ5CrsxJa9rur15ArWUua15GF4SvF4IkFWY93s8uFnYy3WF
-	qr4Ut34DAa1jva7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU0dgXUUUUU=
-X-CM-SenderInfo: lzuvlkittskjqv6rljoofrz/xtbC9RM50WsbbfPxOgAA3r
+X-CM-TRANSID:_____wDnr6_8bRtrTJKBNg--.64964S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4xWF13Ar1xXw1UAw48Crg_yoW5AF47pF
+	Z8KrWFyr1qqa13Gw12k3W3XayrXa97Gr42gr17KryYywsIvF12krWfKa4jgr1DCr9IvF1j
+	qF13XFZ8C3yjva7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEQJ5UUUUUU=
+X-CM-SenderInfo: lzuvlkittskjqv6rljoofrz/xtbC9gI91WsbbgL4dAAA3M
 
-Hi Andy,
+When the fractional divisor is close enough to one, rounding can make
+it reach one. DLF can only represent values below one, so writing the
+rounded result directly loses the carry and programs a divisor smaller
+than intended. If the integer part is also zero, the resulting zero
+divisor disables the baud-rate generator and prevents serial communication.
 
-Thanks for the review.
+Carry into the integer part and clamp out-of-range divisors to the
+largest value supported by the integer and fractional registers.
 
-> No, just explain the condition what will lead to this
+Fixes: 701c5e73b296 ("serial: 8250_dw: add fractional divisor support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rui Wang <wr574332525@163.com>
+---
+Changes in v4:
+- Describe the rounding condition in plain English and remove the
+  numerical example from the commit message.
+- Explain why the integer clamp remains outside the carry branch:
+  truncating the minimum baud rate can admit an integer divisor that
+  already exceeds UART_DIV_MAX before any fractional carry.
+- Refer to UART_DIV_MAX in the clamp comment instead of making a general
+  statement about DLL/DLH widths across all IP variants.
 
-I have rewritten the commit message in the prepared v4 to explain when
-rounding a fractional divisor close to one loses the carry, without the
-specific clock and baud-rate example.
+Changes in v3:
+- Shorten the commit message and explain the checks in code comments.
+- Drop the redundant serial_reg.h include.
+- Separate integer and fractional calculations with a blank line.
 
-> This should embed the below check, no? Or do you expect that quot
-> can overflow even before this increment?
+Changes in v2:
+- Saturate divisors above UART_DIV_MAX after carrying.
+- Base on tty-linus and check applicability to tty-next.
+- Extend arithmetic checks to the integer divisor limit and beyond.
 
-Yes. With uartclk = 115500000 Hz, a request for 110 baud passes the
-minimum-baud check, but the divisor calculation gives:
+v3: https://lore.kernel.org/r/20261210113646.418-1-wr574332525@163.com
+v2: https://lore.kernel.org/r/20261209121737.1855-1-wr574332525@163.com
+v1: https://lore.kernel.org/r/20261209113600.446-1-wr574332525@163.com
 
-    quot = 115500000 / (16 * 110) = 65625 (0x10059)
+The divisor calculation is unchanged from v3 and v2; the arithmetic
+model previously passed 35166 checks. No full kernel build or hardware
+testing has been performed.
 
-This exceeds UART_DIV_MAX (65535). Only the low 16 bits are written to
-DLL/DLH, so the programmed divisor becomes 0x0059 (89), producing an
-incorrect baud rate. Keeping the check separate handles both this
-pre-existing case and overflow from the carry.
+ drivers/tty/serial/8250/8250_dwlib.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-> Does it stand for all variants of DW 8250 IP?
+diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
+index 9bb02a4ab11f..3e80749db26f 100644
+--- a/drivers/tty/serial/8250/8250_dwlib.c
++++ b/drivers/tty/serial/8250/8250_dwlib.c
+@@ -31,7 +31,26 @@
+ 
+ 	quot = p->uartclk / base_baud;
+ 	rem = p->uartclk % base_baud;
++
++	/*
++	 * A fraction close to one can round up to 2^dlf_size, which DLF
++	 * cannot hold. Carry the extra bit into the integer divisor.
++	 */
+ 	*frac = DIV_ROUND_CLOSEST(rem << d->dlf_size, base_baud);
++	if (*frac == BIT(d->dlf_size)) {
++		*frac = 0;
++		quot++;
++	}
++
++	/*
++	 * The integer divisor may already exceed UART_DIV_MAX before the
++	 * carry above, because the minimum baud rate is rounded down.
++	 * Clamp both parts to the largest supported divisor.
++	 */
++	if (quot > UART_DIV_MAX) {
++		quot = UART_DIV_MAX;
++		*frac = BIT(d->dlf_size) - 1;
++	}
+ 
+ 	return quot;
+ }
 
-The Synopsys UART product page explicitly lists a 16-bit integer divider:
-
-https://www.synopsys.com/designware-ip/soc-infrastructure-ip/amba/uart.html
-
-The DW_apb_uart 4.05a databook also confirms this:
-section 5.1.3, Table 5-7 (page 140) defines DLL as the lower eight bits
-of a 16-bit divisor; section 5.1.5, Table 5-9 (page 144) defines DLH as
-the upper eight bits. In both registers, bits 31:8 are reserved.
-
-I also checked the in-tree users of dw8250_setup_port(), namely the DW
-platform/ACPI and Intel LPSS drivers. Neither overrides dl_write, and
-the default writer masks both register values to eight bits:
-
-    serial_out(up, UART_DLL, value & 0xff);
-    serial_out(up, UART_DLM, value >> 8 & 0xff);
-
-Thus the divisor write path used here is limited to 16 bits. I have not
-found a wider-divisor write path among these users. The updated comment
-refers to UART_DIV_MAX and explains why the clamp is separate, rather
-than making a blanket statement about every DW IP variant.
-
-I will send v4 separately.
-
-Best regards,
-Rui Wang
+base-commit: 9af3fc0f7ea64aeb53e17959d3249c6ff5ce6cfc
 
