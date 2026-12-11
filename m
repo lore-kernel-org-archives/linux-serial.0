@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975381;
-	b=f07K2C2AuZiU6k4RE4+f8ldKkpxScBQHKD9C4osC7fV7QFoFLTx14qIWoZZ5TZ+ck/UR
-	 ZAJw4PcdB/QrKo7T8bB5L8X3M/fKqKbjkpRGnk0S8mzMZnO2h5T3tCDV3u2Ce6kEmtvcN
-	 B0WyoShJc/M83dB8cGXXs+f86HNJBZFqFnFLk6xlg9OLHgImvIP+s1Yi7SJnokRD3Hcpm
-	 pOTr7rqf51gzabSY/yc+0F7shA/PZ+yaI1aH4hjQfpf3uvJuzR+HtZI7IKTHjOePolee7
-	 p91pnZXMLfTuSQ1AVrFgj47NmksQ55hMHnU2LXh1yJO3VYoBei6MkR2Olu2TXy4k4jw==
+	t=1796975481;
+	b=h3BJQvnPPr+V/idZ7IyRM+L2LmkoycpwID7l81N0jP0Oh4HA1c3LkudBE8VXtx8uyPmW
+	 nOJnkdYvzoshX5qdY2HMxOmzS46NbvqT4fT3wBL4Vp4IkXK5a5zXVEtsi0DNdKoQK2BMm
+	 zotKNdYWwl8tqdGs7FusFicr6O4giN9jL389Rn+L/ZGAjY9BZQ6N8c6xH02OMjApc7cfM
+	 LS7dbbJRwTHVxJVe+vhrt8DalVZ/HF4VBPAE9k2jB3snvE89vMTg4JyL3fQ9Bvg3E0Pkd
+	 vkttZ5R/aRxLCvVhDBEfxZwgMyt2KkLVOtyxRoJ0WSnbfszc75+r0qf0T3jAvrJP7tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975381;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=2e74VlazCSMkrbo3j8nNQwu7zUuD1bICXyzqsXvO/IQ=;
-	b=TCZBplH7zhnLHWB5snbAQE+4N7c8WKzwN2yyxXpAkVmscRD3r0zjlmB6ejLV3x8rDZpa
-	 pqVhNHzxCMc4r0kQIP1+PRkGs4r8JmYf/MCcSrvs4iVKZpfSKfXnoIHiks5uS6oghmBLh
-	 XEEt1qYb9tzQqXKIm4f+6w9iPmRioEabL2/+mCMksyguW9mo+AUT5sWmurhd+Unxe6PK0
-	 2mQknMafBASjLwBUoRxMM6XK8/nH+kE2c6OKo4NfG1TUx67hlCTGyKS0/NuLIcJsdtAqM
-	 VcbNVR7/vkndgkwY+DMFs8scc5wkv8e7f4SAtAukIa2OAFEdlFSel+YI1GkraRzDXNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975481;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qsacNIXu8u2H4lUSrj68NAUPixuFCLLU9GudcdQayvA=;
+	b=RIHixyWhdnV4YbtPZ/aW3DHo+AI8HROtmB/dl2/G3YksJlLgkxadcqDF0t+FWknrZu7g
+	 7iqw/QEr42XUrizoKOQBab2cdaQ8XXIOB/UOEFfE6dT3fWF9lyqPGPnenW9xVu9t+CLqs
+	 b0apuETpYvXxworJBSDDJGDucONR+N04b1VJtOFGakCsfN9eB3GDzQUmTywapfw7t3cc3
+	 jlEQONlC5cRMaPUrDHWA3WNY+aFbRGvd2rrDJbXuf8VOWkF5xwwe9tpn6Kd2yNy3Sb6hp
+	 lhBlBz5Eq329nNl24K066NMkYcWh52udkhlisgyui7yO8lX6dQKvRqso13oiWRN2hUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADgpkcOf;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23EFB606A31A;
-	Fri, 11 Dec 2026 07:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23EFB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmzL6uGh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813F9606A31A;
+	Fri, 11 Dec 2026 07:51:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADgpkcOf
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DE9AE143D;
-	Thu, 10 Dec 2026 23:49:36 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BD4CE3F7B4;
-	Thu, 10 Dec 2026 23:49:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796975379; bh=w/FTprgSj42mbyU07Q+nS0EDw0d4q/dTlUoLSHWiQIg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ADgpkcOf8/9pLnnnD5fDJI/ay6R8ZCfCfmx4tuZCFnGpo2HqHUmsuDXT9PZzu+Ds/
-	 0Oco14aVcQmU0PWuz4bJcq7UdzjaMuLs7Iy6i2A/CYBcKr9aEktC8YYW7R45g7KjuF
-	 vtFJvPG28w2gUXyLkUSHkzTvxthmUCokUM0dErfQ=
-Date: Fri, 11 Dec 2026 07:49:33 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Jelly Jia <jelly.jia@cixtech.com>
-Cc: John Ogness <john.ogness@linutronix.de>, Petr Mladek <pmladek@suse.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	cix-kernel-upstream@cixtech.com,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>, printk@lists.linux.dev,
-	linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI
- timeouts during resume
-Message-ID: <axurDbZy_o9GOanX@pluto>
-References: <axkojoXFqfR6LI0f@ubuntu>
- <874iclzceu.fsf@jogness.linutronix.de>
- <axp768dsfhNBI0vf@ubuntu>
- <87y09xxitd.fsf@jogness.linutronix.de>
- <axuZ4Axpj/f2TeIc@ubuntu>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmzL6uGh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 567561F0092B;
+	Fri, 11 Dec 2026 07:51:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796975481;
+	bh=qsacNIXu8u2H4lUSrj68NAUPixuFCLLU9GudcdQayvA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FmzL6uGhD/Dwv6a1NIJd+BkHr8sU4FWtpyFHGET1KJO8lJqzkSENSj7hamLVBbyD2
+	 FMUJVH5tzh9jEWoMYh0b5883xn9d+BOgb6uYE2ATXKOAU2n/qGKWexEDKzKiBMXRmj
+	 j6WePVczbMJaW5M1R0grPFdzdd88859Hd/XSgKodQ3oB+4PgGcq6fXyocljV0kuINc
+	 heCJCeVUB7ZYGzX1j+qvSljBGkJ1nA+djghY17UNaOktzU634hgLWljt3aMrVS0yE8
+	 2kF+Vvdvv5zvrjNNuwItbRDju8MsFAEE1/joxXiXQKybdArm+6AAdjFJzoKADAKzhB
+	 8yjEC1NLVAEiw==
+Message-ID: <76c5902b-8bf1-4c8a-941c-cd43a2f44b02@kernel.org>
+Date: Fri, 11 Dec 2026 08:51:17 +0100
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -71,60 +51,91 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axuZ4Axpj/f2TeIc@ubuntu>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] serial: samsung: Fix clock name buffer overflow warning"
+To: sindhukapuganti@gmail.com, gregkh@linuxfoundation.org
+Cc: krzk@kernel.org, peter.griffin@linaro.org, alim.akhtar@samsung.com,
+ linux-serial@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261210204718.290615-1-sindhukapuganti@gmail.com>
+Content-Language: en-US
+From: Jiri Slaby <jirislaby@kernel.org>
+Autocrypt: addr=jirislaby@kernel.org; keydata=
+ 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
+In-Reply-To: <20261210204718.290615-1-sindhukapuganti@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 02:36:16PM +0800, Jelly Jia wrote:
-> Hi John,
->
-
-Hi,
- 
-> Thank you for the explanation and the suggested patch. Agreed that
-> recorded messages suffice for timing analysis of successful STR cycles.
-> We still need the console to retain a diagnostic trail if STR hangs
-> before normal console output resumes.
+On 10. 12. 26, 21:47, sindhukapuganti@gmail.com wrote:
+> From: sindhu Kapuganti <sindhukapuganti@gmail.com>
 > 
-> On Thu, 10 Dec 2026, John Ogness wrote:
-> > ... only disable the IRQ for
-> > the serial driver.
+> The clock name is generated using sprintf() with a u8
+> clock index. The existing buffer size may be insufficient
+> for clock indices requiring multiple decimal digits.
 > 
-> In our failure, printk runs inside a GPIO hardirq and under
-> wakeup_irq_lock in pm_system_irq_wakeup(), with IRQs already disabled.
-> The saved I-bit=0 in our original report describes the interrupted task,
-> not that handler. Skipping nbcon's local_irq_save() would leave this
-> state unchanged, so the pending SCMI interrupt would still be blocked
-> while the handler drains the console backlog.
+> Increase the buffer size to accommodate the maximum
+> formatted clock name, including the null terminator.
 > 
-> > Is this the kind of thing you are expecting or am I missing the point?
+> Signed-off-by: sindhu Kapuganti <sindhukapuganti@gmail.com>
+> ---
+>   drivers/tty/serial/samsung_tty.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> Our thought is to defer normal-priority nbcon output from interrupt and
-> IRQ-disabled callers while console irq_work is blocked during deep STR
-> with no_console_suspend. An IRQ-enabled task or console resume could
-> print the buffered messages later, while fault diagnostics retain their
-> existing behavior. We accept delayed serial output for those ordinary
-> messages.
-> 
-> Would this be a feasible way to handle the reported failure, or is there
-> an existing mechanism or a better approach you would recommend?
+> diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
+> index 7ce8f2f993e2..2578924680b4 100644
+> --- a/drivers/tty/serial/samsung_tty.c
+> +++ b/drivers/tty/serial/samsung_tty.c
+> @@ -1335,7 +1335,7 @@ static void s3c24xx_serial_pm(struct uart_port *port, unsigned int level,
+>    *
+>    */
+>   
+> -#define MAX_CLK_NAME_LENGTH 15
+> +#define MAX_CLK_NAME_LENGTH 17
 
-I maybe missing something and say something obvious/stupid now...
+How many times will I see this.
 
-...but if all of this is needed for debug/triage purposes and the induced
-SCMI timeouts are the only noisy issue (i.e. you are NOT trying to solve
-the generic problem of the slow-down caused by the overhead of the flood of
-debug message), cannot you simply raise the SCMI transport timeout in your
-test setup using the available binding (arm,max-rx-timeout-ms) to a point
-where you can debug easily without timeouts...because I assume this is
-anyway not anyway something that will end-up in production.
-(...also brutally patching desc.max_rx_timeout_ms in the related transport
- could make it if you dont have the binding supported in your kernel
- version)
+NACK
 
-Moreover, if testing with a huge timeout does not make the timeout go
-away we may have other problems to investigate...(not that it is what I
-am hoping for :P)
-
-Thanks,
-Cristian
+-- 
+js
+suse labs
