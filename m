@@ -1,51 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979824;
-	b=V0c/5iqlMzJUBg3gfEwht3lPJPjvSzWMgB32ftKIsg7i0KQpl1GqA88KWJ4vCYx2lGuY
-	 U9cWl2wLQFgBjGLLqupe0peLx8lhX5vAvNnT3B7jzPi2ullZpn9cxPUbSvc8/qhKKbXV9
-	 Ic8UshBmpwXCUC9n8E0beHQ23XnYkzV+BLuEff53y9UeedTrIGRH4dVpd66DB6ZXwIZz1
-	 sk94zx7purTYlgxRpvgG8aY6xTjscsDLFPaoeVTQWpifUOF9PPIOHfTVk9JZGQRt881ga
-	 bwCGCic3QI+xL3QoOK7H3QflOaknclgWd+4mJUDkEpZ0XYKplfFtVheS4TeY/ukE1PQ==
+	t=1796979826;
+	b=y1ek+A3uf09JliSZ148XpiPKrTvKPkGxoikKv85rp8VafNOnT7N/55YEW/a+fePkib3O
+	 cnRI3XjfpKnfmw1DJLA31acGC0qXj3WZQGo1XCS9trV2XS6PIM3bfKZ5UhSs3inAVAMb3
+	 wGSik+0QJHZZyLLMf9bg9YB7Dwr2ofNftHE0qiBxD0ODhQkKX+bQnJZOZpbQW9pM86O2C
+	 Ou5RU8dfceJmfo9f4+diWUDY8+HfZvU0oi+sNcpHecfQlCCvFePZk32Nz+3oEb5rdjNze
+	 W3P6EpA4uZbJ7oMqn94aI1ulkiZdUZw8nGqR9wipMr8KObOd6ZMHxGoVgGnHcgr72Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979826;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Z4PClQKkeqHcka6K1quK4+v1EFsUvOwdafX5mxtxQz0=;
-	b=bGUhjxAQtrij4fbWIYwWnEkc0r/ruvVjUGb5OdEx59jOlQobP1EgnHXk62PR6ktr7KR+
-	 QtwSSm7VsWUxc1P8hV/bMzrtbGHtlCj7QyQFv+R09IHJaSyDgyH4r61N/4KaW1AK1NSi0
-	 RvHD+Wgmuu7ZBccq7RUiwHiaMxBLDJ4yp/WIbl1/IIdkCj7bWURFunRDDv9GQbcw3Pl9Q
-	 WHkPq/LXlmX5kDVdlF9lOzcxCdIs9WV/7IhsFI3U4/o+K1GDxzR5XIAJ7sKHnF714V5ET
-	 26uuI2u/CBgEwCTAC2QHCYzpPdtaZXOfeP/6ID47wiatoP1n/apUQjI4mYEwbVAK/Sg==
+	bh=WvfTGPqNGpuAVbKiS5t3bkr6xl/CCOLKzeGxLjcLcGk=;
+	b=auQUv401S9x36iLft9GrNrjXGlhnaxC8Eq+Z/U7oXzU3S/eDnfvxiNf4ibjUJcAxuOej
+	 J4xYR0y27WurJz6RzWPPNkBWss6URqBOK7wAS3bhK8CDdnOnELhth/+GH9SqO0A18iJTk
+	 SpVxYEl7sK3rppZkfEBkp/jpDrzUpXnFZoMYNwmqERNq6FGlHb+tcvf7fLFZGUxyAaRef
+	 big25u5khHHRzTlJKs2hyUYFvLxeak/+qCzWo/qeaJZ2dm3rVDJoY6gpDfOLGwYez/HqL
+	 K4ZcyDZlqIiPCg+7pN2qAxaUFcKBz5E44X81/vcuR4UOkzG5Tq5wBrmJLl3A5ETcjnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbQM0Mnr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N4KMM8yL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C177606A32E
-	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 09:03:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C40606A33B
+	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 09:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbQM0Mnr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3062D1F00A04;
-	Fri, 11 Dec 2026 09:03:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N4KMM8yL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75D381F0092B;
+	Fri, 11 Dec 2026 09:03:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979824;
-	bh=Z4PClQKkeqHcka6K1quK4+v1EFsUvOwdafX5mxtxQz0=;
+	s=k20260515; t=1796979826;
+	bh=WvfTGPqNGpuAVbKiS5t3bkr6xl/CCOLKzeGxLjcLcGk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FbQM0MnrOE2vy4YV0ouJEMXXk1R/SskT2bkvUMGD8NtLaDKDATZEprrB4T+t5I+zk
-	 0+gGI8DprwY6WBOJ+WaWvUPrFwpeRZfmC+Y3xJNUHDyZJs4T8hJCPHDzYb+UNGeQvS
-	 V5yndAyVJ6cNs4Q6hV5sR9Y1nWTQIZLboBs/fIf8JnFRaVfTxovPSaRqpDZpKOIpTh
-	 LSj7WGJF1B5O64ycfR89WrfM8HgblLG41eGO9Eki8DDlGz44ZsKzEturJ7HaLKyKPz
-	 Wd8qxnirrLCxiUZYlYDNucXKDbrjfrTcHndBTrqxNwwjJYg2nyjDbKdaQpYTve7Cbk
-	 C7hxsjbdaVxrA==
+	b=N4KMM8yLsPTbGYb4XKl2SENCkdckTpVCyUkM4vVy7ijxic/SomgU+K6yZtuQbs4Nx
+	 jcjpdfiB+9+zlRMEt/G72CXO51r18YJNdtg4PYi610wChAV8vECKH+j5ChWm1hJDB7
+	 Ebu24JeXShVWDIfTCfY3nws9D9D/Dj9ollUUx9Rbu86yq/dXFM+onKcVom1KvPfySi
+	 kuwwCKh91Py3u63HJUOGIC8NUT0Bc+qpHjzKR0Lwz6+8vYYmlPbjzMJO+Je0hx2d9x
+	 6hqRomB2KWsCsfBV4S9uV+AEl8YoHnT0ASK3Zjr9GfSlqnV/uvgE7v9bYs9f/zXSC4
+	 N8tdPmW+WWelQ==
 From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: linux-serial@vger.kernel.org,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: [PATCH v3 05/11] tty: amiserial: eliminate tty_lock()
-Date: Fri, 11 Dec 2026 10:03:25 +0100
-Message-ID: <f34980f9d7e2dc5b2fcb52f27ee5d02e99d28af2.1796975541.git.jirislaby@kernel.org>
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+	William Hubbs <w.d.hubbs@gmail.com>,
+	Chris Brannon <chris@the-brannons.com>,
+	Kirk Reiser <kirk@reisers.ca>,
+	Samuel Thibault <samuel.thibault@ens-lyon.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	speakup@linux-speakup.org
+Subject: [PATCH v3 06/11] tty: introduce and use tty_close()
+Date: Fri, 11 Dec 2026 10:03:26 +0100
+Message-ID: <0cf182541fec9ab4d670a0f2e7ae5fc1a3b0f08f.1796975541.git.jirislaby@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796975541.git.jirislaby@kernel.org>
 References: <cover.1796975541.git.jirislaby@kernel.org>
@@ -60,245 +66,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-amiserial historically protects get_serial_info() and set_serial_info()
-by the big tty mutex -- tty_lock(). This is the last tty driver using
-tty_lock() for its own purposes.
+Kernel users of ttys (speakup and serdev) open a tty using
+tty_kopen_*() or tty_init_dev() and close it again by:
 
-The data being read and written there (port->close_delay,
-port->closing_wait, port->flags, state->custom_divisor, ...) are tty_port
-properties. Other drivers (serial_core in particular) protect them by
-tty_port::mutex. So switch amiserial to state->tport.mutex too.
+	tty_lock(tty);
+	if (tty->ops->close)
+		tty->ops->close(tty, NULL);
+	tty_unlock(tty);
 
-But tty_lock() served one more purpose: it serialized set_serial_info()
-against rs_open(), rs_close() and rs_hangup(), as those are called with
-tty_lock() held by the tty core. set_serial_info() can call rs_startup()
-which allocates the xmit buffer and initializes the port, while
-rs_close() and rs_hangup() call rs_shutdown() which tears that down.
-Without that serialization, they could race and corrupt the port state,
-leak or double-free the xmit buffer.
+followed by tty_kclose() or tty_release_struct(), respectively. This
+mimics what tty_release() does for ttys opened from userspace.
 
-It also protected port->tty, which set_serial_info() checks to refuse
-a hung up port.
+There is no reason for these drivers to know about tty_lock() and the
+locking rules of tty->ops->close(). So introduce tty_close(), a wrapper
+doing exactly the above in the tty layer and convert all three such
+sites to it.
 
-Therefore, take tty_port::mutex around setting port->tty and rs_startup()
-in rs_open() and around rs_shutdown() in rs_close() and rs_hangup() too. This mirrors
-what the tty_port helpers do (tty_port_open() and tty_port_shutdown()
-hold port->mutex around the activate and shutdown hooks). The lock
-ordering is the standard one: tty_lock() -> port->mutex.
+Also provide a !CONFIG_TTY stub next to the existing tty_kclose() one.
 
-In rs_close(), extend the locked section over the whole port teardown,
-i.e. from the receive interrupt disabling and draining up to clearing
-port->tty (moved right after rs_shutdown(), nothing needs it after
-that). Similarly in rs_hangup(), cover the deactivation and clearing of
-port->tty too. Otherwise set_serial_info() could reprogram the UART by
-change_speed() while the port is being torn down, or start the port up
-again by rs_startup() right after rs_shutdown(). Like in the tty_port
-helpers, the ldisc and buffer flushing (incl. tty_port_close_start()
-and tty_port_close_end()) is kept out of port->mutex.
-
-While at it, use guard(mutex) in {get,set}_serial_info() and return
-directly from the error paths instead of unlocking in each of them. This
-also drops the 'retval' variable.
+After this, there is no tty_lock() user outside of the tty core. The
+open counterpart is introduced in the next patch, so that drivers need
+not call tty_unlock() either.
 
 Assisted-by: LLM
 Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
-
+Cc: William Hubbs <w.d.hubbs@gmail.com>
+Cc: Chris Brannon <chris@the-brannons.com>
+Cc: Kirk Reiser <kirk@reisers.ca>
+Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Cc: Markus Probst <markus.probst@posteo.de>
 ---
-
-[v2]
-* hold port->mutex across port teardown in rs_close()/rs_hangup()
-  (Sashiko)
-* protect port->tty by port->mutex (the check in set_serial_info() comes
-  from the new amiserial fix at the start of the series)
+Cc: speakup@linux-speakup.org
 ---
- drivers/tty/amiserial.c | 101 +++++++++++++++++++---------------------
- 1 file changed, 49 insertions(+), 52 deletions(-)
+ drivers/accessibility/speakup/spk_ttyio.c | 13 ++-----------
+ drivers/tty/serdev/serdev-ttyport.c       |  5 +----
+ drivers/tty/tty_io.c                      | 20 ++++++++++++++++++++
+ include/linux/tty.h                       |  3 +++
+ 4 files changed, 26 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/tty/amiserial.c b/drivers/tty/amiserial.c
-index 1a5827f5516f..750fd442e11e 100644
---- a/drivers/tty/amiserial.c
-+++ b/drivers/tty/amiserial.c
-@@ -894,7 +894,8 @@ static int get_serial_info(struct tty_struct *tty, struct serial_struct *ss)
- 	struct serial_state *state = tty->driver_data;
- 	unsigned int close_delay, closing_wait;
+diff --git a/drivers/accessibility/speakup/spk_ttyio.c b/drivers/accessibility/speakup/spk_ttyio.c
+index 30182448f626..1353302526e7 100644
+--- a/drivers/accessibility/speakup/spk_ttyio.c
++++ b/drivers/accessibility/speakup/spk_ttyio.c
+@@ -203,11 +203,7 @@ static int spk_ttyio_initialise_ldisc(struct spk_synth *synth)
+ 
+ 	pr_err("speakup: Failed to set N_SPEAKUP on tty\n");
  
 -	tty_lock(tty);
-+	guard(mutex)(&state->tport.mutex);
-+
- 	close_delay = jiffies_to_msecs(state->tport.close_delay) / 10;
- 	closing_wait = state->tport.closing_wait;
- 	if (closing_wait != ASYNC_CLOSING_WAIT_NONE)
-@@ -908,7 +909,7 @@ static int get_serial_info(struct tty_struct *tty, struct serial_struct *ss)
- 	ss->close_delay = close_delay;
- 	ss->closing_wait = closing_wait;
- 	ss->custom_divisor = state->custom_divisor;
+-	if (tty->ops->close)
+-		tty->ops->close(tty, NULL);
 -	tty_unlock(tty);
-+
- 	return 0;
- }
+-
++	tty_close(tty);
+ 	tty_kclose(tty);
  
-@@ -917,23 +918,18 @@ static int set_serial_info(struct tty_struct *tty, struct serial_struct *ss)
- 	struct serial_state *state = tty->driver_data;
- 	struct tty_port *port = &state->tport;
- 	bool change_spd;
--	int 			retval = 0;
- 	unsigned int close_delay, closing_wait;
- 
--	tty_lock(tty);
-+	guard(mutex)(&port->mutex);
-+
- 	/* hung up meanwhile? */
--	if (!port->tty) {
--		tty_unlock(tty);
-+	if (!port->tty)
- 		return -EIO;
--	}
- 
- 	change_spd = ((ss->flags ^ port->flags) & ASYNC_SPD_MASK) ||
- 		ss->custom_divisor != state->custom_divisor;
--	if (ss->irq || ss->port != state->port ||
--			ss->xmit_fifo_size != XMIT_FIFO_SIZE) {
--		tty_unlock(tty);
-+	if (ss->irq || ss->port != state->port || ss->xmit_fifo_size != XMIT_FIFO_SIZE)
- 		return -EINVAL;
--	}
- 
- 	close_delay = msecs_to_jiffies(ss->close_delay * 10);
- 	closing_wait = ss->closing_wait;
-@@ -944,21 +940,17 @@ static int set_serial_info(struct tty_struct *tty, struct serial_struct *ss)
- 		if ((ss->baud_base != state->baud_base) ||
- 		    (close_delay != port->close_delay) ||
- 		    (closing_wait != port->closing_wait) ||
--		    ((ss->flags & ~ASYNC_USR_MASK) !=
--		     (port->flags & ~ASYNC_USR_MASK))) {
--			tty_unlock(tty);
-+		    ((ss->flags & ~ASYNC_USR_MASK) != (port->flags & ~ASYNC_USR_MASK)))
- 			return -EPERM;
--		}
-+
- 		port->flags = ((port->flags & ~ASYNC_USR_MASK) |
- 			       (ss->flags & ASYNC_USR_MASK));
- 		state->custom_divisor = ss->custom_divisor;
- 		goto check_and_exit;
- 	}
- 
--	if (ss->baud_base < 9600) {
--		tty_unlock(tty);
-+	if (ss->baud_base < 9600)
- 		return -EINVAL;
--	}
- 
- 	/*
- 	 * OK, past this point, all the error checking has been done.
-@@ -980,10 +972,10 @@ static int set_serial_info(struct tty_struct *tty, struct serial_struct *ss)
- 				dev_warn_ratelimited(tty->dev, "use of SPD flags is deprecated\n");
- 			change_speed(tty, state, NULL);
- 		}
--	} else
--		retval = rs_startup(tty, state);
--	tty_unlock(tty);
--	return retval;
-+		return 0;
-+	}
-+
-+	return rs_startup(tty, state);
- }
- 
- /*
-@@ -1234,33 +1226,35 @@ static void rs_close(struct tty_struct *tty, struct file * filp)
- 	if (tty_port_close_start(port, tty, filp) == 0)
+ 	return ret;
+@@ -359,12 +355,7 @@ void spk_ttyio_release(struct spk_synth *in_synth)
+ 	if (tty == NULL)
  		return;
  
--	/*
--	 * At this point we stop accepting input.  To do this, we
--	 * disable the receive line status interrupts, and tell the
--	 * interrupt driver to stop checking the data ready bit in the
--	 * line status register.
--	 */
--	state->read_status_mask &= ~UART_LSR_DR;
--	if (tty_port_initialized(port)) {
--	        /* disable receive interrupts */
--	        amiga_custom.intena = IF_RBF;
--		mb();
--		/* clear any pending receive interrupt */
--		amiga_custom.intreq = IF_RBF;
--		mb();
+-	tty_lock(tty);
 -
-+	scoped_guard(mutex, &port->mutex) {
- 		/*
--		 * Before we drop DTR, make sure the UART transmitter
--		 * has completely drained; this is especially
--		 * important if there is a transmit FIFO!
-+		 * At this point we stop accepting input.  To do this, we
-+		 * disable the receive line status interrupts, and tell the
-+		 * interrupt driver to stop checking the data ready bit in the
-+		 * line status register.
- 		 */
--		rs_wait_until_sent(tty, state->timeout);
-+		state->read_status_mask &= ~UART_LSR_DR;
-+		if (tty_port_initialized(port)) {
-+			/* disable receive interrupts */
-+			amiga_custom.intena = IF_RBF;
-+			mb();
-+			/* clear any pending receive interrupt */
-+			amiga_custom.intreq = IF_RBF;
-+			mb();
+-	if (tty->ops->close)
+-		tty->ops->close(tty, NULL);
+-
+-	tty_unlock(tty);
++	tty_close(tty);
+ 	tty_kclose(tty);
+ 
+ 	in_synth->dev = NULL;
+diff --git a/drivers/tty/serdev/serdev-ttyport.c b/drivers/tty/serdev/serdev-ttyport.c
+index b6638f9f40d2..ece7fa15658b 100644
+--- a/drivers/tty/serdev/serdev-ttyport.c
++++ b/drivers/tty/serdev/serdev-ttyport.c
+@@ -149,10 +149,7 @@ static void ttyport_close(struct serdev_controller *ctrl)
+ 
+ 	clear_bit(SERPORT_ACTIVE, &serport->flags);
+ 
+-	tty_lock(tty);
+-	if (tty->ops->close)
+-		tty->ops->close(tty, NULL);
+-	tty_unlock(tty);
++	tty_close(tty);
+ 
+ 	tty_release_struct(tty, serport->tty_idx);
+ 	serport->tty = NULL;
+diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+index 913484fcf8f5..088e93aa29a3 100644
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -1640,6 +1640,26 @@ void tty_kclose(struct tty_struct *tty)
+ }
+ EXPORT_SYMBOL_GPL(tty_kclose);
+ 
++/**
++ * tty_close - closes a tty's underlying device
++ * @tty: tty device
++ *
++ * Calls tty->ops->close() while holding the tty lock, so that callers don't
++ * have to take tty_lock()/tty_unlock() themselves.
++ *
++ * This is the first step of tearing down a tty obtained by tty_init_dev() or
++ * tty_kopen_exclusive()/tty_kopen_shared(); it is to be followed by
++ * tty_release_struct() or tty_kclose(), respectively.
++ */
++void tty_close(struct tty_struct *tty)
++{
++	tty_lock(tty);
++	if (tty->ops->close)
++		tty->ops->close(tty, NULL);
++	tty_unlock(tty);
++}
++EXPORT_SYMBOL_GPL(tty_close);
 +
-+			/*
-+			 * Before we drop DTR, make sure the UART transmitter
-+			 * has completely drained; this is especially
-+			 * important if there is a transmit FIFO!
-+			 */
-+			rs_wait_until_sent(tty, state->timeout);
-+		}
-+		rs_shutdown(tty, state);
-+		port->tty = NULL;
- 	}
--	rs_shutdown(tty, state);
--	rs_flush_buffer(tty);
- 
-+	rs_flush_buffer(tty);
- 	tty_ldisc_flush(tty);
--	port->tty = NULL;
- 
- 	tty_port_close_end(port, tty);
- }
-@@ -1330,10 +1324,12 @@ static void rs_hangup(struct tty_struct *tty)
- 	struct serial_state *info = tty->driver_data;
- 
- 	rs_flush_buffer(tty);
--	rs_shutdown(tty, info);
--	info->tport.count = 0;
--	tty_port_set_active(&info->tport, false);
--	info->tport.tty = NULL;
-+	scoped_guard(mutex, &info->tport.mutex) {
-+		rs_shutdown(tty, info);
-+		info->tport.count = 0;
-+		tty_port_set_active(&info->tport, false);
-+		info->tport.tty = NULL;
-+	}
- 	wake_up_interruptible(&info->tport.open_wait);
- }
- 
-@@ -1351,13 +1347,14 @@ static int rs_open(struct tty_struct *tty, struct file * filp)
- 	int retval;
- 
- 	port->count++;
--	port->tty = tty;
- 	tty->driver_data = info;
- 
--	retval = rs_startup(tty, info);
--	if (retval) {
--		return retval;
-+	scoped_guard(mutex, &port->mutex) {
-+		port->tty = tty;
-+		retval = rs_startup(tty, info);
- 	}
-+	if (retval)
-+		return retval;
- 
- 	return tty_port_block_til_ready(port, tty, filp);
- }
+ /**
+  * tty_release_struct - release a tty struct
+  * @tty: tty device
+diff --git a/include/linux/tty.h b/include/linux/tty.h
+index 833bb7b97ceb..4283de471f09 100644
+--- a/include/linux/tty.h
++++ b/include/linux/tty.h
+@@ -350,6 +350,7 @@ const char *tty_name(const struct tty_struct *tty);
+ struct tty_struct *tty_kopen_exclusive(dev_t device);
+ struct tty_struct *tty_kopen_shared(dev_t device);
+ void tty_kclose(struct tty_struct *tty);
++void tty_close(struct tty_struct *tty);
+ int tty_dev_name_to_number(const char *name, dev_t *number);
+ #else
+ static inline void tty_kref_put(struct tty_struct *tty)
+@@ -375,6 +376,8 @@ static inline struct tty_struct *tty_kopen_exclusive(dev_t device)
+ { return ERR_PTR(-ENODEV); }
+ static inline void tty_kclose(struct tty_struct *tty)
+ { }
++static inline void tty_close(struct tty_struct *tty)
++{ }
+ static inline int tty_dev_name_to_number(const char *name, dev_t *number)
+ { return -ENOTSUPP; }
+ #endif
 -- 
 2.56.1
 
