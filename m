@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000834;
-	b=KzX2+b4P0dxAO3WbQuwjk4Cl2CflyoK7suEwZIuzvJ+RcnBQ732xPyq2pAA/lknjZKW1
-	 nGXi/zo0546RkGyrJ2Adf7bgh5KJFONusnWrWzJXDAigaqqNcwvu3Rmrnx75wv7l9G0gh
-	 SF+sz1cqO0LiBZ+zLgn10HyQY5x81BxQ9PhLSQVnJkE7yPEfVR51tqN58ldI/b9RdvvpJ
-	 K6EL/5E101AVlKbMss2oRgYhBvo3pciAC9RZganFwdckWdyZbg+Rf83rgw6gULMFT+wzk
-	 Rgw4y2zez+wkLxX0hbZSj95qniUTMaQ7vknCthlfveTO8j6lEBDyTfcdHoX7vmuvLQQ==
+	t=1797001097;
+	b=1tDF9dN8ki0QZrIDhXFPlWiTfzLqMUgDdrcR1NLtdg9k6jIhJVGJdgClqqFkWIq+p/a6
+	 ma6dZVei0pdsLM8plOMsR25hFUyNRTpWBKhvNd2TtJ0WxiAjjZhw/8zhMDmTtLSfBdQo9
+	 27hYZLKVl/rl1sOQ9eYts6QSa4DwjETjOKb5ykRrKN1KHyQurt6zyjXYK0tFOCr4yQ6oa
+	 Sd2kNuD3ikbZjibVJH0jX/W/0dcov+GYzqZpWF8DInGRK/jAX8UKMtyyHCuUbSfQ8AErt
+	 IJVSzrpxnpAaWz8nzS49CG1g2CgEdLU9+s776BF1004i9mJk1D8ZzwmtKh52goR9wcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000834;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=DeKceXHvrGSxbr2wRMcrTherJEazyJWz+jwDs9T5+Ec=;
-	b=QnJ0TiP1+5TNCjc40bz1xW8fYgDIjMRodQXzVQPbKIY4Nv8OewkrMbBN1KvWij6ws3mx
-	 JdicBNL/rAR2b6T/RDujtHy+A1FPE6a4N+gUAUaR4ROlADqR+vuhoKWG+lAc8BmNsHbr2
-	 0L/Er5QOPKBm2woR4+Dc59sUXL56vWyVKjCUR8f7b+iyUJEEMW6CUfnvdOtlSGNpbNkIX
-	 9b5QFNjTF1NyxuMmqVNu7K8taWc1+lz35dBo5djdKXEd5JcJrEs0mZmuwOzfr9iUOTWnS
-	 yqUxlA7RHacwU0TE5yrhwqUU0Cz0r2eyuNMqIm2ugJto+19bi96RkRoCHc8qHkf1Yxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001097;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
+	b=qfx/r997nhbuHN7JHTF3kin/g4SfPXej4kn+Kzsav0GDjWZkcC3wcXZMH6GZCCv05e6r
+	 IPacWd3qfstOJ4EI9mkNUq6R6DK+P3Y+HjKZ5iG07KZSc8PhPmJJ5Q+i0Lbm8tLFWrTAX
+	 0naAlPyZ0qtKbLN7VyOPA72OeDERHbt0NBjHyCBwUweWgNxE48ITKdDbS0lqravKYFH+I
+	 uIiewacavIA/QnhNEYf/lY28COSAVmJD0M1SqZlc9KNLE32tVPEzpKwN8gnA418egMNjA
+	 PKB7a2b8p1y+/tXnjVrbRq93H+RAIL8V341yCcN4bcftUuRy5YMBZSjVLcxwOBMZH6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cw4DIGES;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2AF606A325;
-	Fri, 11 Dec 2026 14:53:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D2AF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0679606A681;
+	Fri, 11 Dec 2026 14:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=cw4DIGES
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709e95942;
-	Fri, 11 Dec 2026 22:53:45 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	michal.simek@amd.com,
-	linux-serial@vger.kernel.org
-Cc: kees+treewide@kernel.org,
-	andriy.shevchenko@linux.intel.com,
-	soren.brinkmann@xilinx.com,
-	jakub.turek@elsta.tech,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] serial: xilinx_uartps: register clk notifier after port setup
-Date: Fri, 11 Dec 2026 22:53:42 +0800
-Message-ID: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ufH4+iJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E0B81F0156C;
+	Fri, 11 Dec 2026 14:58:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797001096;
+	bh=7/iWzIZKsGsvgNqLB2MXOumMSycJ0jmftyqe/cVMfXY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ufH4+iJyITivGwSBJfMTQxjc/Ci03xHYdrRFj5oWL7v4G4sxnV6YVhDVwHbSKzNM1
+	 CIIhRh2i4vhsjS2Ke00Vbe+89E3gYC8VJcFfWC1XMB6Tobr7rg26sbCe4oBlm0aI82
+	 YWhIneUS87n58J20G6xk1M2qvpcIYlR+EDLRjMD0=
+Date: Fri, 11 Dec 2026 15:58:13 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Lyude Paul <lyude@redhat.com>,
+	Christian Brauner <brauner@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Dave Ertman <david.m.ertman@intel.com>,
+	Leon Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	Serge Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	Ira Weiny <iweiny@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	driver-core@lists.linux.dev, linux-block@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+	linux-serial@vger.kernel.org, Oliver Mangold <oliver.mangold@pm.me>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>
+Subject: Re: [PATCH v23 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+Message-ID: <2026121106-outpour-ominous-af22@gregkh>
+References: <20261209-unique-ref-v23-0-e0aaf7edc1b5@kernel.org>
+ <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -61,143 +102,43 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265988c0703a1kunm3cb1f7b0e2b12
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUtDVktKHRgfHktKQ0tMHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=cw4DIGESMhJC2zn4vB3qRdiGgwuO3S0FkWQ5oJDQSqGxn6pEP7X1f5Y6y8PfWo341Yahd71MHGfy6qHfx66/khVUxIZ9lf7y/Yyuq6F3ZoGdzU0CsVk/IMhHQujsuGPHxLrmXAS0zRXDiswPNKztc2Dw+BuQh+VkfkumiVl6DjQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=DeKceXHvrGSxbr2wRMcrTherJEazyJWz+jwDs9T5+Ec=;
-	h=date:mime-version:subject:message-id:from;
+In-Reply-To: <20261209-unique-ref-v23-4-e0aaf7edc1b5@kernel.org>
 
-cdns_uart_probe() publishes the clock rate-change callback before the
-port pointer it uses exists: clk_notifier_register() is called at
-drivers/tty/serial/xilinx_uartps.c:1754, while
-	cdns_uart_data->port = port;
-only happens at :1784 (master 07aa4b02beee).  The callback resolves the
-driver data with to_cdns_uart(nb) and dereferences the port at once, so
-a rate change on uartclk delivered in that window runs with
-cdns_uart->port == NULL.
+On Wed, Dec 09, 2026 at 04:30:00PM +0100, Andreas Hindborg wrote:
+> From: Oliver Mangold <oliver.mangold@pm.me>
+> 
+> There are types whose objects may be reference counted in some cases and
+> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+> be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+> 
+> Therefore, split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
+> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
+> conversion is sound for the type. A type that implements `Ownable` may
+> only implement the marker trait if it allows an `ARef<T>` to exist
+> together with an `Owned<T>`.
+> 
+> - Rename `AlwaysRefCounted` to `RefCounted`.
+> - Add a new unsafe trait `AlwaysRefCounted`.
+> - Implement the new trait `AlwaysRefCounted` for the newly renamed
+>   `RefCounted` implementations. This leaves functionality of existing
+>   implementers of `AlwaysRefCounted` intact.
+> 
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
+>   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
+>   safety comments. ]
+> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
+> Acked-by: Danilo Krummrich <dakr@kernel.org>
+> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+> Acked-by: Uwe Kleine-König <ukleinek@kernel.org> # for pwm.rs
+> Acked-by: Christian Brauner <brauner@kernel.org> # fs, pid_namespace
+> Acked-by: Markus Probst <markus.probst@posteo.de> # serdev
+> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 
-cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
-event; that load faults as a NULL pointer dereference at offset 0x1c4
-(offsetof(struct uart_port, suspended)) and kills the task running the
-notifier chain.
 
-Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
-stub clock whose rate is changed in that window:
-
- BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
- Read of size 1 at addr 00000000000001c4 by task repro/83
- CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
-  notifier_call_chain+0x5d/0x1e0
-  __clk_notify+0xe4/0x140
-  clk_propagate_rate_change+0xf9/0x110
-  clk_set_rate+0x48/0xa0
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 00000000000001c4
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-Move the clk_notifier_register() call after uart_add_one_port() has
-succeeded, so the callback cannot run before cdns_uart->port is set.
-The registration only warns and continues on failure, so no later
-failure path needs to unregister; the err_out_clk_notifier label and
-its clk_notifier_unregister() are removed, and the two failure exits
-that previously jumped there now go straight to err_out_clk_disable.
-
-Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in a QEMU guest on a v7.4-rc6 kernel with KASAN and lockdep
-(CONFIG_COMMON_CLK=y), with the xilinx_uartps module built from the
-unmodified source bound to a stub clock and platform device from a
-test module; a kretprobe test module holds the probe thread after
-clk_notifier_register() and the stub module's thread calls
-clk_set_rate() on the stub clock inside that window: the NULL
-dereference in cdns_uart_clk_notifier_cb() reproduced in 3/3 runs;
-with this patch applied, no NULL dereference in 1/1 run (that run
-still hits a separate bug introduced by the same commit, a division
-by zero in cdns_uart_calc_baud_divs() with cdns_uart->baud == 0,
-left for a separate fix).  checkpatch --strict: no errors or
-warnings, one CHECK on the alignment of the moved block, left
-unchanged.  The patch applies to master 07aa4b02beee.
-
-A reproducer is available privately on request.
-
- drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
- 1 file changed, 10 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index e8c4b1fa7658..02fcce551f72 100644
---- a/drivers/tty/serial/xilinx_uartps.c
-+++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -1748,13 +1748,6 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 		goto err_out_clk_disable;
- 	}
- 
--#ifdef CONFIG_COMMON_CLK
--	cdns_uart_data->clk_rate_change_nb.notifier_call =
--			cdns_uart_clk_notifier_cb;
--	if (clk_notifier_register(cdns_uart_data->uartclk,
--				&cdns_uart_data->clk_rate_change_nb))
--		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
--#endif
- 
- 	/* At this point, we've got an empty uart_port struct, initialize it */
- 	spin_lock_init(&port->lock);
-@@ -1786,14 +1779,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 
- 	rc = uart_get_rs485_mode(port);
- 	if (rc)
--		goto err_out_clk_notifier;
-+		goto err_out_clk_disable;
- 
- 	cdns_uart_data->gpiod_rts = devm_gpiod_get_optional(&pdev->dev, "rts",
- 							    GPIOD_OUT_LOW);
- 	if (IS_ERR(cdns_uart_data->gpiod_rts)) {
- 		rc = PTR_ERR(cdns_uart_data->gpiod_rts);
- 		dev_err(port->dev, "xuartps: devm_gpiod_get_optional failed\n");
--		goto err_out_clk_notifier;
-+		goto err_out_clk_disable;
- 	}
- 
- 	pm_runtime_use_autosuspend(&pdev->dev);
-@@ -1824,6 +1817,14 @@ static int cdns_uart_probe(struct platform_device *pdev)
- 		goto err_out_pm_disable;
- 	}
- 
-+#ifdef CONFIG_COMMON_CLK
-+	cdns_uart_data->clk_rate_change_nb.notifier_call =
-+			cdns_uart_clk_notifier_cb;
-+	if (clk_notifier_register(cdns_uart_data->uartclk,
-+				&cdns_uart_data->clk_rate_change_nb))
-+		dev_warn(&pdev->dev, "Unable to register clock notifier.\n");
-+#endif
-+
- #ifdef CONFIG_SERIAL_XILINX_PS_UART_CONSOLE
- 	/* This is not port which is used for console that's why clean it up */
- 	if (console_port == port &&
-@@ -1844,11 +1845,6 @@ err_out_pm_disable:
- 	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_set_suspended(&pdev->dev);
- 	pm_runtime_dont_use_autosuspend(&pdev->dev);
--err_out_clk_notifier:
--#ifdef CONFIG_COMMON_CLK
--	clk_notifier_unregister(cdns_uart_data->uartclk,
--			&cdns_uart_data->clk_rate_change_nb);
--#endif
- err_out_clk_disable:
- 	clk_disable_unprepare(cdns_uart_data->uartclk);
- err_out_clk_dis_pclk:
--- 
-2.43.0
-
+Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
