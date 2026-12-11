@@ -1,53 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986123;
-	b=b6wY92jTB61hcWn5NVTiJwqSIL7wkZOBQpqhrucfXhQiFF0as55wWvKPlp4zoghvb3Ko
-	 G/RxA1DsiReGWjk9ImUbuS4Viric/IMlHy3degswZFViAEyGbKZXxeYsVNGGmOddq2sDy
-	 41zMYD2NX4Oy8EoSHSALA/uT3UFpuYVFBM9MQcvl2w4E30xofD93nd9QlT+81ckhUi56v
-	 ga8Yp66jBwYzMXkPypS2JQ0ZUmllSCqhKBGdvkmGVeX/G/bOzY+VoeVkwIXxVy68MmGMZ
-	 IixgnyH5V2yrI7mKyQzEbj0goxdEAV0Y1psyYjCITz2Y07gP0zy9BtQ4yKAbu3tg9Lw==
+	t=1796986268;
+	b=u0Fo8fGEKp789mDF0XIN+FSvLESG14Zs2LmM33go6oJI06MlngrnAbChy5NKANAjsP5R
+	 OPcPAAJWJDhxCv5Rc7f2caA2J9Kg0wCPmuDYPhI+WwGMDC3HaEWKa29gJnfObE/WUamcd
+	 qz+2Kr6C1lSqxWKVHpUVsvSKQljuUgdT/Ua6OT16mjuMp6IAfHKdY0zVR+bxc3kvjDF3N
+	 Nn07X5kkCG9YBweN5inK6K8tjatFH24SUZ3BmHU4dgPlyfGmiPxOA0kL5DFjg53p3Xr8h
+	 eLHyar00xepej54G9DqCr226FBjODPniM59/qg9P+mbDSiUG/BrW0GKeg3ea4XwTdLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986123;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2/N1DkhUII1fL7hiAtxOJAwP15IYMlYh4VsfWbRTklY=;
-	b=Fx8kihlJNxcZq4aJqXX34ecUSnDPaWc+wP8W0GSxw4bHTXOwkwDNywNz8UFePV4UvVha
-	 zIouIcHJEemXk3Wpcntp0d0e0kvUg14B6TsUZ6DorRRXY6nOkoSto2BRAGpf+QojJ8NBP
-	 nkf2kCQi2CIQIwY+BUs0ixW0vGQrRlYSk8Blh7kFlCEhmHcdTl2mF1UhsxI6vtVrqkhma
-	 yjP9NLGetzE74xMAzEnaRLV+0dcZNL3cxlj6ZGfOO5TmigNKcAidosIPksg89RZK9n+z1
-	 EoUEcvJt76w7FpI9M6tGBq7MfPjH7y6n3u4HqYnfcPZvkMPyDYA17rD84l4MSFZsRvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986268;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=SyRUgdAseFvQYY6YRpyMABcs2hVciKwMS9zJqw63CrM=;
+	b=XiWQN9XN+zlE5zxNdOto2RMbVhHUMtZ1STmK+jY1Lf7li4OLIVaS0jS06vKAtaKBXJ34
+	 DbdzqVJovfCkQMe8AEhNmD0/0xUsKvgZisEt/8oMI03IiCKZIigmc5jrpKMx7RbKnONsN
+	 ZECM+bswK7SHyJnK0sPVeVO1mo2VL8vmsIiVfOSuSY7Abf/uEyR3dJH7hECoG4gRSujtj
+	 U7+F/j7ytvcdt4pdyiJtFXlEUKmVwi+6ui8rTG/u3OXWUoMxD1/SIqwf3TPK4sepwvFxZ
+	 xbwQyyAOPUzt7zfQgQiEsHZ1sDolnm9t2Mh02L9m81U5Ai72XLnypwZE8XfNk8smK/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rmnG3hbn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y5xNz5LK;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZAj3J3Cn;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6818E606A32F
-	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 10:48:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F97C606A31D;
+	Fri, 11 Dec 2026 10:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F97C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rmnG3hbn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7422D1F0092B;
-	Fri, 11 Dec 2026 10:48:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796986123;
-	bh=2/N1DkhUII1fL7hiAtxOJAwP15IYMlYh4VsfWbRTklY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=rmnG3hbnqFMRkcN/TcktCR3VJp842JpQ158L6z0CGYxvVtIJtWgNk+0eZ4iPY2+6p
-	 pH3xT1KErWivxcQqPJVGtlCrgX4jq3Q35mRFiRXjXRwCeUXBh1JGRiIHZI6DRu2/2G
-	 eVNMXQrdUmJmf141tkrj/XYnIC7K0ZHfh5L3w3go=
-Date: Fri, 11 Dec 2026 11:48:40 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, Chris Brannon <chris@the-brannons.com>,
-	Kirk Reiser <kirk@reisers.ca>,
-	Markus Probst <markus.probst@posteo.de>,
-	Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	speakup@linux-speakup.org, William Hubbs <w.d.hubbs@gmail.com>
-Subject: Re: [PATCH v3 00/11] tty: make tty_lock() reference-less and private
- to the tty core
-Message-ID: <2026121102-unstamped-zoology-650f@gregkh>
-References: <cover.1796975541.git.jirislaby@kernel.org>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y5xNz5LK;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZAj3J3Cn
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796986265;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SyRUgdAseFvQYY6YRpyMABcs2hVciKwMS9zJqw63CrM=;
+	b=Y5xNz5LKGB2KhbCAnhc5LmesTg71yHfTYi8K0csaZvA2AVwKNAnaruypSF+tknaNcfi3xn
+	KJMP2EpzYJo1f/A1DgwmFFumrqNaWDPMvnWHNxuG+os3kWxVIYCHZO3aKhcm9yzaSGW+v7
+	6zJUcYpl2nSGuW0/kmCfFSdDsI1No6s3zn3TdrnBtynqAP78cfDVkV5nt6Dw9bkZoKCRS5
+	PNCPoiQRrjixrMoYOPCuY6mkGkpc4pKe351DfXPENoWmUnB/BrTzRHizyI6VpY49JXY8s2
+	9KwuicUo4sniP5s6NXrnAAp+h8PhjLlAXCm1nHnlJjP//CnPHGGiBJ1oBfW4kg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796986265;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SyRUgdAseFvQYY6YRpyMABcs2hVciKwMS9zJqw63CrM=;
+	b=ZAj3J3CnoZNsCeNp9DS1o0jFhuZeNummkngSgQixsAPhcmJfTB9t7VDcwq/UEfZlyaE9JG
+	j/PXodkSTW8iI0AQ==
+To: Jelly Jia <jelly.jia@cixtech.com>
+Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
+ cix-kernel-upstream@cixtech.com, Sergey Senozhatsky
+ <senozhatsky@chromium.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Cristian Marussi
+ <cristian.marussi@arm.com>, printk@lists.linux.dev,
+ linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
+ linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI
+ timeouts during resume
+In-Reply-To: <axvL4679AYEnExLU@ubuntu>
+References: <axkojoXFqfR6LI0f@ubuntu> <874iclzceu.fsf@jogness.linutronix.de>
+ <axp768dsfhNBI0vf@ubuntu> <87y09xxitd.fsf@jogness.linutronix.de>
+ <axuZ4Axpj/f2TeIc@ubuntu> <87qzfow5ra.fsf@jogness.linutronix.de>
+ <axvL4679AYEnExLU@ubuntu>
+Date: Fri, 11 Dec 2026 11:57:05 +0106
+Message-ID: <87ld5ww0o6.fsf@jogness.linutronix.de>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -57,38 +80,34 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796975541.git.jirislaby@kernel.org>
+Content-Type: text/plain
 
-On Fri, Dec 11, 2026 at 10:03:20AM +0100, Jiri Slaby (SUSE) wrote:
-> tty_lock() has always done two things: it took tty::legacy_mutex and a
-> reference to the tty (tty_kref_get()). tty_unlock() dropped both. Most
-> of the users do not need the reference at all -- they operate on an
-> open file, already hold a reference, or run in a context that is
-> guaranteed to finish before the tty is freed. Taking and dropping the
-> reference is a pointless atomic operation for them, and it hides the
-> few places that really need it.
-> 
-> This series:
-> * removes the remaining driver users of tty_lock(): amiserial switches
->   to tty_port::mutex, and the kernel users of ttys (speakup, serdev) now
->   use two new helpers, tty_kopen_finish() and tty_close(), instead of
->   open-coding ->open()/->close() under the tty lock,
-> * renames the reference-taking variants to tty_lock_ref() &
->   co. and introduces tty_lock(), tty_lock_interruptible() and
->   tty_unlock() without the reference, plus a tty_lock guard,
-> * converts all users that do not need the reference. The open paths,
->   tty_release() (incl. tty_lock_slave()) and __tty_hangup() keep the
->   reference. The commit messages explain why,
-> * unexports the _ref variants and moves all the tty lock helpers into
->   the private drivers/tty/tty.h. Nothing tty-lock related remains in
->   include/linux/tty.h.
+On 2026-12-11, Jelly Jia <jelly.jia@cixtech.com> wrote:
+> Could we instead defer ordinary nbcon output only from interrupt or
+> already IRQ-disabled callers in this deep STR window, while allowing
+> IRQ-enabled tasks to print and restore IRQs between records? We would
+> keep the existing syscore and fault-diagnostic policies, including
+> emergency backlog flushing.
 
-First 6 patches applied, but patch 7 had massive conflicts with the
-serdev changes in my tty-next tree.  Can you rebase on tty-testing and
-resend patches 7-11 so I can apply them?
+OK, how about this (untested) hack? You still need no_console_suspend.
 
-thanks,
+For anyone that might be following this discussion, I am simply trying
+to isolate what is actually desired. I think this can be a useful
+debugging use case and with our upcoming flush policy flags, we can
+likely do a proper implementation.
 
-greg k-h
+John
+
+diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
+index 85fbf1801cbe0..1d63cbffb8352 100644
+--- a/kernel/printk/internal.h
++++ b/kernel/printk/internal.h
+@@ -200,7 +200,7 @@ static inline void printk_get_console_flush_type(struct console_flush_type *ft)
+ 		if (have_nbcon_console && !have_boot_console) {
+ 			if (printk_kthreads_running && !console_irqwork_blocked)
+ 				ft->nbcon_offload = true;
+-			else
++			else if (!irqs_disabled())
+ 				ft->nbcon_atomic = true;
+ 		}
+ 
