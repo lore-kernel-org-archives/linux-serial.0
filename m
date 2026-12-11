@@ -1,48 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003733;
-	b=LTg1lbUgOOR8KaHT9EaKk4h4CNv6++TpJB8ryXtBe86yNWCKodhYkIekITuhJ91q1lmx
-	 Y3fzyHdoCRsQZSD1AmtHd+lbLn7qCwDXeS7cL39MOMXJy134/+SvoD+1EytGoVimcSxJN
-	 Pl5HDowi3qOaVg0EZH/qIWn1sf/DDp8T5La0qk4ErbAUhC+jQTMZzSImdvSMVRJJIrVt6
-	 A3tlBvZnGhoPdyQWEMnxP/MA7zF3wO5ReWVm1WJ3pH4Ljv1NWij+YsnaEtxYAnFiUqOQc
-	 n+O8obLKLDlef4GM4xaj4By7W8bw3DDk2hBdsG7mYbudrVPMMjot+paGHt1nXTMroUQ==
+	t=1797004702;
+	b=KvYkUBJKJ4jH/wPiOIgFKgXDAa7+fSUKEqzpq+JIQ58jtkWWtQOYOapPQoO9jADtYNQl
+	 C1g2CYYnF2V3KzWhsPR9XjFcxF5iDY6/77deKtGI8YyytVEJg8+/3jtuBTQ+5quV9lkTB
+	 yOqWlyyqLZ4DCA8vL3q3DjhhkctgbaaK7pCbvpzMZ8tDKyDfCHBKSmJZNitXk4vQ63XYD
+	 3NrNrjeCOla2jfa5UhHJyec9zUjRuUa8nTLforeqvbdKFK3xiELsVxV4+/HgvE7T5cG/P
+	 ceA7UlA4BnBIqIstBj98UasSd3ujdpig61QElpGC+0PD9PbcQk8Lpt7urmqC568UMow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003733;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=5RX8RSv1jTcOfasLcrhDr7HGT8vgPeDxC5qAnPnGHnQ=;
-	b=U4pfQsHK6dc9yAekvyWNB4Q8nTGlCmZ6gIZBIqzbWfsgSO9hRMPKkUBCQ2QTwLiwFRwB
-	 PnFYmU4WFKmbyw/bCXUH8TzIcKmu+aagqvU5whAu3vLvokjZA6XTljGK14Ce58IeuDQTR
-	 1Ic6prZ4cvZNLdeDQlIPAhiSQRin2NBHPfB1adstOyzwwRmyOsREMKkJmKw4cDh49pF4e
-	 b51uXdij/PG6SjdEOkJfGq+LUFE/8JWvTw7AoI/3PT2EZAFgi+4IpB6rMX6Xve4dqg4Kk
-	 GyB1+KrSg6qut5RqDHCAoqTByw+e0COMPu55WrehQPwkEZe82Jb8aH8guUDRItHKwLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004702;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SbMMMvYQ8wr2qVTaDKmCwUVw4gOzREW6xK+eMpUTBWg=;
+	b=hVRzg7S58jczVO2q2ctEgJNjKp4cxK5H2xsR+C5K7DO8R7sl9jakRXao6x/J17fe+v6q
+	 cK9yUMMIYMUnvs644GPk8opagwrVJpqWgGhMUokMBlgfCyKdiP0rMflBbHr50zLN4m2LH
+	 Wp06TgEBM2+i4Ej44EmpnqbzPfl8vUUnqXSHYtmlQAt6JxUCxEYhKewNaA54+oM1LWJS4
+	 CWyIWtc6D6kn07vymavul0ZZAEDuLPIWRP2/qioqUO0Ts7JFD1KpjL/dVmKeQY/EnEnHS
+	 9GG5ia2Nct7+Ev88t04In0t/EzL0AbuWxkH66tP2vKv+P2bVaLq99e98JItcXjslNpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnrAKsXP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rh2+mujC;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4C4606A335;
-	Fri, 11 Dec 2026 15:42:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E441D606A327
+	for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 15:58:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E441D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnrAKsXP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 915D01F01562;
-	Fri, 11 Dec 2026 15:42:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797003733;
-	bh=5RX8RSv1jTcOfasLcrhDr7HGT8vgPeDxC5qAnPnGHnQ=;
-	h=Date:From:To:Cc:Subject;
-	b=WnrAKsXPO6uU2/dzOzCAPfLiEV6pkfQIEhMmgZ+2CWyy3+sJCFDFZ5+LJgP3HtAY2
-	 ZijpdjrnkyCzE55HAeo2w7fDxBjt8TLosA+876igZcDzd1i3OQKgIc1iX8C48YKFms
-	 Ljt/NaPhWxJDvwQZkx90rAbYuZMOjuRew8YV/4eo=
-Date: Fri, 11 Dec 2026 16:42:10 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Jiri Slaby <jslaby@suse.cz>, Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
-Subject: [GIT PULL] TTY/Serial driver fixes for 7.4-rc7
-Message-ID: <axwZ0omCWbVit01s@kroah.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rh2+mujC
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc20334795so10109665e9.3
+        for <linux-serial@vger.kernel.org>; Fri, 11 Dec 2026 07:58:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797004700; x=1797609500; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SbMMMvYQ8wr2qVTaDKmCwUVw4gOzREW6xK+eMpUTBWg=;
+        b=Rh2+mujCziqFpNbQ0g50vpdEw33DJWUK8ai+m2QdA3jNiuie3sRSehI1VPXKDYDN1q
+         jhg4l/Rtzze0xXret/ydx8718P50Ntn4KEE3xxhuW3XFyRtv1mcPnwmTWYhqMuMldOW5
+         cTmrA/XjoKHWi4Iei2mZto+46MgxFD3SdmjvdZflUlLu6FPIFsJDW5lF8fx4sBVS480i
+         TLLp9tHKqIIPAFCdxewNGcsow0EcTol4m14SBWIujT4jpXPvWBZYG6fmE56LtApMr882
+         gLkwxrfYtUrguk+lWneH4eJiGH1YRtQo0p4oukwOZlkeHDGQ94HhfnNnfGI4150izXN1
+         5vXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797004700; x=1797609500;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SbMMMvYQ8wr2qVTaDKmCwUVw4gOzREW6xK+eMpUTBWg=;
+        b=gOO8jAu7s90FE2fWOFUYzGd18eX1J6D0l94ygOe140GcYZsHHT5SKXjE8umg0UcDd0
+         jMOHVKdp84kA2/iGSV17D0a/G+WBcP4BSyxlFeIt1SXeVKegAKkuWCXba5cuzqj0ZYX+
+         EOZxiLCkDr/AwbIo22mksdvKN3k8yhCv9Gu23K3fCMXcmMPCNYeStgZLCMFrpnGdfD6H
+         q2ePE7BPbRSS+bz09+K+9MPUSyRZNX/lnAX8pPLHiOLAg69g8bl+Hrc9HFGkkfTwAP5r
+         sgZ9InuEViFyFLeDqJpSdOMJFIIxoNOHtY1G941OaEfYh3gLb3n69BqnAc4SPSV3kSou
+         ii6Q==
+X-Forwarded-Encrypted: i=1; AL+hErFmrFObbSPAmkZOrbfIubLMkxiuEWGOK1CGF29oCaZYZxQ97MiztgryXd9rgqRN8dlg8DzZlAbOe0n/K2s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bkRZpgPOQsjH84/dNgLZCj4414DlTURabhcikY2hqeuTGqpAt
+	n4Sxl3Tqq5BA7Nxeuvgz2FRPZkqZ171tQomH4bJuZhzZ4fqBMbBkbzVJ
+X-Gm-Gg: AZFdTZd8tnQnjqINwGlfHUkhk+ULGBKcg4i1+RCUvCwTNzV2euRRLTVC7UIgz7++MiE
+	T3/b9RgQVt3fUyQnOMmgOjVS4kiY7cmd96ZNq5QiqEDZEVD03X56E7Kbib00/CGi794ZwFmO5E6
+	U/yFefILxI3x3KbA8GN3dmPah3ulizj0bGHNfSXJabgq977MC+syjLcMp3fzxkuh2LseBH04bNZ
+	zzWbfeqH8Bv7Rh1nxmBrcg+is9yaRx026C1x4Tk5zYexC3mk/52eEVTFl0QpXLBrLTXtQ20OOZq
+	1jmEfGQyZ0RtPKR6HLPMpLNzz4CWHjamkLA4ZW8LkC1VGbf39xAozAXbRJJCpGPwYG5YfLsc4N9
+	CYUtCUaA75yk/4oLh5ZKXKi4e3P936bl7kyyogKiWJTZtYiVrCJy/iYCove28yUe4oukvdE5eU/
+	KZuV8GF4UQmY6dSWuk5eAY4RFKfDKbpdovGfWqOFumMHW3bwdmsNk1jfHM7Cb0inJ3ZlQ90dsqQ
+	IwBXUR+kmNtZhzY9zfcfv4s7JIspPstca4drMHL04O20Ld+oeo+0jK/BuLkRxrUGLqZz1DOkGv0
+	Ii+szFwd7Zq+jYDxkXVrR7MMb2s9Napy36nndXnaWnWpuEmIN4aK
+X-Received: by 2002:a05:600c:19cf:b0:4bb:ac6c:de67 with SMTP id 5b1f17b1804b1-4bc27a58b05mr59891025e9.14.1797004700024;
+        Fri, 11 Dec 2026 07:58:20 -0800 (PST)
+Received: from angelo-Precision-7550 ([2.58.136.216])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79d7fdsm44077555e9.10.2026.12.11.07.58.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 07:58:19 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Palmer <daniel@thingy.jp>,
+	Daniel Palmer <daniel@0x0f.com>,
+	Romain Perier <romain.perier@gmail.com>,
+	linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] serial: 8250_dw: Add MStar MSC313 quirk
+Date: Fri, 11 Dec 2026 16:58:17 +0100
+Message-ID: <20261211155817.1788751-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axwZlCfK5b-sNO5G@ashevche-desk.local>
+References: <20261211151247.1591079-1-angelo.compagnucci@gmail.com> <20261211151247.1591079-2-angelo.compagnucci@gmail.com> <axwZlCfK5b-sNO5G@ashevche-desk.local>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -52,55 +108,94 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+Hi Andy,
 
-  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+On Fri, Dec 11, 2026 at 17:41, Andy Shevchenko wrote:
+> On Fri, Dec 11, 2026 at 04:12:47PM +0100, Angelo Compagnucci wrote:
+>> - The USR register is at index 7, not 0x1f.
+>
+> IIRC the 0x07 is used as a scratch register. There should be no other
+> (extended) register at offsets 0-7.
 
-are available in the Git repository at:
+On this IP there is no scratch register: index 7 is the USR. Each 8-bit
+UART register sits on every second 16-bit bus register, and the bus
+registers are 4 bytes apart, so with reg-shift = <3> index 7 is at
+byte 0x38.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tags/tty-7.4-rc7
+The SSD202D datasheet ("SSD202D Smart HD Display Controller,
+Preliminary Data Sheet", version 0.4) [1], table "UART0 Register
+(Bank = 1108)", page 160. The index counts 16-bit bus registers, so
+UART register n is at index 2n:
 
-for you to fetch changes up to 9af3fc0f7ea64aeb53e17959d3249c6ff5ce6cfc:
+  0Ch  REG110818  MSR
+  0Eh  REG11081C  Access: RO
+       USR_RFF   4  Rx FIFO Full.
+       USR_RFNE  3  Rx FIFO Not Empty.
+       USR_TFE   2  Tx FIFO Empty.
+       USR_TFNF  1  Tx FIFO Not Full.
+       USR_BUSY  0  UART Busy.
+  10h  REG110820  TFL[5:0]  Tx FIFO level.
+  12h  REG110824  ...
 
-  tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on G3L (2026-12-08 16:10:48 +0900)
+The table ends at index 12h. There is nothing at the CPR, UCV or DLF
+offsets. The FUART table (bank 1102) has the same layout.
 
-----------------------------------------------------------------
-TTY/Serial fixes for 7.4-rc7
+The SigmaStar vendor kernel reads the USR at the same place:
+drivers/sstar/serial/ms_uart.c in OpenIPC's sigmastar-infinity2m
+branch of https://github.com/OpenIPC/linux, lines 86 and 728:
 
-Here are some tiny tty core and serial driver fixes for 7.4-rc7 to
-resolve some reported problems.  These include:
-  - sh-sci serial driver fixes
-  - raspberrypi 2 serial driver fix
-  - hangup ldisc bugfix which resolves a bunch of reported problems
-    recently, especially as numerous LLMs seem to keep tripping over
-    this and proposing totally crazy "fixes" that just aren't correct at
-    all.
-  - vt documentation bugfix
+  #define REG_USR(p)    GET_REG_ADDR((u32)p->membase, (0x0E))
+  #define UART_USR      (7 * 2)  // Out: USER Status Register
 
-All of these have been in linux-next with no reported issues.
+I also checked it on an SSD202D board (Purple Pi R1), on UART1 with no
+driver bound, with devmem:
 
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+- idle: index 7 reads 0x06 (TFE, TFNF).
+- after writing 0xa5 to index 7 it still reads 0x06: it is read-only,
+  not a scratch register.
+- with 10 bytes queued at 165 baud: index 7 reads 0x03 (BUSY, TFNF),
+  LSR 0x00, TFL 4.
+- the usual DW USR offset (0x1f << 3 = 0xf8) reads 0.
 
-----------------------------------------------------------------
-Cosmin Tanislav (3):
-      tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on T2H
-      tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on G3E
-      tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on G3L
+>> - Gating the baud clock while the port is in use hangs the bus. Do not
+>>   change the clock rate in set_termios(), like for the StarFive JH7100,
+>>   because it gates the clock to do that.
+>
+> It all sounds like a really broken HW (integration).
+> Where is the pointer to datasheet?
 
-Jiri Slaby (SUSE) (1):
-      serial: rp2: remove ports on IRQ request failure in probe
+The datasheet is at [1]. The clock part is not specific to the UART:
+on these SoCs an access to any block whose clock is gated never
+completes, and the whole SoC stops. I checked it on the same board:
+with the hardware watchdog running, I closed the UART1 gate in CLKGEN
+and read the UART1 LSR. The whole system stopped: the shell never
+printed again, the watchdog daemon could not ping any more, and the
+watchdog reset the board 20 seconds later.
+With the gate open, the same read returns 0x60.
 
-Johan Hovold (1):
-      tty: reset ldisc to N_TTY on reopen after hangup
+dw8250_set_termios() calls clk_disable_unprepare() on the baud clock
+before clk_set_rate(). On the console port, a printk on the other CPU
+can access the UART in that window.
 
-Randy Dunlap (1):
-      vt: modify a constant prefix that looks like a ReST target
+>> +	if (quirks & DW_UART_QUIRK_MSTAR_MSC313) {
+>> +		/* No CPR, UCV and DLF registers to probe */
+>> +		p->type = PORT_16550A;
+>> +		p->flags |= UPF_FIXED_TYPE;
+>> +		p->fifosize = 32;
+>> +		data->skip_autocfg = true;
+>> +	}
+>
+> Can't we provide a hardcoded value of CPR instead of all this?
 
- drivers/tty/serial/rp2.c    | 4 ++--
- drivers/tty/serial/sh-sci.c | 6 ++++--
- drivers/tty/tty_io.c        | 2 +-
- drivers/tty/vt/vt.c         | 6 +++---
- 4 files changed, 10 insertions(+), 8 deletions(-)
+Not with the current code. dw8250_setup_port() uses cpr_value only
+when the CPR offset reads 0, and here it reads 0x00000001. Before that
+it also writes the RE_EN and DLF offsets, which are not UART registers
+on this IP. On the board those writes had no visible effect, but they
+land on registers that are not documented.
+
+I would like to keep the quirk: it does not touch registers that are
+not documented on this IP.
+
+[1] https://eaw.app/Downloads/SSD202D_Reference_v04.pdf
