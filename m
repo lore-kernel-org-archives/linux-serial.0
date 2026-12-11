@@ -1,47 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975481;
-	b=h3BJQvnPPr+V/idZ7IyRM+L2LmkoycpwID7l81N0jP0Oh4HA1c3LkudBE8VXtx8uyPmW
-	 nOJnkdYvzoshX5qdY2HMxOmzS46NbvqT4fT3wBL4Vp4IkXK5a5zXVEtsi0DNdKoQK2BMm
-	 zotKNdYWwl8tqdGs7FusFicr6O4giN9jL389Rn+L/ZGAjY9BZQ6N8c6xH02OMjApc7cfM
-	 LS7dbbJRwTHVxJVe+vhrt8DalVZ/HF4VBPAE9k2jB3snvE89vMTg4JyL3fQ9Bvg3E0Pkd
-	 vkttZ5R/aRxLCvVhDBEfxZwgMyt2KkLVOtyxRoJ0WSnbfszc75+r0qf0T3jAvrJP7tQ==
+	t=1796979064;
+	b=B6kA2qt+bcukPu5QUytTN6MG1bkoBjJ0tBxEpTL5v61/HJHp8YDpzyNzqGS1we6Uy+ZR
+	 cbX2rklqg+srtZvisBfWG8UZbQ6PMuP7C0nFKeV2xvza6oObHrJbzrjIyqtBJGGkcxIi3
+	 gUb8me6T44BKntcrJVXM0obiPG+Fcu/F0gq1Rwkx4NRs3iz8oq1+2hXTk+U1aE9FFzKFF
+	 5wQ4F95eoxMBXpMwhYAyC8x46ns+xxEe3nYEktZdZZD3/3+1qtmbbpPX4Sx9dveP2Xh02
+	 Q091CweWYk9NjBPmFEvwOpiTpZ2DujeyEdA8FOzhODkAq9TuVvf8BW+yqfR3ozbbvUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975481;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qsacNIXu8u2H4lUSrj68NAUPixuFCLLU9GudcdQayvA=;
-	b=RIHixyWhdnV4YbtPZ/aW3DHo+AI8HROtmB/dl2/G3YksJlLgkxadcqDF0t+FWknrZu7g
-	 7iqw/QEr42XUrizoKOQBab2cdaQ8XXIOB/UOEFfE6dT3fWF9lyqPGPnenW9xVu9t+CLqs
-	 b0apuETpYvXxworJBSDDJGDucONR+N04b1VJtOFGakCsfN9eB3GDzQUmTywapfw7t3cc3
-	 jlEQONlC5cRMaPUrDHWA3WNY+aFbRGvd2rrDJbXuf8VOWkF5xwwe9tpn6Kd2yNy3Sb6hp
-	 lhBlBz5Eq329nNl24K066NMkYcWh52udkhlisgyui7yO8lX6dQKvRqso13oiWRN2hUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979064;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ni7dafldh/tZQfXsy/wqGlFYi9/ztKgW9PJTAFYQKRs=;
+	b=hGvLGSohA66COiMSbzGX3Wx1mN0Vmi7CLNsoaJH+WnkGvesxEVCkSzkSy4HuKufdy84p
+	 X/jbj8PZE6sAZo3F0DfiEZcBjvcG27RXSDFrs9bx15Xse5qrLwypnyTh3AA3dXZPg9bd1
+	 ybtITXh+c6BwKkeVMsdIZxsUzSzqogSBTX4rDL1XHYOD9G2ld3w3AejQqwEY3KNlokNn+
+	 a5HQjiK8kHyPI/gY+VWtMzbJFOM0uScN58SkYIYHmmiJYb65jPzRndeGTLA0giCVY5W1L
+	 gJ9anQ8AbAeR8kCMIEz+DKjg+IOUpevlkZUVtBtpcE87XZM1xs1bB7TlFW3EMswAgnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmzL6uGh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=ZnwZKSTN;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813F9606A31A;
-	Fri, 11 Dec 2026 07:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04A3606A31D;
+	Fri, 11 Dec 2026 08:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmzL6uGh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 567561F0092B;
-	Fri, 11 Dec 2026 07:51:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796975481;
-	bh=qsacNIXu8u2H4lUSrj68NAUPixuFCLLU9GudcdQayvA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FmzL6uGhD/Dwv6a1NIJd+BkHr8sU4FWtpyFHGET1KJO8lJqzkSENSj7hamLVBbyD2
-	 FMUJVH5tzh9jEWoMYh0b5883xn9d+BOgb6uYE2ATXKOAU2n/qGKWexEDKzKiBMXRmj
-	 j6WePVczbMJaW5M1R0grPFdzdd88859Hd/XSgKodQ3oB+4PgGcq6fXyocljV0kuINc
-	 heCJCeVUB7ZYGzX1j+qvSljBGkJ1nA+djghY17UNaOktzU634hgLWljt3aMrVS0yE8
-	 2kF+Vvdvv5zvrjNNuwItbRDju8MsFAEE1/joxXiXQKybdArm+6AAdjFJzoKADAKzhB
-	 8yjEC1NLVAEiw==
-Message-ID: <76c5902b-8bf1-4c8a-941c-cd43a2f44b02@kernel.org>
-Date: Fri, 11 Dec 2026 08:51:17 +0100
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=ZnwZKSTN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1796979160;
+	bh=Ni7dafldh/tZQfXsy/wqGlFYi9/ztKgW9PJTAFYQKRs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ZnwZKSTNRwh7HF0Y5hsxOMTU/1z8BQlwPAQY5HhE+McdfXynIGYBXX8pGf0bu0EGx
+	 0iKPzV7MMz269skwbzKRuwe0Rvt1B3L6DZwzm9Wsjy8rpikiNOWeOxEwtYT/NAVMWy
+	 0Bvu4CYS8RTzVaoS1gVAWPX58usndCbjAk1J/WvUJZ4mhrncQssUMY1a/WAbvS0ddU
+	 Ilr31Sulbz4axdOasYEOE4uvPw2yY6s6Ij3RfWVNMz5bzM/P05NPgKZ+JxPShNH4IH
+	 13uMjeagQ1ga3TV7/IcpQbEWXJFqPG6Cpfk0+z4tiJLtI2wmmd6ONAaFLQ1Z865BiQ
+	 xBK2bH8lC4Www==
+Date: Fri, 11 Dec 2026 16:50:41 +0800
+From: Jelly Jia <jelly.jia@cixtech.com>
+To: Cristian Marussi <cristian.marussi@arm.com>
+Cc: John Ogness <john.ogness@linutronix.de>, Petr Mladek <pmladek@suse.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	cix-kernel-upstream@cixtech.com,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>, printk@lists.linux.dev,
+	linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI
+ timeouts during resume
+Message-ID: <axu5YQvZwGqTB/ef@ubuntu>
+References: <axkojoXFqfR6LI0f@ubuntu>
+ <874iclzceu.fsf@jogness.linutronix.de>
+ <axp768dsfhNBI0vf@ubuntu>
+ <87y09xxitd.fsf@jogness.linutronix.de>
+ <axuZ4Axpj/f2TeIc@ubuntu>
+ <axurDbZy_o9GOanX@pluto>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -51,91 +71,53 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] serial: samsung: Fix clock name buffer overflow warning"
-To: sindhukapuganti@gmail.com, gregkh@linuxfoundation.org
-Cc: krzk@kernel.org, peter.griffin@linaro.org, alim.akhtar@samsung.com,
- linux-serial@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261210204718.290615-1-sindhukapuganti@gmail.com>
-Content-Language: en-US
-From: Jiri Slaby <jirislaby@kernel.org>
-Autocrypt: addr=jirislaby@kernel.org; keydata=
- xsFNBE6S54YBEACzzjLwDUbU5elY4GTg/NdotjA0jyyJtYI86wdKraekbNE0bC4zV+ryvH4j
- rrcDwGs6tFVrAHvdHeIdI07s1iIx5R/ndcHwt4fvI8CL5PzPmn5J+h0WERR5rFprRh6axhOk
- rSD5CwQl19fm4AJCS6A9GJtOoiLpWn2/IbogPc71jQVrupZYYx51rAaHZ0D2KYK/uhfc6neJ
- i0WqPlbtIlIrpvWxckucNu6ZwXjFY0f3qIRg3Vqh5QxPkojGsq9tXVFVLEkSVz6FoqCHrUTx
- wr+aw6qqQVgvT/McQtsI0S66uIkQjzPUrgAEtWUv76rM4ekqL9stHyvTGw0Fjsualwb0Gwdx
- ReTZzMgheAyoy/umIOKrSEpWouVoBt5FFSZUyjuDdlPPYyPav+hpI6ggmCTld3u2hyiHji2H
- cDpcLM2LMhlHBipu80s9anNeZhCANDhbC5E+NZmuwgzHBcan8WC7xsPXPaiZSIm7TKaVoOcL
- 9tE5aN3jQmIlrT7ZUX52Ff/hSdx/JKDP3YMNtt4B0cH6ejIjtqTd+Ge8sSttsnNM0CQUkXps
- w98jwz+Lxw/bKMr3NSnnFpUZaxwji3BC9vYyxKMAwNelBCHEgS/OAa3EJoTfuYOK6wT6nadm
- YqYjwYbZE5V/SwzMbpWu7Jwlvuwyfo5mh7w5iMfnZE+vHFwp/wARAQABzSFKaXJpIFNsYWJ5
- IDxqaXJpc2xhYnlAa2VybmVsLm9yZz7CwXcEEwEIACEFAlW3RUwCGwMFCwkIBwIGFQgJCgsC
- BBYCAwECHgECF4AACgkQvSWxBAa0cEnVTg//TQpdIAr8Tn0VAeUjdVIH9XCFw+cPSU+zMSCH
- eCZoA/N6gitEcnvHoFVVM7b3hK2HgoFUNbmYC0RdcSc80pOF5gCnACSP9XWHGWzeKCARRcQR
- 4s5YD8I4VV5hqXcKo2DFAtIOVbHDW+0okOzcecdasCakUTr7s2fXz97uuoc2gIBB7bmHUGAH
- XQXHvdnCLjDjR+eJN+zrtbqZKYSfj89s/ZHn5Slug6w8qOPT1sVNGG+eWPlc5s7XYhT9z66E
- l5C0rG35JE4PhC+tl7BaE5IwjJlBMHf/cMJxNHAYoQ1hWQCKOfMDQ6bsEr++kGUCbHkrEFwD
- UVA72iLnnnlZCMevwE4hc0zVhseWhPc/KMYObU1sDGqaCesRLkE3tiE7X2cikmj/qH0CoMWe
- gjnwnQ2qVJcaPSzJ4QITvchEQ+tbuVAyvn9H+9MkdT7b7b2OaqYsUP8rn/2k1Td5zknUz7iF
- oJ0Z9wPTl6tDfF8phaMIPISYrhceVOIoL+rWfaikhBulZTIT5ihieY9nQOw6vhOfWkYvv0Dl
- o4GRnb2ybPQpfEs7WtetOsUgiUbfljTgILFw3CsPW8JESOGQc0Pv8ieznIighqPPFz9g+zSu
- Ss/rpcsqag5n9rQp/H3WW5zKUpeYcKGaPDp/vSUovMcjp8USIhzBBrmI7UWAtuedG9prjqfO
- wU0ETpLnhgEQAM+cDWLL+Wvc9cLhA2OXZ/gMmu7NbYKjfth1UyOuBd5emIO+d4RfFM02XFTI
- t4MxwhAryhsKQQcA4iQNldkbyeviYrPKWjLTjRXT5cD2lpWzr+Jx7mX7InV5JOz1Qq+P+nJW
- YIBjUKhI03ux89p58CYil24Zpyn2F5cX7U+inY8lJIBwLPBnc9Z0An/DVnUOD+0wIcYVnZAK
- DiIXODkGqTg3fhZwbbi+KAhtHPFM2fGw2VTUf62IHzV+eBSnamzPOBc1XsJYKRo3FHNeLuS8
- f4wUe7bWb9O66PPFK/RkeqNX6akkFBf9VfrZ1rTEKAyJ2uqf1EI1olYnENk4+00IBa+BavGQ
- 8UW9dGW3nbPrfuOV5UUvbnsSQwj67pSdrBQqilr5N/5H9z7VCDQ0dhuJNtvDSlTf2iUFBqgk
- 3smln31PUYiVPrMP0V4ja0i9qtO/TB01rTfTyXTRtqz53qO5dGsYiliJO5aUmh8swVpotgK4
- /57h3zGsaXO9PGgnnAdqeKVITaFTLY1ISg+Ptb4KoliiOjrBMmQUSJVtkUXMrCMCeuPDGHo7
- 39Xc75lcHlGuM3yEB//htKjyprbLeLf1y4xPyTeeF5zg/0ztRZNKZicgEmxyUNBHHnBKHQxz
- 1j+mzH0HjZZtXjGu2KLJ18G07q0fpz2ZPk2D53Ww39VNI/J9ABEBAAHCwV8EGAECAAkFAk6S
- 54YCGwwACgkQvSWxBAa0cEk3tRAAgO+DFpbyIa4RlnfpcW17AfnpZi9VR5+zr496n2jH/1ld
- wRO/S+QNSA8qdABqMb9WI4BNaoANgcg0AS429Mq0taaWKkAjkkGAT7mD1Q5PiLr06Y/+Kzdr
- 90eUVneqM2TUQQbK+Kh7JwmGVrRGNqQrDk+gRNvKnGwFNeTkTKtJ0P8jYd7P1gZb9Fwj9YLx
- jhn/sVIhNmEBLBoI7PL+9fbILqJPHgAwW35rpnq4f/EYTykbk1sa13Tav6btJ+4QOgbcezWI
- wZ5w/JVfEJW9JXp3BFAVzRQ5nVrrLDAJZ8Y5ioWcm99JtSIIxXxt9FJaGc1Bgsi5K/+dyTKL
- wLMJgiBzbVx8G+fCJJ9YtlNOPWhbKPlrQ8+AY52Aagi9WNhe6XfJdh5g6ptiOILm330mkR4g
- W6nEgZVyIyTq3ekOuruftWL99qpP5zi+eNrMmLRQx9iecDNgFr342R9bTDlb1TLuRb+/tJ98
- f/bIWIr0cqQmqQ33FgRhrG1+Xml6UXyJ2jExmlO8JljuOGeXYh6ZkIEyzqzffzBLXZCujlYQ
- DFXpyMNVJ2ZwPmX2mWEoYuaBU0JN7wM+/zWgOf2zRwhEuD3A2cO2PxoiIfyUEfB9SSmffaK/
- S4xXoB6wvGENZ85Hg37C7WDNdaAt6Xh2uQIly5grkgvWppkNy4ZHxE+jeNsU7tg=
-In-Reply-To: <20261210204718.290615-1-sindhukapuganti@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axurDbZy_o9GOanX@pluto>
 
-On 10. 12. 26, 21:47, sindhukapuganti@gmail.com wrote:
-> From: sindhu Kapuganti <sindhukapuganti@gmail.com>
-> 
-> The clock name is generated using sprintf() with a u8
-> clock index. The existing buffer size may be insufficient
-> for clock indices requiring multiple decimal digits.
-> 
-> Increase the buffer size to accommodate the maximum
-> formatted clock name, including the null terminator.
-> 
-> Signed-off-by: sindhu Kapuganti <sindhukapuganti@gmail.com>
-> ---
->   drivers/tty/serial/samsung_tty.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
-> index 7ce8f2f993e2..2578924680b4 100644
-> --- a/drivers/tty/serial/samsung_tty.c
-> +++ b/drivers/tty/serial/samsung_tty.c
-> @@ -1335,7 +1335,7 @@ static void s3c24xx_serial_pm(struct uart_port *port, unsigned int level,
->    *
->    */
->   
-> -#define MAX_CLK_NAME_LENGTH 15
-> +#define MAX_CLK_NAME_LENGTH 17
+Hi Cristian,
 
-How many times will I see this.
+On Fri, Dec 11, 2026 at 07:49:33AM +0000, Cristian Marussi wrote:
+> cannot you simply raise the SCMI transport timeout in your
+> test setup
 
-NACK
+Thanks for the suggestion. Yes, this is a debug setup, and we do not
+intend to use these verbose logging settings in production. We need
+console output to diagnose STR hangs before console resume, when we
+cannot retrieve the buffered messages with dmesg.
 
--- 
-js
-suse labs
+The affected SCMI transport already uses a 300 ms timeout, and the
+failure in our report occurred with that setting: the GPIO handler was
+still active 317 ms after its recorded entry, with the SCMI response IRQ
+pending on the same CPU.
+
+Our concern is the duration of the continuous IRQ-off interval. A single
+printk in that handler can drain the existing console backlog. At
+115200 bps, 8N1, about 40 lines of roughly 90 bytes already take more
+than 300 ms to transmit. With offloading unavailable, the "goto again"
+loop can also pick up records added by other CPUs while flushing.
+Restoring IRQ flags between records leaves this hardirq caller's IRQs
+disabled. The flush loop therefore imposes no dependable time bound on
+this interval as the backlog and concurrent logging change.
+
+Raising the timeout to 1 or 2 seconds could also be insufficient for a
+larger backlog. Increasing it further would delay detection of a
+genuinely unresponsive SCMI service and could hide abnormal response
+latencies. SCMI handles clock and reset operations on our platform, so
+this matters even while debugging. Also, the IRQ-off interval delays
+other maskable interrupts routed to that CPU, not just the SCMI
+response. This makes it difficult to distinguish the STR failure under
+investigation from additional failures caused by diagnostic printing.
+
+We would like to keep the console available, but allow ordinary
+IRQ-side nbcon messages to be buffered during the deep STR window and
+printed later by an IRQ-enabled task or console resume. We accept that
+those messages may appear later; fault diagnostics would retain their
+existing printing policy.
+
+Would this limited deferral be a reasonable approach, or is there a
+better way to preserve useful console diagnostics without an IRQ
+handler draining the backlog?
+
+Thanks,
+Jelly Jia
