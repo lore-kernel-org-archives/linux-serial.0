@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797112968;
-	b=JNTe4GGyo73tRHtXY6LornRHyhrRCag7dmFDKfOQJy8lXQc/Mtxu5eX2QE/XZ35FaLu/
-	 8UEEscScZ1JXiS/sv2FOjEUdht3WxlNO6tas84Mho70Uu5D8Vw3zX99dRUZuWH1J+N/fe
-	 EGHr5ZdcKVn168Oat3oeDTuJy/1In9uWaIcwoRVa8cHKBzfKm0QFYTPRtZn6Z5dYUrDut
-	 KADlnPCQY6xPvzhf5z3Pp8s6hqviXYjt3mnMxWUihDxGCKU/zs6OhRsy8+5cMWBITkF9U
-	 wmHlZ5mCe+sTtw1oW+LfO6qwS1jzihFRlrArnpb16QhYexNJ43i5cstGUS2SS0qQoWg==
+	t=1797112971;
+	b=jrxPTHhwNy6p52xRq3N7dXTYy+MId1RWKkPwMWhQ50hkDJe1Aye+suv9VR5H5en3rNRm
+	 wXJcYBhiKQnWKs9Z5Vewl0c7QUwEC0wtJ+NHDJpg9V5VC9G99hLWiFpSXXG6LYRiV1jjY
+	 dDzKbcxOxA5JzyThLS2xvUJTzyKFgXQXfTaHcLFV5QaCXvVJXI2LQTDyp+znh6o0VwQQz
+	 +hmoGFWbOKxb1qDW3s0TWGqst+wmy/ugUZCAUJ/NZBW7RHDefF7KgEaKzXTB3v1GMtv6C
+	 flDxlqgDOk5H9giOKvSNKtN4JIVek/MGw6L5hlfUTGuLbbmxHfJGJOEfmSFs5OKwa5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112971;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0e2Cb37sgMDOJTevOMsrLKapJyEluBO3TXvyweDv4LQ=;
-	b=eOZoreiOeWvBM9QVrJzOZw5oH8dCjOlY4MIyNPLGNYYZjhrpDE/rafxlU8/HsS9mW7s+
-	 46Sgn4+4orXx4ttuuMVJR6V+mFx8s0L7zg2wgJhPYfX485XulSUpGV4+Wnummk7VZBcZ7
-	 TmiWtHW+dwSZO0Vb9KiujZSE6iaG6O0WLOYKjtLelbGGgADaKoFTOOCz7QuPKng5DRNkg
-	 AStqEEngGYsZAoYoB6l8eSQLpLJil4ck+pjWxL4+f6G3oe2XQiPP7fBA6IOyXlzAu6ZYB
-	 rVq/HH4YI29YEFf/nWCX4oyg85e6cwKtk102wohIWOXM2SbEu8mokdSuSFftWG16McQ==
+	bh=BtQFDXwdMLNmIoTrca0s//UayvNolyXGrVReW8ZAUC4=;
+	b=b4KbrRQEf4iMuUdKhunaVuJ2IFjysHMokIAPijl31ojAlfA3qBwI1dGqAFjaEsRJGTjS
+	 SwIXjFwCrsqqP9XSef8x8h4zPLxf6t2EFc3y9FNarPogISMahB94qh37CudUWso9u7kFO
+	 ZsStzwfszdBdQUrnzb27rZ6FNlaGQUrh/VFXm0lPp2humEuDYqaQSBhid0L1p/TmXgnPK
+	 9/XL97aC3THzmP3ngBWjXtbPQQyv89QiaHpgMD+YuHOUevR0Sa09SyCIsDqRwL/2hCzWm
+	 WQijBSxW29Hh8bkxL4I5kvpUO+dn8ctmPGG7+zU+FPSWBRJhIrCezFt3g39u1IpF57A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pa+DnBGp;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2p5sSb8;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213D8606A31A
-	for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 22:02:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213D8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6388B606A33A
+	for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 22:02:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6388B606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pa+DnBGp
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc31b98c91so8307475e9.2
-        for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 14:02:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2p5sSb8
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1761643f8f.1
+        for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 14:02:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797112967; x=1797717767; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797112969; x=1797717769; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0e2Cb37sgMDOJTevOMsrLKapJyEluBO3TXvyweDv4LQ=;
-        b=Pa+DnBGpg3lVMpgW5zMDaz41u50bIB8Y8rbF1brMf8jkzvjlT4YLkzjiBbjPc76aDA
-         iSMyfJ2MlyJUyUwCiaNV5JHlDBszU3JI2eSNUFtzGL5PfXeaxs1oZx5X54nfb2aNzcCR
-         80/1kzy111chQd9jznyUVqn1nxSDG/IO/BqD+38pWXnBit6Z+40ok8fu2L3pScPalUt3
-         9iYJB9vKt8Y+sCTbEfIlv6qKh2HI75pTm+10R6Vwn0Sm9sCPGh/aVXR3Ee96A4fZqpAD
-         OqW/0IEsIOIkr0WQJ4vQv01TLBx06j8orO5UUb6u2shUl8dqwKG+JplvIj2VAOmIAtDl
-         nFrQ==
+        bh=BtQFDXwdMLNmIoTrca0s//UayvNolyXGrVReW8ZAUC4=;
+        b=U2p5sSb8s+xdOWFZab2s/cgDJAzMFQ1hhrfjiG7PAnvC/lnhMp9Xi0YrSzb5IYrcxH
+         u8dE7u41glqTj5cUUjOIUAMitDozBqIPPnX4z3UMpnZugKtkC5qI/TsJTOsVofEx3Y0f
+         2mDykoxY9dNGLSYTlj9FtNfUawjFmC84ftRO87F+cDmimcNl7bRGVngEIiVJEqQ9BArq
+         hYNkIvPhakMAdtz/GxYKQoNtU17y7w/nbqnsYwOuoIwYo+6QL4Q+enJfB+fPx3JURipK
+         O2o5KbJyp3ij9p4CMf6bq2y+D2lkZZ74qFdlFOm+Prpbe+jEnfZ/bwjdVatDDeV5KYAr
+         /Xtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797112967; x=1797717767;
+        d=1e100.net; s=20260707; t=1797112969; x=1797717769;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0e2Cb37sgMDOJTevOMsrLKapJyEluBO3TXvyweDv4LQ=;
-        b=WYiKf/iPpLCBLbgafVHZlLp+hwnLCaK3oEpiEw7F3VGNtXY8lGzyee769R/mQdeqUD
-         YUqTME07hU8lGpyN3gYhJwCq/QS51h/leexSUY2XX2iL0QHjASdJmAt+W1fr9NwQV87C
-         EQpY6DNPifuBbUYVtMO/y8l/5TQvtOMPBbXcTkAmglE5KzYeYf/zzuoIYxAHhcZJpmgi
-         eWJmFMVdL+WPn+1+KR7ulzuGDdlrMCJx2oJuU9QhHHoDkrvmT2vwDY1grw/wh0+XBK9g
-         jBmc9m5FAMG55V3S0/Qrjsh3MF6Xj0LS8HI+WHiQpuUGBXT2HVBuoHJIJAHtF2JaFaLg
-         qhvg==
-X-Forwarded-Encrypted: i=1; AL+hErGUf2r25pbOEz945MkOTyXNKxWQ36jHu44sj8W7pXZL43FEdJTw/CNzlXB+A3QUyZoNaJj4ddfwVB8tpt8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cZknoBDVMPCMorDvdmfNloTsV7Jj1MJXO469SbmwYZb99WgWu
-	VLcHLhzlRlRtgMtxn0asEtGnCr3IDjuHwOSxavWyuqnUrehMuHcsoNnG
-X-Gm-Gg: AZFdTZfw04J6mU/ziEuTjNShAzGr/weswn2k8aVtBn4KpDuMkcyzCbdACrTpS3HYfnd
-	LKPRAtyElWOe8stc7Wnu3qltOpTF0sNB8KmGUk3ue/B0Pc5eaTWa1168/82NgCF/Q9hnIWSp+YJ
-	NVo7X5UN58zBndPt31dDLg0rPNpNL6o0q95GQSgWlaYffxM3WwK2av0ntxXKpTvgr1LB9smj43a
-	F0qqL1NIGl7ep0SAb9MYhuAChR1QliNX/lw9fEjwapfP1Hol0MTbKXvebi2uSlvft5I5db+BVBB
-	m/6Dx4bBsQ4xSyxfoUpCWMWzCKsbwRzX9pRpOHDBapa9mvQB5p3rCR8TkIALyGvxOeiYIM7FZrc
-	4yjpExNO1lasn9HL0SLUNlf3VoafHF2zjxSbm94nsZdvCdsqeWiw+5eTGdyjmdLvXDtLVq28lP2
-	EagZcQTay+t/pbAbQVa719EyxxyTZVxYdpuPaiK3kJO0XP10OUsIpkw2ojTofBoEmOInqWBFfCZ
-	64OPmpfawDVKnmqhCamKQDGyxh/XbwupaNbjbngvmWivh4h849z1oXm9Jp0mNCt0xwZYlg5bXyy
-	IZaT+0tXCbCYab1XA8D8PQq4b/hMgoWJKK/KCMmf98Vr8Uahww==
-X-Received: by 2002:a05:600c:1989:b0:4bc:1525:74a7 with SMTP id 5b1f17b1804b1-4bc3507fd98mr46240945e9.35.1797112966581;
-        Sat, 12 Dec 2026 14:02:46 -0800 (PST)
+        bh=BtQFDXwdMLNmIoTrca0s//UayvNolyXGrVReW8ZAUC4=;
+        b=rPWQF7npGnck4EuTGnmIdE8lqO2qLfQdZTnd81cYyrB/BYK0byVb0mwtDwi9fuz6op
+         FszCx8Las/0kqOcQY5FVrp7bLyDsHMZlyfZSeXdE66EYAhbVzQJ523CVHbgwOSa03GhK
+         yNhx2mGOYPA8Nc0H2JjUx7htkW/JDLFb8sBoml8M/LO+DnuBE7RJQG4xTzgaCqrzDfJf
+         FqnHzgFxwshuUAfEA1sdrrn+JpS1PPt2ruupe4qOrjBCskYLvo1JDSrqKDaVgKFca1Nc
+         HyjP2jvI1mxBnOV3HS9oCzXKPLluLxxMI3a7jF8g+uIFulCtw9kHERwnbgRRKIcvYRB+
+         TtMA==
+X-Forwarded-Encrypted: i=1; AL+hErFTjE7A+tVCHavPp8DEeo3agnJap0DUrPEaeOmrKr5gho/n2UKlzNxEuIBg7OaIr/Uf8vr5M9dgNa/zGnk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbA1cCdoXXz9R9BT+mxYL3r2eIpCA4s1gRjRpYcCh557vYPrWE
+	xn1wMWKB3dQ3N6CugLY6WuJ6RNhzM5bVPS8AMRr+rO5WnDm7duHE6PF03KZdXAaG
+X-Gm-Gg: AZFdTZfn9WJq8LVrwjM1Tho6rTfv2qp6oSmTX4zyrsNTHLy3OfvjgVlLAjzHZLTvRMS
+	K76BesZZIaaWMQfbKJvHD12hX5HqQwJHNm4OLM6A6C+0ak0z9og61llgdszvtfwk57M9FYFC/1P
+	h6fAJrPyrbHdDSxrPj7ZV0+P5aTOHLNBdvPCwJ66fD02b4jjfgi/KLfm6E2aE+S8k/4mjlKP0Cj
+	iQzww8qiGwiGEJMkfU9aEADJdNPHIMO1bhj6NDQSPecaP/z/IMWypGNsgk66lHOUkjhZVFUfvgv
+	jjp+LVajODgH2iS7JZlghExphKz8qbRxEidXlL4XxUKxFAH4p4zSzWck7ZK8G24m8nUpfiXU983
+	7nkZoJvkosLoR42Jbeb08a7XCdrzEQAxacMYcC2WSFPOWRMza3xdd70Zc5GaoUsVPCa2ukC86H8
+	MiLx169+N5lZwGvDzegyU3CycZ9rIHtwBLDoGCJQcKHZgsqjKgqj+h1Ro/lesMc1attpmGB15vY
+	WJ0al3Se+Zy2CSWGmO23i092SOF0L6m/4+/rUnWuO3PTEOpom40M9o7Qxjg+P72h+UCBYi7CKqo
+	0yp9ogFmJoaOvdSrrRpf7Tkts3PvnE3D4VWjMemt5kuYV4wQ/A==
+X-Received: by 2002:a05:6000:2302:b0:490:6fbc:9457 with SMTP id ffacd0b85a97d-4e55a8ce5c1mr3142182f8f.41.1797112968707;
+        Sat, 12 Dec 2026 14:02:48 -0800 (PST)
 Received: from m2.. ([37.142.157.219])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.44
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:02:46 -0800 (PST)
+        Sat, 12 Dec 2026 14:02:48 -0800 (PST)
 From: Michael Zaidman <michael.zaidman@gmail.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
@@ -95,10 +95,11 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	linux-gpio@vger.kernel.org,
 	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Michael Zaidman <michael.zaidman@gmail.com>
-Subject: [PATCH v5 07/16] HID: ft260: uart: enable flow control
-Date: Sun, 13 Dec 2026 00:02:13 +0200
-Message-ID: <20261212220222.26874-8-michael.zaidman@gmail.com>
+	Michael Zaidman <michael.zaidman@gmail.com>,
+	Maarten Brock <Maarten.Brock@sttls.nl>
+Subject: [PATCH v5 08/16] HID: ft260: uart: add modem pins control via ioctl
+Date: Sun, 13 Dec 2026 00:02:14 +0200
+Message-ID: <20261212220222.26874-9-michael.zaidman@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212220222.26874-1-michael.zaidman@gmail.com>
 References: <20261212220222.26874-1-michael.zaidman@gmail.com>
@@ -113,51 +114,389 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The FT260 is a full-speed USB device. Interrupt transfers poll at 1 ms
-with a 64-byte max packet size, so the theoretical UART payload ceiling
-is about 60 kB/s (~600 kbaud in 8N1). The chip advertises baud rates
-above 1M and small transfers can work there, but large transfers are not
-reliable above 460800 baud without flow control.
+Add TIOCMGET/TIOCMSET (and thus TIOCMBIS/TIOCMBIC) support so userspace
+can drive DTR/RTS when the modem pins are in GPIO mode. This enables
+programming an ESP32 over the FT260 with esptool, which resets the chip
+via those lines.
 
-Stop forcing FT260_UART_CFG_FLOW_CTRL_NONE after termios setup. Honor
-CRTSCTS (RTS/CTS) and IXON/IXOFF (XON/XOFF) when configuring the UART.
+Set up the gpiochip and the sysfs attributes on the UART interface when
+the chip mode has UART, and on the I2C interface only in the I2C-only
+mode. Before, the choice depended on USB interface number 0, which is
+the I2C interface in mode 3, but TIOCMGET and TIOCMSET run on the UART
+interface and need the GPIO state there. Add DCD and RI (GPIO4 and
+GPIO5) to the GPIO set of UART modes 3 and 4, so that TIOCMGET can read
+the two lines from their pins.
 
-Tested at 1500000 baud both directions against an FT2232H with XON/XOFF
-and with RTS/CTS (~2.9 MB transfers, no data corruption).
+The RTS, CTS, DTR and DSR pins are active-low, so TIOCMGET inverts the
+sense of those four lines and TIOCMSET drives 0 to assert them. DCD and
+RI are not inverted. Rio Liu found and fixed the polarity.
 
+Keep the errno from ft260_get_interface_type(), so that a failed
+status read does not let probe succeed after the teardown.
+
+TIOCMGET reads a line from its pin while the pin is a GPIO. A pin in
+UART function reads 0 in the GPIO report, and no other report gives
+the level of RTS, CTS, DTR or DSR. TIOCMGET then reports CTS, DSR and
+DCD active and RI not active, as the get_mctrl() comment in
+serial_core.h asks. It reports RTS or DTR under flow control active,
+because the chip holds the line active while it can take data.
+
+TIOCMSET ignores RTS while RTS/CTS flow control owns the pin, and DTR
+while DTR/DSR flow control owns it, and sets the other line. The
+TIOCMSET ioctl always passes both RTS and DTR, so an error for the
+owned line would make every TIOCMSET fail under flow control.
+
+Both handlers check gpio_en under port->lock, so that a termios or
+sysfs change cannot switch the pins between the check and the GPIO
+report. TIOCMGET returns the error of the GPIO read. TIOCMSET reads
+the FT260_GPIO report under the same lock, changes the RTS and DTR
+bits, and writes the report back. It returns -EIO if the read or the
+write fails.
+
+The tty hangup does not wait for a TIOCMGET or TIOCMSET that already
+runs, because the tty core handles them without a line discipline
+reference. ft260_uart_port_remove() sets port->removed under
+port->lock before the hangup, so it waits for such a call. Both
+handlers check the flag, so a later call returns -ENODEV instead of
+using hdev after hid_hw_stop().
+
+Co-developed-by: Rio Liu <rio@r26.me>
+Signed-off-by: Rio Liu <rio@r26.me>
 Signed-off-by: Michael Zaidman <michael.zaidman@gmail.com>
+
 ---
- drivers/hid/hid-ft260.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+v2:
+Polarity fix folded in (Rio Liu).
+
+Fixes for the issues reported by Sashiko:
+- The errno of ft260_get_interface_type() is kept, so probe does not
+  succeed after the teardown.
+- TIOCMGET and TIOCMSET return -EINVAL when the modem pins are not
+  GPIOs, and TIOCMGET returns the error of the GPIO read.
+- TIOCMSET copies the cached GPIO state under port->lock.
+
+v3:
+Fixes for the issues reported by Sashiko:
+- gpio_en checked under port->lock in tiocmget() and tiocmset(), so a
+  termios or sysfs change cannot switch the pins between the check and
+  the GPIO report.
+- tiocmget() and tiocmset() return -ENODEV after ft260_remove(), so
+  they do not use hdev after hid_hw_stop().
+- tiocmget() cannot run before dev->gc is set, because
+  ft260_uart_probe() registers the TTY last since patch 2.
+
+v4:
+TIOCMGET does not fail while modem pins are in UART function. It
+reports such a line as serial_core.h asks, and RTS or DTR under flow
+control as active (after a question from Maarten Brock).
+
+TIOCMSET ignores the line that flow control owns and sets the other
+one, in place of -EINVAL.
+
+The removed flag is now added and set by patch 2, in
+ft260_uart_port_remove() before the hangup. This patch only checks it.
+
+v5:
+ft260_gpio_output_cfg() sets a bit with BIT(offset), as it clears it
+with ~BIT(offset) (reported by Maarten Brock).
+
+TIOCMSET reads the FT260_GPIO report, because patch 3 no longer has
+the dev->gpio cache (issue reported by Sashiko on patch 3).
+---
+ drivers/hid/hid-ft260.c | 185 ++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 168 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-index 7c3245a76b89..412efa4ca84b 100644
+index 412efa4ca84b..36b921b8deca 100644
 --- a/drivers/hid/hid-ft260.c
 +++ b/drivers/hid/hid-ft260.c
-@@ -1860,8 +1860,12 @@ static int ft260_uart_change_speed(struct ft260_device *port,
+@@ -192,7 +192,7 @@ enum {
+ 	FT260_GPIO_DIR_OUTPUT		= 0x01,
+ };
  
- 	if (termios->c_cflag & CRTSCTS)
- 		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_RTS_CTS;
-+	else if (termios->c_iflag & (IXON | IXOFF))
-+		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_XON_XOFF;
- 	else
--		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_OFF;
-+		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_NONE;
+-/* GPIO offsets */
++/* GPIO bit masks */
+ #define FT260_GPIO_0		BIT(0)
+ #define FT260_GPIO_1		BIT(1)
+ #define FT260_GPIO_2		BIT(2)
+@@ -221,7 +221,8 @@ enum {
+ #define FT260_GPIO_UART_MODE_1_SET	FT260_GPIO_UART_DTR_DSR
+ #define FT260_GPIO_UART_MODE_2_SET	FT260_GPIO_UART_RTS_CTS
+ #define FT260_GPIO_UART_MODE_3_SET	(FT260_GPIO_UART_RTS_CTS | \
+-					 FT260_GPIO_UART_DTR_DSR)
++					 FT260_GPIO_UART_DTR_DSR | \
++					 FT260_GPIO_UART_DCD_RI)
+ #define FT260_GPIO_UART_MODE_4_SET	FT260_GPIO_UART_MODE_3_SET
+ #define FT260_GPIO_UART_DEFAULT		FT260_GPIO_UART_MODE_0_SET
+ #define FT260_GPIO_UART_MODE_1_CLR	(FT260_GPIO_UART_RX_TX | \
+@@ -231,6 +232,16 @@ enum {
+ #define FT260_GPIO_UART_MODE_3_CLR	FT260_GPIO_UART_RX_TX
+ #define FT260_GPIO_UART_MODES		5
+ 
++/* UART modem control GPIO offsets */
++enum {
++	FT260_GPIO_UART_DCD		= (4),
++	FT260_GPIO_UART_RI		= (5),
++	FT260_GPIO_UART_RTS		= (7),
++	FT260_GPIO_UART_CTS		= (10),
++	FT260_GPIO_UART_DTR		= (11),
++	FT260_GPIO_UART_DSR		= (13),
++};
 +
-+	req.breaking = FT260_UART_CFG_BREAKING_NO;
+ #define FT260_SET_REQUEST_VALUE(report_id) ((FT260_FEATURE << 8) | (report_id))
  
- 	ft260_dbg("configured termios: flow control: %d, baudrate: %d, ",
- 		  req.flow_ctrl, baud);
-@@ -1869,9 +1873,6 @@ static int ft260_uart_change_speed(struct ft260_device *port,
- 		  req.data_bit, req.parity,
- 		  req.stop_bit, req.breaking);
+ /* Feature In reports */
+@@ -429,6 +440,7 @@ MODULE_DEVICE_TABLE(hid, ft260_devices);
+ struct ft260_device {
+ 	struct i2c_adapter adap;
+ 	struct hid_device *hdev;
++	int chip_mode;
+ 	int iface_type;
+ 	int iface_id;
+ 	struct tty_port port;
+@@ -1073,8 +1085,27 @@ static void ft260_gpio_en_update(struct hid_device *hdev, u8 req, u8 value)
+ 	else
+ 		ft260_gpio_en_clr(dev, bitmap);
+ exit:
+-	ft260_dbg("%s: enabled GPIOs: %04x\n", dev_name(&hdev->dev),
+-		  dev->gpio_en);
++	ft260_dbg("%s: enabled GPIOs: %04x, bitmap %04x\n",
++		  dev_name(&hdev->dev), dev->gpio_en, bitmap);
++}
++
++static void ft260_gpio_output_cfg(struct ft260_gpio_state *gpio,
++				  u32 offset, int value)
++{
++	if (offset < FT260_GPIO_0_5_COUNT) {
++		gpio->dirs |= BIT(offset);
++		if (value)
++			gpio->vals |= BIT(offset);
++		else
++			gpio->vals &= ~BIT(offset);
++	} else {
++		offset = offset - FT260_GPIO_0_5_COUNT;
++		gpio->ex_dirs |= BIT(offset);
++		if (value)
++			gpio->ex_vals |= BIT(offset);
++		else
++			gpio->ex_vals &= ~BIT(offset);
++	}
+ }
  
--	req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_NONE;
--	req.breaking = FT260_UART_CFG_BREAKING_NO;
--
- 	ret = ft260_hid_feature_report_set(hdev, (u8 *)&req, sizeof(req));
- 	if (ret < 0)
- 		hid_err(hdev, "failed to change termios: %d\n", ret);
+ static int ft260_gpio_set(struct gpio_chip *gc, u32 offset, int value)
+@@ -1123,7 +1154,7 @@ static int ft260_gpio_set(struct gpio_chip *gc, u32 offset, int value)
+ 			rep.gpio.ex_vals &= ~BIT(offset);
+ 	}
+ 
+-	ft260_dbg("dirs %#02x vals %#02x ex_dir %#02x ex_vals %#02x\n",
++	ft260_dbg("dirs %#02x vals %#02x ex_dirs %#02x ex_vals %#02x\n",
+ 		  rep.gpio.dirs, rep.gpio.vals,
+ 		  rep.gpio.ex_dirs, rep.gpio.ex_vals);
+ 
+@@ -1371,6 +1402,7 @@ static int ft260_get_interface_type(struct ft260_device *dev,
+ 	ft260_dbg("wakeup_int: 0x%02x\n", cfg->enable_wakeup_int);
+ 
+ 	dev->power_saving_en = cfg->power_saving_en;
++	dev->chip_mode = cfg->chip_mode;
+ 
+ 	switch (cfg->chip_mode) {
+ 	case FT260_MODE_ALL:
+@@ -1391,7 +1423,6 @@ static int ft260_get_interface_type(struct ft260_device *dev,
+ 		return -ENODEV;
+ 	}
+ 
+-	dev->iface_type = ret;
+ 	return ret;
+ }
+ 
+@@ -1901,6 +1932,118 @@ static void ft260_uart_set_termios(struct tty_struct *tty,
+ 	ft260_uart_change_speed(port, &tty->termios, NULL);
+ }
+ 
++static bool ft260_uart_pins_are_gpio(u16 gpio_en, u16 pins)
++{
++	return (gpio_en & pins) == pins;
++}
++
++static int ft260_uart_tiocmget(struct tty_struct *tty)
++{
++	struct ft260_device *port = tty->driver_data;
++	int gpios, ret = 0;
++	u16 gpio_en;
++
++	mutex_lock(&port->lock);
++	if (port->removed) {
++		mutex_unlock(&port->lock);
++		return -ENODEV;
++	}
++	gpio_en = port->gpio_en;
++	gpios = ft260_gpio_get_all(&port->gc, FT260_GPIO_VALUE);
++	mutex_unlock(&port->lock);
++	if (gpios < 0)
++		return gpios;
++
++	/*
++	 * The GPIO report reads 0 for a pin in UART function. No other
++	 * report gives the level of RTS, CTS, DTR or DSR. Flow control
++	 * holds RTS or DTR active while the chip can take data. A line
++	 * that is not read is reported active, except RI.
++	 */
++	if (ft260_uart_pins_are_gpio(gpio_en, FT260_GPIO_UART_RTS_CTS))
++		ret |= (!(gpios & FT260_GPIO_B) ? TIOCM_RTS : 0) |
++		       (!(gpios & FT260_GPIO_E) ? TIOCM_CTS : 0);
++	else
++		ret |= TIOCM_RTS | TIOCM_CTS;
++
++	if (ft260_uart_pins_are_gpio(gpio_en, FT260_GPIO_UART_DTR_DSR))
++		ret |= (!(gpios & FT260_GPIO_F) ? TIOCM_DTR : 0) |
++		       (!(gpios & FT260_GPIO_H) ? TIOCM_DSR : 0);
++	else
++		ret |= TIOCM_DTR | TIOCM_DSR;
++
++	if (ft260_uart_pins_are_gpio(gpio_en, FT260_GPIO_UART_DCD_RI))
++		ret |= ((gpios & FT260_GPIO_4) ? TIOCM_CAR : 0) |
++		       ((gpios & FT260_GPIO_5) ? TIOCM_RNG : 0);
++	else
++		ret |= TIOCM_CAR;
++
++	return ret;
++}
++
++static int ft260_uart_tiocmset(struct tty_struct *tty,
++			       unsigned int set, unsigned int clear)
++{
++	int ret;
++	struct ft260_device *port = tty->driver_data;
++	struct ft260_gpio_read_request_report buf;
++	struct ft260_gpio_write_request_report rep;
++	struct hid_device *hdev = port->hdev;
++	unsigned int mask = 0;
++
++	mutex_lock(&port->lock);
++	if (port->removed) {
++		mutex_unlock(&port->lock);
++		return -ENODEV;
++	}
++
++	if (ft260_uart_pins_are_gpio(port->gpio_en, FT260_GPIO_UART_RTS_CTS))
++		mask |= TIOCM_RTS;
++	if (ft260_uart_pins_are_gpio(port->gpio_en, FT260_GPIO_UART_DTR_DSR))
++		mask |= TIOCM_DTR;
++	set &= mask;
++	clear &= mask;
++	if (!(set | clear)) {
++		mutex_unlock(&port->lock);
++		return 0;
++	}
++
++	ret = ft260_hid_feature_report_get(hdev, FT260_GPIO, (u8 *)&buf,
++					   sizeof(buf));
++	if (unlikely(ret < 0)) {
++		hid_err(hdev, "%s: cannot get GPIO: %d\n", __func__, ret);
++		mutex_unlock(&port->lock);
++		return -EIO;
++	}
++
++	rep.report = FT260_GPIO;
++	rep.gpio = buf.gpio;
++
++	if (set & TIOCM_RTS)
++		ft260_gpio_output_cfg(&rep.gpio, FT260_GPIO_UART_RTS, 0);
++	if (set & TIOCM_DTR)
++		ft260_gpio_output_cfg(&rep.gpio, FT260_GPIO_UART_DTR, 0);
++	if (clear & TIOCM_RTS)
++		ft260_gpio_output_cfg(&rep.gpio, FT260_GPIO_UART_RTS, 1);
++	if (clear & TIOCM_DTR)
++		ft260_gpio_output_cfg(&rep.gpio, FT260_GPIO_UART_DTR, 1);
++
++	ft260_dbg("dirs %#02x vals %#02x ex_dirs %#02x ex_vals %#02x\n",
++		  rep.gpio.dirs, rep.gpio.vals,
++		  rep.gpio.ex_dirs, rep.gpio.ex_vals);
++
++	ret = ft260_hid_feature_report_set(hdev, (u8 *)&rep, sizeof(rep));
++	if (unlikely(ret < 0)) {
++		hid_err(hdev, "%s: cannot set GPIO: %d\n", __func__, ret);
++		mutex_unlock(&port->lock);
++		return -EIO;
++	}
++
++	mutex_unlock(&port->lock);
++
++	return 0;
++}
++
+ static int ft260_uart_install(struct tty_driver *driver, struct tty_struct *tty)
+ {
+ 	int idx = tty->index;
+@@ -1974,6 +2117,8 @@ static const struct tty_operations ft260_uart_ops = {
+ 	.chars_in_buffer	= ft260_uart_chars_in_buffer,
+ 	.flush_buffer		= ft260_uart_flush_buffer,
+ 	.set_termios		= ft260_uart_set_termios,
++	.tiocmget		= ft260_uart_tiocmget,
++	.tiocmset		= ft260_uart_tiocmset,
+ 	.hangup			= ft260_uart_hangup,
+ 	.install		= ft260_uart_install,
+ 	.cleanup		= ft260_uart_cleanup,
+@@ -2139,14 +2284,16 @@ static int ft260_i2c_probe(struct ft260_device *dev,
+ 		return ret;
+ 	}
+ 
+-	ret = ft260_gpio_init(dev, cfg);
+-	if (ret)
+-		goto err_i2c_free;
++	if (cfg->chip_mode == FT260_MODE_I2C) {
++		ret = ft260_gpio_init(dev, cfg);
++		if (ret)
++			goto err_i2c_free;
+ 
+-	ret = sysfs_create_group(&hdev->dev.kobj, &ft260_attr_group);
+-	if (ret < 0) {
+-		hid_err(hdev, "failed to create sysfs attrs\n");
+-		goto err_gpio_remove;
++		ret = sysfs_create_group(&hdev->dev.kobj, &ft260_attr_group);
++		if (ret < 0) {
++			hid_err(hdev, "failed to create sysfs attrs\n");
++			goto err_gpio_remove;
++		}
+ 	}
+ 
+ 	return 0;
+@@ -2196,7 +2343,8 @@ static int ft260_uart_probe(struct ft260_device *dev,
+ 
+ 	cfg->uart_mode = FT260_UART_CFG_FLOW_CTRL_NONE;
+ 
+-	if (dev->iface_id == 0) {
++	if (dev->chip_mode & FT260_MODE_UART ||
++	    dev->chip_mode == FT260_MODE_ALL) {
+ 		ret = ft260_gpio_init(dev, cfg);
+ 		if (ret)
+ 			goto err_hid_report;
+@@ -2296,8 +2444,9 @@ static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 	ret = ft260_get_interface_type(dev, &cfg);
+ 	if (ret <= FT260_IFACE_NONE)
+ 		goto err_hid_close;
++	dev->iface_type = ret;
+ 
+-	if (ret == FT260_IFACE_I2C) {
++	if (dev->iface_type == FT260_IFACE_I2C) {
+ 		ret = ft260_i2c_probe(dev, &cfg);
+ 		if (ret)
+ 			goto err_hid_close;
+@@ -2336,10 +2485,12 @@ static void ft260_remove(struct hid_device *hdev)
+ 		tty_port_unregister_device(&dev->port, ft260_tty_driver,
+ 					   dev->index);
+ 		ft260_uart_port_remove(dev);
+-		if (dev->iface_id == 0)
++		if (dev->chip_mode & FT260_MODE_UART ||
++		    dev->chip_mode == FT260_MODE_ALL)
+ 			sysfs_remove_group(&hdev->dev.kobj, &ft260_attr_group);
+ 	} else {
+-		sysfs_remove_group(&hdev->dev.kobj, &ft260_attr_group);
++		if (dev->chip_mode == FT260_MODE_I2C)
++			sysfs_remove_group(&hdev->dev.kobj, &ft260_attr_group);
+ 		i2c_del_adapter(&dev->adap);
+ 	}
+ 
 -- 
 2.43.0
 
