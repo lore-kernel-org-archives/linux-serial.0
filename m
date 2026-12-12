@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797055589;
-	b=VneGWrAPBuwn1pWkeoLAlzXhyT+L3Nk3kdTRs6vrWl/kZaX2u+r4WztM7Jlcpy5Qfwkh
-	 fbSGxw1U3Z3l2lH5coPC4HKb6Ol5n3t8+yHAeKs9nfYHlLLPjKLxgPaYGxFxEhD3RhnTY
-	 I7XDhpeWshSh2MbTKxOuMsUVA61Cxa/eUpzi51QgWmgwadQpslGvjryfa1gIa3LcevAKd
-	 CrM55Cq59FyX9FhiyuyiNdBZAenrqoPaS533EK7s2P6xBJXAkYhdS60o0W9PMIExSyQc0
-	 ziH5w1vim6IRh+JYHRDGNe6n3WvLtqO4d0WR2snvuVRCa1LBh3h7Qryiea3llZBlAUQ==
+	t=1797055962;
+	b=lX4GnZWmd1mQGawn1JTgyQMSgS9KLVwIuyoK9co8RMbBuHCHnhLRgHFguJ1DgQ5ziMn8
+	 /xwrmj5rPqzJAUu4or7rrPWG50W1Qkk8N2K+cN83Pmgni5uBIhIVkNxnaQNIHPd4i3IeJ
+	 RwrGTVBQg7LAzL+fWYJf+gUFm9S+NGvmRw/l9Z7OeLhBlfl0DO2tf+BgWaNjcrWVoafwb
+	 6xn30LJg3OzhmRS7zknOqz48qkGN6Tgr4o1lc9rRvObCIv4uGf8WzsdrC3ayCU0ObvnPg
+	 F3ZMxjekt6ApUINCTdbRRo2oClUW/9jIiHG3M/KVBV5PtMnP17w2suKHqQLRdVy0JyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797055589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055962;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LMR/dHOXAtFYgwSmFwF9ALPaYi0vV0DwDdzRPt9AMio=;
-	b=xnRAtitMOFFFDCVhuIpgoPVWsZD9cfs7ph3RY3P//fdMG73IdOobBb8EWdQuzUaYG0Ol
-	 aHx5NgAhAP42lxo9AUJeNYfzBGSjtu46bVq3d9PEeFRtO59lItDoppIVuGgbM8tp7K43O
-	 8UvuS/JXp1mzm27v79X1wbjzJJTy3X50By2L7EdlIS9kU37Fbqkp6CGIKQs4xnCd1ICVZ
-	 bjK3SNFsfkUyK0jgOIii5xI6IwZxcV9PTNG9b7vPNshZa26e/uQ2ADhVOdWe5anle/GtJ
-	 UOVvfbyDk1clS5/OC75nLaS0UpPdhUc0MOOsF4Yo4U7tMoJWGZh+hn+IVeqDPJnPNgg==
+	bh=CIbnXl+lF6KwzaXY2AGolah0wCoT3iCDv+WoMJFBfQg=;
+	b=LWyM0eOosDbpB1lVX68yoE22p6GNZfYG+Te4YQPmR7Q5bMQb2esWVZM1qS4CaX9aMQIW
+	 IzDIEfL5vdvlDTkCej1YLd2WA7M4VwzAYpTnjAoyMB/QTL3uY2ZaqmcFGo2YNRgma6IUx
+	 yQ6i+S0n4lysVkhQ3LOYVC9TOB4yr+7zmV8c8w1fJA1lNc0eOQ7UpOdINli8aKAhav3Fe
+	 TlH/9pMl96qMDJS/sX0aSXrtW7VmwV7dprLqT2O7a2l2inHlWbhVBNm91sA13ShIo8wLi
+	 yrqVsVcqHIyrsbb5ulnJNERMzuUb9VEGOBoebmvtSbrWwv310KGxyTynBQyzBWYWWSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B06pH9Ah;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4l293id;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F132606A31A
-	for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 06:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A64F606A31A
+	for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 06:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B06pH9Ah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEDB91F00936;
-	Sat, 12 Dec 2026 06:06:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4l293id
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DC1B1F00936;
+	Sat, 12 Dec 2026 06:12:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797055589;
-	bh=LMR/dHOXAtFYgwSmFwF9ALPaYi0vV0DwDdzRPt9AMio=;
+	s=k20260515; t=1797055961;
+	bh=CIbnXl+lF6KwzaXY2AGolah0wCoT3iCDv+WoMJFBfQg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B06pH9Ahnyda973XH9Fph1C4S1XZkUi4+wnh/D057DY7tYjxI6fu8/so6JqUozMa9
-	 r5t94Q8lkfgwOoDplC0wkVeUg1mfzHh619gkcNuCbs/RzekNBWasXnp47eB/0SMGFR
-	 0KYXl5yNGOXA0I8gLdVZcAekNg/deZ1rE6Z2Gbt6tVvSFP9X/j9k784qbPwAGoKo5n
-	 QtNuVATLkEjVMuqUM6RTcJYeM+h8LW9zn6YdVXvOvJ/rQmZSMzdT8jJ+EQfmaIH/U0
-	 BHEu37S4diggs34cS16jUy9su5czXQ4kEUziC0b8M2gUyQM/TfVLNwXfZ5aMkOf5y5
-	 W1SNzU/Z0SUaw==
-Message-ID: <sashiko-outbox-265112@kernel.org>
+	b=O4l293idVHBPl7kG6Ie1Cl0AxIYioVmhx6v6oEs9WdT+8+AEOTBpAomVBtHbXHgRz
+	 v+5bYgY7wMTF2iLhZIWcyx5JMerU0hWO/MP/xh/X1YtKqb6rvz5KbIw9AtgZXiJZ/0
+	 i5sxQ1lvxWCYN+3Bbb/cbfZK6z6Vyq+cGL0ePxwVAawETn//QyYD9Wz/CPMv9lszYG
+	 wDOtDpiLenQ/wvXK5jqAWlrl0VR+eigLp+V/9ViHgvSuyefrQifNgGzFasfrQ2jbqt
+	 igMdBNiLEvrD+L8C2wUmqM/WZcJ+vFGZAVbCEukFHpEKwJU1I8faTJcR7Kyq7GtVvE
+	 mqcmZKGwb21xA==
+Message-ID: <sashiko-outbox-265115@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] serial: max310x: unwind only the registered
- ports when probe fails
+Subject: Re: [PATCH v2 1/3] serial: max310x: fix use-after-free on remove
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tapio Reijonen" <tapio.reijonen@vaisala.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261212-max310x-teardown-fixes-v2-2-32c637efcc40@vaisala.com>
+In-Reply-To: <20261212-max310x-teardown-fixes-v2-1-32c637efcc40@vaisala.com>
 References: <20261212-max310x-teardown-fixes-v2-0-32c637efcc40@vaisala.com>
- <20261212-max310x-teardown-fixes-v2-2-32c637efcc40@vaisala.com>
+ <20261212-max310x-teardown-fixes-v2-1-32c637efcc40@vaisala.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,111 +60,99 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 06:06:28 +0000
+Date: Sat, 12 Dec 2026 06:12:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] serial: max310x: premature line bit clear in
-  max310x_port_unregister()
-- [Medium] serial: max310x: inverted cancellation order in
-  max310x_port_cancel_work()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: max310x: premature max310x_lines clear in
+  max310x_remove()
 --
 
-commit f776ced5ec83b42f373064ddce8dc49ce52972f4
+commit b4b4b8b799781b5e8f589d52967c01674b967568
 Author: Tapio Reijonen <tapio.reijonen@vaisala.com>
 
-serial: max310x: unwind only the registered ports when probe fails
+serial: max310x: fix use-after-free on remove
 
-This commit updates max310x_probe() to unwind only the ports that were
-registered when probing fails, cancelling their queued work, and moves
-port unregistration and work cancellation into helpers shared with
-max310x_remove().
+This commit switches the MAX310x IRQ registration from
+devm_request_threaded_irq() to request_threaded_irq() and reorders
+max310x_remove() to unregister ports, free the IRQ, and then cancel timers
+and work items.
 
 > diff --git a/drivers/tty/serial/max310x.c b/drivers/tty/serial/max310x.c
-> index 354563a655c64..71696a049be12 100644
+> index de8a1f05cf30e..354563a655c64 100644
 > --- a/drivers/tty/serial/max310x.c
 > +++ b/drivers/tty/serial/max310x.c
-> @@ -1856,6 +1856,21 @@ static const struct serial_rs485 max310x_rs485_sup=
-ported =3D {
->  	.delay_rts_after_send =3D 1,
->  };
+
+[ ... ]
+
+> @@ -2093,16 +2093,24 @@ static void max310x_remove(struct device *dev)
+>  	struct max310x_port *s =3D dev_get_drvdata(dev);
+>  	int i;
 > =20
-> +static void max310x_port_unregister(struct max310x_one *one)
-> +{
-> +	if (test_and_clear_bit(one->port.line, max310x_lines))
-> +		uart_remove_one_port(&max310x_uart, &one->port);
-> +}
-
-[Severity: Medium]
-Can clearing the bit in max310x_lines before uart_remove_one_port(),
-free_irq(), and max310x_port_cancel_work() complete race with a second
-chip probing concurrently?
-
-CPU0 (chip A remove)              CPU1 (chip B probe)
-max310x_port_unregister()
-  test_and_clear_bit(line, ...)
-                                  find_first_zero_bit(...) -> line
-                                  uart_add_one_port()
-                                    serial_core_add_one_port()
-                                      if (state->uart_port)
-                                        return -EINVAL  <-- spurious fail
-  uart_remove_one_port()
-    state->uart_port =3D NULL
-
-Even if chip B calls uart_add_one_port() after state->uart_port is
-cleared, chip A's port.state still points to the same uart_state slot
-until teardown finishes.  Before free_irq() and max310x_port_cancel_work()
-return, chip A's max310x_port_irq() or tx_work/rs_work can access chip B's
-flip buffer or xmit_fifo, corrupting serial data across devices or
-re-arming chip A's work or timer after cancellation.
-
-Since both callers only tear down registered ports, clearing the bit in
-max310x_lines after uart_remove_one_port(), free_irq(), and
-max310x_port_cancel_work() have completed would avoid this race.
-
+> +	/*
+> +	 * Ports must be shut down before free_irq() waits for the
+> +	 * handler, and the handler must be gone before the work it
+> +	 * queues is cancelled.
+> +	 */
+> +	for (i =3D 0; i < s->devtype->nr; i++) {
+> +		if (test_and_clear_bit(s->p[i].port.line, max310x_lines))
+> +			uart_remove_one_port(&max310x_uart, &s->p[i].port);
+> +	}
 > +
-> +static void max310x_port_cancel_work(struct max310x_one *one)
-> +{
-> +	hrtimer_cancel(&one->tx_delay_tmr);
-> +	cancel_work_sync(&one->rts_work);
-> +	cancel_work_sync(&one->tx_work);
-> +	cancel_work_sync(&one->md_work);
-> +	cancel_work_sync(&one->rs_work);
-> +}
+> +	free_irq(s->p[0].port.irq, s);
+> +
+>  	for (i =3D 0; i < s->devtype->nr; i++) {
+>  		hrtimer_cancel(&s->p[i].tx_delay_tmr);
+>  		cancel_work_sync(&s->p[i].rts_work);
+>  		cancel_work_sync(&s->p[i].tx_work);
+>  		cancel_work_sync(&s->p[i].md_work);
+>  		cancel_work_sync(&s->p[i].rs_work);
+> -
+> -		if (test_and_clear_bit(s->p[i].port.line, max310x_lines))
+> -			uart_remove_one_port(&max310x_uart, &s->p[i].port);
+> -
+>  		max310x_power(&s->p[i].port, 0);
+>  	}
 
 [Severity: Medium]
-Can an in-flight rs_work re-arm tx_delay_tmr, rts_work, or tx_work after
-max310x_port_cancel_work() has already cancelled them, leading to a
-use-after-free?
+Can clearing max310x_lines before free_irq() and work cancellation allow a
+concurrent max310x_probe() to reuse max310x_uart.state[line] while the
+departing device is still using it?
 
-When a port with RS485 enabled at boot was never opened (such as on the
-max310x_probe() out_uart path), uart_remove_one_port() -> uart_shutdown()
-skips max310x_shutdown(), leaving tx_teardown and cancel_tx_delay_tmr
-false.
+serial_core_remove_one_port() clears state->uart_port while leaving the
+departing port.state pointing at max310x_uart.state[line].  A concurrent
+max310x_probe() can claim the freed line and bind that uart_state while
+the departing IRQ handler and work items are still active.
 
-CPU0 (probe fail / remove)        kworker (rs_work)
-max310x_port_cancel_work()
-  hrtimer_cancel(&tx_delay_tmr)
-  cancel_work_sync(&rts_work)
-  cancel_work_sync(&tx_work)
+Because rs_work is cancelled after tx_delay_tmr, rts_work, and tx_work, an
+unopened RS485 port (where tx_teardown is false) can also hit a
+use-after-free when max310x_rs_proc() sees data queued on the reused port:
+
+CPU0 (remove)                     CPU1 (probe / kworker)
+test_and_clear_bit(line, ...)
+uart_remove_one_port()
+  state->uart_port =3D NULL
+  (port.state still -> state)
+                                  find_first_zero_bit(max310x_lines, ...)
+                                  uart_add_one_port()  // reuses state
+                                  // new port queues data in xmit_fifo
+free_irq(...)
+hrtimer_cancel(&tx_delay_tmr)
+cancel_work_sync(&rts_work)
+cancel_work_sync(&tx_work)
                                   max310x_rs_proc()
-                                    max310x_set_rts_ctl_params()
-                                      max310x_adopt_hw_tx()
-                                      max310x_delayed_stop_tx()
-                                        hrtimer_start(&tx_delay_tmr)
-  cancel_work_sync(&rs_work)
-devres frees struct max310x_port
-                                  max310x_tmr_tx()  <-- use-after-free
+                                    !kfifo_is_empty(&...xmit_fifo)
+                                    max310x_start_tx()
+                                      schedule_work(&tx_work)
+cancel_work_sync(&rs_work)
+devres frees s
+                                  max310x_tx_proc()  <-- use-after-free
 
-max310x_rs_proc() can also call max310x_start_tx() to re-schedule
-rts_work or tx_work, and cancelling tx_delay_tmr before rts_work and
-tx_work with cancel_tx_delay_tmr false lets max310x_rts_work_proc() or
-max310x_delayed_stop_tx() re-arm tx_delay_tmr as well.
-
-Setting one->tx_teardown and one->cancel_tx_delay_tmr under port.lock
-first and cancelling rs_work before tx_work, tx_delay_tmr, and rts_work
-(as in max310x_shutdown()) would prevent anything from being re-armed.
+If the concurrent probe reaches serial_core_add_one_port() before
+state->uart_port is cleared, it also fails spuriously with -EINVAL.
+Keeping the max310x_lines bits set until after uart_remove_one_port(),
+free_irq(), and all timer and work cancellations complete avoids both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-max310x-te=
-ardown-fixes-v2-0-32c637efcc40@vaisala.com?part=3D2
+ardown-fixes-v2-0-32c637efcc40@vaisala.com?part=3D1
