@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797112957;
-	b=dl5S/VBkDZnGqPBEdvO2R20wuhZVKOMTWF7ORyGvrTWi2AIOBcpTlwiLAgFIDm5+wFl8
-	 dedz9r2hDPUsG/48JEufboPeMxgxO45UOWY4+qQOfsQBYXFE9kpmUyOQ5ew/ODS6zcKrO
-	 pgZQvbfVLeZ/Hd1g5iFQlaFRjOoZ51zO+T4E/0eXZMyeOvGytjmaDu968gndI1/zM3FBa
-	 Gd2C2k7Nuhka+cnv03+XsW2fypBMupa07wgWCEDHEPLzpYxX2eKqu8Rj+ezZ2CvIIknIA
-	 Rg3RMNyrkZQyPAvKLdlvstmuuV+QRpxkLvFbzXhnXfEdIYfDI5Vbb13bM7mL45UX+uw==
+	t=1797112954;
+	b=07LCgtEnAnNcmYuKa0IDIW+kCpYcgxXTNxITfoSC1K00IOdCPnejAF5zHBQ5MXhAc757
+	 HEXtMYkx3vT7QCtUiFde2FAFXvuyAXibim5I+kTlE6aWvhk+ScjYx8I/Uo0K165717HfY
+	 c3WpavytGFoQDkBsbSuQo4oDIRbbA93TtKfdja2k4Gcd6JuNK1xT4EbGc02Lmc0qL87nz
+	 gVyHxdPp4fZ4LWdcUMnsq2PaJ3S0VbsUnOLayKF4rYyaVrCEgUu/sAUJZTOheeiB1Fulz
+	 2EmrVdxNq+bMFS314IGDRwYjKpCzY7GS1VIRoVJYk9fA5iSlZ8jBg3OmuabePCuucgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112954;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uA+jFH557Ffdfvad4tmr1Gcrp9nTUD5qgyTuHfq0A/U=;
-	b=Rzl9KzsHhVqawJZt82wYFVgKP2iFrWYBHUCtoim0MsH7hwEdyjsQEqxLBnRYb/ot+rzB
-	 WYvKvp8KnjIOoTVghPFBE0R9fP+JhiGQ526gReYqj4zv/mW4xCOMXBciNxKHFkU704Cau
-	 M2l65TYBCpJLO1AuQBFfOfJrtvgL/juXkqDezZcUXxDRXnynynjErxTyZ6bvq7N5i9Qz2
-	 BG/tvqruw/rzlYPp5P8DcWrzd6yJp82ST8tRFRTgC2c4vemFBKszWuBH/kZYt7FU9Y4cg
-	 55eeIEUZfg178OztiaEurA67ZyjajM/w1C/QQWZ8WHP1YtuiJCe3yDwbQx3gLmtvXFQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gsR4eixYCSjHoOyzg20/td8yvmLuzbbLNAWE0Fjy8I0=;
+	b=DpihJPue70gdSf1kLUk6FHKKQXtJSj5D8cVi5n15j8WDLrp3LSzENnkD4dSRWXVtVrBx
+	 OFcWnHZzrz+PuY2bejfyPTSm7UHUx/qd4X82J6yvl4GvVm//ltbEYK0XrrHc0F0dl9SE9
+	 XQd7ahT5Wy56BkPzRFJYRI9N6XvvWxh3VN15Y2L43E2R7cD0g3+mhVBhTVJkc+69rDH5L
+	 EIUeQwTwvQAjT1om2JPRuZt+9KOZC690om5d1FiY3vKRc67hXT+WVWdzajWniTASlHKqF
+	 cPSKD4eP4eDQ3hcZ2p+qexrvXPwWvjg757r2ylLYjFAnefvVvZjc8QwjybGWwkmsmKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bevNPX3S;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yHSn6nwZ;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC21606A33E
-	for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 22:02:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC21606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24045606A329
+	for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 22:02:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24045606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bevNPX3S
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so1412117f8f.0
-        for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 14:02:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yHSn6nwZ
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so1095975e9.0
+        for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 14:02:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797112955; x=1797717755; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uA+jFH557Ffdfvad4tmr1Gcrp9nTUD5qgyTuHfq0A/U=;
-        b=bevNPX3SdYNqZnxpHjSpp2nXZ5SroHaUFyx9Hl61sKH+BUOkBzG9UefDpkolg9vQW9
-         wvCifq22hAC+M09QHwfZzefVy6vlKgOSaUgDn0ZSnBAh8rm53lT1isisPTrSbaQh/vzC
-         //46JacTvy6CUL6X/7zCG/0oVyHtUtpkuXkcxTVN8dCI3MGPCm01MlMdkcCgfhW6S86y
-         yMF8NQBYMOKjDXNVSOOXUh0Uk56rOLatT1epNFvys/933KW6gGt3sA2KWDKidx304nzR
-         tPYkZndwruHhpFg1kTZOvrme6b1rXm5a7zMGWlBW+1e7v/D4dwdMe03K+0Lks5H81KOa
-         QlwQ==
+        d=gmail.com; s=20260707; t=1797112952; x=1797717752; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gsR4eixYCSjHoOyzg20/td8yvmLuzbbLNAWE0Fjy8I0=;
+        b=yHSn6nwZTH8rHT+HRn6W97HuooHme51krBOcb0dB9rkOn61QFmRULmrE7PgmdhYIlj
+         vIupU8SEH7r2c6RLdP39iEHei5ryoIe3sfwAtEkMHa5Jv/N+4z2+kcmQhfv35fwogoIn
+         ubVEnGYF2jrdP1uGGvz3BVcXfMomNsIxvMPkg/cryzYYiPdYkcfiYuxYDGIlGTeZwqVH
+         DGZ7p7gLFGTkU1HshZGq4GdEfxbDhti99VMOiP7yR2ruQGnpNPGUxiLsxiSpXWV+eUuS
+         T1T/9Sg3p6HRh7Px5sXn25BZ1JN10jQQ49xMefJJidLQtAfIvcffv64M0287ASrHtgJj
+         u/7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797112955; x=1797717755;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uA+jFH557Ffdfvad4tmr1Gcrp9nTUD5qgyTuHfq0A/U=;
-        b=IR02L+fLdBdvlZaNskkJjj0LrnGwX1HSAXInDqbuSD+kNhpD3zTcaFMnG6HZ5aIC/f
-         miy/UYbUOW2MWTj5HIVMUkonLlA0lVmSB9yShDutWpPQ94zvbklOGn6aMab4t5s8LhVD
-         Od/RkhsJPnMvmqYCsENY58AgdDxJ7KSLDAy95AtLxOWqSCHqjGKX4M5rycxqQsaBSADP
-         Fv1P2XdsGqmFbddQb95F24wr+qw9lfBikIJmH02znxlG0NT2d/e9jAu81Iqz6vunx3tr
-         aK+00VcaNDB73ezIxn9MG/4vwBncx5/5vw2C8D+BYyHgWJk0iOC0rp+SoLtEb6NYteWY
-         I4Tg==
-X-Forwarded-Encrypted: i=1; AL+hErF8PF6IZ0zd+WnMfWfx5oShYluwQt8FpljOKoveV70Tt4ri726/J/ARgSiJH/CRpp1WCRZ9ZpAa3pwCBxQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErzGRt2OTBpDhkjrMMiESjt2AdC8jDDsqXC56z2/jwFA2SZ0iO
-	hodzykMCOxAnw3z2VZ8xkooiG8W5fDorAHDVkfGSppqgVWZFR2ngre3/OGVRlcOc
-X-Gm-Gg: AZFdTZcrmG0nesoclrbnMEBjCldaDcCK1/wAmI911mvut4CevDzbnBk+t5LxUvgOAZ4
-	zVBwbKB2cLVqg+4PSsZTOjwx/CfGVBNQwwJhko45rh6I9VKcKATyISW/kPh71feN+xsPtMNHLAE
-	Tb2GXrM9DHGzBvy5nTWu6V+ZApslC1UW/3sjvWU6a/Ws2GrswYqrtggaoBzD6pHkZBCI1c/QKTZ
-	lC/ZKypmGsd237KYOCQU+BXkgJQCXc1gkfajq7XWj5yVVfPJoyt8dhrwxkmFL0fuKn7gNIsCtHl
-	XXPJGwPhbjLo6CEFvVaPy1gMoi0JdkxgmpzcDe2S7iGFppWhBzQsPsEQiaiw34m1UmUMYDg8Jfs
-	RjgTeCjJuQDwbCq4XZqfBgI3pqAEABagNXyvSeYhT3/4VCCN1M+80SplIPQfH/0ROkCyjtYmBMl
-	RJPUWuILMFXAyydSEaErrmwDtqxM6orZWBb4xD6/2YqCNCCmd09pOYqVLFESkIpQmdh1Yb+34Cg
-	53cQJyi7bVK3cB5xbAu0fQjbg+6OAYiBXXr/i4AMUW8oqKoYz0DXd/2lNRdfnnYRphojtvr4O51
-	plUVRNTXbng/CRESpj+SpSYG9zFk2cfX/7JRztCXYEPXiDDaYg==
-X-Received: by 2002:a05:6000:4285:b0:488:7496:15b5 with SMTP id ffacd0b85a97d-4e4e837ecc8mr4324284f8f.47.1797112954463;
-        Sat, 12 Dec 2026 14:02:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797112952; x=1797717752;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gsR4eixYCSjHoOyzg20/td8yvmLuzbbLNAWE0Fjy8I0=;
+        b=2E9vW6LFvRj7JJLEhV4aEvsJtKd8RMZ4MxkpIuYe49gfuzTMneJvwpXfP1ecahG1nJ
+         12oJGLfKWYFkqxaNOocl1i8DzuP0C4yW+H2Yb5KZc+Gnamc4c8n19M0xJ713KRAk2aIh
+         RbICEdTT07OkcUPkvAsuMa9vnuO+/62wgjt+kIc01+BMYjampUqSuaNagddY2FCvErRk
+         oczxvZ6Z/E2w+5vX4/v9JyGHcBV1l3Zn8x1LcOfQiByDGEyQrGwK+OPeXxRnOxDOVF9+
+         PLEtYGRVuDo+vzinqwoxdyZUKgzZ6X813wQf7K9tVWXOSYeKOS16Dpi6oiYFW4m9sgb6
+         VVpg==
+X-Forwarded-Encrypted: i=1; AL+hErEzdEu7D6Gsnq4gl20WPknnB1JsqpWsbLfvbj+UhaN4RP2VXqAAOhCpiBM2p3Z6FzM2fvDGiTgV7vBIORY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+GUlEPWWu3iMXWJ040p7AKB5YEhM/394/7I2BkDGy3zAZDl9F
+	nSYGuRbfedxTfZdqUMK1BZauj/ERoJL9lQgNX64nYQZF+snbuo6l5Prv
+X-Gm-Gg: AZFdTZdVT9U2gM6lEren9cNU3FFo7iVIl1XrEpXQ3AzvCAoegm+KqXGMo1zIee3EMpB
+	6CaPJ4j15FsqGqYvRSFU5Pd3tvAX+zN5fvN3e+gpA1RE/dtUaXjKK6pBomJT68f2bD2OeiQPUl9
+	yflnalu/npltEQyPqR2VZtH/IS8jEllAp1ZPZ+CYdmVB62JBZEZE0tBr28l55AnwKFGXWw/gy4O
+	M76CxVK0Ec1WuP1SwoZ7C4SaT7XLRWbEviESX+uQWeydc3GvPfCSboSkCeMum+JvYbgKXbh6hq8
+	qKATIy+hTy1CBsVr4lVY3fFMy7En60sBOe4hIs7xXKuzrP1N2WvDckHeNsgnugURW2t1dvCLmWY
+	KVoWcoHph5A3qmh3VubPDHtT0om3eH0knnKT0i0w5YwpoYhEfNHzHleJhanLHjVzuO5J8BJr5Vz
+	GP0+bug1qySLvf/LyDAp9ucjB78xsW/UPIwGiLTrs7sy0Tj1gVMxI5h4/FEd5fZiRBhBs79QH79
+	e3Cd6kMUhOQzEVJy06+okG1d0eFY/2f1/RlIpJvx0PLRj7P+j4/HWiWTYbTeXw9R6ufCnGpdM3j
+	8/IcHZjA4gtz4pnElaugNAMNY7zUEQ9CZq5DYKBxviRU9v8bnw==
+X-Received: by 2002:a05:6000:4b0d:b0:4af:e519:cce5 with SMTP id ffacd0b85a97d-4e4b198db79mr6706901f8f.3.1797112952204;
+        Sat, 12 Dec 2026 14:02:32 -0800 (PST)
 Received: from m2.. ([37.142.157.219])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.32
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:02:33 -0800 (PST)
+        Sat, 12 Dec 2026 14:02:31 -0800 (PST)
 From: Michael Zaidman <michael.zaidman@gmail.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
@@ -95,14 +94,12 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	linux-gpio@vger.kernel.org,
 	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Daniel Beer <daniel.beer@igorinstitute.com>,
-	Michael Zaidman <michael.zaidman@gmail.com>
-Subject: [PATCH v5 01/16] HID: ft260: add serial driver
-Date: Sun, 13 Dec 2026 00:02:07 +0200
-Message-ID: <20261212220222.26874-2-michael.zaidman@gmail.com>
+	Michael Zaidman <michael.zaidman@gmail.com>,
+	Maarten Brock <Maarten.Brock@sttls.nl>
+Subject: [PATCH v5 00/16] HID: ft260: add UART and GPIO support, plus I2C fixes
+Date: Sun, 13 Dec 2026 00:02:06 +0200
+Message-ID: <20261212220222.26874-1-michael.zaidman@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212220222.26874-1-michael.zaidman@gmail.com>
-References: <20261212220222.26874-1-michael.zaidman@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -114,1112 +111,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Christina Quast <contact@christina-quast.de>
+Mainline supports only the FT260's I2C bridge. This series adds the
+UART/TTY interface and GPIO on top of it, and carries the I2C fixes
+made alongside them [1].
 
-Add a TTY serial interface (/dev/ttyFTx) for FT260 USB HID devices,
-providing baud rate configuration, data transfer, and termios settings
-without requiring userspace HID report formatting.
+Patch 1 is Christina Quast's v4 serial driver, ported to the current
+I2C code. Patch 2 holds the fixes it needed on hardware and the fixes
+for the review findings in the patch 1 code. As agreed with Jiri, the
+series keeps the order in which the code was developed, and each patch
+keeps its own author. So the UART work is split: patches 7 and 8 add
+flow control and the modem pins after the GPIO and I2C patches.
 
-The FT260 exposes I2C and UART through separate HID interfaces. Only
-I2C was supported previously; UART required FTDI hidraw example code.
+The v1, v2, v3 and v4 threads:
+https://lore.kernel.org/linux-input/20260822213941.98882-1-michael.zaidman@gmail.com/T/#t
+https://lore.kernel.org/linux-input/20261030223637.86907-1-michael.zaidman@gmail.com/T/#t
+https://lore.kernel.org/linux-input/20261114230800.1344401-1-michael.zaidman@gmail.com/T/#t
+https://lore.kernel.org/linux-input/20261117200423.19561-1-michael.zaidman@gmail.com/T/#t
 
-This is the v4 patch:
-https://lore.kernel.org/all/20231218093153.192268-1-contact@christina-quast.de/
+Changes in v5:
 
-The follow-up v5 series stalled without being applied:
-https://lore.kernel.org/linux-input/20240216-ft260_review5-v5-1-36db44673ac7@christina-quast.de/
+After the review of Linus Walleij [3], v5 drops the four sysfs files
+of patch 3 that selected the pin functions: gpio2_func, gpioa_func,
+gpiog_func and uart_dcd_ri. The gpiochip enables GPIO2, GPIOA and
+GPIOG only when the chip reports them as GPIO at probe.
 
-Michael Zaidman ported it to the current driver:
+All 6 issues that Sashiko reported on v4 are fixed. The v5 note of
+each patch lists its changes. In short:
 
-- Adapt it to the I2C hardening merged upstream since v4: input-report
-  length validation, the read_buf/raw_event race fix with read_lock,
-  and SMBus block-read START/STOP handling.
-- Make HID_FT260 depend on TTY, because the UART code is part of this
-  driver.
-- Stop the report dispatch after an I2C input report is consumed.
-  Routing UART reports through ft260_raw_event() made v4 also report
-  every I2C input report as unhandled.
-- Correct the UART probe/remove lifetime, the TTY install, index and
-  write return, the baud endianness, and the lock initialisation
-  before hid_hw_open().
+Patch 1:
+The two I2C log changes are left out of this patch. Jiri Slaby
+suggested a separate patch: patch 6 makes the pr_info() change, and
+the hid_err() stays.
 
-Signed-off-by: Christina Quast <contact@christina-quast.de>
-Co-developed-by: Daniel Beer <daniel.beer@igorinstitute.com>
-Signed-off-by: Daniel Beer <daniel.beer@igorinstitute.com>
-Co-developed-by: Michael Zaidman <michael.zaidman@gmail.com>
-Signed-off-by: Michael Zaidman <michael.zaidman@gmail.com>
+Patch 2:
+Fixes for the issues reported by Sashiko on this patch, all in code
+that comes from patch 1:
+- TTY_DRIVER_RESET_SAVED_TERMIOS set, so a replugged chip starts at
+  9600 8N1.
+- xmit_fifo_lock taken with spin_lock_irqsave() at all sites, and
+  write_room() and chars_in_buffer() read the FIFO under it.
+- ft260_uart_install() calls tty_port_install(), and the port is
+  added just before the tty is registered.
 
----
-v2:
-Fixes for the issues reported by Sashiko, folded into this patch:
-- UART probe/remove lifetime.
-- TTY install, index and write return.
-- Baud endianness.
-- Lock initialisation before hid_hw_open().
+Changes suggested by Jiri Slaby in his review of patch 1:
+- Sorted and direct includes.
+- port.xmit_fifo in place of an own kfifo.
+- An XArray in place of the sorted port list. When all tty indexes
+  are in use, the probe fails with -EBUSY in place of -ENOSPC.
 
-v3:
-Unchanged. This patch is Christina Quast's v4, ported to the
-current driver. From v3 on, fixes for review findings go into patch 2,
-which holds Michael Zaidman's fixes to this driver, so that this patch
-does not collect more of his changes under her authorship. The issues
-Sashiko reported on v2 of this patch are fixed there; the v3 note of
-patch 2 lists them.
+Patch 3:
+Fix for the issue reported by Sashiko:
+- No dev->gpio cache.
 
-v5:
-Two I2C log changes of Christina Quast's v4 are left out of this
-patch: hid_err() to hid_dbg() in
-ft260_hid_output_report_check_status(), and pr_info() to ft260_dbg()
-in ft260_i2c_write_read(). They change I2C code, so they do not belong
-in the serial driver patch, and Jiri Slaby suggested a separate patch.
-Patch 6 makes the pr_info() change; the hid_err() stays.
----
- drivers/hid/Kconfig     |  10 +-
- drivers/hid/hid-ft260.c | 849 +++++++++++++++++++++++++++++++++++++---
- 2 files changed, 800 insertions(+), 59 deletions(-)
+ft260_gpio_set() uses BIT(offset), as Maarten Brock reported for
+ft260_gpio_output_cfg() in patch 8.
 
-diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index 2481bc01c435..670bce481c42 100644
---- a/drivers/hid/Kconfig
-+++ b/drivers/hid/Kconfig
-@@ -386,12 +386,12 @@ config HID_EZKEY
- 	Support for Ezkey BTC 8193 keyboard.
- 
- config HID_FT260
--	tristate "FTDI FT260 USB HID to I2C host support"
--	depends on USB_HID && HIDRAW && I2C
-+	tristate "FTDI FT260 USB HID to I2C/UART host support"
-+	depends on USB_HID && HIDRAW && I2C && TTY
- 	help
--	  Provides I2C host adapter functionality over USB-HID through FT260
--	  device. The customizable USB descriptor fields are exposed as sysfs
--	  attributes.
-+	  Provides I2C host adapter and UART/TTY functionality over USB-HID
-+	  through the FT260 device. The customizable USB descriptor fields
-+	  are exposed as sysfs attributes.
- 
- 	  To compile this driver as a module, choose M here: the module
- 	  will be called hid-ft260.
-diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-index 64c9c940db46..9f8ccb75f4fa 100644
---- a/drivers/hid/hid-ft260.c
-+++ b/drivers/hid/hid-ft260.c
-@@ -13,6 +13,16 @@
- #include <linux/i2c.h>
- #include <linux/module.h>
- #include <linux/usb.h>
-+#include <linux/serial.h>
-+#include <linux/serial_core.h>
-+#include <linux/kfifo.h>
-+#include <linux/tty_flip.h>
-+#include <linux/minmax.h>
-+#include <linux/unaligned.h>
-+
-+#define UART_COUNT_MAX		4	/* Number of UARTs this driver can handle */
-+#define FIFO_SIZE	256
-+#define TTY_WAKEUP_WATERMARK	(FIFO_SIZE / 2)
- 
- #ifdef DEBUG
- static int ft260_debug = 1;
-@@ -30,6 +40,7 @@ MODULE_PARM_DESC(debug, "Toggle FT260 debugging messages");
- 
- #define FT260_REPORT_MAX_LENGTH (64)
- #define FT260_I2C_DATA_REPORT_ID(len) (FT260_I2C_REPORT_MIN + (len - 1) / 4)
-+#define FT260_UART_DATA_REPORT_ID(len) (FT260_UART_REPORT_MIN + (len - 1) / 4)
- 
- #define FT260_WAKEUP_NEEDED_AFTER_MS (4800) /* 5s minus 200ms margin */
- 
-@@ -43,7 +54,7 @@ MODULE_PARM_DESC(debug, "Toggle FT260 debugging messages");
-  * or optoe limit the i2c reads to 128 bytes. To not block other drivers out
-  * of I2C for potentially troublesome amounts of time, we select the maximum
-  * read payload length to be 180 bytes.
--*/
-+ */
- #define FT260_RD_DATA_MAX (180)
- #define FT260_WR_DATA_MAX (60)
- 
-@@ -81,7 +92,8 @@ enum {
- 	FT260_UART_INTERRUPT_STATUS	= 0xB1,
- 	FT260_UART_STATUS		= 0xE0,
- 	FT260_UART_RI_DCD_STATUS	= 0xE1,
--	FT260_UART_REPORT		= 0xF0,
-+	FT260_UART_REPORT_MIN		= 0xF0,
-+	FT260_UART_REPORT_MAX		= 0xFE,
- };
- 
- /* Feature Out */
-@@ -132,6 +144,13 @@ enum {
- 	FT260_FLAG_START_STOP_REPEATED	= 0x07,
- };
- 
-+/* Return values for ft260_get_interface_type func */
-+enum {
-+	FT260_IFACE_NONE,
-+	FT260_IFACE_I2C,
-+	FT260_IFACE_UART
-+};
-+
- #define FT260_SET_REQUEST_VALUE(report_id) ((FT260_FEATURE << 8) | report_id)
- 
- /* Feature In reports */
-@@ -220,12 +239,71 @@ struct ft260_i2c_read_request_report {
- 	__le16 length;		/* data payload length */
- } __packed;
- 
--struct ft260_i2c_input_report {
--	u8 report;		/* FT260_I2C_REPORT */
-+struct ft260_input_report {
-+	u8 report;		/* FT260_I2C_REPORT or FT260_UART_REPORT */
- 	u8 length;		/* data payload length */
- 	u8 data[2];		/* data payload */
- } __packed;
- 
-+/* UART reports */
-+struct ft260_uart_write_request_report {
-+	u8 report;		/* FT260_UART_REPORT */
-+	u8 length;		/* data payload length */
-+	u8 data[] __counted_by(length);	/* variable data payload */
-+} __packed;
-+
-+struct ft260_configure_uart_request {
-+	u8 report;		/* FT260_SYSTEM_SETTINGS */
-+	u8 request;		/* FT260_SET_UART_CONFIG */
-+	u8 flow_ctrl;		/* 0: OFF, 1: RTS_CTS, 2: DTR_DSR */
-+				/* 3: XON_XOFF, 4: No flow ctrl */
-+	/* The baudrate field is unaligned: */
-+	__le32 baudrate;	/* little endian, 9600 = 0x2580, 19200 = 0x4B00 */
-+	u8 data_bit;		/* 7 or 8 */
-+	u8 parity;		/* 0: no parity, 1: odd, 2: even, 3: high, 4: low */
-+	u8 stop_bit;		/* 0: one stop bit, 2: 2 stop bits */
-+	u8 breaking;		/* 0: no break */
-+} __packed;
-+
-+/* UART flow control */
-+enum {
-+	FT260_UART_CFG_FLOW_CTRL_OFF		= 0x00,
-+	FT260_UART_CFG_FLOW_CTRL_RTS_CTS	= 0x01,
-+	FT260_UART_CFG_FLOW_CTRL_DTR_DSR	= 0x02,
-+	FT260_UART_CFG_FLOW_CTRL_XON_XOFF	= 0x03,
-+	FT260_UART_CFG_FLOW_CTRL_NONE		= 0x04,
-+};
-+
-+/* UART data bits */
-+enum {
-+	FT260_UART_CFG_DATA_BITS_7		= 0x07,
-+	FT260_UART_CFG_DATA_BITS_8		= 0x08,
-+};
-+
-+/* UART parity */
-+enum {
-+	FT260_UART_CFG_PAR_NO			= 0x00,
-+	FT260_UART_CFG_PAR_ODD			= 0x01,
-+	FT260_UART_CFG_PAR_EVEN			= 0x02,
-+	FT260_UART_CFG_PAR_HIGH			= 0x03,
-+	FT260_UART_CFG_PAR_LOW			= 0x04,
-+};
-+
-+/* UART stop bits */
-+enum {
-+	FT260_UART_CFG_STOP_ONE_BIT		= 0x00,
-+	FT260_UART_CFG_STOP_TWO_BIT		= 0x02,
-+};
-+
-+/* UART break */
-+enum {
-+	FT260_UART_CFG_BREAKING_NO		= 0x00,
-+	FT260_UART_CFG_BREAKING_YES		= 0x01,
-+};
-+
-+#define FT260_UART_CFG_BAUD_MIN 1200
-+#define FT260_UART_CFG_BAUD_MAX 12000000
-+
- static const struct hid_device_id ft260_devices[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_FUTURE_TECHNOLOGY,
- 			 USB_DEVICE_ID_FT260) },
-@@ -236,6 +314,22 @@ MODULE_DEVICE_TABLE(hid, ft260_devices);
- struct ft260_device {
- 	struct i2c_adapter adap;
- 	struct hid_device *hdev;
-+
-+	bool ft260_is_serial;
-+	struct list_head device_list;
-+
-+	/* tty_port lifetime is equal to device lifetime */
-+	struct tty_port port;
-+	unsigned int index;
-+	struct kfifo xmit_fifo;
-+	/* write_lock: lock to serialize access to xmit fifo */
-+	spinlock_t write_lock;
-+	struct uart_icount icount;
-+
-+	struct timer_list wakeup_timer;
-+	struct work_struct wakeup_work;
-+	bool reschedule_work;
-+
- 	struct completion wait;
- 	struct mutex lock;
- 	u8 write_buf[FT260_REPORT_MAX_LENGTH];
-@@ -826,7 +920,7 @@ static int ft260_get_system_config(struct hid_device *hdev,
- 	return 0;
- }
- 
--static int ft260_is_interface_enabled(struct hid_device *hdev)
-+static int ft260_get_interface_type(struct hid_device *hdev, struct ft260_device *dev)
- {
- 	struct ft260_get_system_status_report cfg;
- 	struct usb_interface *usbif = to_usb_interface(hdev->dev.parent);
-@@ -843,21 +937,27 @@ static int ft260_is_interface_enabled(struct hid_device *hdev)
- 	ft260_dbg("i2c_enable: 0x%02x\n", cfg.i2c_enable);
- 	ft260_dbg("uart_mode:  0x%02x\n", cfg.uart_mode);
- 
-+	dev->ft260_is_serial = false;
-+
- 	switch (cfg.chip_mode) {
- 	case FT260_MODE_ALL:
- 	case FT260_MODE_BOTH:
--		if (interface == 1)
--			hid_info(hdev, "uart interface is not supported\n");
--		else
--			ret = 1;
-+		if (interface == 1) {
-+			ret = FT260_IFACE_UART;
-+			dev->ft260_is_serial = true;
-+		} else {
-+			ret = FT260_IFACE_I2C;
-+		}
- 		break;
- 	case FT260_MODE_UART:
--		hid_info(hdev, "uart interface is not supported\n");
-+		ret = FT260_IFACE_UART;
-+		dev->ft260_is_serial = true;
- 		break;
- 	case FT260_MODE_I2C:
--		ret = 1;
-+		ret = FT260_IFACE_I2C;
- 		break;
- 	}
-+
- 	return ret;
- }
- 
-@@ -1001,51 +1101,478 @@ static const struct attribute_group ft260_attr_group = {
- 	}
- };
- 
--static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
-+/***
-+ * START Serial dev part
-+ */
-+static DEFINE_MUTEX(ft260_uart_list_lock);
-+static LIST_HEAD(ft260_uart_device_list);
-+
-+static struct ft260_device *ft260_dev_by_index(int index)
-+{
-+	struct ft260_device *port;
-+
-+	list_for_each_entry(port, &ft260_uart_device_list, device_list) {
-+		if (index == port->index)
-+			return port;
-+	}
-+	return NULL;
-+}
-+
-+static int ft260_uart_add_port(struct ft260_device *port)
- {
-+	int index = 0, ret = 0;
- 	struct ft260_device *dev;
--	struct ft260_get_chip_version_report version;
-+
-+	spin_lock_init(&port->write_lock);
-+	if (kfifo_alloc(&port->xmit_fifo, FIFO_SIZE, GFP_KERNEL))
-+		return -ENOMEM;
-+
-+	mutex_lock(&ft260_uart_list_lock);
-+	list_for_each_entry(dev, &ft260_uart_device_list, device_list) {
-+		if (dev->index != index)
-+			break;
-+		index++;
-+	}
-+
-+	port->index = index;
-+	list_add_tail(&port->device_list, &ft260_uart_device_list);
-+	mutex_unlock(&ft260_uart_list_lock);
-+
-+	return ret;
-+}
-+
-+static void ft260_uart_port_put(struct ft260_device *port)
-+{
-+	tty_port_put(&port->port);
-+}
-+
-+static void ft260_uart_port_remove(struct ft260_device *port)
-+{
-+	timer_delete_sync(&port->wakeup_timer);
-+
-+	mutex_lock(&ft260_uart_list_lock);
-+	list_del(&port->device_list);
-+	mutex_unlock(&ft260_uart_list_lock);
-+
-+	tty_port_tty_vhangup(&port->port);
-+
-+	spin_lock(&port->write_lock);
-+	kfifo_free(&port->xmit_fifo);
-+	spin_unlock(&port->write_lock);
-+}
-+
-+static struct ft260_device *ft260_uart_port_get(unsigned int index)
-+{
-+	struct ft260_device *port;
-+
-+	if (index >= UART_COUNT_MAX)
-+		return NULL;
-+
-+	mutex_lock(&ft260_uart_list_lock);
-+	port = ft260_dev_by_index(index);
-+	if (port)
-+		tty_port_get(&port->port);
-+	mutex_unlock(&ft260_uart_list_lock);
-+
-+	return port;
-+}
-+
-+static int ft260_uart_open(struct tty_struct *tty, struct file *filp)
-+{
- 	int ret;
-+	struct ft260_device *port = tty->driver_data;
- 
--	if (!hid_is_usb(hdev))
--		return -EINVAL;
-+	ret = tty_port_open(&port->port, tty, filp);
- 
--	dev = devm_kzalloc(&hdev->dev, sizeof(*dev), GFP_KERNEL);
--	if (!dev)
--		return -ENOMEM;
-+	return ret;
-+}
- 
--	ret = hid_parse(hdev);
--	if (ret) {
--		hid_err(hdev, "failed to parse HID\n");
--		return ret;
-+static void ft260_uart_close(struct tty_struct *tty, struct file *filp)
-+{
-+	struct ft260_device *port = tty->driver_data;
-+
-+	tty_port_close(&port->port, tty, filp);
-+}
-+
-+static void ft260_uart_hangup(struct tty_struct *tty)
-+{
-+	struct ft260_device *port = tty->driver_data;
-+
-+	tty_port_hangup(&port->port);
-+}
-+
-+static int ft260_uart_transmit_chars(struct ft260_device *port)
-+{
-+	struct hid_device *hdev = port->hdev;
-+	struct kfifo *xmit = &port->xmit_fifo;
-+	struct tty_struct *tty;
-+	struct ft260_uart_write_request_report *rep;
-+	int len, data_len, ret = 0;
-+
-+	tty = tty_port_tty_get(&port->port);
-+
-+	data_len = kfifo_len(xmit);
-+	if (!tty || !data_len) {
-+		ret = -EINVAL;
-+		goto tty_out;
- 	}
- 
--	ret = hid_hw_start(hdev, 0);
-+	rep = (struct ft260_uart_write_request_report *)port->write_buf;
-+
-+	do {
-+		len = min(data_len, FT260_WR_DATA_MAX);
-+
-+		rep->report = FT260_UART_DATA_REPORT_ID(len);
-+		rep->length = len;
-+
-+		len = kfifo_out_locked(xmit, rep->data, len, &port->write_lock);
-+
-+		ret = ft260_hid_output_report(hdev, (u8 *)rep, len + sizeof(*rep));
-+		if (ret < 0) {
-+			hid_err(hdev, "Failed to start transfer, ret %d\n", ret);
-+			goto tty_out;
-+		}
-+
-+		data_len -= len;
-+		port->icount.tx += len;
-+	} while (data_len > 0);
-+
-+	len = kfifo_len(xmit);
-+	if ((FIFO_SIZE - len) > TTY_WAKEUP_WATERMARK)
-+		tty_wakeup(tty);
-+
-+	ret = 0;
-+
-+tty_out:
-+	tty_kref_put(tty);
-+	return ret;
-+}
-+
-+static int ft260_uart_receive_chars(struct ft260_device *port,
-+				    u8 *data, u8 length)
-+{
-+	struct hid_device *hdev = port->hdev;
-+	int ret = 0;
-+
-+	if (length > FT260_RD_DATA_MAX) {
-+		hid_err(hdev, "Received too much data (%d)\n", length);
-+		return -EBADR;
-+	}
-+
-+	ret = tty_insert_flip_string(&port->port, data, length);
-+	if (ret != length)
-+		hid_err(hdev, "%d char not inserted to flip buffer\n", length - ret);
-+	port->icount.rx += ret;
-+
-+	if (ret)
-+		tty_flip_buffer_push(&port->port);
-+
-+	return ret;
-+}
-+
-+static ssize_t ft260_uart_write(struct tty_struct *tty, const u8 *buf,
-+				 size_t count)
-+{
-+	struct ft260_device *port = tty->driver_data;
-+	struct hid_device *hdev = port->hdev;
-+	int len, ret;
-+
-+	len = kfifo_in_locked(&port->xmit_fifo, buf, count, &port->write_lock);
-+	ft260_dbg("count: %zu, len: %d", count, len);
-+
-+	ret = ft260_uart_transmit_chars(port);
-+	if (ret < 0)
-+		hid_dbg(hdev, "Failed to transmit chars: %d\n", ret);
-+
-+	return len;
-+}
-+
-+static unsigned int ft260_uart_write_room(struct tty_struct *tty)
-+{
-+	struct ft260_device *port = tty->driver_data;
-+
-+	return FIFO_SIZE - kfifo_len(&port->xmit_fifo);
-+}
-+
-+static unsigned int ft260_uart_chars_in_buffer(struct tty_struct *tty)
-+{
-+	struct ft260_device *port = tty->driver_data;
-+
-+	return kfifo_len(&port->xmit_fifo);
-+}
-+
-+static int ft260_uart_change_speed(struct ft260_device *port,
-+				   struct ktermios *termios,
-+				    struct ktermios *old)
-+{
-+	struct hid_device *hdev = port->hdev;
-+	unsigned int baud;
-+	struct ft260_configure_uart_request req;
-+	int ret;
-+
-+	memset(&req, 0, sizeof(req));
-+
-+	req.report = FT260_SYSTEM_SETTINGS;
-+	req.request = FT260_SET_UART_CONFIG;
-+
-+	switch (termios->c_cflag & CSIZE) {
-+	case CS7:
-+		req.data_bit = FT260_UART_CFG_DATA_BITS_7;
-+		break;
-+	case CS5:
-+	case CS6:
-+		hid_err(hdev, "Invalid data bit size, setting to default (8 bit)\n");
-+		req.data_bit = FT260_UART_CFG_DATA_BITS_8;
-+		termios->c_cflag &= ~CSIZE;
-+		termios->c_cflag |= CS8;
-+		break;
-+	default:
-+	case CS8:
-+		req.data_bit = FT260_UART_CFG_DATA_BITS_8;
-+		break;
-+	}
-+
-+	req.stop_bit = (termios->c_cflag & CSTOPB) ?
-+		FT260_UART_CFG_STOP_TWO_BIT : FT260_UART_CFG_STOP_ONE_BIT;
-+
-+	if (termios->c_cflag & PARENB) {
-+		req.parity = (termios->c_cflag & PARODD) ?
-+			FT260_UART_CFG_PAR_ODD : FT260_UART_CFG_PAR_EVEN;
-+	} else {
-+		req.parity = FT260_UART_CFG_PAR_NO;
-+	}
-+
-+	baud = tty_termios_baud_rate(termios);
-+	if (baud == 0 || baud < FT260_UART_CFG_BAUD_MIN || baud > FT260_UART_CFG_BAUD_MAX) {
-+		struct tty_struct *tty = tty_port_tty_get(&port->port);
-+
-+		hid_err(hdev, "Invalid baud rate %d\n", baud);
-+		baud = 9600;
-+		if (tty) {
-+			tty_encode_baud_rate(tty, baud, baud);
-+			tty_kref_put(tty);
-+		}
-+	}
-+	put_unaligned_le32(baud, &req.baudrate);
-+
-+	if (termios->c_cflag & CRTSCTS)
-+		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_RTS_CTS;
-+	else
-+		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_OFF;
-+
-+	ft260_dbg("Configured termios: flow control: %d, baudrate: %d, ",
-+		  req.flow_ctrl, baud);
-+	ft260_dbg("data_bit: %d, parity: %d, stop_bit: %d, breaking: %d\n",
-+		  req.data_bit, req.parity,
-+		  req.stop_bit, req.breaking);
-+
-+	req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_NONE;
-+	req.breaking = FT260_UART_CFG_BREAKING_NO;
-+
-+	ret = ft260_hid_feature_report_set(hdev, (u8 *)&req, sizeof(req));
-+	if (ret < 0)
-+		hid_err(hdev, "ft260_hid_feature_report_set failed: %d\n", ret);
-+
-+	return ret;
-+}
-+
-+static int ft260_uart_get_icount(struct tty_struct *tty,
-+		struct serial_icounter_struct *icount)
-+{
-+	struct ft260_device *port = tty->driver_data;
-+
-+	memcpy(icount, &port->icount, sizeof(struct uart_icount));
-+
-+	return 0;
-+}
-+
-+static void ft260_uart_set_termios(struct tty_struct *tty,
-+		const struct ktermios *old_termios)
-+{
-+	struct ft260_device *port = tty->driver_data;
-+
-+	ft260_uart_change_speed(port, &tty->termios, NULL);
-+}
-+
-+static int ft260_uart_install(struct tty_driver *driver, struct tty_struct *tty)
-+{
-+	int idx = tty->index;
-+	struct ft260_device *port = ft260_uart_port_get(idx);
-+	int ret;
-+
-+	if (!port)
-+		return -ENODEV;
-+
-+	ret = tty_standard_install(driver, tty);
- 	if (ret) {
--		hid_err(hdev, "failed to start HID HW\n");
-+		ft260_uart_port_put(port);
- 		return ret;
- 	}
- 
--	ret = hid_hw_open(hdev);
--	if (ret) {
--		hid_err(hdev, "failed to open HID HW\n");
--		goto err_hid_stop;
-+	tty->driver_data = port;
-+	return 0;
-+}
-+
-+static void ft260_uart_cleanup(struct tty_struct *tty)
-+{
-+	struct ft260_device *port = tty->driver_data;
-+
-+	tty->driver_data = NULL;	/* Bug trap */
-+	ft260_uart_port_put(port);
-+}
-+
-+static int ft260_uart_proc_show(struct seq_file *m, void *v)
-+{
-+	int i;
-+
-+	seq_printf(m, "ft260 info:1.0 driver%s%s revision:%s\n",
-+			"", "", "");
-+	for (i = 0; i < UART_COUNT_MAX; i++) {
-+		struct ft260_device *port = ft260_uart_port_get(i);
-+
-+		if (port) {
-+			seq_printf(m, "%d: uart:FT260", i);
-+			if (capable(CAP_SYS_ADMIN)) {
-+				seq_printf(m, " tx:%d rx:%d",
-+						port->icount.tx, port->icount.rx);
-+				if (port->icount.frame)
-+					seq_printf(m, " fe:%d",
-+							port->icount.frame);
-+				if (port->icount.parity)
-+					seq_printf(m, " pe:%d",
-+							port->icount.parity);
-+				if (port->icount.brk)
-+					seq_printf(m, " brk:%d",
-+							port->icount.brk);
-+				if (port->icount.overrun)
-+					seq_printf(m, " oe:%d",
-+							port->icount.overrun);
-+				if (port->icount.cts)
-+					seq_printf(m, " cts:%d",
-+							port->icount.cts);
-+				if (port->icount.dsr)
-+					seq_printf(m, " dsr:%d",
-+							port->icount.dsr);
-+				if (port->icount.rng)
-+					seq_printf(m, " rng:%d",
-+							port->icount.rng);
-+				if (port->icount.dcd)
-+					seq_printf(m, " dcd:%d",
-+							port->icount.dcd);
-+			}
-+			ft260_uart_port_put(port);
-+			seq_putc(m, '\n');
-+		}
- 	}
-+	return 0;
-+}
- 
--	ret = ft260_hid_feature_report_get(hdev, FT260_CHIP_VERSION,
--					   (u8 *)&version, sizeof(version));
--	if (ret < 0) {
--		hid_err(hdev, "failed to retrieve chip version\n");
--		goto err_hid_close;
-+static const struct tty_operations ft260_uart_ops = {
-+	.open			= ft260_uart_open,
-+	.close			= ft260_uart_close,
-+	.write			= ft260_uart_write,
-+	.write_room		= ft260_uart_write_room,
-+	.chars_in_buffer	= ft260_uart_chars_in_buffer,
-+	.set_termios		= ft260_uart_set_termios,
-+	.hangup			= ft260_uart_hangup,
-+	.install		= ft260_uart_install,
-+	.cleanup		= ft260_uart_cleanup,
-+	.proc_show		= ft260_uart_proc_show,
-+	.get_icount		= ft260_uart_get_icount,
-+};
-+
-+/* The FT260 has a "power saving mode" that causes the device to switch
-+ * to a 30 kHz oscillator if there's no activity for 5 seconds.
-+ * Unfortunately this mode can only be disabled by reprogramming
-+ * internal fuses, which requires an additional programming voltage.
-+ *
-+ * One effect of this mode is to cause data loss on a fast UART that
-+ * transmits after being idle for longer than 5 seconds. We work around
-+ * this by sending a dummy report at least once per 4 seconds if the
-+ * UART is in use.
-+ */
-+static void ft260_uart_start_wakeup(struct timer_list *t)
-+{
-+	struct ft260_device *dev =
-+		container_of(t, struct ft260_device, wakeup_timer);
-+
-+	if (dev->reschedule_work) {
-+		schedule_work(&dev->wakeup_work);
-+		mod_timer(&dev->wakeup_timer, jiffies +
-+			msecs_to_jiffies(FT260_WAKEUP_NEEDED_AFTER_MS));
- 	}
-+}
- 
--	hid_info(hdev, "chip code: %02x%02x %02x%02x\n",
--		 version.chip_code[0], version.chip_code[1],
--		 version.chip_code[2], version.chip_code[3]);
-+static void ft260_uart_do_wakeup(struct work_struct *work)
-+{
-+	struct ft260_device *dev =
-+		container_of(work, struct ft260_device, wakeup_work);
-+	struct ft260_get_chip_version_report version;
-+	int ret;
- 
--	ret = ft260_is_interface_enabled(hdev);
--	if (ret <= 0)
--		goto err_hid_close;
-+	if (dev->reschedule_work) {
-+		ret = ft260_hid_feature_report_get(dev->hdev, FT260_CHIP_VERSION,
-+					  (u8 *)&version, sizeof(version));
-+		if (ret < 0)
-+			hid_err(dev->hdev,
-+				"%s: failed to start transfer, ret %d\n",
-+				__func__, ret);
-+	}
-+}
-+
-+static void ft260_uart_shutdown(struct tty_port *tport)
-+{
-+	struct ft260_device *port =
-+		container_of(tport, struct ft260_device, port);
-+
-+	port->reschedule_work = false;
-+}
-+
-+static int ft260_uart_activate(struct tty_port *tport, struct tty_struct *tty)
-+{
-+	struct ft260_device *port =
-+		container_of(tport, struct ft260_device, port);
-+
-+	/*
-+	 * Set the TTY IO error marker - we will only clear this
-+	 * once we have successfully opened the port.
-+	 */
-+	set_bit(TTY_IO_ERROR, &tty->flags);
-+
-+	spin_lock(&port->write_lock);
-+	kfifo_reset(&port->xmit_fifo);
-+	spin_unlock(&port->write_lock);
-+
-+	ft260_uart_change_speed(port, &tty->termios, NULL);
-+	clear_bit(TTY_IO_ERROR, &tty->flags);
-+
-+	if (port->reschedule_work) {
-+		mod_timer(&port->wakeup_timer, jiffies +
-+			  msecs_to_jiffies(FT260_WAKEUP_NEEDED_AFTER_MS));
-+	}
-+
-+	return 0;
-+}
-+
-+static void ft260_uart_port_destroy(struct tty_port *tport)
-+{
-+	struct ft260_device *port =
-+		container_of(tport, struct ft260_device, port);
-+
-+	kfree(port);
-+}
-+
-+static const struct tty_port_operations ft260_uart_port_ops = {
-+	.shutdown = ft260_uart_shutdown,
-+	.activate = ft260_uart_activate,
-+	.destruct = ft260_uart_port_destroy,
-+};
-+
-+static struct tty_driver *ft260_tty_driver;
-+
-+static int ft260_i2c_probe(struct hid_device *hdev, struct ft260_device *dev)
-+{
-+	int ret;
- 
- 	hid_info(hdev, "USB HID v%x.%02x Device [%s] on %s\n",
- 		hdev->version >> 8, hdev->version & 0xff, hdev->name,
-@@ -1061,10 +1588,6 @@ static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	snprintf(dev->adap.name, sizeof(dev->adap.name),
- 		 "FT260 usb-i2c bridge");
- 
--	mutex_init(&dev->lock);
--	spin_lock_init(&dev->read_lock);
--	init_completion(&dev->wait);
--
- 	ret = ft260_xfer_status(dev, FT260_I2C_STATUS_BUS_BUSY);
- 	if (ret)
- 		ft260_i2c_reset(hdev);
-@@ -1073,7 +1596,7 @@ static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	ret = i2c_add_adapter(&dev->adap);
- 	if (ret) {
- 		hid_err(hdev, "failed to add i2c adapter\n");
--		goto err_hid_close;
-+		return ret;
- 	}
- 
- 	ret = sysfs_create_group(&hdev->dev.kobj, &ft260_attr_group);
-@@ -1081,15 +1604,157 @@ static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		hid_err(hdev, "failed to create sysfs attrs\n");
- 		goto err_i2c_free;
- 	}
--
- 	return 0;
- 
- err_i2c_free:
- 	i2c_del_adapter(&dev->adap);
-+	return ret;
-+}
-+
-+static int ft260_uart_probe(struct hid_device *hdev, struct ft260_device *dev)
-+{
-+	struct ft260_configure_uart_request req;
-+	int ret;
-+	struct device *devt;
-+
-+	INIT_WORK(&dev->wakeup_work, ft260_uart_do_wakeup);
-+	// FIXME: Do I need that if I have cancel_work_sync?
-+	// FIXME: are all kfifo access secured by lock? with irq or not?
-+	dev->reschedule_work = false;
-+	/* Work not started at this point */
-+	timer_setup(&dev->wakeup_timer, ft260_uart_start_wakeup, 0);
-+
-+	tty_port_init(&dev->port);
-+	dev->port.ops = &ft260_uart_port_ops;
-+
-+	ret = ft260_uart_add_port(dev);
-+	if (ret) {
-+		hid_err(hdev, "failed to add port\n");
-+		goto err_port;
-+	}
-+	devt = tty_port_register_device_attr(&dev->port,
-+					     ft260_tty_driver,
-+					     dev->index, &hdev->dev,
-+					     dev, NULL);
-+	if (IS_ERR(devt)) {
-+		hid_err(hdev, "failed to register tty port\n");
-+		ret = PTR_ERR(devt);
-+		goto err_register_tty;
-+	}
-+	hid_info(hdev, "Registering device /dev/%s%d\n",
-+		ft260_tty_driver->name, dev->index);
-+
-+	/* Send Feature Report to Configure FT260 as UART 9600-8-N-1 */
-+	req.report	= FT260_SYSTEM_SETTINGS;
-+	req.request	= FT260_SET_UART_CONFIG;
-+	req.flow_ctrl	= FT260_UART_CFG_FLOW_CTRL_NONE;
-+	put_unaligned_le32(9600, &req.baudrate);
-+	req.data_bit	= FT260_UART_CFG_DATA_BITS_8;
-+	req.parity	= FT260_UART_CFG_PAR_NO;
-+	req.stop_bit	= FT260_UART_CFG_STOP_ONE_BIT;
-+	req.breaking	= FT260_UART_CFG_BREAKING_NO;
-+
-+	ret = ft260_hid_feature_report_set(hdev, (u8 *)&req, sizeof(req));
-+	if (ret < 0) {
-+		hid_err(hdev, "ft260_hid_feature_report_set failed: %d\n",
-+			ret);
-+		goto err_hid_report;
-+	}
-+
-+	return 0;
-+
-+err_hid_report:
-+	tty_port_unregister_device(&dev->port, ft260_tty_driver, dev->index);
-+err_register_tty:
-+	ft260_uart_port_remove(dev);
-+err_port:
-+	timer_delete_sync(&dev->wakeup_timer);
-+	return ret;
-+}
-+
-+static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
-+{
-+	struct ft260_device *dev;
-+	struct ft260_get_chip_version_report version;
-+	int ret;
-+
-+	if (!hid_is_usb(hdev))
-+		return -EINVAL;
-+
-+	/* We cannot used devm_kzalloc here, because port has to survive until
-+	 * destroy function call
-+	 */
-+	dev = kzalloc_obj(*dev, GFP_KERNEL);
-+	if (!dev) {
-+		ret = -ENOMEM;
-+		goto alloc_fail;
-+	}
-+	hid_set_drvdata(hdev, dev);
-+	mutex_init(&dev->lock);
-+	spin_lock_init(&dev->read_lock);
-+	init_completion(&dev->wait);
-+
-+	ret = hid_parse(hdev);
-+	if (ret) {
-+		hid_err(hdev, "failed to parse HID\n");
-+		goto hid_fail;
-+	}
-+
-+	ret = hid_hw_start(hdev, 0);
-+	if (ret) {
-+		hid_err(hdev, "failed to start HID HW\n");
-+		goto hid_fail;
-+	}
-+
-+	ret = hid_hw_open(hdev);
-+	if (ret) {
-+		hid_err(hdev, "failed to open HID HW\n");
-+		goto err_hid_stop;
-+	}
-+
-+	ret = ft260_hid_feature_report_get(hdev, FT260_CHIP_VERSION,
-+					   (u8 *)&version, sizeof(version));
-+	if (ret < 0) {
-+		hid_err(hdev, "failed to retrieve chip version\n");
-+		goto err_hid_close;
-+	}
-+
-+	hid_info(hdev, "chip code: %02x%02x %02x%02x\n",
-+		 version.chip_code[0], version.chip_code[1],
-+		 version.chip_code[2], version.chip_code[3]);
-+
-+	ret = ft260_get_interface_type(hdev, dev);
-+	if (ret <= FT260_IFACE_NONE)
-+		goto err_hid_close;
-+
-+	hid_set_drvdata(hdev, dev);
-+	dev->hdev = hdev;
-+
-+	if (!dev->ft260_is_serial) {
-+		ret = ft260_i2c_probe(hdev, dev);
-+		if (ret)
-+			goto err_hid_close;
-+	} else {
-+		ret = ft260_uart_probe(hdev, dev);
-+		if (ret)
-+			goto err_uart;
-+	}
-+
-+	return 0;
-+
-+err_uart:
-+	hid_hw_close(hdev);
-+	hid_hw_stop(hdev);
-+	tty_port_put(&dev->port);
-+	return ret;
-+
- err_hid_close:
- 	hid_hw_close(hdev);
- err_hid_stop:
- 	hid_hw_stop(hdev);
-+hid_fail:
-+	kfree(dev);
-+alloc_fail:
- 	return ret;
- }
- 
-@@ -1100,21 +1765,34 @@ static void ft260_remove(struct hid_device *hdev)
- 	if (!dev)
- 		return;
- 
--	sysfs_remove_group(&hdev->dev.kobj, &ft260_attr_group);
--	i2c_del_adapter(&dev->adap);
-+	if (dev->ft260_is_serial) {
-+		timer_delete_sync(&dev->wakeup_timer);
-+		cancel_work_sync(&dev->wakeup_work);
-+		tty_port_unregister_device(&dev->port, ft260_tty_driver,
-+					   dev->index);
-+		ft260_uart_port_remove(dev);
-+	} else {
-+		sysfs_remove_group(&hdev->dev.kobj, &ft260_attr_group);
-+		i2c_del_adapter(&dev->adap);
-+	}
- 
- 	hid_hw_close(hdev);
- 	hid_hw_stop(hdev);
-+
-+	if (dev->ft260_is_serial)
-+		ft260_uart_port_put(dev);
-+	else
-+		kfree(dev);
- }
- 
- static int ft260_raw_event(struct hid_device *hdev, struct hid_report *report,
- 			   u8 *data, int size)
- {
- 	struct ft260_device *dev = hid_get_drvdata(hdev);
--	struct ft260_i2c_input_report *xfer = (void *)data;
-+	struct ft260_input_report *xfer = (void *)data;
- 	unsigned long irqflags;
- 
--	if (size < offsetof(struct ft260_i2c_input_report, data)) {
-+	if (size < offsetof(struct ft260_input_report, data)) {
- 		hid_err(hdev, "short report %d\n", size);
- 		return -1;
- 	}
-@@ -1127,7 +1805,7 @@ static int ft260_raw_event(struct hid_device *hdev, struct hid_report *report,
- 			  xfer->report, xfer->length, size);
- 
- 		if (xfer->length > size -
--		    offsetof(struct ft260_i2c_input_report, data)) {
-+		    offsetof(struct ft260_input_report, data)) {
- 			hid_err(hdev, "report %#02x: length %d exceeds HID report size\n",
- 				xfer->report, xfer->length);
- 			return -1;
-@@ -1157,9 +1835,17 @@ static int ft260_raw_event(struct hid_device *hdev, struct hid_report *report,
- 		if (complete_read)
- 			complete(&dev->wait);
- 
--	} else {
--		hid_err(hdev, "unhandled report %#02x\n", xfer->report);
-+		return 0;
-+
-+	} else if (xfer->length > FT260_RD_DATA_MAX) {
-+		hid_err(hdev, "received data too long (%d)\n", xfer->length);
-+		return -EBADR;
-+	} else if (xfer->report >= FT260_UART_REPORT_MIN &&
-+		   xfer->report <= FT260_UART_REPORT_MAX) {
-+		return ft260_uart_receive_chars(dev, xfer->data, xfer->length);
- 	}
-+	hid_err(hdev, "unhandled report %#02x\n", xfer->report);
-+
- 	return 0;
- }
- 
-@@ -1171,7 +1857,62 @@ static struct hid_driver ft260_driver = {
- 	.raw_event	= ft260_raw_event,
- };
- 
--module_hid_driver(ft260_driver);
--MODULE_DESCRIPTION("FTDI FT260 USB HID to I2C host bridge");
-+static int __init ft260_driver_init(void)
-+{
-+	int ret;
-+
-+	ft260_tty_driver = tty_alloc_driver(UART_COUNT_MAX,
-+		TTY_DRIVER_REAL_RAW | TTY_DRIVER_DYNAMIC_DEV);
-+	if (IS_ERR(ft260_tty_driver)) {
-+		pr_err("tty_alloc_driver failed: %d\n",
-+			(int)PTR_ERR(ft260_tty_driver));
-+		return PTR_ERR(ft260_tty_driver);
-+	}
-+
-+	ft260_tty_driver->driver_name = "ft260_ser";
-+	ft260_tty_driver->name = "ttyFT";
-+	ft260_tty_driver->major = 0;
-+	ft260_tty_driver->minor_start = 0;
-+	ft260_tty_driver->type = TTY_DRIVER_TYPE_SERIAL;
-+	ft260_tty_driver->subtype = SERIAL_TYPE_NORMAL;
-+	ft260_tty_driver->init_termios = tty_std_termios;
-+	ft260_tty_driver->init_termios.c_cflag = B9600 | CS8 | CREAD | HUPCL | CLOCAL;
-+	ft260_tty_driver->init_termios.c_ispeed = 9600;
-+	ft260_tty_driver->init_termios.c_ospeed = 9600;
-+	tty_set_operations(ft260_tty_driver, &ft260_uart_ops);
-+
-+	ret = tty_register_driver(ft260_tty_driver);
-+	if (ret) {
-+		pr_err("tty_register_driver failed: %d\n", ret);
-+		goto err_reg_driver;
-+	}
-+
-+	ret = hid_register_driver(&(ft260_driver));
-+	if (ret) {
-+		pr_err("hid_register_driver failed: %d\n", ret);
-+		goto err_reg_hid;
-+	}
-+
-+	return 0;
-+
-+err_reg_hid:
-+	tty_unregister_driver(ft260_tty_driver);
-+err_reg_driver:
-+	tty_driver_kref_put(ft260_tty_driver);
-+
-+	return ret;
-+}
-+
-+static void __exit ft260_driver_exit(void)
-+{
-+	hid_unregister_driver(&(ft260_driver));
-+	tty_unregister_driver(ft260_tty_driver);
-+	tty_driver_kref_put(ft260_tty_driver);
-+}
-+
-+module_init(ft260_driver_init);
-+module_exit(ft260_driver_exit);
-+
-+MODULE_DESCRIPTION("FTDI FT260 USB HID to I2C host bridge and TTY driver");
- MODULE_AUTHOR("Michael Zaidman <michael.zaidman@gmail.com>");
- MODULE_LICENSE("GPL v2");
+Patch 6:
+Takes the pr_info() change from patch 1. The transport error keeps
+hid_err(), with the text "failed with %d". The subject names the
+transfer trace too.
+
+Patch 8:
+ft260_gpio_output_cfg() uses BIT(offset) (reported by Maarten Brock).
+TIOCMSET reads the FT260_GPIO report, because patch 3 has no
+dev->gpio cache (issue reported by Sashiko on patch 3).
+
+Patch 9:
+gpio2_func, gpioa_func, gpiog_func and uart_dcd_ri are not in its
+attribute groups, because patch 3 no longer adds them. The other
+changes are in the context lines.
+
+Patch 11:
+Fix for the issue reported by Sashiko:
+- The reset work waits for the running probes of the chip before it
+  unbinds the interfaces, and a probe that starts while a reset is
+  pending fails with -ENODEV.
+
+Patch 15:
+Takes chip->gpio_lock around the FT260_GPIO read and write (issue
+reported by Sashiko on patch 3).
+
+Patch 16:
+The spin_lock_irqsave() pairs and the tty_port_tty_get() and
+tty_kref_put() pairs use guards too (suggested by Jiri Slaby).
+
+Patches 4 and 13 change only in the context lines that patches 2 and
+3 changed. Patches 5, 7, 10, 12 and 14 are unchanged from v4.
+
+Testing:
+
+The kernel is built from hid/for-next 720806515cb6 with KASAN,
+PROVE_LOCKING and DEBUG_ATOMIC_SLEEP. The driver is built as a module
+from the last patch.
+
+The pytest suite [2] passed: 189 tests passed and 55 were skipped,
+with no KASAN or lockdep report. 26 of the skipped tests need fault
+injection; they passed with a test-only build of the driver that adds
+it.
+
+For the TN_189 workaround, a HW setup that resets the FT260 chip by
+its RESETN pin ran 14,601 cycles. 180 of them hit the endpoint STALL.
+178 recovered with one USB reset, and 2 with two (details in patch
+11). The run used the driver before the four sysfs files were
+dropped; the drop does not touch the TN_189 code.
+
+Every patch builds with W=1 without warnings. checkpatch --strict
+reports no errors. It warns once, in patch 15, for a quoted kernel log
+line.
+
+[1] https://github.com/MichaelZaidman/hid-ft260
+[2] https://github.com/MichaelZaidman/hid-ft260/tree/main/tests
+[3] https://lore.kernel.org/all/CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com/
+
+Christina Quast (1):
+  HID: ft260: add serial driver
+
+Michael Zaidman (15):
+  HID: ft260: uart: fix serial driver
+  HID: ft260: add GPIO support
+  HID: ft260: i2c: reduce driver module loading time
+  HID: ft260: fix sysfs store failure notice for big numbers
+  HID: ft260: i2c: reduce bus errors and transfer traces print severity
+  HID: ft260: uart: enable flow control
+  HID: ft260: uart: add modem pins control via ioctl
+  HID: ft260: group sysfs attrs per HID interface
+  HID: ft260: i2c: fix large write transaction failure
+  HID: ft260: workaround for TN_189 errata endpoint STALL after
+    enumeration
+  HID: ft260: i2c: abort in-flight transfers with STOP before reset
+  HID: ft260: i2c: reject an I2C clock outside the supported range
+  HID: ft260: i2c: fix i2c_reset sysfs store return value
+  HID: ft260: i2c: recover a bus held by a slave
+  HID: ft260: use lock guards
+
+ drivers/hid/Kconfig     |   10 +-
+ drivers/hid/hid-ft260.c | 2621 ++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 2332 insertions(+), 299 deletions(-)
+
+
+base-commit: 720806515cb6921ab05caaa6f470f7054b56385e
 -- 
 2.43.0
 
