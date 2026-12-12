@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797078116;
-	b=c/N30YvVvKO8zVYyH0tdu9LOzG5Us61M0jLWtUnz4cSb4yMAzOMLAU3hSY4EiSPWAa0p
-	 jsXPekQDULAQaKz32to/ZkXektuI/H8Seabxyi6PRoyTVZcjIIvu5s/ybuq+YfrPADPtV
-	 93hp/HPoeW63RqvXHYx0v25ifgbgISm+CdX17uAk7BxuHX9tIcqXE1/Jy3ceXsijHTQdn
-	 u/Fh5zCF7CUASU3WBgkcHOzekjbciXud+tY+M6PRerDADnJo3fKMtatncN4WqHgt1uF4P
-	 7leOKNIdUYgV1Gkj8p6nvgUvwR00iBr8qeT+slPxLrkFjr11/DSuYDjsSQcu1bSqdiA==
+	t=1797079164;
+	b=eU1LUqLIeFYCy8MgeN+KA2WBPcimX3JDbqO+LXHCQDtkrT7R+qOAuW7aKxYrZPhl6O4B
+	 fhrHdiETxV7thHkLc7gIdxkcEz2sTS76NlSVRNKU2ioqAgKDKwNJFVJ2agOBIliKS6ac8
+	 yG/TjV84NiKFRxW/2jCEJ7b9ioLb1ZVO+IRrvdxFnNkEd3b8wIa48XpexECkgsbFrYDOf
+	 G5gelyzE4N95krSx+CPdypvfzu+z+zbIScTA+E62/3P7m4MAyReUbYM0yOLqVeIeyRV8+
+	 zNor5zFLREbZlJBRaIgttFPSJrqa3k49Tgqem/sKYpw6O6zVQ2bcyXz2kDOCDHjxs+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797078116;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+SfWo/q6189iCSO3gQOKgY9bvGvEy+nbl/jr1crNFg8=;
-	b=r0fe2IsuEJwDfV2TjbllaoO5A8/3SxoLUUF5p08Ub0LGhyZ2KMzkBUMQaYeyVkD0dAz6
-	 tZA4+viC/bnLK1GzU6eXo5sT6u/VgvRtxnKhez+IKnYAokst6S4HcSVCrtlcq3NQF/WbZ
-	 MyXp1G2AZVFh6oa5w2JWsENNHF+macoyrNHOnn1GsuVCrBPWqBhg0SpfpAPAX7rRkS9+q
-	 WgqrIZGNr2QXwII5BsrNd7RQBn2jkrF67dz9RGYpCwS/YbEJAorNJoUdrP81L1JpYo3XU
-	 ohpvVEo4Yl3/HUSQdfa9ozgD/fMydV5o8doicx6JmPyl9igiwZKKGC/IP8i4CRRV8Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079164;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=S4j68GoTrOBxCy6mH8q7MJA4+CuAtIai2LlZprsDoI4=;
+	b=szHiA30p6ybtuIHus+5OZ8nzz1L+dsKeO36f3b5+QGKPpC1UdC4SaNYHwy9TftshpSAE
+	 oUtEtYpnSa5QRRIR9bLJ+CfOC8WUlai6BKaGqr8d22ZcOl1TxNXldK9/9ZeMt7RDPLrJj
+	 WQsE1YxpAwxFrN9pG45Q1+hBQakO3wmxToUOyY9AspxaIBr+zBs15y1mr5mOipBvn9IvQ
+	 1qlzY8olBRCJDR2uvu5c5mamvb7w9yuh3U86Gpo3ufhN7a8pcoNHynpkdHlCw+tiC68Tc
+	 ykRTRlAUd4u2aUXEeBr1Pc/+F7xQdpcQD7OWWYSaNZ5tciAUXsQIqykjXMuvKbVurBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=IxiP2N51;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MT4glvSW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C0C606A31A;
-	Sat, 12 Dec 2026 12:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8C0C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FCE606A31A
+	for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 12:39:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=IxiP2N51
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797078112;
-	bh=+SfWo/q6189iCSO3gQOKgY9bvGvEy+nbl/jr1crNFg8=;
-	h=From:To:Cc:Subject:Date;
-	b=IxiP2N51BSQ9c2x2JOFoR39q3zwBTwWA76E/Wxg/axWM03Hq5FSTTKy9doLvPiPps
-	 ND6uqMggloMV+MaliqlhFUuJs2Hsz19a47OeMHbLoQYtBMacDYyGwLUYjBjl5Ka28y
-	 SlfupGo9DffTWj1PbqhQ5Shkw/RFzt9QGqTDIuak=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 571AF2E0; Sat, 12 Dec 2026 20:21:49 +0800
-X-QQ-mid: xmsmtpt1797078109ts2rzal8a
-Message-ID: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+PybS1b0StvKn8WWWomkrJBTHeXVC7R2osXMRIcGdBnyRUV6ieY
-	 M7U7bW2lmRsr4Itoomkhha56JvCe/DWlaq/PznTKUB3wyqo1Ho/hb/DLf7MN351GbECe+V4ZsNBN
-	 ei9QCaSkRkK8Hs5u4z0/UobwgGZbtAqDfERXywDucjTDOjBIaM0p41iivZgYBUDwfC6AnFCbCTqb
-	 1eLD/Xzpef21qsKOi7R6zxN/5oQjSmmRQJ2ojWOc7VX3dgFJEhYcnaWgW5LRzFe1+t/20+qw21aX
-	 YC+vzYM0Su0AvCOP8cenzHHBvCoKp/mJmMPgNSQyySH7oyPc8yJLOEApwxVz5qN6ZCasSXcDnl+R
-	 uvt8RjZN6tT7dt6s73qmomrfTKv07o4X3QqcYat1so16EtGDEwhRMhz6zh+AGaPOkH+4i4JqIZWK
-	 JjKPBh22Jfi9OfbAhAZa7Fp+fb2qAXDsHKG6HIqKk3Qz4JSBbshTLSRHxlwDkWXBqlfZnezQLcEb
-	 xnj87GUUCOCxG2yArnnXfPsuQLsn/iZaASTIpG4leiiWwrBHQQr3c5TOsqgQIzUT4NYLLrFzcPaP
-	 NbxJGLIoXPG9OJa0Y0wE34oqmY+I+GMxYpUaOwPCMQFBySXwEySdzGkedSu9KPhYcVhXC2AkLA93
-	 kfCT6DncX6F9QswbKJAxJQSMD9I6Qu2WcCBIZ1OYiQE1CkI1z7IBWyWDamhJpX2IR3cPTb6CUUx5
-	 Z3pb/Mo0beMZGxrffNZ1eLy68j1LRMs7Z+S3jR0rlYr24zn/9bXYYZXYBXL17By34Kxv/DwCgrhf
-	 rXxmvtj/I04FCRRkZcqCMOx8WKGaLpYtoyldOY1d7j/uZ1bqIyBXqsh39mHLYr+RNRKxh4ndiLNV
-	 ECLshP+/dy7033AGmRskt4vyPZOR2YeOk1slGRhLBMnoOj1OcL/DqrcBco2Y7/b3aUPQ9Mq1HIR/
-	 SecJl5/PYIOFxgTHep5C1Je/JhRS6606KyZRFn9qZsSHVutVtbsk8LWgt7v848ZfjH0NwLTM/xiX
-	 5u/icWGWdVsbRCwT9+4qRftll6QLh70iBbDilt2BGUbQqpNFc+COPZEAfOQh4Cxau6TVoDBsRZpJ
-	 XKmXKanmMW+sDLVIJnuO5ktii3lh+Ev2Qb3nL0
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Liviu Dudau <liviu.dudau@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Vladimir Murzin <vladimir.murzin@arm.com>,
-	linux-serial@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] serial: mps2-uart: unregister the UART port on removal
-Date: Sat, 12 Dec 2026 12:21:47 +0000
-X-OQ-MSGID: <20261212122147.2156435-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MT4glvSW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 913C21F00936;
+	Sat, 12 Dec 2026 12:39:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797079163;
+	bh=S4j68GoTrOBxCy6mH8q7MJA4+CuAtIai2LlZprsDoI4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MT4glvSWh8sq6k8+VPQP1K+KFw9+DeHY7gw/M2iwXPXm2Tr2kHXGmV052LL4DC6N5
+	 5QtNC+YF1igbjjHTvO6Sl+Ukd/jmHfFCtrZx4+mj8ESkurMM3euQc64P6k+1wAMadg
+	 s/MTXz/gaHrSIST6gbgEtVcZK9l9AqO7gglBK8GJiyE2jmMx+GbZq6EfK7SBPCrpRR
+	 b8dhhkGeOWmNr4QRn0ZOgIyhJqXMQQZ3dfT5aT1sis73KNiZJJ/5GC7FIGP/AGJ1WV
+	 idkcIkDiOodDxz5EHynwJ9sWBXeeAyDbhJkQD5MGSAA3EE0HrPNI/UpGoGmfJdC2en
+	 QcY/3/5scu5UA==
+Message-ID: <sashiko-outbox-265543@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] serial: mps2-uart: unregister the UART port on removal
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lingfei Cheng" <chenglingfei@foxmail.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
+References: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -86,65 +59,113 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 12 Dec 2026 12:39:23 +0000
 
-The MPS2 UART driver suppresses the sysfs bind and unbind attributes,
-but its platform device can still be removed. Without a remove
-callback, devres frees the mps2_uart_port while the UART port remains
-registered. A subsequent open of the tty can dereference the freed port.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] serial: mps2-uart: unlocked ports_idr access in remove,
+  probe, and console
+- [Medium] serial: mps2-uart: console re-registration race in
+  mps2_serial_remove()
+- [Medium] serial: mps2-uart: race between uart_remove_one_port() and
+  idr_remove()
+--
 
-  BUG: KASAN: slab-use-after-free in uart_port_activate+0x76/0x180
-  Call Trace:
-   uart_port_activate+0x76/0x180
-   tty_port_open+0x152/0x280
-   uart_open+0x39/0x80
-   tty_open+0x26a/0xe40
-   chrdev_open+0x1d9/0x500
-   do_dentry_open+0x490/0xcc0
+commit b4d6a45add91a784e15b726251ed6d3ed18acd67
+Author: Lingfei Cheng <chenglingfei@foxmail.com>
 
-Call uart_remove_one_port() before devres releases the port and remove
-the corresponding entry from ports_idr so that the port number can be
-reused.
+serial: mps2-uart: unregister the UART port on removal
 
-Fixes: ce87122911f8 ("serial: mps2-uart: make driver explicitly non-modular")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Tested on Linux v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic
-platform device. Without the fix, opening the tty after device removal
-triggered a KASAN slab-use-after-free in uart_port_activate(), followed
-by a page fault in mps2_uart_startup().
+This commit adds a platform_driver remove callback to mps2-uart that
+unregisters the UART port with uart_remove_one_port() and removes its
+line number from ports_idr.
 
-With the fix, the tty node disappeared after device removal and open()
-returned ENOENT in all three runs. Repeated device registration and
-removal cycled through ttyMPS1, ttyMPS2 and ttyMPS0, confirming that
-the port number could be reused.
+> diff --git a/drivers/tty/serial/mps2-uart.c b/drivers/tty/serial/mps2-uar=
+t.c
+> index fdd4984080e96..40e211a0d8991 100644
+> --- a/drivers/tty/serial/mps2-uart.c
+> +++ b/drivers/tty/serial/mps2-uart.c
+> @@ -608,8 +608,17 @@ static const struct of_device_id mps2_match[] =3D {
+>  };
+>  #endif
+> =20
+> +static void mps2_serial_remove(struct platform_device *pdev)
+> +{
+> +	struct mps2_uart_port *mps_port =3D platform_get_drvdata(pdev);
+> +
+> +	uart_remove_one_port(&mps2_uart_driver, &mps_port->port);
+> +	idr_remove(&ports_idr, mps_port->port.line);
+> +}
 
-A reproducer is available privately on request.
+[Severity: Medium]
+Can concurrent calls to mps2_serial_remove() and mps2_serial_probe()
+corrupt ports_idr?
 
- drivers/tty/serial/mps2-uart.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Driver core only serializes probe and remove per device via device_lock(),
+so two mps2-uart devices can run idr_remove() and idr_alloc() or
+idr_alloc_cyclic() on the global ports_idr at the same time.  Because the
+IDR helpers take no internal lock, concurrent updates race on node->count
+in delete_node() and can corrupt the radix tree or double free a
+radix_tree_node.
 
-diff --git a/drivers/tty/serial/mps2-uart.c b/drivers/tty/serial/mps2-uart.c
---- a/drivers/tty/serial/mps2-uart.c
-+++ b/drivers/tty/serial/mps2-uart.c
-@@ -608,8 +608,17 @@
- };
- #endif
- 
-+static void mps2_serial_remove(struct platform_device *pdev)
-+{
-+	struct mps2_uart_port *mps_port = platform_get_drvdata(pdev);
-+
-+	uart_remove_one_port(&mps2_uart_driver, &mps_port->port);
-+	idr_remove(&ports_idr, mps_port->port.line);
-+}
-+
- static struct platform_driver mps2_serial_driver = {
- 	.probe = mps2_serial_probe,
-+	.remove = mps2_serial_remove,
- 
- 	.driver = {
- 		.name = DRIVER_NAME,
+In addition, mps2_uart_console_write() and mps2_uart_console_setup() call
+idr_find(&ports_idr, co->index) without rcu_read_lock().  Under
+force_legacy_kthread(), a preempted console write can traverse a
+radix_tree_node freed via call_rcu() when idr_remove() shrinks the tree.
 
+Protecting ports_idr mutations with a driver lock (with rcu_read_lock()
+around idr_find()), or converting ports_idr to an XArray, would close both
+races.
+
+[Severity: Medium]
+Is there a console re-registration race between uart_remove_one_port() and
+idr_remove()?
+
+When removing the active console port, serial_core_remove_one_port()
+unregisters mps2_uart_console and releases port_mutex while mps_port is
+still in ports_idr.  A sibling device probing concurrently sees the shared
+console unregistered and re-registers it against the dying port:
+
+CPU0 (remove ttyMPS0)              CPU1 (probe ttyMPS1)
+mps2_serial_remove()
+  uart_remove_one_port()
+    unregister_console()
+    /* port_mutex released */
+                                   mps2_serial_probe()
+                                     uart_add_one_port()
+                                       uart_configure_port()
+                                         register_console()
+                                           mps2_uart_console_setup()
+                                             idr_find(&ports_idr, 0)
+  idr_remove(&ports_idr, 0)
+  /* devres frees mps_port */
+printk()
+  mps2_uart_console_write()
+    idr_find(&ports_idr, 0)        <-- NULL pointer dereference
+
+Once idr_remove() completes and devres releases mps_port, the console
+remains registered with index 0.  The next printk() enters
+mps2_uart_console_write(), which does not check idr_find() for NULL and
+dereferences a NULL pointer (or freed memory and unmapped MMIO if the
+lookup raced before idr_remove()).
+
+[Severity: Medium]
+Could mps2_uart_console_setup() re-enable a dying port before devres
+teardown frees it?
+
+Because serial_core_remove_one_port() leaves mps2_uart_console.index
+intact, a concurrent register_console() from a sibling probe calls
+mps2_uart_console_setup() via try_enable_default_console() or
+try_enable_preferred_console().  mps2_uart_console_setup() finds the
+port in ports_idr without checking for UPF_DEAD or PORT_UNKNOWN and
+re-adds mps2_uart_console to console_list right before idr_remove() and
+devres_release_all() free mps_port and unmap its MMIO.
+
+Note that simply moving idr_remove() before uart_remove_one_port() would
+instead trigger a NULL pointer dereference in mps2_uart_console_write()
+while unregister_console_locked() is still running, so probe/remove
+serialization and safe handling of dying ports are needed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_07BB8FE7242=
+EFF8704B2050C5A2751740305@qq.com?part=3D1
