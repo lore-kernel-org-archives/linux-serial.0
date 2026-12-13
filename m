@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797114620;
-	b=glhG1s6Y/R/YmkVS1frt/tNKmChAaAPGXhUBXXUflAxRcxFMovWPrSfHztTVXfDUnf1n
-	 blG1O8N1awDMcoKmxjGPJE0pYRiu/jTX8x/e2L5awVCxdcAAR2nGfEoW2hk4kRs0ZLLnp
-	 hiby5v2GK0WFwS0lQnASF+OD80ZRMFbV8YVy9KAADFrjMCzhYZCqg707Kq7D6zOPTvU56
-	 FdZ6Lwwg+zHTU+H2HJt3R1XHlYg3InfVhmN82nUVj2TJKjv2H3CBKDcsY7iZ8cHwZV1zT
-	 cl4pNLKJWW0tndNtcHiGeHaP2CuS+rYmSopmudgsBwaSo2Y/A/ERN4gd3jJx/SF2tFg==
+	t=1797126749;
+	b=kC9O0si0CrP1JzH8AmibNaWZvy2riL2OnFJkob7CGa7+mUhBeoR07wbFcM60W2Qay6+v
+	 4ltBU9H6SirDeLhyvJFRg1y2BgP0z3TcuP2LwH7APOa44PEIQIE0Fw2dk57uM6IhhTVw8
+	 w51HGat6rYzDRQmwN5ghJT0MkO0IdxjAiAb/RkcfM/XxpyABDPEVfrcCDIFo8imhwi3tr
+	 I+/FXHBF1VJi6rZP6zzBTJqucYJjbOhjrZfrEXP79ed5/NxjWhHLt7thoDWImcOQo3cxv
+	 g2DuLLvnpCvMJ3wbQ907bMA1JMKZyFQvCM4qwrdZhNedckm24YNMB0KUaaDlKxRymUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797114620;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pbrwqIorf6IRtwOA1/Ewx5UtXAYj+oW8w6vFAHcGp68=;
-	b=URAAYc686EbIFAEZP/J65ungElXi1Sxq/OAPkesQ371rMrclt/NCFyYOpMxLcnRlBHj2
-	 /REEQQ6kYN5BFbRxx6mw9lUW567tT0MQn1RlFYFerFX7F8xUaPMOMBsHJAEYyW9cDq5h7
-	 g9D2vQT1yC/q7R2XD+rFq9HrMvmvJRdW14mA5bUB1VXROj4akHuOlns1p2uoDmEB4W2Ux
-	 Z8wTVuFB9BxjYSLhsnLBGfj9SItUt5Z8R/UzUVyB2TJAgf37e5HIDyETXM93Wh0ZeNCFg
-	 iuiY+7n0ht9x/gaErRtVfowHV4NFdXUumDbKpAeIqIMUPhjfnm26Nsg9L0JEiEGYTNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797126749;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=m9IXJJ979Vckhl2QGiAQnJ1I6oymeW5eCRtttuk4t/I=;
+	b=jocwkVRUs1JePKQvB9T+tvlob/01AO4kyPUXmUQf0S8appeAbcApgjp3E5B5/+y4Q+jO
+	 rgOC3zOXl1wNeLgyjtszErHQ2jKGgr/CUiJXO/x86L0LpB2ICqJZ0aiKnuIMh9wnf/8r+
+	 pHkxKU3Zk1a4XiUzWz4dpl+sw7ydNTxWCZbC5aiJ4spHjO9TuMq0VSm/T5PrwZosRJiB/
+	 r3uhBtceZYc/Gcu4MrKsKxs6CAvSnAD0DAvFbFDMJU35wGWR6u6a5PwSlRvRzYLiYKWyH
+	 QHbKRc5SRu43ZKuqzEr6lbeHa3wE24+jrOOnIGsibccFAjzeYLssyahtjaqg6599qBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPDroYEj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oZj7bUoU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U2iRgUMB;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312E1606A325;
-	Sat, 12 Dec 2026 22:30:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1BD606A31D
+	for <linux-serial@vger.kernel.org>; Sun, 13 Dec 2026 01:52:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1BD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPDroYEj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C94DF1F00936;
-	Sat, 12 Dec 2026 22:30:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797114620;
-	bh=pbrwqIorf6IRtwOA1/Ewx5UtXAYj+oW8w6vFAHcGp68=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kPDroYEjSMfxR2dawpi/ywfQvC2CRhKLcDeWwqxqgfaNqsXBRKFlkmHv/pFMvL1qX
-	 /8u9rLM3VypLNpm+FAGpGQ1tBdnDWCynLLf5mabIPXRuDTFMsGeFSTRdhwrzoagUPQ
-	 P76HLstjBQyOJXunjvQInWJ5A4eo3Vg4VQTFBBhJzGaBYZwc3Xsk/OfL5sSzejZZ2Z
-	 sywHOntCSl7/cj81AyHFQUKuIjWkbvdZXRECucwmmQ3TORURmwArZ45D+GR5ebj3h1
-	 Dm5rJQbX84dU9GWDR6DXnSFsKZotYZu6RFQjkWMqr1UwFU0Mw44ZUhmybCbLF8TDYX
-	 yGEN8VBW/OGFg==
-Message-ID: <sashiko-outbox-266090@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 11/16] HID: ft260: workaround for TN_189 errata
- endpoint STALL after enumeration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael Zaidman" <michael.zaidman@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212220222.26874-12-michael.zaidman@gmail.com>
-References: <20261212220222.26874-1-michael.zaidman@gmail.com>
- <20261212220222.26874-12-michael.zaidman@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oZj7bUoU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U2iRgUMB
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaY9p864859
+	for <linux-serial@vger.kernel.org>; Sun, 13 Dec 2026 01:52:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=m9IXJJ979Vckhl2QGiAQnJ
+	1I6oymeW5eCRtttuk4t/I=; b=oZj7bUoUCQKCjM3cGb5HDFAdx2HkcbSl4yJr6x
+	0UUzdCIvN+VIhjA9U6Pdv1nqzBqibYI8W3Nyv0OXO6aj+IfQVu33FCrM5Hnsx+l4
+	TO1zLfQ5E1K/pqWmZIBfuqK0CmmuEL2QLXyhscXHwKiQ9uMb53CPww0xf0rDqSn7
+	EjkQ1J9di6+ctFZvKvPcRypqhZEgCogS8/IdoRYlksS9507CLpp69t/oxCFMBC5d
+	FUSycNRVerICrCfnlJ/w8EhXMb+E4PkECc0sGDYI7CF7y3UVkRg1/ef6mruoTTIQ
+	hK/pQuY8OyRHU+NdYsePUuIC0owejoWbzP/LdTKyjWoqToRA==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgykv9taj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-serial@vger.kernel.org>; Sun, 13 Dec 2026 01:52:27 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94a759abf35so427009685a.0
+        for <linux-serial@vger.kernel.org>; Sat, 12 Dec 2026 17:52:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797126747; x=1797731547; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=m9IXJJ979Vckhl2QGiAQnJ1I6oymeW5eCRtttuk4t/I=;
+        b=U2iRgUMBu+jqf87NMNLodkV5kJ5QS/nrDOOFBmUuRiAA0Al5PUUjRjyNOVODZ4Iu6k
+         yZNpT/WLDZ4nPaaPHJ/Zmu9uPNHbW8f8hH/VtzIvrntniYrP34qkOGgUmXrT4ojL3jSo
+         oRgEzHw+rWj2CwPy1HttK6PP7s1sPGhccbM32OCW1hpTgIi0pd6R5dje6ZUd2XTAMbP9
+         iQGR1k6NQrXH5QW3SXQ+gxFWbiGtLd+b4bdGM9a466dcQOC413lRTSHAIrJhh019CwU/
+         cqKCz8CON70cjktDFBiCg/o7KX2b5AIIUGR362VuCLgpk/qzvq0FCoADsllMk5o2voeT
+         5Lbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797126747; x=1797731547;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=m9IXJJ979Vckhl2QGiAQnJ1I6oymeW5eCRtttuk4t/I=;
+        b=LN/ka6oCzM5KHU1CldYB9a14PaXIVF/otAUwDb4vpZ1/pYnH/vJSTz4JfxqFL/aBsd
+         0r2T1kjzCT/U60SNBcGLirperu3sXakYIM35EppTZidTPE0sa2WhFhCTYz59/THJxfDj
+         goXY9B/+XD8YPFXqKzHQE9E+irQHGRvldxeBm/mnUe8MjLXhK5Ogh4bshMSVqrbYs+PX
+         Uge1ehpX+hshM+Jjrkrh6CYt9fKSdj3LKFfDzd91Js6ToyhW1vckNumLZOvay39HNjUl
+         IzTlnQ0lDCzHYCiDvm8XXNdygPScXs9LA9xXsC5oHYMhhjWqYi+ILZPMKuOEmKFfSF0N
+         V29w==
+X-Forwarded-Encrypted: i=1; AL+hErHdnqvIwxyy5CpqcUij4GbnZpQtqS/7hB3XlZgcSh1vc4uNWyG6tMgpZ+veQ3AcZYp7NjIQ4jFB+3k7O7g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4Nn70iUSP308IoGolnaVggEdK4v3pN1myU/6Dasmb3TnE9K1A
+	wTn1oT8I48+DQnZ1xexWBZ1c2BA3C6LWHuc/IUKFUISia3JGYtRk6hX8Ybu2R8OFtDpvrNbyWOK
+	qEsYsXzoGznYqf49Dkq6R4VNXHK0a6gRipAr4XpyZsDj6jP/8mrsUyB0Ix8ChQVOWbwg=
+X-Gm-Gg: AZFdTZejZrdKDXIQINiImIqQqIEgykxV0A3eCN435d9B6zsfaqiCMeXik5oicvn3Tfr
+	y5WeDAoz+wQrwPpsO+UfQiF4cSA144tTW7nmoGA5kpw2Efht3vOqY34XPEwhoHHz2CDd8pTBp+g
+	68Yhm831tBk+Y3UpkIM46gytWZd7Y+46HBca+IK1dQu+oTN7uQ3hktL06nJoIFaC9dySQ47vUy3
+	3+BBHEtBzB0eNbRRkxPQkiHWDteIZjHAF6R9hwa3l/Po5ngwX9uiOcL8WJTZFzgXtq6hx6oS294
+	wMaL0WxWzik7HgNnTRhtHtXfHfbXLTFAdSEe3N5L6C7wUdWbC0BpYnmZt4ScuijG7dexOwSaooM
+	AgGwmcC4tRZZ2UKDXRe78jAPhJQs9/WrjVsTqy3kPhWpVqpFnkYjeij2IidqXZrjDoC+LrVSm2c
+	Z0etTI5iNRN7ezcj8iA5cx5x3EeYsJB8xL5PeNxcQvhfwNuTJ4zHRGe2MkTwY/BQ==
+X-Received: by 2002:a05:620a:4015:b0:949:75de:b22b with SMTP id af79cd13be357-94b00219364mr416723585a.2.1797126746879;
+        Sat, 12 Dec 2026 17:52:26 -0800 (PST)
+X-Received: by 2002:a05:620a:4015:b0:949:75de:b22b with SMTP id af79cd13be357-94b00219364mr416722185a.2.1797126746468;
+        Sat, 12 Dec 2026 17:52:26 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afd0e58sm400085e87.51.2026.12.12.17.52.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 17:52:24 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH 0/2] serial/pinctrl: qcom: Fix UART RX pin being stolen by
+ the wakeup IRQ
+Date: Sun, 13 Dec 2026 03:51:36 +0200
+Message-Id: <20261213-rb2-bt-fix-v1-0-2921cff85262@oss.qualcomm.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -61,326 +116,89 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 22:30:19 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIACj6HWsC/yXMQQ5AMBCF4avIrE2iQ6RcRSzaGowF0iIScXfF8
+ nvJ+y8I7IUD1MkFng8JsswRKk3AjWYeGKWLBsqoVKRy9JbQbtjLibrQVWlcT5nOIR5Wz3H+Yk3
+ 7O+x2Yre9BbjvB4UydBJuAAAA
+X-Change-ID: 20261213-rb2-bt-fix-84896acf2083
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>,
+        Praveen Talari <praveen.talari@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1222;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=HUjymEzrqKychO/LmejwV5P1wLNSqhZCgz7dDaWVl1Y=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrHfosrw4ZB4uhNdO2wvuaQx6dCgXm5jpY/8uB6
+ DjItlMtjLeJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCax36LAAKCRCLPIo+Aiko
+ 1dP+B/9CgU6qwAT2n/fhcdZKkzIRPSbUVIXkhA3QrQG7bxq/1tYG8z07c6zYo17a2PjqVKrURm3
+ WyBb4NCLxhB8BqBVHv41HSmbaKLrPB9aI6j32DbglhnNUfgZdCenzO6h+RXRHFpq00sXcLsBAMt
+ 2OiKzHmV0034wa52/Nl7x9Lwesl5DzcX951GVtQ1sP5bHHrASb2v2TLMftiTHMrzWDvwlnf7N0B
+ TfA6ssMon2SJzDh9gL/60Eo5DccfeEnB/9y4OPox0+MI80HXNgOCFiLpJvQE3124iwZ2Y42HcyL
+ kDXLCzgiY+RytVvWgYcFB5OY+w3Gc/XkVmR+ISZXnXTVtl4m
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAwNyBTYWx0ZWRfX8nnwsamlGNMi
+ 710f8FaC968oFqTGob063wh2rQjFWDLWGlRo9euc4TtRksW7KHRl2C2CfOE5QTXthLUa3ALiWwg
+ ycCyCkyQ4JctCDVsyYq3JZECJhH2f+4=
+X-Authority-Analysis: v=2.4 cv=c/8+0h9l c=1 sm=1 tr=0 ts=6b1dfa5c cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
+ a=oJJjOzibLPhiTIw9Vs8A:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-ORIG-GUID: g1hm85PDCZkheR2ncRXdMIO6GMMgIL2z
+X-Proofpoint-GUID: g1hm85PDCZkheR2ncRXdMIO6GMMgIL2z
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAwNyBTYWx0ZWRfX8CMzfEQT5pJ4
+ 4Nnp8gE8fV1b6PfAnohP3Tz9DJfnnke0WpPwXILDJZxdU/g8wFucXjMKGUA3nqpUUtYgbcgp5Dz
+ lqgw+iVIidhEbr+y+B4SonMPdrkQ6PLfJOpdlORWwkaYx/eMhDCz6X6JqdLSYwABTGT/FvrDYxc
+ DyHWh6b67jmfLrsrGIcZJnn7HPZRdgIE1GY0+bILa81GhtzIfspim9isC+5YFGxUqr1Uy3EOOdc
+ BWixWXN41JFLIGbXjqDHQKaggDOA+IrkQiNU4t2LoI1rSie+DqaVs8z5T34kHaOofMwCJFxvLHO
+ WSL8SNdyMOOYeQox6LcOpay/B+Tc1Wu3rCU97xnIBsV0dinIkQem1TURrTSSEk2NJTvZ0R7hs+e
+ Yp4ZUDeEtaCd7JQDenlLDL6bPqor8g/I1NRjyeCmQEfAS+W2YbeXicyfQAcPBC3/cNg2Uk550Yj
+ dA+eQ4FBkS7hyA/gXgg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0
+ priorityscore=1501 adultscore=0 clxscore=1011 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130007
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] HID: ft260: insufficient reset lock timeout in
-  ft260_reset_and_rebind()
-- [Medium] HID: ft260: swallowed -ENOMEM in ft260_check_intr_ep_health()
-- [Medium] HID: ft260: uncapped zero-backoff reset loop on ordered
-  ft260_reset_wq
-- [Medium] HID: ft260: 100 ms stall per healthy interface in
-  ft260_check_intr_ep_health()
-- [Medium] HID: ft260: ft260_reset_and_rebind() aborts recovery on
-  autosuspended device
-- [Medium] HID: ft260: ft260_reset_wq lacks WQ_FREEZABLE and races with
-  suspend
-- [Low] HID: ft260: ignored -ENOMEM from ft260_schedule_reset() in
-  ft260_probe()
-- [Low] HID: ft260: ft260_reset_and_rebind() forcibly binds all USB
-  interfaces
-- [Low] HID: ft260: interrupt IN URB race when hid_hw_start() precedes
-  health check
---
+Bluetooth fails to initialize during boot on Qualcomm RB2. Qualcomm RB1
+and RB3 Gen2 are also affected, but recover on the first retry. Requesting
+the UART wakeup IRQ silently muxes the RX pin to GPIO, leaving the UART
+deaf until the next runtime suspend.
 
-commit 482318886ba04af66e53555a9949f22bee2db006
-Author: Michael Zaidman <michael.zaidman@gmail.com>
+This is the second time RB2 has been broken by this, so in addition to
+fixing the GENI driver, make pinctrl-msm warn about such requests. In a
+few releases, once the remaining users are fixed, it should be possible to
+reject them.
 
-HID: ft260: workaround for TN_189 errata endpoint STALL after enumeration
+The patches can go in through their respective trees, but without the
+first one the second one triggers warnings on all platforms which use the
+GENI UART wakeup IRQ.
 
-This commit adds a workaround for FTDI errata TN_189 by probing the
-interrupt IN endpoint and device responsiveness during ft260_probe(),
-then unbinding, resetting, and rebinding the USB device on a dedicated
-workqueue when a stalled or unresponsive state is detected.
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+Dmitry Baryshkov (2):
+      serial: qcom-geni: Select the sleep state before requesting the wakeup IRQ
+      pinctrl: qcom: Warn if requesting an IRQ remuxes the pin
 
-Link: https://ftdichip.com/wp-content/uploads/2026/05/TN_189-FT260-Errata-T=
-echnical-Note.pdf
+ drivers/pinctrl/qcom/pinctrl-msm.c    | 19 +++++++++++++++++++
+ drivers/tty/serial/qcom_geni_serial.c |  6 ++++++
+ 2 files changed, 25 insertions(+)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261213-rb2-bt-fix-84896acf2083
 
-> diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-> index 6a16221c0b4a6..8a623efee649e 100644
-> --- a/drivers/hid/hid-ft260.c
-> +++ b/drivers/hid/hid-ft260.c
+Best regards,
+--  
+With best wishes
+Dmitry
 
-[ ... ]
-
-> @@ -2418,15 +2485,307 @@ static int ft260_uart_probe(struct ft260_device =
-*dev,
-
-[ ... ]
-
-> +static void ft260_reset_and_rebind(struct work_struct *ws)
-> +{
-
-[ ... ]
-
-> +	for (attempt =3D 0; attempt < 10; attempt++) {
-> +		ret =3D usb_lock_device_for_reset(usbdev, NULL);
-> +		if (ret >=3D 0)
-> +			break;
-> +		if (ret =3D=3D -ENODEV || ret =3D=3D -EHOSTUNREACH) {
-> +			dev_dbg(&usbif->dev,
-> +				"device gone before reset (%d), abort\n", ret);
-> +			ft260_chip_reset_done(rw->chip);
-> +			goto out;
-> +		}
-> +		/* -EBUSY: someone else holds the lock; retry. */
-> +	}
-
-[Severity: Medium]
-Should -EHOSTUNREACH from usb_lock_device_for_reset() really abort recovery
-as if the device were disconnected?
-
-usb_lock_device_for_reset() returns -EHOSTUNREACH specifically when
-udev->state =3D=3D USB_STATE_SUSPENDED.  Because usbhid sets
-.supports_autosuspend =3D 1 and stays bound with no open HID client after
-ft260_probe() returns -ENODEV, a device with USB autosuspend enabled can
-suspend before ft260_reset_and_rebind() runs, stranding the stalled chip in
-an unusable state.  Resuming and pinning runtime PM on usbdev before
-locking for reset would prevent this.
-
-> +	if (ret < 0) {
-> +		dev_err(&usbif->dev,
-> +			"failed to acquire USB device lock for reset after %d attempts: %d\n",
-> +			attempt, ret);
-> +		ft260_chip_reset_done(rw->chip);
-> +		goto out;
-> +	}
-
-[Severity: Medium]
-Is the 10-attempt retry budget (~10 seconds) enough when control transfers
-stop responding during enumeration?
-
-usb_set_configuration() holds the usbdev lock across both interfaces.
-After interface 0 fails fast in ft260_probe() and queues the reset,
-usb_set_configuration() moves on to interface 1, where usbhid_probe() runs
-blocking control transfers before ft260_probe() is reached: usb_string() on
-iSerialNumber (up to 10 seconds if non-zero), then hid_add_device() ->
-usbhid_parse(), which runs hid_set_idle() (5 seconds) and
-hid_get_class_descriptor() (4 retries x 5 seconds).
-
-As a result, hub_event() can hold the usbdev lock for 25 to 35 seconds.
-ft260_reset_and_rebind() then gives up with -EBUSY and clears
-reset_pending, while interface 1 fails inside usbhid_probe() without ever
-invoking ft260_probe(), leaving the device unrecovered until replugged.
-
-[ ... ]
-
-> +	actconfig =3D usbdev->actconfig;
-> +	for (i =3D 0; actconfig && i < actconfig->desc.bNumInterfaces; i++) {
-> +		struct usb_interface *intf =3D actconfig->interface[i];
-> +
-> +		if (intf && intf->dev.driver)
-> +			device_release_driver(&intf->dev);
-> +	}
-
-[ ... ]
-
-> +	actconfig =3D usbdev->actconfig;
-> +	for (i =3D 0; actconfig && i < actconfig->desc.bNumInterfaces; i++) {
-> +		struct usb_interface *intf =3D actconfig->interface[i];
-> +
-> +		if (!intf)
-> +			continue;
-> +		ret =3D device_attach(&intf->dev);
-> +		if (ret < 0)
-> +			dev_err(&intf->dev,
-> +				"failed to rebind USB interface: %d\n", ret);
-> +	}
-
-[Severity: Low]
-Can this rebind loop attach drivers to USB interfaces that were
-intentionally left unbound?
-
-The pre-reset loop unbinds interfaces with a driver without recording which
-ones were bound, and the post-reset loop calls device_attach() on every
-interface in actconfig.  Unlike device_initial_probe(), device_attach()
-does not check drivers_autoprobe, so it overrides drivers_autoprobe=3D0 or a
-manually unbound sibling interface.  Recording which interfaces were
-actually unbound before usb_reset_device() and rebinding only those matches
-USB core's rebind_marked_interfaces() behavior.
-
-[ ... ]
-
-> +static int ft260_schedule_reset(struct usb_interface *usbif)
-> +{
-
-[ ... ]
-
-> +	INIT_WORK(&rw->work, ft260_reset_and_rebind);
-> +	queue_work(ft260_reset_wq, &rw->work);
-
-[Severity: Medium]
-What happens if an FT260 chip fails to recover across consecutive resets?
-
-ft260_reset_and_rebind() clears reset_pending before device_attach(), which
-synchronously probes the interfaces again and immediately re-queues work
-with no backoff delay and no retry cap.  On a persistently faulty chip or
-port, this spins in an infinite loop of USB port resets, udev unbind/rebind
-uevents, and non-ratelimited hid_warn() messages from
-ft260_check_intr_ep_health() and ft260_check_dev_responsive().
-
-In addition, because ft260_reset_wq is allocated with
-alloc_ordered_workqueue(), a single worker serializes all chips
-system-wide, so one stuck or looping chip polling
-usb_lock_device_for_reset() for up to 10 seconds head-of-line blocks
-recovery of other attached FT260 chips even though reset_pending already
-serializes per chip.  Using a concurrent unbound workqueue, delayed_work
-backoff, and ratelimited warnings would avoid both issues.
-
-[ ... ]
-
-> +static int ft260_check_intr_ep_health(struct hid_device *hdev)
-> +{
-
-[ ... ]
-
-> +	pipe =3D usb_rcvintpipe(usbdev, ep->bEndpointAddress);
-> +	ret =3D usb_interrupt_msg(usbdev, pipe, buf, FT260_REPORT_MAX_LEN,
-> +				&actual_length, 100);
-> +	kfree(buf);
-
-[Severity: Medium]
-Does this 100 ms timeout add an unconditional 100 ms stall to every healthy
-interface probe?
-
-On a freshly enumerated healthy FT260, an idle I2C or UART interface has no
-pending interrupt IN report and continuously NAKs IN tokens, so
-usb_start_wait_urb() sleeps for the full 100 ms before returning
--ETIMEDOUT.  Because usb_set_configuration() probes interfaces sequentially
-under the usbdev lock on usb_hub_wq, every healthy dual-interface chip
-incurs a 200 ms blocking stall during enumeration and module load.  A
-STALLed full-speed interrupt endpoint returns -EPIPE on the first IN token
-within ep->bInterval, so scaling the timeout to ep->bInterval would avoid
-most of this delay.
-
-> +	if (ret =3D=3D -EPIPE) {
-> +		hid_warn(hdev,
-> +			 "interrupt IN ep %#x halted (TN_189 errata), scheduling USB reset an=
-d rebind\n",
-> +			 ep->bEndpointAddress);
-> +		return -ENODEV;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does ft260_check_intr_ep_health() swallow -ENOMEM from usb_interrupt_msg()?
-
-usb_interrupt_msg() delegates to usb_bulk_msg(), which allocates a URB with
-usb_alloc_urb() and returns -ENOMEM on failure before any transfer reaches
-the wire.  Unlike ft260_check_dev_responsive(), this helper only checks for
--EPIPE and returns 0 on all other negative errors, letting ft260_probe()
-bind a potentially halted interface under memory pressure instead of
-failing with -ENOMEM.
-
-[ ... ]
-
-> @@ -2442,18 +2801,51 @@ static int ft260_probe(struct hid_device *hdev, c=
-onst struct hid_device_id *id)
-
-[ ... ]
-
->  	ret =3D hid_hw_start(hdev, 0);
->  	if (ret) {
->  		hid_err(hdev, "failed to start HID HW\n");
-> -		goto hid_fail;
-> +		goto err_probe_end;
->  	}
-> =20
-> +	/*
-> +	 * TN_189 errata workaround: bail out fast on a broken device so
-> +	 * that hub_event releases the device lock quickly, allowing the
-> +	 * scheduled reset work to acquire it and recover the device.
-> +	 */
-> +	ret =3D ft260_check_intr_ep_health(hdev);
-
-[Severity: Low]
-Can ft260_check_intr_ep_health() still race with usbhid's interrupt IN URB
-when hid_hw_start() runs first?
-
-When HID_QUIRK_ALWAYS_POLL is configured (for example via usbhid.quirks),
-usbhid_start() already calls hid_start_in() to submit usbhid->urbin during
-hid_hw_start().  On a stalled endpoint, usbhid->urbin completes with -EPIPE
-and schedules hid_reset() -> usb_clear_halt() concurrently with the URB
-from usb_interrupt_msg(), violating usb_clear_halt()'s requirement that
-endpoint URBs be unlinked first.  Neither health check depends on
-hid_hw_start(), so moving them before hid_hw_start() avoids the race.
-
-> +	if (ret =3D=3D -ENODEV) {
-> +		ft260_schedule_reset(usbif);
-> +		goto err_hid_stop;
-> +	}
-> +	if (ret)
-> +		goto err_hid_stop;
-> +
-> +	ret =3D ft260_check_dev_responsive(hdev);
-> +	if (ret =3D=3D -ENODEV) {
-> +		ft260_schedule_reset(usbif);
-> +		goto err_hid_stop;
-> +	}
-
-[Severity: Low]
-Is the -ENOMEM return value from ft260_schedule_reset() intentionally
-ignored at both call sites?
-
-If kmalloc_obj(*rw, GFP_KERNEL) fails inside ft260_schedule_reset(), no
-reset work is queued, ft260_probe() returns -ENODEV, and nothing is logged
-to contradict the earlier hid_warn() stating that a reset was scheduled,
-leaving the stalled device unrecovered.  Propagating or logging the failure
-(or embedding the work_struct in struct ft260_chip) avoids silently
-dropping it.
-
-[ ... ]
-
-> @@ -2645,6 +3044,12 @@ static int __init ft260_driver_init(void)
->  		goto err_reg_driver;
->  	}
-> =20
-> +	ft260_reset_wq =3D alloc_ordered_workqueue("hid-ft260-reset", 0);
-> +	if (!ft260_reset_wq) {
-> +		ret =3D -ENOMEM;
-> +		goto err_reg_driver_unreg;
-> +	}
-
-[Severity: Medium]
-Should ft260_reset_wq be allocated with WQ_FREEZABLE, and should the rebind
-loop guard against suspend preparation?
-
-Without WQ_FREEZABLE, freeze_kernel_threads() does not freeze or drain
-ft260_reset_wq before dpm_prepare() sets defer_all_probes =3D true and marks
-devices is_prepared.  Because usb_dev_prepare() leaves usbdev->state as
-USB_STATE_CONFIGURED, ft260_reset_and_rebind() can still lock and reset the
-device and call device_attach(&intf->dev) while suspend is in progress:
-
-suspend                           ft260_reset_wq
-freeze_kernel_threads()
-  (skips ft260_reset_wq)
-dpm_prepare()
-  device_block_probing()
-  dev->power.is_prepared =3D true
-                                  ft260_reset_and_rebind()
-                                    usb_lock_device_for_reset()
-                                    device_release_driver(&intf->dev)
-                                    usb_reset_device(usbdev)
-                                    device_attach(&intf->dev)
-                                      really_probe() -> -EPROBE_DEFER
-                                      driver_deferred_probe_add()
-...
-dpm_complete()
-  device_unblock_probing()
-    deferred_probe_work_func()
-      bus_probe_device(&intf->dev)  <-- probes without parent usbdev lock
-
-device_attach() then logs -EPROBE_DEFER (-517) and puts the interface on
-deferred_probe_pending_list; on resume, deferred_probe_work_func() probes
-usb_probe_interface() without holding the parent usbdev lock
-(usb_bus_type.need_parent_lock =3D true), allowing races with
-usb_disconnect(), usb_reset_device(), or usb_suspend().  Allocating the
-workqueue with WQ_FREEZABLE and checking !intf->dev.power.is_prepared (as
-usb_rebind_intf() does) prevents this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212220222.2687=
-4-1-michael.zaidman@gmail.com?part=3D11
