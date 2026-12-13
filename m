@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168385;
-	b=N2gsPbQs4NgdHdzeNJtoPczTnjhNFrjTS1js6ntA1wCTqxapHhr4/uSwELWttXNMqT7S
-	 rOSS3InuBtTeN5KH0+ineEVNBBdE2un7WQgkeb5TIl4vpO7QTgoUfbXsnt4rJ7rkxu3PK
-	 s4IzyMcIFd7rCncSYj5/d3ga2Xp8onUiM35p/KyY+m8qmtmSGUd4WZeu9RuCmY6Ml6L2P
-	 /thmUuiJQLJdalaEhQEEfmeEsKhUmezOpRiw12555/8W3W3WZSloOwavGcd8/rFRz055k
-	 gtelY28pHv/xrlsSkctNOZfeeITKGukjK8M/OWluQ4xwtnjBnjLIxo+yokBs7LRjGLw==
+	t=1797168398;
+	b=c9zJcRBqMsRVDV5eyr/nVCH962OdS1fBM8Zm9juGOc5ZomfJ7Z/C5EEYBN68ZpAxH43j
+	 m48VWrD7BQpDaNt3WbYHgzOYHb0ZAlKm+UQzz6ZX11h/c1hfd272xBI3il8fBD3Q+Rhzf
+	 sfRYZW98CoctLuJhR6wPi4GI6lkcvn4F/HnL9fFItnfWeXQU2TgCAkjq2K6Ce+4+S0cH+
+	 z66gYuPwo7Nyesa8klJz29r16eq2gXe4Jbztwhqmktxm0koyIVogSq5OngyH8uhp9M5q6
+	 Ls4qvRyDwoNRe7KiBO7KqDxdU+4LdikdKkssWOkv5R6kLTcW0BJ4KP7uPccxii/R+Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168398;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=k2eEIGcxwr4dGrmlBpINTr2TYAy6PqQ0cGVFQsc+9+A=;
-	b=xUVF6tECLV11yjzKHG27ttstQcrGPn97gAQDT5crOr0J/JEPbh+hKaZbMafn1qn9oaxV
-	 nMMLEi5x30ZcRbJbhwj5oyTwjKxb0tpBpwTxZQoxcPhb49g9zgerdyjSj5Jl9shPyIQSX
-	 h+zq1Gq+R7vMWYry/IpE7Hj62NfA/BalwCojyYFQfOTbZmYJmbnEOJSl9XisFdOl39+C+
-	 r4I0d77+TJNquL3p+IzhlZ389Tc6kHV9hqlkjr3MqgU1FN40+Jv4y2Z8N10It7q3pKQ+k
-	 OB5D/I4dqd/vI+2GRMR873ufsejT6XyYnSS9GjSr3cMjdnY8X3kcNTWPs9D1PJIGykw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sh23AfV+j5pNS56wX226GuZVPE+UO5l7rDT4SVss7Uo=;
+	b=Ll60scpD2p8jRSMOg++umtO8trnltkCq4+A1BttbOvCvaLBPeg1nmVaqWoYRvav/KwYT
+	 KTRwvvO2r0Ua8KmljpYBATil5zLa5xBK9nfGptGeQJifPXfeVnUK70hj7TV/Fjclhiq6z
+	 Ac8g5tH5fbmWM6f1qCLdFiRp+yMW3rAJLj4kSjONlyt9u0vmAT1biWiLZa2PjHXtR+QXV
+	 ZnO/vpSdmNm2H2MLPG847gN3yW6F5X42BtRy4AbAcYzqsKqne4YbmbBwjBQDVpeGum7Gc
+	 7n3yMXxawJ9KXfLBYvxt3TcafBVj7zIfHnadxoE60Q/+JaEnRnzQmlXFYCpZRJJAFag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O0zMRoFD;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wEsEjEwT;
+	arc=none smtp.remote-ip=74.125.227.201
+Received: from mail-pi2-f9.google.com (mail-pi2-f9.google.com [74.125.227.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FF2606A31D
-	for <linux-serial@vger.kernel.org>; Sun, 13 Dec 2026 13:26:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14FF2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2229A606A329
+	for <linux-serial@vger.kernel.org>; Sun, 13 Dec 2026 13:26:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2229A606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O0zMRoFD
-Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f19728fa01so18805115ad.0
-        for <linux-serial@vger.kernel.org>; Sun, 13 Dec 2026 05:26:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wEsEjEwT
+Received: by mail-pi2-f9.google.com with SMTP id 41be03b00d2f7-ce1b5850629so391564a12.1
+        for <linux-serial@vger.kernel.org>; Sun, 13 Dec 2026 05:26:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797168383; x=1797773183; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k2eEIGcxwr4dGrmlBpINTr2TYAy6PqQ0cGVFQsc+9+A=;
-        b=O0zMRoFDndWlgblVeZEy7ybx5RAI2WYDt2jR4hYiv02b8pxOkVJHy+lBoBy4XziFuN
-         9omkoVebhgOSB1K+hJS8J3MnfWSHH84AAVkIed9f7xAKQMNzQu/sOok+5TajP1VVmb4J
-         xK2LP4rVpL7V3OtIcVsCVgv0ro1jSa3SGz0o/M3zVapzDxFKzbFJSlS27mG+a1l8v/J0
-         G9OiGXoJJlDgP042sj/84Yrae8pps8FJj7/ab7FN4QrI0SqKU1vWlDwY3476apHD3FD/
-         2H7FsOMkdKyvdV7GNF14OjP+fA8yR5XxOFDJNs0N75aO/S3IWIczku9+lmVJLxptnL46
-         OEaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797168383; x=1797773183;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797168397; x=1797773197; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k2eEIGcxwr4dGrmlBpINTr2TYAy6PqQ0cGVFQsc+9+A=;
-        b=qAJNw5OBKdQo3Sg1rc78eWw4F9G0y+v6CZv/YUyGsIH9LnhZXCSWsaBHVVIZ72hFjx
-         LxeP414i99uEwtGrDbH8r/0bBFXTYovYGSVUWFqCRWQfvJdV+ZOcbExd1pcFdg43oRES
-         3sdFqobP85cQvdK1n8amVMYQ7BhaOFMMEbNLZ9onHyAk0r5Kv3ynnNIJIl9rHDiq+cuF
-         CIA29r3aa00uEhcrvJl0uopTU14vemPSCLa/epp2ue2qfK+l2uPPQr6QUXjEEWGcQxGt
-         MkhnfbEr/zzkAt8eBbYvefb5p4ZvK80256no7kajq2NjgoTXa6xFJtW5CqvmV3RZpmr4
-         fKxA==
-X-Forwarded-Encrypted: i=1; AL+hErFeeXIWbpXUpQWgaO/i8qReq1/fHHuPbLLp2F435DUkjO9hkAH/KdadTlyrqjipvIj8FK6hSo/3XkCsJVg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8tPgHqvgu7XAU5L+drGwJ2Asq/vigFpoH0/I2xgtOqrLKuhtxW
-	1phArtmHfzX/6ijeqfNAyF1SR6tF5sWtS2dQTaw/4DL7gSEa0VcD4jdz
-X-Gm-Gg: AZFdTZfpfM5BAoYbqQmd8Np+UgwJPZDqHT4QLnwLdj7TYUmH+10FqW1CezsdmkjGhPm
-	1LRlKpWc9j8lSS14NPuR6nycVIkDD4C/OVr5locGnCIDIf8qf2gQRw/XwSyztD89b+fafdrrNvL
-	uMnGbDizGOWUvkXWmtGFYAriJOxmnE66P/krEb5ludaPH/6+zbWd+z8us505760l0nX5LL+e3po
-	L+9+qpB1d9leZ8Fg8Fr+q567IJGidk8seqUVQ4fdRMZnaBNCuGqcUT7FznEQqwU0EJ7c0G2nmEp
-	fH5v1CljRmT+Nwn+el0TiL50sqIoK3tQXPtZ2tkdgjTD7ferJuLyyPTHFayXyjIYusOo9QwI2aM
-	N0mDN4OM5LwOxVst40SWkUALRX6gS/RYHvG8eRSe7hTRI9vdQ+8MZJCnxeR76Mx+GQVGC3R/5FZ
-	s+jDw643OclUQ+Pm/m5KDzXdGy+fiPS6gFgTFXvwbfHReEJQmJGUib3nJ49AjIdRDDRaqBGJFBC
-	Hgsu3NIBcP0Z7pECnGAXUiFoQJkN3QxjbxRSc58TAEZrpBcpZTd2r+1wPuGN0peJhyQOrP6Phks
-	fTGhIXx9ABRKThuI/f6I9JmxIvdY9NI3mcfVa3dbKgAVTFGRGoAupp5k/Pu+tyoqTinQHGmzAl/
-	Q90jCiVFQrhKfMTG4LuM=
-X-Received: by 2002:a05:6a20:c903:b0:41a:badd:19bc with SMTP id adf61e73a8af0-42341422d18mr2847436637.40.1797168383439;
-        Sun, 13 Dec 2026 05:26:23 -0800 (PST)
+        bh=sh23AfV+j5pNS56wX226GuZVPE+UO5l7rDT4SVss7Uo=;
+        b=wEsEjEwTd2aO+DwAwqnbNdPdcyHwTdKfqZmyjkOwAO7H9/mJ+kXsWw1wcBxia8fll6
+         /5nQHxObjLhOPzq/scw+i6mP4gRSs0Vy4Ni5MeVSyCoamEO2p3CeNNGqNxPKfSfpZuLZ
+         VRwSHWzKDWiT7FLIjZpvKXxvpERpE9T74IQdtKrgAAMFha7EkrjtFe8M679moJP77p7f
+         fGMH6YgGdKTYcc2u1SSwXmks6bpkXigv5llfg2wXema8uAmWLjlQ0sa7GEDbkb0g3hl0
+         C74DMzum2eJvfvT4ZxY3w9QvENNYCHg9nco6lwiUVWj2CjcpOw/On2+s/KrgPquta3T/
+         e26w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797168397; x=1797773197;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sh23AfV+j5pNS56wX226GuZVPE+UO5l7rDT4SVss7Uo=;
+        b=reeLPNMIyw9KHBNHjt3cmUNgbl2COmWKmk6wsKAzj1iWycD8V/Buyh9OULrukLBCfS
+         /ZLKm/HKuiXzYIxH9BgPaZbRLAhvLt9Xa5OmbyuTK3viEvT4AXLLLjmvPnSNqTT8aQjJ
+         2lz6UY1jtEdMqaqiQjomIQkF4oup06a51aa5kcZhC/GhdJUn4OkiElBltwSXYr6HiAHm
+         QelBp1Xcyd1x4WunRP45Sy7MOjNM58AW4GDWUOhPfVJTOX8WpsshcGZGzITFrR8yaQk1
+         qXHOvAc3BFE/GH6/CJpjyrxIVyB4PPVLaN2zlEgwbZ4B27u5khpK7TCokROksNTZCK5u
+         ymLg==
+X-Forwarded-Encrypted: i=1; AL+hErHWVTJXns69E/05anGy59UiEn6w4tVlHI6RSXojbToAGoaHGKZCCy6Fy/+l/6gW6jgpL9SG5LgLwoQKa/M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+9qBGAjR0ybn6LeBvIVcX8I5pOElGXsMhMmCNeb0/X9MJ8LHHo
+	D5uYHEbnRwWFIqdtRAMrD0L/ruNSVO3sGKu0UPLwDVM0VsmNlfzTe5Py
+X-Gm-Gg: AZFdTZfK0MtJ3UmjAVRXmNWnvqqeiRqVk5XGd8XNAh593bA9twbkX3MIzwF/tAQQXZ+
+	h+3WXYaRQzqJosxXSB3EjqZy0V3AcQVzSfFJb2QFydQoKyu7+MtFUPyxw9xAmu+uM3x1/WPBHih
+	GbAmjwGtH+oV9csesBGs1qmrNG9j7eRHBr6dX+mzHRgQVd7ueYz6SyLoBRM/1x8REVbqQ/9WTZy
+	b9tNsVGplBX94Q+C+SAxz5JUNzLlhD4woNCkeGOcPW2VrOZfslErTSakW7gUpAujYkBxYUXy0cF
+	OoZqzRguVfbw0MrwhvBHVkEEIRof/e+WxmoPXc1kUN3T/hhfsAP0S2s0noNvvduZ0INWpfN1xaC
+	xKMXiVontdWrrIsk263noM39iW92jgf9X64XVadQPup/prGYhmIvubGiwbq1T10650SrKDNhvZE
+	oaS1sjg5NCHIZ6EYPD2e7e+hoYHf14fFsDw7lLj+TmvApYBYYPRKjB7qaz5apDmiZUxZtzuIF45
+	oqMzV1t17x8ukW1ptHNAqrONRj47GQU95Ekn+xuF3/sHTKSGsY258JoHGEEYprzC0BtSu+VsDJg
+	fhtkJFhTxhGCn67IVzFNZE3QnRfOUd/oVIV0xdY2MdRJS5kmbRRGpzdCKEx4ka6lC5YuSGjcA0c
+	vJNvYtpWTblpjP5pFn08=
+X-Received: by 2002:a05:6a21:2c04:b0:40b:68e:ea21 with SMTP id adf61e73a8af0-42341f1ac34mr3142645637.19.1797168397495;
+        Sun, 13 Dec 2026 05:26:37 -0800 (PST)
 Received: from shan-YTG-XXX.. (ec2-16-106-84-210.ap-east-1.compute.amazonaws.com. [16.106.84.210])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bb6f98edsm1006532a12.0.2026.12.13.05.26.10
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bb6f98edsm1006532a12.0.2026.12.13.05.26.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 05:26:23 -0800 (PST)
+        Sun, 13 Dec 2026 05:26:37 -0800 (PST)
 From: ShanShanZhang <shanshanzhang711@gmail.com>
 To: Thomas Gleixner <tglx@kernel.org>,
 	Radu Rendec <radu@rendec.net>,
@@ -97,10 +98,12 @@ Cc: Cristian Birsan <cristian.birsan@microchip.com>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	linux-rt-devel@lists.linux.dev,
 	baijiaju1990@gmail.com
-Subject: [PATCH v2 0/3] irqchip/serial: Prepare PIC32 UART for threaded IRQs
-Date: Sun, 13 Dec 2026 21:26:02 +0800
-Message-ID: <20261213132605.233568-1-shanshanzhang711@gmail.com>
+Subject: [PATCH v2 1/3] irqchip/irq-pic32-evic: Set IRQCHIP_EOI_THREADED for level IRQs
+Date: Sun, 13 Dec 2026 21:26:03 +0800
+Message-ID: <0a79dd708e4e86c789f5bbabf88d5819c46f9df7.1797168239.git.shanshanzhang711@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797168239.git.shanshanzhang711@gmail.com>
+References: <sashiko-outbox-266387@kernel.org> <cover.1797168239.git.shanshanzhang711@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -112,39 +115,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The PIC32 UART registers its RX and TX handlers with IRQF_NO_THREAD.
-Their handlers take struct uart_port's spinlock_t, which is a sleeping
-lock on PREEMPT_RT.  The first version only removed IRQF_NO_THREAD so
-PREEMPT_RT could force-thread the handlers.
+PIC32 EVIC level/persistent interrupts require the peripheral condition
+to be cleared before the IFS bit can be acked.  The ->irq_eoi callback
+writes IFSCLR for that purpose.
 
-Review pointed out that this change alone is incomplete.  PIC32 UART
-interrupts are persistent level interrupts handled by the EVIC, so a
-threaded handler needs IRQCHIP_EOI_THREADED; the RX close path can
-otherwise deadlock in pic32_uart_stop_rx(); and shutdown can disable the
-UART clock while an IRQ handler is still active.
+When such an interrupt is handled by a threaded handler,
+handle_fasteoi_irq() masks the interrupt and wakes the thread.  Without
+IRQCHIP_EOI_THREADED, cond_unmask_eoi_irq() calls ->irq_eoi before the
+threaded handler has cleared the peripheral condition.  Unmasking the
+interrupt after the thread completes can therefore retrigger the same
+level interrupt.
 
-Split the fix into three parts:
+Set IRQCHIP_EOI_THREADED so ->irq_eoi is deferred to
+unmask_threaded_irq() and is issued after the threaded handler has
+completed.  Non-threaded handlers still get the same immediate EOI via
+handle_fasteoi_irq().
 
-1. Set IRQCHIP_EOI_THREADED for EVIC level interrupts so a threaded
-   handler completes before the level interrupt is acked and unmasked.
+This is a prerequisite for threading the persistent RX/TX interrupts of
+the PIC32 UART driver.
 
-2. Free the UART IRQs before clk_disable_unprepare() so free_irq()
-   synchronizes outstanding handlers while the peripheral clock is still
-   enabled.
-
-3. Remove IRQF_NO_THREAD from the RX and TX handlers and use
-   disable_irq_nosync() in pic32_uart_stop_rx() to avoid waiting for the
-   RX thread while holding the port lock.
-
-The fault interrupt remains non-threaded because its handler is a no-op.
-On non-RT kernels, behavior changes only when forced threading is
-requested.
-
-Link: https://lore.kernel.org/all/20261213070643.144455-1-shanshanzhang711@gmail.com/
+Fixes: aaa8666ada78 ("IRQCHIP: irq-pic32-evic: Add support for PIC32 interrupt controller")
 Link: https://lore.kernel.org/all/sashiko-outbox-266387@kernel.org/
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
 ---
- drivers/irqchip/irq-pic32-evic.c |  3 ++-
- drivers/tty/serial/pic32_uart.c  | 15 ++++++++++-----
- 2 files changed, 12 insertions(+), 6 deletions(-)
+ drivers/irqchip/irq-pic32-evic.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/irqchip/irq-pic32-evic.c b/drivers/irqchip/irq-pic32-evic.c
+index 3c48288c9e6c..01a18e57d555 100644
+--- a/drivers/irqchip/irq-pic32-evic.c
++++ b/drivers/irqchip/irq-pic32-evic.c
+@@ -280,7 +280,8 @@ static int __init pic32_of_init(struct device_node *node,
+ 		gc->chip_types[0].chip.irq_eoi		= irq_gc_ack_set_bit;
+ 		gc->chip_types[0].chip.irq_mask		= irq_gc_mask_clr_bit;
+ 		gc->chip_types[0].chip.irq_unmask	= irq_gc_mask_set_bit;
+-		gc->chip_types[0].chip.flags		= IRQCHIP_SKIP_SET_WAKE;
++		gc->chip_types[0].chip.flags		= IRQCHIP_EOI_THREADED |
++							  IRQCHIP_SKIP_SET_WAKE;
+ 
+ 		/* Edge interrupts */
+ 		gc->chip_types[1].type			= IRQ_TYPE_EDGE_BOTH;
 -- 
 2.43.0
+
