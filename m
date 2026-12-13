@@ -1,64 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176867;
-	b=ZCqU7DMi9IA1GLspajUnYc7I2THMUeUIV0CqcBVpj+xCI1bosj7Oyord6vD8eV7+145N
-	 wfqej9XFwuPebfAoThMGgpd+JU2q5yhckOReQpdY59wymzoLle525Nnsi1tlTwfco1UPr
-	 quWo993ogcJAgUCXnoq4Oj5+RQXCY9yVm6gcXc71i9Ycwckg3qsNaPapszf1nMlN78Uik
-	 5DzWN13kL63JiChnXHzyTB9DRTLvlLblaasIQQDZ3LpywIgP9Eei51qc7l8IwFD+BO5xo
-	 VV8mxSvU8E5Xed3YNTdKwfvgHswGebkIaKXkcFmg6B/NWJG4N7G41X9L2pIsfwigVSA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176867;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xAK5+cG4gxfXi7wfVUjfMXp2gWqR/JztbfeYnMCnXDI=;
-	b=zKJ2I2+AxxVrqfLP+nhXOZnFem74NnPUWiXSBYoW4FGltjjK8DMIFZPLzgfGzh/N3EzP
-	 iw3nubZzf4J0TMrtPhl4g+RawPc6F/A+CLbt0D37KQGOwMXn5K5VvFxyZ3+ouYDaaO1Es
-	 WmX6a7Y757UFOpboHJXR3V2rifNjhBqz3XjRbiY9wRnbdLvltsDdt5O0KItpBke/EjK6+
-	 5sY+DsR71F9WBn/+CU0ExFjmDILeNzN+kCwiWORXdOEf1JhhbR2aYIACT0UGp5ETl6XxX
-	 Zkr4wFw/N9FhsXtY06BrMLD2+LeEFoR9Y/W+3kX8rdKfoATtiNsGJV4wEfnMKTyBBRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e0DnEYUk;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797192485;
+	b=0KNeaQGPIkGmz+5bXbkPTZGGyeJUA44/sVu7QBpvJDjs6qSVwPfchqLcTRTbqv077GIb
+	 0LxFmxFyaVZznL03qdMAxSqfTJ2Pc2g0nMwzNziF7h4J3Av+hYMmEaJPZ1PX0Let8KyRe
+	 raQ9AWhSF52rry2+KipNtKyT3+QcvUr8aQnGZcG6nIht91VkqGdt/7isk9YcBLDhgvMVy
+	 23SVX1zunGUbsH9nmBvbBK7oV/t+FkrKwy/DOaOqzoCzHETtn8euL6/i072h075K5ebVK
+	 4KDF9nexGQlr2cHtvogGZHTDSiSOKAFe6th6Y2oQqszE+8jvImc3UNCLW02iHIrbJow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192485;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
+	b=BN+zIbPuzAKjUrazUv/j6yCTEAnqEAckFvvZDPnrEydK0VDI5rr6VZES3/YUSxKWxQWW
+	 jyjWQUI3uX1pJumPv4Tf7cjwfJeADdSPO5pKqhNthnirmbvweG0AWpr45WzzkAck1IEud
+	 kXiNw9dRT6SdQsFj/bxTYDYjYZFspyz4bavQxnhVmpoZz9C5WHnoLAnXjTAC5Rb7orp3h
+	 Ox/tm3YsU5G3WtD1WRBMUaqDtDfgYN926yUJ7k+8pKIVBYypBLu6MR+B5fxc1Jy1OH5j6
+	 Zm2CUxSXFbDnde5zx/OgH4dwBFnLGaIgZJmkpadujn6Lj2jUInFkowGRBy1Wr52V/NQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6zCeTys;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9BF606A33C;
-	Sun, 13 Dec 2026 15:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAAFB606A31D;
+	Sun, 13 Dec 2026 20:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e0DnEYUk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BDED1F01563;
-	Sun, 13 Dec 2026 15:47:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797176867;
-	bh=xAK5+cG4gxfXi7wfVUjfMXp2gWqR/JztbfeYnMCnXDI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e0DnEYUkZi6lQrvNYVTzcLQEpRvqZEPTj7ngJblWZq9vL9oz272PkPOQUiAY9/+F9
-	 IZm855RriCS+APGU32T9TEP9H3vrAls8pES/Mzt5tVIuKDa7Tis2spfC/b5hNpb8D8
-	 DPP25FN4j+HJPND/WNX/AKfad30Y0in5OIcZe6sM=
-Date: Sun, 13 Dec 2026 14:43:35 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Cristian Birsan <cristian.birsan@microchip.com>,
-	Joshua Henderson <joshua.henderson@microchip.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Brian Masney <bmasney@redhat.com>,
-	Andrei Pistirica <andrei.pistirica@microchip.com>,
-	Alan Cox <alan@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH v2 1/3] irqchip/irq-pic32-evic: Set IRQCHIP_EOI_THREADED
- for level IRQs
-Message-ID: <2026121317-pretzel-thicket-4de2@gregkh>
-References: <sashiko-outbox-266387@kernel.org>
- <cover.1797168239.git.shanshanzhang711@gmail.com>
- <0a79dd708e4e86c789f5bbabf88d5819c46f9df7.1797168239.git.shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6zCeTys
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797192485;
+	b=DDWjfbp7VTycY6Sbe1LZtSK9jll2t7U2NzGViy3sJb341QWTRisZrIkCPhUmrrttAuh9
+	 TX3xgnyMAF9ks5dENSuhg4iz8ht/3ijLeoymVCDeenTgyYWw5mF48RAYNeh9/DzJaoTvw
+	 KOpoGjKs9jS9rJIQAuuOofc+/+04tJIc8l7TFKenOsdY5jb7jMJDrgR9Cuqop97rWOhul
+	 vD1b5o6HkCaS2ijEZDsbAjGHlS1eBjP1rVxmv1YQVulbpE0AZFSOpdOoXwEljNTviTuon
+	 xuiySNUaAcy3PYj/reTNjpeAwgsMMVbb4oyYPHaRiSVcw/QhRoAiZX+JNJbh01wx8Yg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797192485;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
+	b=Wy6QCMKZmCQnCp3GxCfjOyZppc2UkiBMIVfNmGKUOTpwKFkXRoXWmBzAYe3j9kGFqcv2
+	 poH6C+5yirYZPsmpGlhod4zibFyabWRRoUsnI+BL4h+r5JvXkEKM2RG9qDZuvI11TgamU
+	 PGIZD1PqyEI9QIdCmBUYUNgOHgsyJJAkGUZrTS1Yz5RYVuoH0OgHQm+AGnjNW3PpUUF7a
+	 nb3B0jW5UDLQjt1zelPvfYAU822nVh/ODrcaWelVuFFZq5TNu/pRaN8UengTrzFO+5CDc
+	 LC7WGUbdJwlnUcpRVNrykE7nQUxYnEOQf3zP2hnDIP/f9xBxJ7ZxOPgkFjmEOjiYKDw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E292C1F00936;
+	Sun, 13 Dec 2026 20:08:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797192485;
+	bh=j+ZJi9V3Sq5KBVZOTjfldpHUisqeUtcOfYZpQTDhmuI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=I6zCeTysjLCghyg/tcIVIYZVofeQ3OJ8/tZcoBzym78J5oQwIyWI14rxN8O0G3VcI
+	 0hAwsg5XJmR83xhXQ4EMIkoE9iEehlOj/ZA/ssxIX8fWGa6zfyuqXe/C7zxlwDcLsB
+	 YRSeycLOBpfCHpvQZ8EqDgtMSbTno6M52VAocYLJ/ueZHsNtOLJ11tZBTcr5EdXyZk
+	 J+7T8Zbs80FgTYZz8oSG2Y0x9oSjG9YLLPeQCZ788qJplj6XumAMR6/4pcotsaQdoL
+	 9UhaNReQsvSQkPdrrzZDmokmsy3DvJL2JPPJ/f3EYxukDcKGq1Vn6g6dUxMxsxeuee
+	 Ylv3ad0Dezn7w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 68A6553674;
+	Sun, 13 Dec 2026 20:08:04 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Sun, 13 Dec 2026 20:08:00 +0000
+Subject: [PATCH] serial: meson: Restore the port after hibernation
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -68,86 +82,131 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0a79dd708e4e86c789f5bbabf88d5819c46f9df7.1797168239.git.shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqAIBBA4avErBtI7f8q0SJrqlmooRWBdPek5
+ bd4L0IgzxSgzyJ4ujmwswkiz2DeJ7sR8pIMspC1kEKhLtFQcBavyZ94GNRtJTu1lFo0NaTs8LT
+ y8y+H8X0/DVjCjGIAAAA=
+X-Change-ID: 20261213-b4-meson-uart-pm-b85293d4b176
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3282; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=f3k/Sp+/7McplGhM5HUwts8YZ5e1nez6+fDbfN9ORxY=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlyv5UNv/nYnkz6IJWUtbnAgvGmsuR1nn+WL4yV9UKrt
+ MtWM+Z2lLIwiHExyIopskw4pHErY8nVv/4e5g9g5rAygQxh4OIUgIl0+DAy9NzfOj+5suhZX2fS
+ /D1rIiI+eKpH9uZkvM3vNV3GnHJiOiPDlJJnTz7wvWapqyyqLVW6eGyffoO2pr6R1IFEwWLZ/QF
+ sAA==
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 09:26:03PM +0800, ShanShanZhang wrote:
-> PIC32 EVIC level/persistent interrupts require the peripheral condition
-> to be cleared before the IFS bit can be acked.  The ->irq_eoi callback
-> writes IFSCLR for that purpose.
-> 
-> When such an interrupt is handled by a threaded handler,
-> handle_fasteoi_irq() masks the interrupt and wakes the thread.  Without
-> IRQCHIP_EOI_THREADED, cond_unmask_eoi_irq() calls ->irq_eoi before the
-> threaded handler has cleared the peripheral condition.  Unmasking the
-> interrupt after the thread completes can therefore retrigger the same
-> level interrupt.
-> 
-> Set IRQCHIP_EOI_THREADED so ->irq_eoi is deferred to
-> unmask_threaded_irq() and is issued after the threaded handler has
-> completed.  Non-threaded handlers still get the same immediate EOI via
-> handle_fasteoi_irq().
-> 
-> This is a prerequisite for threading the persistent RX/TX interrupts of
-> the PIC32 UART driver.
-> 
-> Fixes: aaa8666ada78 ("IRQCHIP: irq-pic32-evic: Add support for PIC32 interrupt controller")
-> Link: https://lore.kernel.org/all/sashiko-outbox-266387@kernel.org/
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-> ---
->  drivers/irqchip/irq-pic32-evic.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/irqchip/irq-pic32-evic.c b/drivers/irqchip/irq-pic32-evic.c
-> index 3c48288c9e6c..01a18e57d555 100644
-> --- a/drivers/irqchip/irq-pic32-evic.c
-> +++ b/drivers/irqchip/irq-pic32-evic.c
-> @@ -280,7 +280,8 @@ static int __init pic32_of_init(struct device_node *node,
->  		gc->chip_types[0].chip.irq_eoi		= irq_gc_ack_set_bit;
->  		gc->chip_types[0].chip.irq_mask		= irq_gc_mask_clr_bit;
->  		gc->chip_types[0].chip.irq_unmask	= irq_gc_mask_set_bit;
-> -		gc->chip_types[0].chip.flags		= IRQCHIP_SKIP_SET_WAKE;
-> +		gc->chip_types[0].chip.flags		= IRQCHIP_EOI_THREADED |
-> +							  IRQCHIP_SKIP_SET_WAKE;
->  
->  		/* Edge interrupts */
->  		gc->chip_types[1].type			= IRQ_TYPE_EDGE_BOTH;
-> -- 
-> 2.43.0
-> 
-> 
+From: Igor Velkov <iav@iav.lv>
 
-Hi,
+meson_uart has no system sleep callbacks, so after resume from
+hibernation the UART registers stay as the kernel that loaded the
+image left them. On ODROID-HC4 that kernel does not open ttyAML0:
+AML_UART_CONTROL has RX_INT_EN and TX_INT_EN cleared, and
+AML_UART_MISC keeps an RX interrupt threshold of 15 bytes, which the
+driver never sets. The console prints, but input, SysRq included, is
+lost.
 
-This is the friendly patch-bot of Greg Kroah-Hartman.  You have sent him
-a patch that has triggered this response.  He used to manually respond
-to these common problems, but in order to save his sanity (he kept
-writing the same thing over and over, yet to different people), I was
-created.  Hopefully you will not take offence and will fix the problem
-in your patch and resubmit it so that it can be accepted into the Linux
-kernel tree.
+Suspend and resume the ports with uart_suspend_port() and
+uart_resume_port(). With no_console_suspend the serial core resumes
+the console with set_termios() and start_rx() only, so add a
+start_rx() that writes AML_UART_MISC as startup() does and enables
+the receiver and its interrupt.
 
-You are receiving this message because of the following common error(s)
-as indicated below:
+Tested on the ODROID-HC4 console: input works after 5 of 5
+hibernation cycles with no_console_suspend and 3 of 3 without it,
+0 of 4 before. s2idle and deep pass, 3 of 3 each.
 
-- It looks like you did not use your "real" name for the patch on either
-  the Signed-off-by: line, or the From: line (both of which have to
-  match).  Please read the kernel file,
-  Documentation/process/submitting-patches.rst for how to do this
-  correctly.
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+ drivers/tty/serial/meson_uart.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-- This looks like a new version of a previously submitted patch, but you
-  did not list below the --- line any changes from the previous version.
-  Please read the section entitled "The canonical patch format" in the
-  kernel file, Documentation/process/submitting-patches.rst for what
-  needs to be done here to properly describe this.
+diff --git a/drivers/tty/serial/meson_uart.c b/drivers/tty/serial/meson_uart.c
+index 03faa39de51a..7cfe8acbbbe2 100644
+--- a/drivers/tty/serial/meson_uart.c
++++ b/drivers/tty/serial/meson_uart.c
+@@ -122,6 +122,19 @@ static void meson_uart_stop_rx(struct uart_port *port)
+ 	writel(val, port->membase + AML_UART_CONTROL);
+ }
+ 
++static void meson_uart_start_rx(struct uart_port *port)
++{
++	u32 val;
++
++	/* A hibernation restore leaves these as the boot stages set them */
++	writel(AML_UART_RECV_IRQ(1) | AML_UART_XMIT_IRQ(port->fifosize / 2),
++	       port->membase + AML_UART_MISC);
++
++	val = readl(port->membase + AML_UART_CONTROL);
++	val |= AML_UART_RX_EN | AML_UART_RX_INT_EN;
++	writel(val, port->membase + AML_UART_CONTROL);
++}
++
+ static void meson_uart_shutdown(struct uart_port *port)
+ {
+ 	unsigned long flags;
+@@ -516,6 +529,7 @@ static const struct uart_ops meson_uart_ops = {
+ 	.start_tx	= meson_uart_start_tx,
+ 	.stop_tx	= meson_uart_stop_tx,
+ 	.stop_rx	= meson_uart_stop_rx,
++	.start_rx	= meson_uart_start_rx,
+ 	.startup	= meson_uart_startup,
+ 	.shutdown	= meson_uart_shutdown,
+ 	.set_termios	= meson_uart_set_termios,
+@@ -805,6 +819,23 @@ static void meson_uart_remove(struct platform_device *pdev)
+ 	uart_unregister_driver(uart_driver);
+ }
+ 
++static int meson_uart_suspend(struct device *dev)
++{
++	struct uart_port *port = dev_get_drvdata(dev);
++
++	return uart_suspend_port(meson_uart_current(port->private_data), port);
++}
++
++static int meson_uart_resume(struct device *dev)
++{
++	struct uart_port *port = dev_get_drvdata(dev);
++
++	return uart_resume_port(meson_uart_current(port->private_data), port);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(meson_uart_pm_ops, meson_uart_suspend,
++				meson_uart_resume);
++
+ static struct meson_uart_data meson_g12a_uart_data = {
+ 	.has_xtal_div2 = true,
+ };
+@@ -846,6 +877,7 @@ static  struct platform_driver meson_uart_platform_driver = {
+ 	.driver		= {
+ 		.name		= "meson_uart",
+ 		.of_match_table	= meson_uart_dt_match,
++		.pm		= pm_sleep_ptr(&meson_uart_pm_ops),
+ 	},
+ };
+ 
 
-If you wish to discuss this problem further, or you have questions about
-how to resolve this issue, please feel free to respond to this email and
-Greg will reply once he has dug out from the pending patches received
-from other developers.
+---
+base-commit: 9fad79584d4dfea535eb3c43a83d2ed639a6537f
+change-id: 20261213-b4-meson-uart-pm-b85293d4b176
 
-thanks,
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
 
-greg k-h's patch email bot
+
