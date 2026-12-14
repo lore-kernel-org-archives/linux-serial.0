@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238726;
-	b=00fCB9EgsgHckoRPo5HAD3e7V1FtlMgb4wIJL2GazayS6O2CCSiOeoDBLbhe+Th9IZpm
-	 YzFBHXhnp65ylg4w6pzhfVoW3aRPlff2+hRtRm3yfvwQdqJhJrywM0qdv2JdlfRLfDC4X
-	 YFvKHWc9O7tuh93CfyW5LNc/HlXc982Jxyou1kj9AdBiwlf7xLbjwAjTDuI23hh6DGSso
-	 zBov6+J1lGPU9XxHzcU+AySrRTIhUzoS+v2ny+j0khfk/LVvwp9JLHl5zQsrpisraYcLd
-	 bkP8KfATXFL8v5ai2DUthnAuMrD2wrma46lgh1WUygXg+6PFSRc9BNc7F1iYbYfer4Q==
+	t=1797239275;
+	b=yOK0iHZucxeMX2m2kdZxyIFxBcQphcag9stdfU2I82xSfFEne5T7bp7Dl1CFlPPUnmGm
+	 SfyO9h2jNzYJeQLXcegMZ2DS3f3G3Yuc5OV71XbySfCFSHyPcPrEaAQhFl3xOdqpKx7Nf
+	 i43sdaO7G9YqS0WdobzogfGlQkJ/XjyzmJh8pzs5kialt+wlJBFHe9XfcJ3AKI+Sc3QY6
+	 ZD9xlZgdQFGUEmpKep2iNilfZ1EepnE98Gn01MExn4/X6bTtH+V8SrkXKud3qALE0k/26
+	 A3ceWn2qzqg6LWB9qiZQCPj01oMiUwV8TbOUE32j9bacWfeE67dQa4s+xemMe01Rtag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238726;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=F98izY28cle1hLo6tJMgCjdO5KLaYRFDDvzHWwVK3+o=;
-	b=0oZFFSJvm3NU+D+WJTkD43G2W3gle+08k3VRc4QR8WqxiT3M19ZVaN7r/KM6708M4xGd
-	 pReIVJ2hX19REJwNwZDc7SqF//Qij7UmxnfBMJC1eU6TR43igknFTHp75dpU3uhxLoxsP
-	 QBzzmMiHm8HM5DiSiQN2kiR9UQVlxmapksTcDeyish2YUi0QXwQpUkkb/vhLTci5ZnX2Z
-	 mJGiOq5jYjutYt94Qax14dyn/oW8zoEgXYdC4oPoKrJt3u+uQGsSyRfePsexdL2t85ate
-	 NExO98dfXdAHqfVSUzfa6v5Fj/s2qxGeRF3niPFYdV42MbS9OCXbu4rINBjijJ88GhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239275;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ySx54Xxm8HnYqghIC1FDHaSO7pgDdGiCog5jRHTv/lU=;
+	b=QIz0xh6RP4cQ+ctYOJGTGOPuX43fEadnGabZLiqL2jJ76oZlXeQpVeBTTErVjOyW85B2
+	 rt/Rc28JodTb6rbil/Zo/IKmY0OhfjkRTwu070MQweokPeLN830RNYPw6meNaN+fHALLf
+	 z6qk/3woUGth0/B5cOAdilBeDYJfyYrAaPNmwi5E83T2h/awzoHjfOWi0ArFcIpQCnvuw
+	 VUwOpullKf88FbRtP1rTieC+CHVpEeB4tj9sDdB271slclIWtasbA5D57AivPFkJh6iBc
+	 R6pH1vnfPrRrjAKUenDDgo0fZWDNt1mAGCCfr+NG4kJlMcdVtw9UB2BS7tahHCIIRMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVMxBeYj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zjwd+dI4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE26606A31D
-	for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 08:58:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673B2606AF10;
+	Mon, 14 Dec 2026 09:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVMxBeYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 912981F00936;
-	Mon, 14 Dec 2026 08:58:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zjwd+dI4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A755F1F01824;
+	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797238725;
-	bh=F98izY28cle1hLo6tJMgCjdO5KLaYRFDDvzHWwVK3+o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lVMxBeYj/eiFLCFX8R0SOrmc69xQQuWHSJvVmkN+K2akAOqFZ9e31H44RlbS1pp3H
-	 lpFvJ2tex6tcTAiDdWRCP0Phk/7klvyoh985+fvAXP0BUr14VY4o77NSfYTOkFINbw
-	 mM+0QUGCr0smjXO6j8bAYDBtCHMiyZPYsTjfeJV6De6ylIE3pDQzWJFXb6xt+yp4+R
-	 4AlvXhk6zX7tgvD2pEoTUax6SMhts/R1RH/0t/btsGxbj3+cCP6I1a/m+T+rspf7Zv
-	 xwMsxuHEQGfWRLnzyA6ha4EP9VzSVYLFDz+ZB1KuEnsC2r43RPw/Ni4OI/3ydY2u8h
-	 qIEP2tuYTkElA==
-Message-ID: <sashiko-outbox-268169@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 00/12] serial: 8250_dw: share RX trigger setup and
- describe Allwinner UARTs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
-References: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797239275;
+	bh=ySx54Xxm8HnYqghIC1FDHaSO7pgDdGiCog5jRHTv/lU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Zjwd+dI4TxC82myKtQQuJvnyPkF2U39z1thxzUtFJvPGikhzGpMtTVtqkK6HAFzp6
+	 9IRqqUoFF1EUTMX/TLL9fjWHO70lKxUILutc735pBhwFFRKeB7kU7JsTtJH7u0lr66
+	 YTlGkqutfhM23n7RYgZEjJ5D0eWbdKyg1Kt4plsvzadJ7+vDB6rCBVHts9UASqFiTG
+	 L+Mm0KGJydvXx3pHGUOFVncNoTu1mV38pocLvGetKOflE2j3FGNJK3w53Cf/hIYIO4
+	 +kQt7cb40f/oTsysj/hSaCrXWnPvVhmuZhyXJ5xNDqLv/fTTiXNdzz3oRR4h8MFqii
+	 pk3vSEWohX0kw==
+Date: Mon, 14 Dec 2026 10:07:52 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: jakub.turek@elsta.tech, stable@vger.kernel.org, 
+	kees+treewide@kernel.org, linux-serial@vger.kernel.org, gregkh@linuxfoundation.org, 
+	soren.brinkmann@xilinx.com, jirislaby@kernel.org, linux-kernel@vger.kernel.org, 
+	andriy.shevchenko@linux.intel.com, linux-arm-kernel@lists.infradead.org, michal.simek@amd.com
+Subject: Re: [PATCH v2] serial: xilinx_uartps: register clk notifier after
+ port setup
+Message-ID: <20261214-cherubic-rousing-rook-4317a7@quoll>
+References: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,16 +59,54 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:58:45 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213-b118-v2-v2-1-d9883f7f5d4b@stu.pku.edu.cn>
 
-Sashiko has finished reviewing this 12-patch series:
 
-- Patches 1-5 and 7-12: no issues found.
-- Patch 6 ("serial: 8250: expose RX trigger controls for custom..."): 1
-  potential issue (1 Low)
+On Sun, 13 Dec 2026 16:21:17 +0800, Yuanfu Xie wrote:
+> clk_notifier_register() can run the rate-change callback before
+> cdns_uart->port is assigned, so a clock change in that window
+> dereferences NULL in cdns_uart_clk_notifier_cb().  Register the notifier
+> after the port is set up.
+> 
+> Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Register the clock notifier only after the uart_port is set up.
+> ---
+>  drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
+>  1 file changed, 10 insertions(+), 14 deletions(-)
+> 
 
-A detailed review has been sent as a separate reply to patch 6.
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-submit-h61=
-6-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
+
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
+
