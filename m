@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244014;
-	b=JLpPV+L6n0ocD1NUgRi75F2J62cvaf7q6Llft4IwWxRGxZZ49k3lMR04Z/7i1R+CWAjv
-	 vASGJPSh5o5MfqxejNxxbefW3mjdGOyt0NSM8Of/dpFLqAJkikOJ2KZyrdreOUzR7U3/o
-	 D8UwDTbFfswSYkguU3peXl2zSzlKMHGflYC9FmOaomkCV0SQzW7m0OiO1s/rw1IVp9sFc
-	 LJ7wvE/5UFUt+jCkFHkF23lZpXhE9xVTsBu/ff0Ghria3wEh1A3cb3ebHvPNk0gXQKtCZ
-	 X1hy4mCuv3YMKpC81WpyC0a9hXiJxfn+VLvEMmmUOvNY2Ku3wRjdxJSfsHR1B47ETnw==
+	t=1797247105;
+	b=JcNjhM5w5AOCi85VSjoUVayRk3ZlQvCdoqV+lz/GiOCT1virt1XaxHmfaJHBXZRL7kF6
+	 WqbvispQx5/V8VxfdI8X8pO2Y89y8WzxrghYEGOfKg7sqsMAjEG8I+K5CaiOFoK0OrCi4
+	 0pYwx+24q3bD4EZGIIJjmxMaD5Ovx2rvI2R1+v3xjBRyoW7nBHnuR7IG+LXM7rsU7JRBp
+	 G8sT5a2o8007mfdIerLdhMSLeY8IYPlFMkneqSLKyYmwmwHawQQwLs+IeIofLTvfMH/03
+	 rmvYTqirqbf0iJ/apSg9PBLqEHIonadapmJW811gP+ze7hH05UjCsO4Kaz0THm3AYyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244014;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iroxMtL+2OywqcSIYREuKc9mxiDbjuhHSdER+42wLa8=;
-	b=zYgb7Z3Jc6r/FKy5qd/V6T4c0sqcxFxIrfyG2WJOX2UphVFNs4kDLTemSRQnhPlGa3Pb
-	 F5AaU2zMRmz1120mAAmlq1QtnJtyYAtjSi/fHQuZzXZLGm4em8PSbE+Cb2xxHrpQYe8rK
-	 TEEqgpL9Q0MUHXMlQAgt6vy0KaJZYuR0t118NnWdw4W6DBeivps3Vk8YBLDadHRyeyA4N
-	 Y/x0t5YFTY133pyENg05L08C0kbKwdGTrG6r0tKa9vRUoXEWw7Ka5kyBjjfpv+UpbmUOh
-	 IFeiseyNiSoWMgzNj9G0+gL2u74VjLCaE5rQ6XDio8WPcUfKIc54OxQ2+pHthxejAEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247105;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=UpNfYDQ5yzWeYkffH5HlHkCoP6jrGvbMDiQqzMsw4lw=;
+	b=PvoJtAVZYZZmuYLsS5EpGaazzhzNdSI8vBNzF6F6S+fIhOBJJCoy2UvxLL1G2+qGIuIE
+	 2qiSTwCrRkI23A/ROW6AGicVu2KZVIHBtx5lfMbASl+LtBGMW0nSPKFs1oNHZNOkSomHP
+	 gcgYlrt7Z2Udf2Qh56Y2zVFqPrXOrPKqgPb9PoT6TaSoPDYgK2PvET5AER9igBbzewC1S
+	 zy0h/zpEp2eo7dSQcsbE1FjPSjubETGJbwhQhGr39SbXWH6y0LgpFpkXR9DZL3H0L9ES3
+	 SOxTptuZi5R2H962LnFk+8rDOFUCCRZeb7qJmLa4yLN7PbE7BwV6eJAPDaXHZrsGMkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwSKWIKz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D0vj+yjg;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B626606A327
-	for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 10:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C14F606A685;
+	Mon, 14 Dec 2026 11:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C14F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwSKWIKz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A847A1F01566;
-	Mon, 14 Dec 2026 10:26:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244013;
-	bh=iroxMtL+2OywqcSIYREuKc9mxiDbjuhHSdER+42wLa8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HwSKWIKzhO0d38mZWdrmdX4ahu15zzWub5S10XJMey1GxqyDMANJkcwyiHF8DxFOp
-	 Xw0EyXmcZHplVSh9fqARIHwgYF4ytWJFidX/JjiKQSIdp65BXj5bMGATvUdC0AZ8H8
-	 48ium2Y3fsKTDzLO3dWgJumJJiZsk6dWydg6ooEXdyRSLbCmfUjobNRDu0CCtBBWKG
-	 +MmXybzRS2Q3ThKgvH53sMGTvQXBse2XxU7xqd+paN2udGd7IL6936onN/uU2ewZ74
-	 XOXt3Q1FqftXm7ZaetdRkrNwEb14M+01b5W2BK2FtTz72DJEFOGchFQXe8yNjEbuPo
-	 KXXKQXVqcQlxw==
-Message-ID: <sashiko-outbox-268303@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] serial: amba-pl011: avoid 32-bit overflow in
- pl011_set_termios()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jingyi Sun" <1045704958@qq.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <tencent_2088095E0E0DA6C5F9F4CF1D5C37A5E24A05@qq.com>
-References: <tencent_2088095E0E0DA6C5F9F4CF1D5C37A5E24A05@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D0vj+yjg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797247106; x=1828783106;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UpNfYDQ5yzWeYkffH5HlHkCoP6jrGvbMDiQqzMsw4lw=;
+  b=D0vj+yjgssNBMy5yk7XaEGbV7iElMbQdzqSilVJuhmz9wwkfCOa+BpbV
+   01OI9SqqAh7vPt220ZJA3Et8/+h2n3ou0KlcQjAsJf8xf97397Oz9Qsb/
+   3YwmO2Dch7UPy2BuzTDMkHrs64nFUkPpO0/JPqEDv+hRQGWUPnrkhX4KB
+   yQvO+TPwhN5om3hcgSuGDvx1pIM365s6vGgJkDyZRkDvoSGsjFM5olSUo
+   LIrNmmHTt24X/luLsiLRFaKET0P02PDFNJW39SnI580yGDoE4/pu2C4+s
+   FgIgjCbmNlYR/5029XKULeTv+bDU4ZIPQlVIxThbQC+mFBoX5kjQmAnra
+   Q==;
+X-CSE-ConnectionGUID: J91NeMR9RWCoNXqmHUlRMg==
+X-CSE-MsgGUID: xrplV79FQXuxLAf6EdxHlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6264834"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6264834"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:18:25 -0800
+X-CSE-ConnectionGUID: oCvkhVHNSY+YRKop0mQw1Q==
+X-CSE-MsgGUID: Su7FGwzCSoq5BVSL+1XLNw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16821822"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:18:22 -0800
+Date: Mon, 14 Dec 2026 13:18:20 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Freimut Diener <f.diener@pengutronix.de>
+Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250_dw: Skip DMA setup when no DMA resources
+ are described
+Message-ID: <ax_QfJm-gOeSOhCJ@ashevche-desk.local>
+References: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,42 +82,50 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:26:53 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] serial: amba-pl011: include linux/math.h directly instead of
-  linux/math64.h
---
+On Mon, Dec 14, 2026 at 11:05:07AM +0100, Freimut Diener wrote:
+> Only prepare DMA for DT-described UARTs if the dmas property is
+> present to avoid unnecessary DMA requests and warnings during
+> port startup. Preserve the existing behaviour for non-DT platforms.
+> 
+> Currently, the driver prepares DMA for every UART with a non-zero
+> FIFO size, regardless of whether DMA resources are described in
+> the device tree. Opening a UART without DMA properties results
+> in the following warning on the ROCK 5T:
+> 
+>   dw-apb-uart feb40000.serial: failed to request DMA
 
-commit a4e869168c4632fa3bf388498cad15e33a62c711
-Author: Jingyi Sun <1045704958@qq.com>
+So, it's harmless one, but okay, I can agree that it might be annoying.
 
-serial: amba-pl011: avoid 32-bit overflow in pl011_set_termios()
+> The change also allows DMA setup for kernel console ports to be
+> skipped by omitting/deleting the DMA properties from their device
+> tree nodes, avoiding the following warning:
+> 
+>   dw-apb-uart feb50000.serial: forbid DMA for kernel console
 
-This commit switches the RS485 TX drain interval calculation in
-pl011_set_termios() to DIV_ROUND_UP_ULL() with a 64-bit multiplication to
-avoid 32-bit overflow.
+No, this should stay as it deliberate action that user needs to be informed of.
 
-> diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl=
-011.c
-> index 7b1f99395f6c7..37bce32f0de48 100644
-> --- a/drivers/tty/serial/amba-pl011.c
-> +++ b/drivers/tty/serial/amba-pl011.c
-> @@ -40,6 +40,7 @@
->  #include <linux/pinctrl/consumer.h>
->  #include <linux/sizes.h>
->  #include <linux/io.h>
-> +#include <linux/math64.h>
->  #include <linux/acpi.h>
+...
 
-[Severity: Low]
-Should this include linux/math.h instead of linux/math64.h?
+> -	/* If we have a valid fifosize, try hooking up DMA */
+> -	if (p->fifosize) {
+> +	/* Skip DMA setup for DT devices without DMA resources */
+> +	if (p->fifosize && (!dev->of_node || device_property_present(dev, "dmas"))) {
 
-DIV_ROUND_UP_ULL() is defined in linux/math.h, and amba-pl011.c does not
-use any symbols from linux/math64.h.  Including linux/math.h directly
-avoids relying on transitive inclusion through linux/math64.h.
+This looks like a hack. Can we avoid using specific firmware node type and
+property?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_2088095E0E0=
-DA6C5F9F4CF1D5C37A5E24A05@qq.com?part=3D1
+>  		data->data.dma.rxconf.src_maxburst = p->fifosize / 4;
+>  		data->data.dma.txconf.dst_maxburst = p->fifosize / 4;
+>  		up->dma = &data->data.dma;
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
