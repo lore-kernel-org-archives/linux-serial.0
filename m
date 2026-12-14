@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243079;
-	b=QUNCGZ5ODn8UYVHlkfPj5ZzvFowld32hhm5mNnbOG+VBbRX8jIZWnvCcU5gxq09zVrpo
-	 lTifMITQz6mU1snqMi8DjTLZpt8rMEiyo7m1k+cVz67fGYGmn67uaMsOQ6F+3IaFMP0eE
-	 1y80/5wJ5TXv+cVPL0g5hf8pKOxuQafdbL8NpgtNo7cDPN88t/Y22NwIBGjE+Q9VdhILQ
-	 ubS6dW0DlWlJ0MCwYgxmRA1P0dM7Yn+2q4kD9ZodQvROtFFt2U8Y/FURv06HauHthHloJ
-	 GnN8tz8pj8OLvpnksCIu7Yja5NatSs3IV6q5svX2Qh/R+VFK1p80StV856efxBO0iHQ==
+	t=1797243230;
+	b=iezhp851Fr6RGEQbJck3SftR8oFhgNAbs7OszSr1fBtawKmVKZACJ+xyntsIUOLoLTou
+	 bLrOx5WTijHca7nuPLQzDlVHYxdrQCzMAYN6/YvNnl0B1OU6PonqHIyIG3cvvFhQhI4Dw
+	 i3VSLlM7uDMpRybRTjCFTV5AJzBLOyuy3j2cYMalDil7sg+BurlIj81MN51fswv4Cf79E
+	 A25+qDddOhEi8ggTfG0M/ZrqaQIRrTDn8CchQmvP8J4HQfrZF1C9oRSXKpY5sGXxfEqIO
+	 6S+5MiL8g+oHKlbiOciCi4pyggI9wL50Pd8KfdoPk2dLks6/cdvfkJmW3kXvsILNcnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243230;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Kj5MZlWxmOUNtpkI0J6Ek7oVoOYnDJHgbdlTKjIhK/g=;
-	b=LmbmL6T6/3agTS4uj3PfU68CrfZin2dO95MLPD1lD1VrnkX1GoSdMp7MvEIAg1a4MIvI
-	 hOFfrGikfMin0HPgasD77n8M8bhDdRd5x3qE3fYK44Ngs7cIO3YiZjrTn3+ghdCTdf59N
-	 RJI8u6slg5WToaZFWvu8X4Q3qm4tjwLoM33ATlqfDFUEXljSRhz1JhwKBx2S82JXtDVtB
-	 zrJYVZg7/nsgm/Cxz2Qa2OwZPk4+JsZwNEQNfZU7U1eT4hQiOleDp/L4d5mKQ5vD8I/Tt
-	 fsYtLNlafV+sl3K3oLuz5tNkdkJLdV+zDuOGU+NWuqFn+OeeculT0XTHELr9iXZ4YRA==
+	bh=EinD1K0MbpgxgnHl9hFmh3i4/6AP501X9UG91FiHxtk=;
+	b=QFBbxJ/7KDkXi6WvsSo8TasR+OD62a/vnIJENN/iAa4/9KkPE736AvGq49EeJzoGxEB9
+	 W1jBFETJRSDaCMxA38xGP2GiysPEckcdlifowrzX4FOy8VlWruAOz4a3duUW39TJDgjsh
+	 h5iUoDnW8wETz+GiPB/Fr6j0T9Jarq7rpOf95Vpm/fJJniiR4XX5U2lSZKmWolMkZEAQQ
+	 YO9U2cLjnv+gNf8dZOVQy2kPlJpz//RCTnkVozfdhsHvFfcO9lXH0UaMC66T1E2NMm9rC
+	 q6IdaPfPTiX0sgglMpcKuxfbi9IENxLYVnQfAx/vUy+0OmaTz+yHLpKFIYap7CY6x5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSQxbPHA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hgEz/XQ2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF34606A327
-	for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 10:11:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C30606A31D
+	for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 10:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSQxbPHA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36D2F1F01565;
-	Mon, 14 Dec 2026 10:11:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgEz/XQ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 572421F00936;
+	Mon, 14 Dec 2026 10:13:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797243079;
-	bh=Kj5MZlWxmOUNtpkI0J6Ek7oVoOYnDJHgbdlTKjIhK/g=;
+	s=k20260515; t=1797243229;
+	bh=EinD1K0MbpgxgnHl9hFmh3i4/6AP501X9UG91FiHxtk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WSQxbPHAkWpwuprnzhg/yCG6HrKcLGZ9EtL+p0/yMkddcnbI7Fl2yLg1atINKKAzH
-	 oK2OzOSgwRpHucZDorImdSX5npDEfzKVRdJLCi3cDNtwe4pGeyikfbS8kfyn+5oeSu
-	 4C6Iv3RQU4pabeAboeBTkLuvSS5pazyVe/LfS6cJRA6AoO+B5kvseD3RjFbuHNcWtB
-	 PgYhM1wp4KQoEhFyo7LFnQ7n27lmTuLTw59eycE4ypodEhIiMwdB8zZzjNTMK7xKZI
-	 ex1ysBVTnNXfBJ9EZJWH7H82m4GUaz4nU5+45jzVA5x3A/zYboTROS1eKYkKBde9Dy
-	 yE+/ZoMKyqnxQ==
-Message-ID: <sashiko-outbox-268271@kernel.org>
+	b=hgEz/XQ2R6HoYYK44+TBij7lsTilAV0n+Oe/G2Bu9MYSFFeaSZWyvB7LwnEfDjbC+
+	 o0m96P2n9GlfQDq1FywLInkSVkYrZIbz7j8Iw55W/sL589gxHJ2h5VdIWXBWIkbhEW
+	 0MJgJRbyfd5I8r+nkqR7PrQ5zdbuRcUWqHHP7FsfvyXo+03AYVqTGJZ1Yl28xtJBfc
+	 GTmNcJqCctv7m8JKmh3zLhuA72kBHD4tFDcCtVc5VIoJS3ochWxFJiOCTnCm3pjA0M
+	 Yo0yYYLSO+iL7jnjKI8bnEnvnl1SrRTpjF0Ff8hAG/HD6cQV4ddEwJ8Mcem7tQp9FQ
+	 1Q2BEKXQsfl8w==
+Message-ID: <sashiko-outbox-268277@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] serial: 8250: enable auto flow control for XScale
- UARTs
+Subject: Re: [PATCH] serial: 8250_dw: Skip DMA setup when no DMA resources
+ are described
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SW1yZSBWw6FyYWRp?= <varadi@v-m.hu>
+To: "Freimut Diener" <f.diener@pengutronix.de>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261214095959.40902-1-varadi@v-m.hu>
-References: <20261214095959.40902-1-varadi@v-m.hu>
+In-Reply-To: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
+References: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -60,46 +60,59 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:11:18 +0000
+Date: Mon, 14 Dec 2026 10:13:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] serial: 8250: autoconfig_16550a() omits UART_CAP_AFE for
-  PORT_XSCALE
+- [Low] serial: 8250_dw: dw8250_probe() checks only dmas without
+  verifying dma-names
 --
 
-commit 0568f546a6cadd77d9523cfcddd4ae29d7d8ca5c
-Author: Imre V=C3=A1radi <varadi@v-m.hu>
+commit 6dd33ebeadd14786e9a7bf6937e4b86367d71daa
+Author: Freimut Diener <f.diener@pengutronix.de>
 
-serial: 8250: enable auto flow control for XScale UARTs
+serial: 8250_dw: Skip DMA setup when no DMA resources are described
 
-This commit adds UART_CAP_AFE to uart_config[PORT_XSCALE].flags so that
-XScale-type UARTs enable hardware RTS/CTS auto flow control when CRTSCTS
-is requested.
+This commit gates DMA setup in dw8250_probe() on the presence of the dmas
+property for device tree nodes, preserving the existing behavior on non-DT
+platforms.
 
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 36b2b0a2c05cd..5fbaa5dd93977 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-> @@ -149,7 +149,8 @@ static const struct serial8250_config uart_config[] =
-=3D {
->  		.fifo_size	=3D 32,
->  		.tx_loadsz	=3D 32,
->  		.fcr		=3D UART_FCR_ENABLE_FIFO | UART_FCR_R_TRIG_10,
-> -		.flags		=3D UART_CAP_FIFO | UART_CAP_UUE | UART_CAP_RTOIE,
-> +		.flags		=3D UART_CAP_FIFO | UART_CAP_UUE | UART_CAP_RTOIE |
-> +				  UART_CAP_AFE,
+> diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/=
+8250_dw.c
+> index eca02e8bd6d13..3c9c885944f68 100644
+> --- a/drivers/tty/serial/8250/8250_dw.c
+> +++ b/drivers/tty/serial/8250/8250_dw.c
+> @@ -768,8 +768,8 @@ static int dw8250_probe(struct platform_device *pdev)
+>  	if (!data->skip_autocfg)
+>  		dw8250_setup_port(p);
+> =20
+> -	/* If we have a valid fifosize, try hooking up DMA */
+> -	if (p->fifosize) {
+> +	/* Skip DMA setup for DT devices without DMA resources */
+> +	if (p->fifosize && (!dev->of_node || device_property_present(dev, "dmas=
+"))) {
+>  		data->data.dma.rxconf.src_maxburst =3D p->fifosize / 4;
+>  		data->data.dma.txconf.dst_maxburst =3D p->fifosize / 4;
+>  		up->dma =3D &data->data.dma;
 
 [Severity: Low]
-Should autoconfig_16550a() also add UART_CAP_AFE to up->capabilities when
-detecting PORT_XSCALE?
+Should this check also verify dma-names (for both "tx" and "rx") in addition
+to dmas?
 
-Right now autoconfig_16550a() only sets UART_CAP_UUE | UART_CAP_RTOIE for
-PORT_XSCALE, unlike the PORT_16750 and PORT_U6_16550A branches.  When
-autoconfig() runs on an XScale UART (for example via TIOCSERCONFIG), it
-logs a spurious "detected caps 00003100 should be 00003900" warning.
+Several in-tree Rockchip base .dtsi files (such as
+arch/arm64/boot/dts/rockchip/rk356x-base.dtsi) define dmas on UART nodes
+without dma-names, leaving board .dts files to opt into DMA by adding
+dma-names =3D "tx", "rx".
+
+On nodes that omit dma-names, dw8250_probe() will still set up->dma.  At
+port startup, serial8250_request_dma() -> of_dma_request_slave_channel()
+will then still fail with -ENODEV and emit the missing dma-names error and
+the "failed to request DMA" warning.
+
+Checking that dma-names has both "tx" and "rx" alongside dmas, for example
+with device_property_match_string() (similar to omap8250_probe()), would
+skip DMA setup on those nodes as well.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214095959.4090=
-2-1-varadi@v-m.hu?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-8250_dw-sk=
+ip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de?part=3D1
