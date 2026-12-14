@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797248606;
-	b=NKJvnO125EwO+JMhFgQ/JuR1F+QRTCQzqe+xmaD1l/nubhy0ihvC8buYYUnRZBUx/T6E
-	 eN1TiUNMeLoq6aMfUUqiJxGwopIdg6GaPduAQTFpSySd6TUV0zpaOSsjistIUGRXdfPp3
-	 rd8zPxhOvTCnrKr8uBFypqWlyMIjcgKzknaF8z1bVswYBow67MZFS0U7JOXFtncT3lHQY
-	 U2yxUlesEYM6gEs1VNs7fgScbhI2C6hrv5HMRq0/WEdg/xpVTuzzclOQVJA/8/pBorYAs
-	 809XWqcdzm4Tfi+QPaowFaezRAJgQiNCDnjQzopUhHnqt7y9jsfE9RPOSVEri5LEYkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248606;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SjW9zxFHwsEWTnQQ0pkbq3rCcROUlf+S3T+t5lxcxC4=;
-	b=qdZtqxbNOk1pGnNe13nIMHlVeTJq5oWtcUVMePqmSx7Bbmd0sUVuRFaocJfVqbNGVeo4
-	 iSl+vdqRf8sz6WJVk4EK18YGPFzMTsEhrK5tNmqy2Lqpm11c3zi+iNxWHrr+vmXMR0gPj
-	 lPuP714+nKh/PhuLVwqzFztxyPqWLMlFRGPNBt9ondThuoCW8nbYL2QgDns2WTAC8/ukj
-	 P1KHj0uK1xSSxBSf8QR7f+8+ckSfxWvtIMY8BYoFRuNCrBUp2UlzCVwkwLwNJ7x7gvPwC
-	 IAdJ9xzua9Mp7XPpWFoXhHmu+S68bzn5xrsqe4IBYZziJ2ESSMZe6g5oFMoi5e9LyOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckS2toQN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3AD606A69C;
-	Mon, 14 Dec 2026 11:43:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797248811;
+	b=vxl1u68U141eKsd1uz91hCZXyIkef2a0FPwW95mIx9DFoDxP0/kaaeP/tjtxUOcocVbk
+	 FcVeRwcGxMKAu68+D3SqEqN3sCwB6FLyrvoFnUQHac5pjq+zP2PeNUP0q7Sk3tLrR+44D
+	 8Own9ub7sm1IMYrZqA+D1YZ7on8P1YnFvDjmooZX7TWle2OuJjvGau1QIOevAgxxk+yxU
+	 IxHpVKb64AJPt3jg6wb+rEZpg2XcWS1gSEqx8439umiIFBY2oU1BOUA83eZZsS/MkDv9g
+	 bzFqVq9rnq330uTyJaLkRxNG1OtnNdzL0xcdIdxaJCkWOHFMgFytC20DVmFRUUORCcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248811;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=u97WDT6g5wmK7VK4B7UdQS+EMs9JimP4xZq8VOuInHA=;
+	b=pmvcc1Vk5kKf7AQ85Xfm7Ozspy2EGz4BIED9vLFJgShTD2ADnV2SKALEjaup0fxxZpgR
+	 VB3s1snPBvVMRkj89FyC2DHtwV/mQRZU57Snp3j6swy3XA7+x1wvXM7BoIeydOgmtA9KF
+	 lmls7bxmE0Eu8UDk+Rk68pxkr6j0swI6wRs+pExU4xnrb5jn6Yud0dyl514xCjsi4Gks1
+	 dXMpfJSnQW4tl3QAYq0kuxhFDgXdDXOIN65tAyKCyVZPfTxTC/4N1dc2zBVKVqMemm/gE
+	 F+Bl9pYsZjfWnfH/LL0zbOrxVBh1mwpQz5/zhSn/WisAeACc+4Om2GSPlJQInhBrktA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="AD/Hd3lU";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C946606A329;
+	Mon, 14 Dec 2026 11:46:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C946606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckS2toQN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797248605;
-	b=TZubEk4l3KPh/wnC6xoXAswHLm+oAxTSYmGBP749RIRGI0BySZ7lK+PW899+K4PKl2q7
-	 H6Y51IRDxVsguJxEl3zxcPYYF1A4wV7zS1z3pa7rue1TshWaTwuokbdj5LiSWx+8cobby
-	 wMiec6deEyV2miWCY4fTYdrFi8Lz6ce+uMxiLIT8FJDFfMlIzglpY6gbzo3uVso68OxrU
-	 hiWM8ulLXpfSOXQG04YB1NFTc57kSzCcr8ChkPCB0ZKI2zykIyojj6lSvGKhZCoQ/OcMa
-	 kZYtT+sT8Omv4/atfEZqSwdtcddpJYroLHwKq3/e5ZioZ7oqxDB8xqLytFVWDlKjVWg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797248605;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SjW9zxFHwsEWTnQQ0pkbq3rCcROUlf+S3T+t5lxcxC4=;
-	b=XwlH5c41g+B+HBmctK56rOD4UyKck5UyLEwIG26gjdXwrxc0XE637D8JAKEiYsQcdI2o
-	 3Pvfr/eR0ZJFnHs8Y2zXMtX0n2af0pdYvUMHWWRR8Q9dY1SdgMiPElpK4mfXJhSqBB0XM
-	 KJDiDGN9/sqK4CNgT5j8mDSDG68fqNKRQcyQK8ww/RmiEBTammlvBPUu2l2S7P0FIAgkb
-	 1v0ejJP2hnEciH52Y7ZnvKuCPIEPUUYVpzoyRxsN1gzR5VjL3NfmpxQg/HwP3scbzT/wE
-	 WiIxFwH5smAsaUYzdeawcR7V+5EuKC7SYAZBQe+tBSH2DumW9GGHYo7B9oTQsSUTouQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 16D821F01567;
-	Mon, 14 Dec 2026 11:43:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248605;
-	bh=SjW9zxFHwsEWTnQQ0pkbq3rCcROUlf+S3T+t5lxcxC4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ckS2toQNTrFlR0HTamhFwA7Ms4ICg45NBQ7OaqRBb/9AVyVstdixgoaAee3n5vQTQ
-	 tStGu2VwwbQv2I6TrZyZ53I+hYXXuPgOJwap9C46OmpfnDjrExVg6mehEeYztxYvhU
-	 m1Lr1ceY18SZ2ebILI7S6VoBJI3rWThT7kJhuSG3O2LoMWlxtE/gOFtWOHRh/3CbXi
-	 oZBI3xuNMjjQZHOWQRZDUHYLZ7Pit9gJ1g+cu8+SKhJWRxw5g6Aeoapib/Wn9RSCHA
-	 fUcyXJIYyKBqfs3h/qn5XKgU2sMM092xrgsx3fuRyr6/jlNhb+rH0mJBCL7U0ji4Rw
-	 6p6a6oSiVFcHg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 95DC653B68;
-	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 19:43:20 +0800
-Subject: [PATCH v5 12/12] MAINTAINERS: add Zhihe A210
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AD/Hd3lU
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F19681476;
+	Mon, 14 Dec 2026 03:46:45 -0800 (PST)
+Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0B5883F632;
+	Mon, 14 Dec 2026 03:46:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797248808; bh=I4UxrIcmbRqud/IOgqmsLNRXOPu+G3R/MohymTnXtLI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AD/Hd3lUmYILsdTL8IL4pjADFml08viRdJ9LwZcTi7xuHKT0sBB04ak2OkYalJOeW
+	 3vgb+gObF/BSgSktFsG0yvGpCRoivEkZ6HiuJj/+xtlD1fMUD8tQ31ke6816pC/FI8
+	 QUbQPyLBwL0o+m7b3IaacR0so5qVq9eulv8+ekbE=
+Message-ID: <f411f718-3f4f-4451-9f17-1edfc4263150@arm.com>
+Date: Mon, 14 Dec 2026 11:46:43 +0000
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -82,76 +53,77 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-a210-scmi-v5-12-11697f355c38@iscas.ac.cn>
-References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
-In-Reply-To: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>, 
- Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Samuel Holland <samuel.holland@sifive.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Anup Patel <anup@brainfault.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Michal Simek <michal.simek@amd.com>, 
- Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Fu Wei <wefu@redhat.com>, Michal Wilczynski <m.wilczynski@samsung.com>, 
- Icenowy Zheng <uwu@icenowy.me>, Inochi Amaoto <inochiama@gmail.com>, 
- Yao Zi <me@ziyao.cc>, Jiaxun Yang <jiaxun.yang@flygoat.com>, 
- Vivian Wang <dram+linux@dram.page>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Paul Walmsley <paul.walmsley@sifive.com>, 
- linux-serial@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Han Gao <gaohan@iscas.ac.cn>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=886;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=m+pWoA44YGXjADSfqBD8rsIh/FHF9lxW1mKFZFony+0=;
- b=UB8XopYMZqK4nX4WlocCntmbeN4Lo8x11i4V5ynlCV11OV8/p8ZIqA2WBmojZAj6HJCyxlhlo
- ngvkOHeN6piDca9d7t8QOqZJONtTuy1ZbIytBjzlm0/yFdFOFkIIJBG
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
-Reply-To: gaohan@iscas.ac.cn
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] serial: mps2-uart: unregister the UART port on removal
+To: Lingfei Cheng <chenglingfei@foxmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: Liviu Dudau <liviu.dudau@arm.com>, Sudeep Holla
+ <sudeep.holla@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ linux-serial@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+ stable@vger.kernel.org, arnd@kernel.org, paul.gortmaker@windriver.com
+References: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
+Content-Language: en-GB
+From: Vladimir Murzin <vladimir.murzin@arm.com>
+In-Reply-To: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Han Gao <gaohan@iscas.ac.cn>
+On 12/12/26 12:21, Lingfei Cheng wrote:
+> The MPS2 UART driver suppresses the sysfs bind and unbind attributes,
+> but its platform device can still be removed. Without a remove
+> callback, devres frees the mps2_uart_port while the UART port remains
+> registered. A subsequent open of the tty can dereference the freed port.
+> 
+>   BUG: KASAN: slab-use-after-free in uart_port_activate+0x76/0x180
+>   Call Trace:
+>    uart_port_activate+0x76/0x180
+>    tty_port_open+0x152/0x280
+>    uart_open+0x39/0x80
+>    tty_open+0x26a/0xe40
+>    chrdev_open+0x1d9/0x500
+>    do_dentry_open+0x490/0xcc0
+> 
+> Call uart_remove_one_port() before devres releases the port and remove
+> the corresponding entry from ports_idr so that the port number can be
+> reused.
+> 
+> Fixes: ce87122911f8 ("serial: mps2-uart: make driver explicitly non-modular")
+> Cc: stable@vger.kernel.org
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+> ---
+> Tested on Linux v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic
+> platform device. Without the fix, opening the tty after device removal
+> triggered a KASAN slab-use-after-free in uart_port_activate(), followed
+> by a page fault in mps2_uart_startup().
+> 
+> With the fix, the tty node disappeared after device removal and open()
+> returned ENOENT in all three runs. Repeated device registration and
+> removal cycled through ttyMPS1, ttyMPS2 and ttyMPS0, confirming that
+> the port number could be reused.
+> 
+> A reproducer is available privately on request.
+> 
 
-Add Zhiguo Zhu and Han Gao as A210 maintainers.
+I'd like to clarify a few things:
 
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
----
- MAINTAINERS | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+- This driver is only used on a NOMMU platform, where any code
+  can write to any memory location, so the security impact of
+  this issue is likely minimal
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab4554c6..7472f7c9dd27 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -30897,6 +30897,16 @@ L:	linux-kernel@vger.kernel.org
- S:	Maintained
- F:	arch/x86/kernel/cpu/zhaoxin.c
- 
-+ZHIHE A210 SOC SUPPORT
-+M:	Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
-+M:	Han Gao <gaohan@iscas.ac.cn>
-+L:	linux-riscv@lists.infradead.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/pinctrl/zhihe,a210-pinctrl.yaml
-+F:	Documentation/devicetree/bindings/riscv/zhihe.yaml
-+F:	arch/riscv/boot/dts/zhihe/
-+F:	drivers/pinctrl/pinctrl-zhihe-a210.c
-+
- ZONED BLOCK DEVICE (BLOCK LAYER)
- M:	Damien Le Moal <dlemoal@kernel.org>
- L:	linux-block@vger.kernel.org
+- The only platform that uses this driver is deprecated and
+  scheduled for removal [1], with the driver to be removed
+  afterwards
 
--- 
-2.55.0
+Remove callback was dropped by ce87122911f8 ("serial: mps2-uart: make driver
+explicitly non-modular") following report [2] from Paul, so if that is real
+issue then other drivers could suffer form that as well. What has been done
+to trigger platform device removal?
 
+Cheers
+Vladimir
 
+[1] https://lore.kernel.org/linux-arm-kernel/20260908152808.3928630-12-arnd@kernel.org/
+[2] https://lore.kernel.org/linux-arm-kernel/CAP=VYLopd8erCP9J9cTyZ+YubafKjWi3bHQp-swmyfyn2eZ_Ww@mail.gmail.com/
