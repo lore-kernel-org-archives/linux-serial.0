@@ -1,81 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797286006;
-	b=4qJet9DsLaL7Hin0EhoFiSCYRGw0CsEtbvcSPyLP3oT1mnS4FXqN8NsH6thM3PzXaxmX
-	 VxrxH6RaQ9mEfIJ787eZ65+N2dhjbq8nOpsylR9qZRF3W5L94mTLlrg20ZGC7zj0dWui4
-	 dfC0bIfUZmItohIWNIM8mBusRukIZ+i9zSfnByJIO1NToimtyOG+foM2LWoG/Z6cVWVXP
-	 UTSuh0Wj2nZJZdW1xCy0MD7JWzMsn3GrOXqyFG1lPbwEKntHBAXV6GrtQFjcCLLO6GAOX
-	 Ofn5BCqQL1mO+ciZcRnStRwWRF/KMrqbFQeTBG5bL2HGRHj27jx8UL+fg/0Rw8NOBqQ==
+	t=1797287088;
+	b=LH3b0e37+ldC9PgPazxj0qVLOWdiz+0aBP2YkIMqqxIwAe7qWn+t9MhTtF3WPCRiZDij
+	 hjj2pF6ykgTBs33BZmZvvMMILGaZUR+HAIMUfc5/03/9eUtVvf1DjQuMIJYv9XGBl6VBb
+	 N/vOuca0VFTpOTwDy481UCJm87Ps1xGxAY7a8KzrP7RP+LDGT4uQWMNA8WCWoC/RXStKk
+	 nomJSNIHUzv0q1fiT0Y0VLPeiYaEBTOS/oQQ6YkB1zrpOJEvspptq9b1vw8yWil8KRoNq
+	 5v4hS7iCrEvYHVjLHG3oYbzyWybXnFDPyMa3OgBxYWHqkMS4goDR0inPEIAFWdMbINw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286006;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uYi2mKb1l3VXTpmP0Ld7pNmCoTw8mKqngurbEZimAlo=;
-	b=VZ+SWBcZwsl3LLLI9SuuPVTnDKDFdrRdYMBddLmN6YthfhcyF5i4cGtLYAzoaAsiHLrY
-	 KCilySqlTIWiVUD/2VMeaa2EeRiPSyTrfyoQlV9LHwbMwRQi5AgDRkZzMSI+ajfIMBQ6Q
-	 b7CXNiYargtdxh6v52esn7wpg7zformB3aCk0I+5RoaUgWidJUC06BmGR6vJvHep9jsdW
-	 5pzGFD9OSS1cUh/vbErXIeYbKoXcUwoJxFcHMt74NqMS1bjPp39oeITUL8fcDvM2I0zJB
-	 ns2Bc2tMtEuVTK4EEJ7vpk8zPuvzn6ncKZvuDsrz38bI6bSSKmGx516r7nZpVeDnaGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287088;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=NLzjTTww1tGQnASBDGVU2elDN4yREYpX+tfuN1BCrO0=;
+	b=0heI1tBnnnA/7Iuiq5xChAWZv0jSNl7Vm/RVchRkN+kwxP9kqxN5RoDQUH4xqio9qMBb
+	 5zpv/V+ZL7EVCdGdht8sblTWEr8u+CA9UMQbJTIEIQmwFGuIclGf/AoW5YuwX+mHI9DcO
+	 gceiH/Swpybr+GTixNx/gUmhD9zaLfqdF8RYtZSoPJe83L9xXP/1i4X30rxQKZdmeXtZz
+	 3fXvjky8xNP8qWlteEPkDJSeGsU+jBDqXS0SfdAB4T4vtcAqrqoQdcCoAZyGWU0LfqzPD
+	 hUGw3sAzjxnCe6lKTUd95nf4ot0Kon0xvLXtlXCqmRsSIPxaoT1+MuQMJzt9WyucJfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pGr6pIAo;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1234606A326
-	for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 22:06:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1234606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94c93485068so10611985a.2
-        for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 14:06:45 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6885B606A326
+	for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 22:24:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6885B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pGr6pIAo
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b77be1cc6dso134001c88.0
+        for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 14:24:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797287087; x=1797891887; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NLzjTTww1tGQnASBDGVU2elDN4yREYpX+tfuN1BCrO0=;
+        b=pGr6pIAoxdsqdHDIpyDTOgp8PyL44kruEs8ybXGB3E3inufbFKPa56v5xaI3eo/zCB
+         wlGd+kt2dWAIMSxBaZrZ4wElNdVSp7GrEuoLJebLRCoqKaCCA8jQBM/t3FAQIdOEKK9q
+         RFLr0/vzUL1tbNboycfNB2qCcpOJB6zq1LesFs5OlZ9ieSHwgWSH0eMtNaqZMQOHYWE1
+         ZF2gKkiQ047RS2005VQaxRqNsAfZJn3BncJEZj4P4+8u0OiTs/34r+BsdKsGa2oDLR52
+         UrMJ2YNXed+OxsuPQBjj3B+qKe3hNHg/Guj9Jke6QgphsBdVMYsBrGuHZmY8lEP72RJe
+         BawQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797286004; x=1797890804;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uYi2mKb1l3VXTpmP0Ld7pNmCoTw8mKqngurbEZimAlo=;
-        b=ATCfjDpeX6p1E7SHv1fl2VDZfYzdsm9oLeyLtLHsUr7JkEhriz5b9f7LsTQSHOqUE0
-         1kMa2OkQYhWyer5nEwWUwhrXo0bizr0iX1kY2EJYUEBHD4AINGKUQQliYxd1CMWVfozz
-         s2Zcpf2gh5jNb9XrBdG6Ugu9CzQoIfkeuPhgbBNtyxiB1PxA/IRpeXURmHuBXskFfsKM
-         zFLYlMkgBRjHWWcplgoSwDKIR1Wqizjh8sn1aOFKrr/Xfj+ZprbWfpt7A/LsvFOvO2v6
-         9KWZ2CmxH0uqSuABBDI+JIA9GQTEREMyTOn3YNr4CLGBJJ+GrdC1JTlMscre/1WEp/XX
-         OG3A==
-X-Forwarded-Encrypted: i=1; AL+hErFdofpONSCj8R5CXKM5LiADEJF2m0EiXuozF9DNEtbFIpS86WlXu9TlxOtQMjrsaLRH2Q6tKoXuNacZ50Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bppXgLoc8GtzmUUvPpn/O19BeFzE6iS2OAEdDrCLFctwRN9QX
-	Wf/k9d4cqRMHcM3dBl+miTK6MyTIgQprMJfysnCK0G9fHjNa7aZPHFOw
-X-Gm-Gg: AZFdTZevhBzEjzffGrRUoRgvlAqQEkAwGX7KgSj/Ap41fmb+GRyPhf9z7c91jfMLpu7
-	khdrnMEAozpNFg9bW3bSOClgpKuScumi7Ic9KhewNZWFOMxvuumwbO5vnOIUvnQhfDgO2aEFfgU
-	tyNPpwABtPbo+vjQyhHYgGPIkPE+qWRIKCbtYIr60TOpOxl+0uj5pxmLoZfaxMJhkOLi5F1hDH9
-	jgs7/Oj3hqz71AKgNwabrEHxXjpWlGWROP0FKB8evmq9FsdYMGKwMqgmZkjneVyS2+Dzsca8FFq
-	tYMNIIVdAfQ+jiGoaV1bgKC3mQfXhC2nPUcdk1pYTDtpKqvjE3wnhjk4oW3n9huQ6O11Mmu2tDK
-	VaS8cO0Xv4wW5nTzHbVoeE38JjzgrXF4Lm9VEVJB/4Pnnz6ceshD9ciLn4M8lWqMnRbYAAEb50r
-	wvO7F4vpKfg3jpV/bOWRP+biyy6AOAu3JyLhiSX0+XWZZPo7sZCgqiO07fA36CpmwdGNXh3mBA0
-	Q1fuKVXuDB1l4FBITOvkH0jUkxzDU24zfKCAm8WifpxFsaDJ+NgZtHadiR64TBBI71I3UiuiDvG
-	4A4AfSYA62sg/8/3cXMOUBbUqgFn+cY6AILKNMMRS+nBUsKkJjglwiIBC/5La2PF2KJVrtipU7t
-	AJqZcsgvkZs/VsDrxmXRxm47sEtLj+XtLZ0AqWwqyDJSurb+fAUPDIw==
-X-Received: by 2002:a05:620a:2913:b0:94a:d48c:440d with SMTP id af79cd13be357-94b0030b095mr1601658385a.29.1797286004506;
-        Mon, 14 Dec 2026 14:06:44 -0800 (PST)
-Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cad735400sm24956585a.24.2026.12.14.14.06.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 14:06:44 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
-Date: Mon, 14 Dec 2026 17:06:41 -0500
-Message-ID: <20261214220641.21664-1-joseph@telaak.dev>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <ayA0ToQoWc7K332G@ashevche-desk.local>
-References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev> <ax0FbCZrYomZaZlt@ashevche-desk.local> <20261213212818.21672-1-joseph@telaak.dev> <ax-ygBnSd5hm7Uy9@ashevche-desk.local> <20261214093152.59086-1-joseph@telaak.dev> <2026121420-ice-parcel-6020@gregkh> <20261214171951.84166-1-joseph@telaak.dev> <ayA0ToQoWc7K332G@ashevche-desk.local>
+        d=1e100.net; s=20260707; t=1797287087; x=1797891887;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NLzjTTww1tGQnASBDGVU2elDN4yREYpX+tfuN1BCrO0=;
+        b=TCqHIsRoDWH+OZEVp0253FFAvIRVCGgqBFyjXD4fMnPJL18QgYLgnmZhw9VEaJDUuQ
+         gLDwSEqB3ZEak+MIk4U5bhLwRHvFQXWC1BIo2I4v34FJuZnNO2/WVx1jCmqk3ITb02GV
+         DcQkVxmoNG5Am92UlDu5r6xuuiVibQk2utAP34pK1C3/h8xivR6NLIA85wPu2LTdEaAP
+         TeR7EqVX6OA1nVfhpjurJCO9h2eAdKESf3mWfVtfWE19m7/lcJGXmQIG6noyF4ALq4bO
+         uTh4JaQJqonPwk8pNlQRHSGQPg/rLYw7YHJP+Q2Q2cfCYt1R2tI01ia1Ss88BN2Hct0J
+         zu/w==
+X-Forwarded-Encrypted: i=1; AL+hErG0GEkBdMP17kT5HsN6A7ko8xP8T1NWjD8Csb3BEmK112scI3Y1HdkrKQ0bFMvaUjnGvSnnkh28yeLkCPA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ld12q612K9jumaWS9FdF9HI3R+1dxH/t+dPndyp3mR5UF0Jhj
+	KePhJnR2hn5AZb2F0h84/2ydtPZst90yrf2Thj+0cKr6VKjIUPZkVVGXtz96Egp1o3kneQKyqyi
+	guA==
+X-Received: from dlar27.prod.google.com ([2002:a05:701b:21db:b0:1b5:f910:ce1a])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc91:20b0:1b7:3ad5:7c45
+ with SMTP id a92af1059eb24-1b783bf4fa2mr38330c88.15.1797287087181; Mon, 14
+ Dec 2026 14:24:47 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:24:43 +0000
+In-Reply-To: <2026121427-angelic-release-e0f8@gregkh>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -84,12 +78,28 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <2026121427-angelic-release-e0f8@gregkh>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214222443.2469120-1-elkin@google.com>
+Subject: Re: [PATCH] tty: hvc: avoid publishing ERR_PTR or waking NULL hvc_task
+From: Elkin Cruz <elkin@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 14, 2026 at 08:24:14PM +0200, Andy Shevchenko wrote:
-> If it has an ACPI (as far as I understood it does) I may help you with crafting
-> the missing bits.
+On 2026-12-14, Greg Kroah-Hartman wrote:
+> With the changes here, you have to find, and then test, this on real
+> hardware before we can take it.
+>
+> thanks,
+>
+> greg k-h
 
-Thanks. For now the ports work fine through 8250_pci with their
-interrupt, and I attach the device on the other end from userspace.
+Understood. I don't have access to real HVC hardware to test this on, so
+please drop this patch.
+
+Thanks,
+Elkin
