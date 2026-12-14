@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797225591;
-	b=l4ATP9suA61uSgwP8jP0O/geT0COvHYvWdjBoWohilTBx44k+bCspZ0E0O/6IwYKeJTf
-	 Woddcasu/9sK/8dBFWBe2ZKnr8ZiDxc7SMoWtE1UgVRefupcSWczyU2VvgcnmsacyTGWD
-	 xOOGghByBqxBId9hJThIbU6i+qiJPLDWvVgYRjzBOVyxuJ0IibiwBHrM73uR9nL/KKMoM
-	 Qk1x6DuEN2tgrUsEQC17pNa9pA57MeHvYBTa/yAlPCbRQGDRcefd/FDJxPMyICU8qJtIQ
-	 cCaEJMzkxr6vKChXmz6W+Ig5giTDNUMy3CX0h1JnWj367rWxx1OOeLj90hwY/9ZO0pQ==
+	t=1797225596;
+	b=gXPgLjPFScBqzd+aHYiNkfBkWGlPxWIdTOtG3q56fXxbUEm/+XIxXJAQlWNgo4usOzLh
+	 yzjo6DKAUThV2T9l0OwULQV77TGpp33UFq8+/YkTDEeKPgmWTKwcHl0gjRWmf0HnQOMvt
+	 mpmxlerVS/OPDeKz6XxeBFAn7ebtHslzofEoaAecgzpSlyDEjyQQJBcIeBrevLCWQ/D1x
+	 hSYs+1d0S+IEL58jo3lxxTFNuMEleq/zVtxj4Q+bVo7L4A3yggO8Aa9yeWywRLiqK8u28
+	 VpjL64PnXNcqZQ3a2hphQ59N0d532WXxLF1IzJvWvth38oyKbcf1XKitUfmbkZu7rBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797225591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225596;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=d8/knoQws9u79WXBgzMRRi27uWtptf4UhsNzjLlvxzM=;
-	b=chT9a1MioVcOjAIIIzliKeHpm+3So8XW2H5TVoW2sD283ExOTN3f8oj6Q1Bcj2tpQtrh
-	 eRF78XaZmUomSyAauZN6ZiaxOWJS6rplX5XL7fJyFZhaK5G8tY6eJ/UYEIGXbCEsuTFia
-	 73Pstaqelc5nA0agsgnmEVWAm6ckRulDxd+8XBBgGr1p4EqjbVCJGN/KX7lTUtM/4tqUI
-	 PQxOa7FZsE2TS7lc1f+WIYU1vbSjY5btkA0PS21HRjxjsgl4joCNuelrG8BCJiPVfaD38
-	 /2W2qkv0qY8m+RvIiOLYUxrhLUFForrdSgxt5GugQod4YYb3/5lIY7rlz0oJNmm5i4Q==
+	bh=3udQHVBTXQKarO1kJVVXQY33CYCY+ATxeLwiWdb5NpA=;
+	b=la6NHZ2lWyYFiL5Kv5bER9/Ik/kUobjjxki/JrzpSOuJsOM+T5v4ukgEKhbJ9/lXEO2g
+	 mfKwHByBSctbR5OGBJ1KVfFaiZrVkXrz8WEE/gtLLT0q9qA8337sXpq/M0nw5BKewclaA
+	 kb+PduLYtyWoCmb74XS2id8OPRPO2xztfOSKINlED2pZlTKK38pELTELHIXpS0HgXpjBS
+	 AkyTIRlqM6KPgaXfkZQOBkMFdxqW0q+R9wSx2Jm7vnBfZi8RqpQMdUkOsIY/3ss/xklwA
+	 9X1VZlBphuC3Jy03DG0JKWupOQfH9MUpGR233D7IZ3HnGYl5LAB/0Q4zoVMhV32uyDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UI6NLje4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb4R3dYy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138F0606A31D;
-	Mon, 14 Dec 2026 05:19:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B361E606A31D;
+	Mon, 14 Dec 2026 05:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UI6NLje4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AA231F00936;
-	Mon, 14 Dec 2026 05:19:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gb4R3dYy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFFD1F01563;
+	Mon, 14 Dec 2026 05:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797225590;
-	bh=d8/knoQws9u79WXBgzMRRi27uWtptf4UhsNzjLlvxzM=;
+	s=k20260515; t=1797225596;
+	bh=3udQHVBTXQKarO1kJVVXQY33CYCY+ATxeLwiWdb5NpA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UI6NLje4C0iF5aZY74/wcVE0usml2hGJO2/TTjJ6cGGiO4YgcXD0e1CtgPYt7OrFq
-	 Rbqs11jtHz9zv5Kp3F3nvC9D5yBxQDWFeQNP8hBOm0nvytXBdt71iIR1fvRxw1k6Km
-	 QzmDpTcsXXH6iSqUCdb6j2CiLGPK+WMil9Hc8Mhp2++hEBRX0h99FKvqR70zYxWGy0
-	 i6eFZdvoSVdiSh5XeZT0nNpDh61oG2jcfIojSZjSuw0ye1ujx9XVQaxVLmgE8BneLz
-	 IkSIOAEaMlRziTgaWTat9t9MATHMuqyGvQhiDDbsZtA33RABgbIxr49apTrw+KRXks
-	 R0w3dANWSLexA==
-Message-ID: <sashiko-outbox-267836@kernel.org>
+	b=gb4R3dYyqwZhUIyR8ztqkiCUatf/MUrW/IxyF4YipwqpIPcIR4o9qd3yuAviT9Ukg
+	 Pba/q3Zgmc8RwDuP9eiZ/OGdV6NN0KH1K3b164NQspMj0ZNWPbkxVj8uo69b3I8kvn
+	 L+/65Mu3Ie1XnK7jURhaPXhfLUxJuoheXiAlAG35fzZjbyQzszygTQzhdTWS6tm/Jz
+	 ihNPlPzZv2IL26jjPU2wkP27Y6KCPY9QhstT+8cEXZwIsCAFVh6bMcobAJmvAH2GXs
+	 aMdpBQkNpbozJMpr6plRYdUAcPVVNGzMSGVk3ppecZ8Qw0Y7UFXcl1NfuIa+QKa4aH
+	 hG3d1CdnqpBqg==
+Message-ID: <sashiko-outbox-267837@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 04/10] ARM: goldengate: Add support for the CS75xx
- SoC family
+Subject: Re: [PATCH v11 07/10] tty: serial: Add Cortina UART driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Fil Dunsky" <filipp.dunsky@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-b4-cs75xx-v11-4-982af5114756@gmail.com>
+In-Reply-To: <20261214-b4-cs75xx-v11-7-982af5114756@gmail.com>
 References: <20261214-b4-cs75xx-v11-0-982af5114756@gmail.com>
- <20261214-b4-cs75xx-v11-4-982af5114756@gmail.com>
+ <20261214-b4-cs75xx-v11-7-982af5114756@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,77 +60,113 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 05:19:50 +0000
+Date: Mon, 14 Dec 2026 05:19:55 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ARM: goldengate: use secondary_startup_arm() for Thumb-2 SMP
-  boot
-- [Medium] ARM: goldengate: missing MMIO barrier/readback before wakeup
-  IPI
+- [Medium] serial: cortina: TX empty IRQ left enabled when TX is stopped
+- [Medium] serial: cortina: single-digit min baud overflows frame_time
+  and stalls console
 --
 
-commit 55709fa27dd92782f607769f04a07744b18daaba
+commit c46a2dd8816ed8dd9fd718126a7ebcb8d7e94887
 Author: Fil Dunsky <filipp.dunsky@gmail.com>
 
-ARM: goldengate: Add support for the CS75xx SoC family
+tty: serial: Add Cortina UART driver
 
-This commit adds Kconfig, Makefile, and SMP secondary CPU bring-up support
-for the Cortina Systems CS75xx (Goldengate G2) SoC family under
-arch/arm/mach-goldengate/.
+This commit adds a serial driver with console and earlycon support for
+the on-chip UART found in Cortina CS75xx SoCs.
 
-> diff --git a/arch/arm/mach-goldengate/platsmp.c b/arch/arm/mach-goldengat=
-e/platsmp.c
+> diff --git a/drivers/tty/serial/cortina-uart.c b/drivers/tty/serial/corti=
+na-uart.c
 > new file mode 100644
-> index 0000000000000..d9285297bf670
+> index 0000000000000..5df74d997eef1
 > --- /dev/null
-> +++ b/arch/arm/mach-goldengate/platsmp.c
-> @@ -0,0 +1,72 @@
+> +++ b/drivers/tty/serial/cortina-uart.c
 
 [ ... ]
 
-> +static int cs75xx_boot_secondary(unsigned int cpu, struct task_struct *i=
-dle)
+> +static void cortina_uart_tx_chars(struct uart_port *port)
 > +{
+> +	u8 ch;
+> +
+> +	/* A priority byte still needs the IRQ if the FIFO is full. */
+> +	if (port->x_char && (readl(port->membase + CORTINA_UART_INFO) &
+> +			     CORTINA_UART_INFO_TX_FULL))
+> +		return;
+> +
+> +	uart_port_tx(port, ch,
+> +		     !(readl(port->membase + CORTINA_UART_INFO) &
+> +		       CORTINA_UART_INFO_TX_FULL),
+> +		     writel(ch, port->membase + CORTINA_UART_TXDAT));
+> +}
+> +
+> +static void cortina_uart_start_tx(struct uart_port *port)
+> +{
+> +	/*
+> +	 * The TX empty interrupt only fires when the FIFO drains, so prime
+> +	 * the FIFO here. Drop a stale TX empty event first: it would fire
+> +	 * at once while the FIFO is being filled.
+> +	 */
+> +	writel(CORTINA_UART_IRQ_TX_EMPTY, port->membase + CORTINA_UART_INT);
+> +	cortina_uart_ie_update(port, 0, CORTINA_UART_IRQ_TX_EMPTY);
+> +	cortina_uart_tx_chars(port);
+> +}
+
+[Severity: Medium]
+Can cortina_uart_tx_chars() leave CORTINA_UART_IRQ_TX_EMPTY enabled while
+transmission is stopped?
+
+When TX is stopped with bytes still queued in xmit_fifo, uart_send_xchar()
+sets port->x_char and calls cortina_uart_start_tx() since cortina_uart_ops
+has no .send_xchar callback.  cortina_uart_start_tx() enables
+CORTINA_UART_IRQ_TX_EMPTY and calls cortina_uart_tx_chars().
+
+Inside __uart_port_tx(), port->x_char is sent and the loop exits on
+uart_tx_stopped(port), but ops->stop_tx() is only called when xmit_fifo is
+empty.  CORTINA_UART_IRQ_TX_EMPTY therefore stays enabled, firing spurious
+TX empty interrupts once x_char drains or after console writes.
+
+Calling cortina_uart_stop_tx(port) after uart_port_tx() when
+!port->x_char && uart_tx_stopped(port) would keep the interrupt disabled.
 
 [ ... ]
 
-> +	release =3D ioremap(addr, sizeof(u32));
-> +	if (!release)
-> +		return -ENOMEM;
+> +static void cortina_uart_set_termios(struct uart_port *port,
+> +				     struct ktermios *termios,
+> +				     const struct ktermios *old)
+> +{
+> +	unsigned int baud, div;
+> +	u32 cfg;
 > +
-> +	writel(__pa_symbol(secondary_startup), release);
+> +	/* No hardware flow control or mark/space parity support */
+> +	termios->c_cflag &=3D ~(CRTSCTS | CMSPAR);
+> +
+> +	baud =3D uart_get_baud_rate(port, termios, old,
+> +				  DIV_ROUND_UP(port->uartclk, CORTINA_UART_DIV_MAX),
+> +				  port->uartclk / CORTINA_UART_DIV_MIN);
+> +	div =3D DIV_ROUND_CLOSEST(port->uartclk, baud);
+> +	baud =3D DIV_ROUND_CLOSEST(port->uartclk, div);
 
 [Severity: Medium]
-Should this pass secondary_startup_arm instead of secondary_startup?
+Does passing DIV_ROUND_UP(port->uartclk, CORTINA_UART_DIV_MAX) as the
+minimum baud rate allow single-digit speeds that stall the console and
+overflow port->frame_time?
 
-ARCH_CORTINA_ACCESS depends on ARCH_MULTI_V7, which can be built with
-CONFIG_THUMB2_KERNEL=3Dy.  In that configuration secondary_startup is
-assembled in Thumb-2 mode, so if the ARM-mode bootloader branches to the
-release address without Thumb interworking, CPU1 fails to boot.
+With a 24-bit divider, TCSETS2 with BOTHER can select baud rates down to
+9 bps at 150 MHz (or 1-3 bps on slower clocks).  On an active console,
+cortina_uart_console_write() polls with port->lock held and IRQs disabled,
+stalling the CPU for over a minute per line and triggering softlockups.
 
-Passing secondary_startup_arm handles the ARM-to-Thumb transition and
-resolves to the same address when CONFIG_THUMB2_KERNEL=3Dn.
+On clocks of 50.33 MHz or lower (33.55 MHz for 8N1), baud <=3D 3 also
+overflows the 32-bit port->frame_time in uart_update_timeout(), truncating
+polling timeouts in cortina_uart_putchar() and cortina_uart_console_write()
+and dropping console characters.
 
-> +	iounmap(release);
-> +
-> +	/* The secondary core waits in WFI, wake it up */
-> +	dsb_sev();
-> +	arch_send_wakeup_ipi_mask(cpumask_of(cpu));
-
-[Severity: Medium]
-Can the wakeup IPI wake CPU1 before the posted write to release lands?
-
-On ARM, writel() orders accesses before the store and emits no post-write
-barrier.  Neither iounmap(), dsb_sev() (dsb(ishst)), nor
-gic_ipi_send_mask() (dmb(ishst) before writel_relaxed()) orders Shared
-Device writes or drains the PL310 store buffer.
-
-If the SGI wakes CPU1 from WFI before the release register is updated, CPU1
-reads 0, re-enters WFI, and __cpu_up() times out leaving the system running
-uniprocessor.  Reading back release with readl() before iounmap() ensures
-the write has reached the register before waking CPU1.
+Clamping the lower bound passed to uart_get_baud_rate(), for example
+max(50U, DIV_ROUND_UP(port->uartclk, CORTINA_UART_DIV_MAX)), avoids both
+the frame_time overflow and multi-second console stalls.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-cs75xx-=
-v11-0-982af5114756@gmail.com?part=3D4
+v11-0-982af5114756@gmail.com?part=3D7
