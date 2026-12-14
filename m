@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267597;
-	b=Qbct0k1mYyJpqSLpoZqJhr2Zt2ZY/uqfcD4T+I+ujyAvSSljA8CVL06JeLihEuQG1OAq
-	 jfnmLYTaE59XCs5nmAV0yC4beU/2uYuAdeazRL+yfdCBvRFzO4ds99s0NB2ZiF8DMMAyW
-	 q3YiGzY2PmP601gakI5OWgRF2d2YReMLuWRmQsKdLGk7Yk7fKJJ+N0lVFO5N+OA4xdR5G
-	 kpHwDVWmBZuQBwaqCGSBNWSDWFvaVwXT732gWqssvd7i4iD9zR17XtcRU5CuUp5AEC5w7
-	 iBdr8P2vR41kYFibRyn9g18S/leDHkF9Ewx+l7z4xgyIpHYyjb+3LRUMlXndbozQAtw==
+	t=1797267601;
+	b=qZqOK9arrihnomysn0vIAoR+gwf10OOZuWDkri5njEb1CcXPU/TGffBykBHqRf/qPzwM
+	 EZTxjueaPKz4wcT+/F4Vv6eAmgrkFQ8BE7G3TPgIv6YeFK0P00X4JEpWGbTuYbZJdThP5
+	 96qxUBI012e7V0+AqgMUmfaS2clQSSeRI8VAlUdOscy8IfPl+dosv1TYNwD/4ugV0C+go
+	 /8rhNET5My1Fcb0GecjXC4JtLQfyslpkaTg3mVhcX2RQBh5bvzJJF3oodX1xaH6Mvuouq
+	 KzGvdTcIzxjuAsf1DfQExrvYm2Ghy+E2CGWSiwIr78ju/yqN/egw4BUejw5tqpuRpLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267601;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fELJyI3Ov9TizjP0DjdZj8cMrXfTJ2RDz700vZD7kE8=;
-	b=BkQyx0bcIKH/ReFIYBRj1xyXbANrWb1T7Dnq4U/Dpc4GBdZc7v4oUJw5l83VmdAQH4Rm
-	 6Ibw9WUBN3136FBOCWfkSxV5rcQ6JXIm8DoZTp7U/DEijVLTzj7hTNytzjWoTqlNWC5ZA
-	 U0OOE5l739jaakoRSHrSa7xzqmIkD9HoBw/n/VeZlHA/v5MF1mrHQIDFzMujXbJipzUNR
-	 c98YdRBdCjiCT0gO/0WNnmZTuWUK/zGdpAkmXVKrDojMY++8k9SKMBcud8iuBWewgpRlB
-	 ibi7Qqm7OJreipFJOprpVyE3wT0PY1fske+8A6a1CpQT4RmO/W6jsipUu7g9Qr1ZLfA==
+	bh=v071jHo/yByh1+HzjjVVtP9al8N4dvv5tLLuNvAzaP4=;
+	b=qWofyAVTdeZuZ5vWArTsKf0+3WF5EdkCvBARtKU/xoTXcK5AVkb0P5zV3ozb6uxJIGCu
+	 kAalhmmbrDsLRVKjaMZFIzCH/G9sNlEJj35N8TG0CGuFEeKOh/RJX7BA8VMMGwY9mgLU3
+	 9fnyqhSHHi9h7g4K0Ba37oJT3UJV+zjmh+PuIQjFoiAQvKQcL0/VGVyUAsEVhe+aIPHvu
+	 Bthogkj7t3RsGVXy8LJ7bZbd2h7kGFL+FNMV/4IjW69BlXfwwbCVF4GQweVYZHU/hNItX
+	 RVTk1nOEVKhqTAMKo+Ou7NQxffsQGAkp3ExdtmxdLXgBYzmX8XHA+1tkgfPdEQF5CDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oU9fwxLi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qhvohqt7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA28D606A685;
-	Mon, 14 Dec 2026 16:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48893606A33F;
+	Mon, 14 Dec 2026 17:00:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oU9fwxLi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DB7E1F01564;
-	Mon, 14 Dec 2026 16:59:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qhvohqt7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E67A1F00936;
+	Mon, 14 Dec 2026 16:59:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797267597;
-	bh=fELJyI3Ov9TizjP0DjdZj8cMrXfTJ2RDz700vZD7kE8=;
+	s=korg; t=1797267600;
+	bh=v071jHo/yByh1+HzjjVVtP9al8N4dvv5tLLuNvAzaP4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oU9fwxLixCGxI9UUOuyKyxcmzB+a1+hRNpoJlJ36h7NzrQQxNwF+Ho0y2pdf/JYWm
-	 efDYsqsQHF3KRq0cHV+s0/y7khmCz5T3Y0u+eTqzB1NTOqYVw2xp4nqpN1XLYzuUC0
-	 dVZzffQzcjUSp5TTxIuX69nATogATaWZnBhpAPC0=
-Date: Mon, 14 Dec 2026 17:53:37 +0100
+	b=qhvohqt7b5FVZ1rW8muL/sSAcXW5PQdH6gJtXwzH0+qy3xw+C8ykoFNdVgn32C+w5
+	 KIGW2njVqInikRu4gBS26GpHYz6Mljc2alwWUtqZPt3fNEPSJjQXN8PLWmnTRWHQ/4
+	 DUsufxRjS1zseu5Zk7l5aW6X4o08Re6kvemTbjNc=
+Date: Mon, 14 Dec 2026 17:54:38 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
-Message-ID: <2026121420-ice-parcel-6020@gregkh>
-References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev>
- <ax0FbCZrYomZaZlt@ashevche-desk.local>
- <20261213212818.21672-1-joseph@telaak.dev>
- <ax-ygBnSd5hm7Uy9@ashevche-desk.local>
- <20261214093152.59086-1-joseph@telaak.dev>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com,
+	syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] tty: n_tty: hold termios_rwsem in
+ n_tty_lookahead_flow_ctrl()
+Message-ID: <2026121421-replica-jailhouse-258e@gregkh>
+References: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,20 +61,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214093152.59086-1-joseph@telaak.dev>
+In-Reply-To: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
 
-On Mon, Dec 14, 2026 at 04:31:52AM -0500, Joseph Telaak wrote:
-> On Mon, Dec 14, 2026 at 11:10:24AM +0200, Andy Shevchenko wrote:
-> > Wait, it has ACPI tables as well as DT? Or I didn't get the last part in the
-> > parentheses about ACPI.
+On Wed, Dec 02, 2026 at 06:08:54PM +0000, Jiayi Zhang wrote:
+> syzbot reports a data race between the XON/XOFF lookahead and TCSETS:
 > 
-> Yes, both. The firmware's DSDT describes the PCI buses but not the
-> UARTs, so the UARTs come from DT, where a serdev device sits on one of
-> them. Their interrupt is a PCI interrupt routed by the DSDT's _PRT, and
-> a DT node can't refer to that, so the ports have no IRQ and are polled.
+>   BUG: KCSAN: data-race in n_tty_lookahead_flow_ctrl / tty_set_termios
+> 
+>   write to 0xffff88811a4798e0 of 44 bytes by task 9666 on cpu 1:
+>    tty_set_termios+0xc0/0x900 drivers/tty/tty_ioctl.c:335
+>    set_termios+0x36e/0x4b0 drivers/tty/tty_ioctl.c:516
+>    ...
+>   read to 0xffff88811a4798fa of 1 bytes by task 9026 on cpu 0:
+>    n_tty_is_char_flow_ctrl drivers/tty/n_tty.c:1196 [inline]
+>    n_tty_receive_char_flow_ctrl drivers/tty/n_tty.c:1217 [inline]
+>    n_tty_lookahead_flow_ctrl+0x1b0/0x2d0 drivers/tty/n_tty.c:1492
+>    tty_port_default_lookahead_buf+0x91/0xc0 drivers/tty/tty_port.c:59
+>    lookahead_bufs drivers/tty/tty_buffer.c:435 [inline]
+>    flush_to_ldisc+0x28b/0x350 drivers/tty/tty_buffer.c:505
+> 
+> and a second one between the lookahead and a hangup:
+> 
+>   BUG: KCSAN: data-race in n_tty_flush_buffer / n_tty_lookahead_flow_ctrl
+> 
+>   read-write to 0xffffc90002eed270 of 8 bytes by task 368 on cpu 1:
+>    n_tty_lookahead_flow_ctrl+0x52/0x2d0 drivers/tty/n_tty.c:1483
+>    tty_port_default_lookahead_buf+0x91/0xc0 drivers/tty/tty_port.c:59
+>    ...
+>   write to 0xffffc90002eed270 of 8 bytes by task 19255 on cpu 0:
+>    reset_buffer_flags drivers/tty/n_tty.c:322 [inline]
+>    n_tty_flush_buffer+0xa8/0x180 drivers/tty/n_tty.c:350
+>    tty_ldisc_hangup+0x77/0x480 drivers/tty/tty_ldisc.c:699
+>    ...
+> 
+> n_tty protects the termios and its buffer state with tty->termios_rwsem.
+> tty_set_termios() replaces tty->termios and n_tty_flush_buffer() resets
+> ldata->lookahead_count with the semaphore held for writing, and
+> n_tty_receive_buf_common() holds it for reading while it processes
+> received characters. n_tty_lookahead_flow_ctrl() reads the termios
+> (I_IXON(), START_CHAR(), STOP_CHAR()) and updates lookahead_count
+> without the semaphore. So the lookahead can see a TCSETS half done and
+> start or stop the tty on a character that is no longer a flow control
+> character. Its update of lookahead_count can also undo the reset done
+> by a concurrent n_tty_flush_buffer(). For tcflush(TCIFLUSH), tty_ioctl()
+> first empties the flip buffer, and the ldisc flush then resets the
+> count, so a lost reset keeps counting characters that were discarded.
+> The receive path then treats that many new characters as already
+> handled by the lookahead and skips their flow control action.
+> 
+> Take termios_rwsem for reading in n_tty_lookahead_flow_ctrl(), as
+> n_tty_receive_buf_common() does. Both are called from flush_to_ldisc()
+> with port->buf.lock held, so this adds no new lock order.
+> 
+> Fixes: 6bb6fa6908eb ("tty: Implement lookahead to process XON/XOFF timely")
+> Reported-by: syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=0479f67e520e4910d370
+> Reported-by: syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=2430ce6b487fe0119d03
+> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+> ---
+> Both syzbot reports are still in moderation and were not sent to the
+> list; the Closes: links show them.
+> 
+> Tested in QEMU on 946d9ed1aa02 with the syzbot C reproducer and the
+> kernel config of the first report. The second report has no reproducer
+> and was not tested. The reproducer runs for 5 seconds and does not
+> turn KCSAN on (the config does not set CONFIG_KCSAN_EARLY_ENABLE), so
+> for the test it ran for 9 minutes, wrote "on" to
+> /sys/kernel/debug/kcsan, and filtered four unrelated races
+> (move_linked_works, queue_work_on, process_one_work, ksys_read).
+> Without the patch 5 of 5 instances reported this race within seconds;
+> with the patch none of 5 did. Three of the patched instances later
+> reported a race between copy_from_read_buf() and
+> n_tty_receive_buf_common(), which this patch does not touch.
+> 
+> AI tools assisted with the analysis, the code and the changelog.
 
-You can't hang platform devices off of a pci device, sorry.  Please fix
-the firmware to be sane.
+Please delete the changelog, as it is unreadable, and write it from
+scratch in your own words.
 
 thanks,
 
