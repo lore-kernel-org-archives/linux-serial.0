@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237760;
-	b=3DBDUeH/zOl5/FxOg4uLaunPYkWyn7aKq6b5LVUs1NWVKGUKc9TWEwpnpZlqvMoi/C7x
-	 ideixncNsuNHmflmRVitvrdOXyIywGI+NSMSm8HTwWHUaXHanUVyl6bxw8GUg+XJAHBW7
-	 Q6UzcBrRQFXen14bqT0S3FTRtJsiI5II5ZqeKgRSNKJlNH/2IubrUzs4niViY7OV/ghXX
-	 CCStfonBqPSz4TjMB2D4EggbRAgHEHVBeHh9gN62rp3Rx5ypiJP5o78ttjfRb3a1yeeKY
-	 0nUuGFzCJJuJSjO8yp6vVMNMOyL3Qm2+sWZDCQksfgr+F/TkM6dwnhc3BrQa0v79QPw==
+	t=1797238517;
+	b=zR0DAGU9hkhACCwTe5POz8CsoK9S3I2cgUKWTxUYwl1jwyqz360DdSmrTwKwFKuSsQEN
+	 9NL5ku6NpyJehI/5DASG8slUiMKgLy7EyeNqGqjukT8DQN53wPApoJlJFAPTWWLKyiYvL
+	 7T+qE/vJPAlJYb7GjecHW9Ejm9lWSayCFYOrUAysXzbVv9m0xtM5WniQYuNude+p9yirb
+	 xhIq3gF5EMw1eRybU0haeUxGNqKWY1U+dAFy/fomP/0QaOa034DW8uNGrNPmlsEMZGBOv
+	 gi+x3KkCFsAKajJsebMdc/BhG1od9AZrP4eCOgcxmQ74oNSMgpsniaHlKRffgv32B1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=yxai/9fe/MqKas366O2X7q13J+ej6sl5CPG1CLyv7wE=;
-	b=JcmVkULyOyXEpDIAMKzlN3z+zC3QCqeZmh6n3mM/NbTPtka3WTTQprsWTy9npPUTmT80
-	 6JMekdlpBIp0JNivXgonVpRrEuHG1i/V9XES3JKvnLkEW5VcU1j24CeV7S627kF/0x0FY
-	 jE2OjSIxWx2Jw9kxH8S6Up0Jv/513gYx1j4Omov3YhiHA40N8K2z8P61mDsIoFvP7Ck+9
-	 x7FO6FzyfQC1FNxcKWgCU57KR5F99L90PsaGiC2B9d6GE/lnn9u1L25gayhexEjq6kxx4
-	 rQtQeMGtb1/enk8Vni4N2ja2zX7fpFB9LWWCyB3LNyfe7cJXTywiQLVAKDJiJ8bYTkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238517;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+tPxgkExSfiaEXEJlSa5eW38JoDDUSu/1V83mQJ5y+I=;
+	b=ln4F3Md5ZAXt5zOdzJyPs1aMD9svNml6Ltm/IXxC0edU5U9mUy62fxnuI2Sf3cI0q0in
+	 4YtOQ8LeTHNKiMKqj1wewTbw3+7azHrfv3kdieWn5A2vnddAM7p+oseaxw4Md8we81Y4R
+	 8tURuGF1+NWG2/HAsMV17Q6ejxu9GV6vusG8gXbIK0jpUI+LZvEyUzeS2FVoIe549xCGm
+	 AvXDMYR/xUlsfEoG+cTg9elUNwVRLhFPG/b9BYx2lw+kEmgS41M2tgi9GjpkGV9YoPjdH
+	 CPweeBi/eaUPxI/dT/GKS4GLXxrVL8FM9KcwqraxnWyPRPAblaiNiIWnqF+YT1VNygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+V6Uma7;
-	arc=none smtp.remote-ip=209.85.161.44
-Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm7QV4UN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A21B606A6A1
-	for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 08:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A21B606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EE1606A32C;
+	Mon, 14 Dec 2026 08:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+V6Uma7
-Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-717080a2d50so4053757eaf.0
-        for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 00:42:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797237759; x=1797842559; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yxai/9fe/MqKas366O2X7q13J+ej6sl5CPG1CLyv7wE=;
-        b=Y+V6Uma7yFrq5mwaEqm1rIdJwOvb6QMJRxrBFLib//IIh8P9XP/PWyBqZcQ0eMasrE
-         XTQ6NRIlzTt0FjPNGBWTci0YVYy9JphRmo1nyLUxqLOA/EufS8RhZaLBSsXOdKWmBFJw
-         NwXPmTSNSecfwDFu7AGGnUIRPOz+YubJNsHJrDiIbw2rKvpX5upFwwRAVU+6/gBEvrA8
-         8MFe7cxeqaP1miNQKVvTLdj2YkJtaL63Pn1cXuZA43/XUKZsCRYKG8HNJVZeG1nBqQcu
-         Q3N+4sWsY8bXozgaSle6npGmaAuLfUpx11cYlqoI8TEI5aSn9nEfRjDDGeIy1ll4olhX
-         gbNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237759; x=1797842559;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yxai/9fe/MqKas366O2X7q13J+ej6sl5CPG1CLyv7wE=;
-        b=lYBJQp5xmgA6Y6qvQllQD/AjPATrYSro1nFejVybHkpWWy/d7FAX0MHlhvt7MCe4y1
-         w3PkJ7Rs6LwlmK4NNlqdnDwlas6U1wdPfe1SXlZsSXq0H2UNHqfvGQZ5+89lmwPJuxhM
-         gAaATKyoO421Za2yhO00zE10FyD0RDp/65QSM16OkW47zAqHMvutw1eD1bI9yqA/Mfla
-         RqY+TbTkXUqw2AsmvrJL7MhfoKsxgLpK7ebUhmGh8u7sRR57Ga4cITYH53Jiw8OQ7wJt
-         2VyxFUtowIb9aLSLoTE9E44OjjJAZTUy0p5Jqf1aM6HCb/mDyuz4UWczqnijh95+8zk7
-         rq1w==
-X-Forwarded-Encrypted: i=1; AL+hErF+29Rr20uaE3nIyVabzA/hEl7bFzplTIPgntAM37hYAb7GjO666ZyDuNsZssqqvKIUeDSMWR22lSM7SEw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5yDLMxs6soqbTWuUht6BbNnkRhKzW+1UnHV4EnUnP9dqCeoRD
-	kaavvOeHcbPIOBC0oMzpRn/n2PZdqXJDVLImUwP8HcwdkdsVDNskFieo
-X-Gm-Gg: AZFdTZfNDbuUbbflsf4S9hmksexwMYJTYWYcygUbaZxM2ZSF+SolnRYgAKwHGOhuUdI
-	F2v8aJRM2iRxgVyEc4A4fagoy6UZXNs590We0dfO9GaSgP9u6EsBCv6WYtc//KisMyMmXKMiTOV
-	iMtM5cCFb8xuwsqCWybRJ8RyxENEGoIAdo/0BpkKTRQYWXyJAp8zgQZQMDYAMsQEmEDgcy5gIpF
-	p2KdQvLrUUixs14UvLWvei9nDiJDw4dXgS+5ZALUid8UdfWpEsafGAoo7iyI38IJATZ3oW6F3Py
-	9rdaXXncFnC/NSkZcQxh0ESi5qV1nc8Ljy022KlTF7yTE+Vh712NS8WtOO63o0BC5N2VHP8CXbt
-	rqFZcrLeMqAeEW45jRsLxuKzc/KQhPdmcuSxzx3zo4OgWYFB3TSPStloY7mM1LazHbyA0AaXhMA
-	SqEALL8NB3dWV1Ew3yny+s1mgSh/2D3IBAKk7bjv7oxh/9xydzVjtfxGlL+HcDbwMbtNyE06Ikd
-	QukrxpplLUpnPakGWkDcu17ojMwf99fkcXmPbX0bScX8s/DMH6HmkC3cgSfDrTEFMa9XZ9RRqNQ
-	L2rP573mNhmROhAoMRWkUOBjyexXh0+UyUvwQpY1uUbMeBM+XKJPjO8+wmvrGk1DjVO/0pgJkQa
-	Br2NUmdq2lxdHKaut9pK2ZeO6wvonvCH6a2c1AMP42xwK7EqK7orI093dZdFEhTnuz1qp3Cl67C
-	crPOav9mGBrPRGcIkrGzpejXBJI7HmQrrO63BoxQgqAii0pImvcF+etHo0CuI1XEouWAB2EfDk4
-	0mt
-X-Received: by 2002:a05:6820:290f:b0:71b:8238:4e19 with SMTP id 006d021491bc7-71c621f19fdmr5813679eaf.5.1797237759580;
-        Mon, 14 Dec 2026 00:42:39 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5dac5283sm6852446eaf.6.2026.12.14.00.42.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:42:38 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 14 Dec 2026 01:42:27 -0700
-Subject: [PATCH v13 12/12] serial: 8250_dw: configure RX trigger thresholds
- for Octeon
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dm7QV4UN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BF701F01563;
+	Mon, 14 Dec 2026 08:55:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797238516;
+	bh=+tPxgkExSfiaEXEJlSa5eW38JoDDUSu/1V83mQJ5y+I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Dm7QV4UNpBhbNyHdBJczwYBVHelQOx7Ijq0UXbUt7r8+jdUHZAD8HWdl3P3KdaPXy
+	 tYUWHxwEkxWgyM/jae4akJaQMDie8uZ9KErsJKlLU/cpWotS19QWKP0qKD8cqmqUER
+	 WoAwyHemDgNO9SXTJKjQO6ETHHJjdmQC+Stfx2uplzVefxkq6IuX8O9TpE1EsHWxsI
+	 iO2EHbrufPcxJP2mD8Xk927Y0uOFgWHbJe7KNoO/4d+f1edJQ3O75XTOofWEKtzFxr
+	 7+uXbTxqKWQF8xEfef3YwoZObkJZIUkA5V/zzg+hkMHjawGAgq+HJBIf+gormbN7fR
+	 qW6moz6YG5ILw==
+Message-ID: <sashiko-outbox-268164@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v13 06/12] serial: 8250: expose RX trigger controls for
+ custom callbacks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-submit-h616-uart-fifo-v1-v13-6-e5ffcdff34d8@gmail.com>
+References: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
+ <20261214-submit-h616-uart-fifo-v1-v13-6-e5ffcdff34d8@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -95,95 +61,55 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-submit-h616-uart-fifo-v1-v13-12-e5ffcdff34d8@gmail.com>
-References: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
-In-Reply-To: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Christian Marangi <ansuelsmth@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Date: Mon, 14 Dec 2026 08:55:16 +0000
 
-Octeon uses the DesignWare receive-trigger mapping with a 64-byte FIFO,
-giving thresholds of 1, 16, 32 and 62 bytes. Its setup bypasses
-dw8250_setup_port(), so it does not install the common trigger callbacks.
-PORT_OCTEON also has no static trigger table, so rx_trig_bytes is not
-exposed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] serial: 8250: register_dev_spec_attr_grp() exposes attr for
+  PORT_UNKNOWN
+--
 
-Supply the fixed depth from platform data when firmware has not provided
-one and initialize the common trigger table before port registration.
-This makes rx_trig_bytes available while preserving the Octeon port type
-and register accessors.
+commit 76b34d981cb3b7c2398e0f302a2088ec1a7e4e45
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-Firmware can supply a depth for which a trigger would be zero or too
-large for the table. Keep accepting such ports as before and skip the
-optional trigger controls rather than failing UART registration.
+serial: 8250: expose RX trigger controls for custom callbacks
 
-Select DMA before filling in the default depth, as before when the 8250
-core supplied that default during registration. Thus the new trigger
-setup preserves which ports attach DMA and their existing burst sizes.
+This commit registers serial8250_dev_attr_group in
+register_dev_spec_attr_grp() when a port provides both get_rxtrig and
+set_rxtrig callbacks, even if its port type has no static rxtrig_bytes
+table.
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
+0/8250_port.c
+> index 9aefdd2272519..d01e756cb521f 100644
+> --- a/drivers/tty/serial/8250/8250_port.c
+> +++ b/drivers/tty/serial/8250/8250_port.c
+> @@ -3121,7 +3121,8 @@ static void register_dev_spec_attr_grp(struct uart_=
+8250_port *up)
+>  {
+>  	const struct serial8250_config *conf_type =3D &uart_config[up->port.typ=
+e];
+> =20
+> -	if (conf_type->rxtrig_bytes[0])
+> +	if (conf_type->rxtrig_bytes[0] ||
+> +	    (up->port.get_rxtrig && up->port.set_rxtrig))
+>  		up->port.attr_group =3D &serial8250_dev_attr_group;
+>  }
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 4cbcb58cda43..88812607ce0d 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -668,6 +668,28 @@ static int dw8250_setup(struct uart_port *p)
- 	return dw8250_setup_dma(p);
- }
- 
-+static int dw8250_octeon_setup(struct uart_port *p)
-+{
-+	struct dw8250_data *data = to_dw8250_data(p->private_data);
-+	int ret;
-+
-+	/* Preserve DMA selection before supplying the fixed FIFO depth */
-+	ret = dw8250_setup_dma(p);
-+	if (ret)
-+		return ret;
-+
-+	p->fifosize = p->fifosize ?: data->pdata->fifo_size;
-+
-+	/* Keep the port usable even if its firmware depth precludes rx_trig_bytes. */
-+	ret = dw8250_setup_rxtrig(p);
-+	if (ret == -EINVAL) {
-+		dev_warn(p->dev, "Skipping RX triggers for FIFO size %u\n", p->fifosize);
-+		return 0;
-+	}
-+
-+	return ret;
-+}
-+
- static int dw8250_sunxi_setup(struct uart_port *p)
- {
- 	struct dw8250_data *data = to_dw8250_data(p->private_data);
-@@ -948,8 +970,9 @@ static const struct dw8250_platform_data dw8250_a523_data = {
- 
- static const struct dw8250_platform_data dw8250_octeon_3860_data = {
- 	.usr_reg = OCTEON_UART_USR,
-+	.fifo_size = 64,
- 	.quirks = DW_UART_QUIRK_OCTEON,
--	.setup = dw8250_setup_dma,
-+	.setup = dw8250_octeon_setup,
- };
- 
- static const struct dw8250_platform_data dw8250_armada_38x_data = {
+[Severity: Low]
+Can this expose rx_trig_bytes when up->port.type is PORT_UNKNOWN?
 
--- 
-2.53.0
+When autoconfig() fails in serial8250_config_port(),
+serial8250_release_std_resource() frees the port resources and clears
+port->membase under UPF_IOREMAP before register_dev_spec_attr_grp() runs.
+Previously, PORT_UNKNOWN had rxtrig_bytes[0] =3D=3D 0 so no group was attac=
+hed.
 
+Because serial_core_add_one_port() still registers the tty device for
+PORT_UNKNOWN, sysfs accesses to rx_trig_bytes will invoke the custom
+callbacks on an unconfigured port with released resources.  Checking
+up->port.type !=3D PORT_UNKNOWN would preserve the existing behavior.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-submit-h61=
+6-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com?part=3D6
