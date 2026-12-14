@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797248606;
-	b=EVT/4Y/II0cp53CrG7TgW64JpyNaBDo7SGyZBlmJuqzU9fw3bTO6Hk6aqZK1TLlHkHpF
-	 OHnAV+6KlJ3f6f4BqGgy15v5JlpSjwHXALblf6uT7T06aVbMV4+5FU8gFfPpjBGGgXK3Q
-	 Pxbq99jg84TkEHTodr/7ktwMXsKPiB2GAq87hFy2InIglzS6KqCrGBocN5HqnAojQm+5A
-	 WfXXitOzzPS7bARXcMrnjxagi5ydpMzNq7yEqAE+0GI665z9IDImMJD7Euxxn+6TNM3H6
-	 Cjv/I3Z67mgfkSUSzCJIY0fUaX20X3d/b6nP3ub5s5FEqRKBDeIuDpuue8hJ1lRwiTA==
+	t=1797248603;
+	b=wUP0Zg68bNsUVFa/EBOa3SAO8BlYoqMAn6DBGqFeR2qgs99/jrENv3gIgbyDkACB4ybB
+	 yP07zYKJ/GC7T3F3GUtNhgdKn2ivBfr7Q8z+Zxv3P3xQXZZ+jNyJ1zX9uAe2zm/84zBZ8
+	 XxCMtZtH0szZTTCVQFW0WiccvTQsm6sMG38QWra2dvYMK7W8MXTcX4O90JQ5GIvDkuV9C
+	 UP57e4jUpiBbuDhaQbbHspgB3W5UhoiJKj3zaOioFNTmwJO7RBQNwIMO9tSPE+L5xTAU0
+	 xoVOiFgP1r9qEMTPajvfoSgvfXKmZm7//gxfoToBzfNnERDaEbNDoTKzrwiMkyLo5Ew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797248603;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q5sP7zJDVKsg8tL+CekeKmX0pZ6GZsu9tbiTl6q7uqI=;
-	b=iF4c8rWT1eqigBYqMVq5oa+JJIU/uwLSNAaHEOh+YyfissIgkAgYIQoKOhOnumh3owP3
-	 7ZfJn0GiOHU9mnd0Pev+ozjss+XgC0mxtHMSX55aqaEn00GmLKuVn5PpQTPFXzRd4q9Wr
-	 bfZ3UX8VLyh5YkFCFx5H4FThi2LzTwdicYANkHQaJCep6MLxsRKH3Fb1wjVsTRO7LlDW/
-	 fry+PqPMtq2cv8Wo2YGI+q58syuugaP4kKu7hYxg9Kq5IKkXaFVRtDUwESpZ84Gwqeg+o
-	 Tf5KRCwlW7pWtc9W7Dw+tdtAJNElvBM5SoC+/iUqUFAhAtZ4TJHyeF37MEIRGMtZhYA==
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=VMZZaYjxAsNk+aIsMMw7wg9+anqipnDz8dl+A17D+zw=;
+	b=dDUb/mRnbC2BfqkShNY1gjdGcnBcqueZgf/usLq0aBAPuFJK2SgVtd1bF/gE2YbL9kP0
+	 orYoeG+Wf36Yob++dxNNCYG7owDGosuQzpQh4QhjhKe8SOJAgKY6oCqW49Y+UxQuM80eX
+	 Opeh+Jf+ifhy5P21Un3b64SsSUwnsivvM/g6zeKWucllm6JfVtYxYWgREtA/xqCTLT2sl
+	 9rn5fbNduxEGg0QtLNd7480GeFIodmR08xzGZM6iwXqUHYeqVt7iCAWtHxMyXhr2ZxgEv
+	 Uki15GGiDRT88JBC4TkR62+mE7dG6Pg94N2YzZEnpvPxkQTC5HyLrVIn+4lZlCkE6EQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HGl/Fs+N";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1vho1v+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1134F606A6A0;
-	Mon, 14 Dec 2026 11:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A7B606A336;
+	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGl/Fs+N
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1vho1v+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797248605;
-	b=SaHq3ENvqlsf2fc1YDfiA7hRCM/XZqlygDs3C8ZVbTqQKPO7vbF41h3MqALL6aKjUZyy
-	 zigdizVZGolR8jJvT+SpSpRnyEGIPLwLZzrXOqSIFNLCcVOqpeVRKkfEiL/SB+5bYh9BB
-	 zPdaotzLiaNGCRWc5AKA+dYDjL1hMGF9FurGFgurs+3yMvVmjbpyPFVP7zez6Vdgz9dXU
-	 dIsHXw82lo6Dv+MRrfLaclk86Fm0aHtopdV+dJU41ZPgBAelqvdNnMD+u0U5c2dgEp4im
-	 U0NeW9b0XDWcdmZ2CkWyeW6jHD6uQ16eoGgIyRmxLhpUMrqiJYPQLRghAOKjurzoOWg==
+	t=1797248603;
+	b=ndpLYJ5dur2s2IOo30tt0jD46foJxMygNS9HpM83YfcU0f/1bL98mpf5+Q7Ec7nrBIGl
+	 ZIjt3q4+tJMi92xMc6Jfs7oroc/KXHkziVQ1lpqLtsNYQkdi9PJGMnCQAGEDPS54+dX39
+	 mnI1MPQ2sJitZemiHazhLDBPJcWvZZiCsQ1PxNR/EM99vLOqQgJYoqPbX7eBiim5cQzcP
+	 qHWvYN9AlfhaMCy0ojl10h58helPvPUUTp9e/etTBC1KpxALxZIP4COSq7EP1ngSNZ3zg
+	 AM4ccBkBPzQZFV7vrr1OEDTE3yezeveOBBGcMzco6oAKIke1OWEYRasfwG5XUhmKO+A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797248605;
+	c=relaxed/relaxed; t=1797248603;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q5sP7zJDVKsg8tL+CekeKmX0pZ6GZsu9tbiTl6q7uqI=;
-	b=HZ5LAd+rWATZCoSgV6EXLj4KZZ2swioG8dVL+oFULBKcj5srig7X0H8XR/4s39MTez/w
-	 uBmXH6+yo/L37nqZlEmH1mGu/x1XeNrGfYymfk2NDUxu3NTFEhzQsSQqfpuo3HgWELg0R
-	 KhXM+VRo6bvtS8OSVpTsbOc39ekBgIyFUBqPzKIHy78myFCV1I1wKISN9Uho4jBeRnB4R
-	 VA3ZakGomPa9VaR0uNb/iQm9zKb9m6gmrPmzz5o/cLmXCvE2/Fx8ruLeiu0Pg0Qlvt6ch
-	 Y/f7Ms/RJ5Md3197PRzHF7mfv4gjC2CIinmgyKkOFohKL5UgePGDChYFuTohYErdx3A==
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=VMZZaYjxAsNk+aIsMMw7wg9+anqipnDz8dl+A17D+zw=;
+	b=XJhu3JAeKlXxSc4y0WeCE1RrCDF586YD3J7ZYfao7O6CgGegKea+psAEn52DVX1dkpqS
+	 FOuxcIJu9+kQUOLSVRs1G9FPDBrjK0T46fjqikgW0gwCZ70hSY4dsOUYU+yjdy6Psmry/
+	 QbaaV1FPtJbJR4z8rLhjd2V4vh0W5iu/4gnT56ZSf0TccgxOK9tJ3dw2WTkqVONues1pU
+	 SQZYtfTQBhFag/9q5477sEDCNff+2GZOkfSLNaBWfvRwTue+NbyNAh1E9qdwTTXyhoiyk
+	 b4VIB+/olE3Sv46jFssIvYtRPlctSPtIbdQHOijBxtcgS2j7RdtUtgJVRf0uOY9wH5Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9EE7E1F01566;
-	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 252011F01564;
+	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797248605;
-	bh=Q5sP7zJDVKsg8tL+CekeKmX0pZ6GZsu9tbiTl6q7uqI=;
+	s=k20260515; t=1797248603;
+	bh=VMZZaYjxAsNk+aIsMMw7wg9+anqipnDz8dl+A17D+zw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HGl/Fs+N7uaiOWrFzXBLP+tuh0ft2hbWXPvdnYaxilh3ivoysNJSVmvvLJVslvql5
-	 dtsuRJ/JCRnPgLDIoJnIpmuWYcR4DeJRyilXHYogiN+6UAXJI129w/v6KbwrgcwZhb
-	 V6L4PwNYCgBLxrvKTQETO5jUsL550BEX85LvwU3xgKhjGD02sChFzhtNXa060z9VCH
-	 uYOTJUmE5DEElcimV884HCnOBJdIhycZeaZUa4l4aRWDYxKZikaSASFq5SecsW98kk
-	 1lxugxuAVNU8uvhAEpvLjlCbH5FcD1lQtA3A8SJ1+ZzXfIYIzqjk/m/txQm5Ml8M9g
-	 RRv0s3GfrmH8w==
+	b=G1vho1v+7ADRsjmvCOz6daKFK0YV+tTart2sSI0HtOnsUGwameZjYXkggv5mBeqzi
+	 /7JqKALyDUvJP4wgTvJcgB1sqT1JQnqf+OKPB/jbfsoUxq4RBviGQQMHGS+FVuodxG
+	 WdoWmv8dn/CZTIvo/uL/Ci0iOBXiLAwAjeVTSSCBjKmUobyFpDpxrKvFSlGh44KakG
+	 RJLljz8WzyNRRhUoaf676cbgG54xCoczwfPgjdCmz2TzucC/d/wMIlQjEf/Gu0QOKr
+	 6nQHur5XNPxpHSYF1HMde65bfdPhEKqGK8HLkEVbR80oSOn63/CS+7b/Urz58IPsMS
+	 dxgofTD8HOQcg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C00A53B62;
-	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A5F1453B48;
+	Mon, 14 Dec 2026 11:43:21 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 19:43:18 +0800
-Subject: [PATCH v5 10/12] riscv: dts: zhihe: add Melon Pi V1 and V2
+Date: Mon, 14 Dec 2026 19:43:11 +0800
+Subject: [PATCH v5 03/12] dt-bindings: interrupt-controller: add Zhihe A210
+ PLIC
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -83,7 +84,8 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-a210-scmi-v5-10-11697f355c38@iscas.ac.cn>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-a210-scmi-v5-3-11697f355c38@iscas.ac.cn>
 References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 In-Reply-To: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -105,143 +107,43 @@ To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
 Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Paul Walmsley <paul.walmsley@sifive.com>, 
  linux-serial@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Han Gao <gaohan@iscas.ac.cn>
+ Han Gao <gaohan@iscas.ac.cn>, Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=3373;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248597; l=1014;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=oY4cd1y5LBziUvIW+aG4iF3iEAIqMm4nbEZQYJakX5E=;
- b=sTsVuXikNCd00+fIIpGVMygWUI+0vlic8SgnS2KEZkvbU6M6JJeOM1TZomi2GYaccO6SKepey
- QwrNnrx5wKPCypKGlDoaMCMytD1ZwiWCq1CI7Ub1+BjvWR+vcdi0Eb7
+ bh=AEoDt8k53w5dy3iSBlDwYkPfz+bxGBpVIveGLfYHoNA=;
+ b=E8kkZYW+AbmXjad3mDZ65v9dD16X09sA42oqH/lpO8D6pSHxZDo9DpFbjTcFZXkrfZhbaXaej
+ mzNWBhnytNFAObyFtV38mP/xyjlX60s/o9KYAOFNPKidnDw0Zg372Jv
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
  auth_id=1262
 X-Original-From: Han Gao <gaohan@iscas.ac.cn>
 Reply-To: gaohan@iscas.ac.cn
-Content-Transfer-Encoding: 7bit
 
-From: Han Gao <gaohan@iscas.ac.cn>
+From: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
 
-Add Melon Pi V1 and V2 with the UART4 console on GPIO2_0 and GPIO2_1.
-Use serial aliases to preserve physical UART numbering.
+Add the A210 PLIC compatible with the thead,c900-plic fallback.
 
+Signed-off-by: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- arch/riscv/boot/dts/Makefile                       |  1 +
- arch/riscv/boot/dts/zhihe/Makefile                 |  2 +
- arch/riscv/boot/dts/zhihe/a210-melonpi-common.dtsi | 55 ++++++++++++++++++++++
- arch/riscv/boot/dts/zhihe/a210-melonpi-v1.dts      |  9 ++++
- arch/riscv/boot/dts/zhihe/a210-melonpi-v2.dts      |  9 ++++
- 5 files changed, 76 insertions(+)
+ .../devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml      | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/riscv/boot/dts/Makefile b/arch/riscv/boot/dts/Makefile
-index 69d8751fb17c..445edde8f107 100644
---- a/arch/riscv/boot/dts/Makefile
-+++ b/arch/riscv/boot/dts/Makefile
-@@ -12,3 +12,4 @@ subdir-y += spacemit
- subdir-y += starfive
- subdir-y += tenstorrent
- subdir-y += thead
-+subdir-y += zhihe
-diff --git a/arch/riscv/boot/dts/zhihe/Makefile b/arch/riscv/boot/dts/zhihe/Makefile
-new file mode 100644
-index 000000000000..553102091d4f
---- /dev/null
-+++ b/arch/riscv/boot/dts/zhihe/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0
-+dtb-$(CONFIG_ARCH_ZHIHE) += a210-melonpi-v1.dtb a210-melonpi-v2.dtb
-diff --git a/arch/riscv/boot/dts/zhihe/a210-melonpi-common.dtsi b/arch/riscv/boot/dts/zhihe/a210-melonpi-common.dtsi
-new file mode 100644
-index 000000000000..52015f6de5f8
---- /dev/null
-+++ b/arch/riscv/boot/dts/zhihe/a210-melonpi-common.dtsi
-@@ -0,0 +1,55 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+
-+#include "a210-som.dtsi"
-+
-+/ {
-+	aliases {
-+		serial0 = &uart0;
-+		serial1 = &uart1;
-+		serial2 = &uart2;
-+		serial3 = &uart3;
-+		serial4 = &uart4;
-+		serial5 = &uart5;
-+		serial6 = &uart6;
-+		serial7 = &uart7;
-+		serial8 = &uart8;
-+		serial9 = &uart9;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial4:115200n8";
-+	};
-+};
-+
-+&peri2_padctrl {
-+	status = "okay";
-+
-+	uart4_pins: uart4-0 {
-+		rx-pins {
-+			pins = "GPIO2_1";
-+			function = "uart4";
-+			bias-disable;
-+			drive-strength = <1>;
-+			input-enable;
-+			input-schmitt-enable;
-+			slew-rate = <0>;
-+		};
-+
-+		tx-pins {
-+			pins = "GPIO2_0";
-+			function = "uart4";
-+			bias-disable;
-+			drive-strength = <3>;
-+			input-disable;
-+			input-schmitt-disable;
-+			slew-rate = <0>;
-+		};
-+	};
-+};
-+
-+&uart4 {
-+	pinctrl-0 = <&uart4_pins>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-diff --git a/arch/riscv/boot/dts/zhihe/a210-melonpi-v1.dts b/arch/riscv/boot/dts/zhihe/a210-melonpi-v1.dts
-new file mode 100644
-index 000000000000..a88e9b949c4a
---- /dev/null
-+++ b/arch/riscv/boot/dts/zhihe/a210-melonpi-v1.dts
-@@ -0,0 +1,9 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/dts-v1/;
-+
-+#include "a210-melonpi-common.dtsi"
-+
-+/ {
-+	compatible = "zhihe,a210-melonpi-v1", "zhihe,a210-som", "zhihe,a210";
-+	model = "Melon Pi V1";
-+};
-diff --git a/arch/riscv/boot/dts/zhihe/a210-melonpi-v2.dts b/arch/riscv/boot/dts/zhihe/a210-melonpi-v2.dts
-new file mode 100644
-index 000000000000..71752471c5fb
---- /dev/null
-+++ b/arch/riscv/boot/dts/zhihe/a210-melonpi-v2.dts
-@@ -0,0 +1,9 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/dts-v1/;
-+
-+#include "a210-melonpi-common.dtsi"
-+
-+/ {
-+	compatible = "zhihe,a210-melonpi-v2", "zhihe,a210-som", "zhihe,a210";
-+	model = "Melon Pi V2";
-+};
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml b/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml
+index cde4bb691897..fd5b61db3f5f 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/sifive,plic-1.0.0.yaml
+@@ -80,6 +80,7 @@ properties:
+               - sophgo,sg2042-plic
+               - sophgo,sg2044-plic
+               - thead,th1520-plic
++              - zhihe,a210-plic
+           - const: thead,c900-plic
+       - items:
+           - const: ultrarisc,dp1000-plic
 
 -- 
 2.55.0
