@@ -1,76 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243250;
-	b=ql9U6OIO8oMshR/+ZbIrJuimNcwI//J9jKERoQbetTgSNnVmvmxV0cFKEW4RPAPoLgZQ
-	 UwYdbnFHJ07Xhe0VhJXVs6oGAKbBr0vTeS2WENc57twqJmUlSbYWkb3SBaoHnKT0+hfBb
-	 GDjCBm6UJEH/3eQuMIfhMfzb8AIqc+nE2vATREdSq4TlzksaPK0p92kcBwi744vkCj9v3
-	 8XwcP+XTIVvUQS0hAfOOAXEiHRrkSUHfzdkBJnPtDnb8O88oNLVPYnKg9h0MXQHdUHDVG
-	 VU7oToEqAb12YpKUIfVaT5Y+RFBntvrxvNKvb4ziTE9LIe6kU8cBIeIFH9T2+mT2eMA==
+	t=1797244014;
+	b=JLpPV+L6n0ocD1NUgRi75F2J62cvaf7q6Llft4IwWxRGxZZ49k3lMR04Z/7i1R+CWAjv
+	 vASGJPSh5o5MfqxejNxxbefW3mjdGOyt0NSM8Of/dpFLqAJkikOJ2KZyrdreOUzR7U3/o
+	 D8UwDTbFfswSYkguU3peXl2zSzlKMHGflYC9FmOaomkCV0SQzW7m0OiO1s/rw1IVp9sFc
+	 LJ7wvE/5UFUt+jCkFHkF23lZpXhE9xVTsBu/ff0Ghria3wEh1A3cb3ebHvPNk0gXQKtCZ
+	 X1hy4mCuv3YMKpC81WpyC0a9hXiJxfn+VLvEMmmUOvNY2Ku3wRjdxJSfsHR1B47ETnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243250;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=TZTy8PSQugdtkKzd4l860NInVxyPkdGzK5ZIA0c3Pes=;
-	b=StFwsUwXj+Bca/TzwEanIiySUF6soJig5QC++2w/rSVUozzlcSsismH8H4ddKEbHYNPo
-	 JtjDVCtl69w8Yv0WruSBBgsUITWG8NUQz/oYeXeOUbQz/T4xjhnJi3c5hdlB+1WQnR5+V
-	 LyJOVDP8JEhv3Y37JxZZ/FF3eAt1Htr/oceCSjDpRIvYq6VZJXRgA/Xrw+v8WL2MRS/CN
-	 5Fq3iwfi8fvVCmVKJJsxxG8RBcgENqQNJURn2bK1dCJKa7z7HTPtCIu0YiBDNisH4Dx8Z
-	 SCRWwB8LJQrJFDUyN+WEPPXDaBWr44JdKbtpkxTL/dvxNob29dVeXWCave1LBfhOmTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244014;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iroxMtL+2OywqcSIYREuKc9mxiDbjuhHSdER+42wLa8=;
+	b=zYgb7Z3Jc6r/FKy5qd/V6T4c0sqcxFxIrfyG2WJOX2UphVFNs4kDLTemSRQnhPlGa3Pb
+	 F5AaU2zMRmz1120mAAmlq1QtnJtyYAtjSi/fHQuZzXZLGm4em8PSbE+Cb2xxHrpQYe8rK
+	 TEEqgpL9Q0MUHXMlQAgt6vy0KaJZYuR0t118NnWdw4W6DBeivps3Vk8YBLDadHRyeyA4N
+	 Y/x0t5YFTY133pyENg05L08C0kbKwdGTrG6r0tKa9vRUoXEWw7Ka5kyBjjfpv+UpbmUOh
+	 IFeiseyNiSoWMgzNj9G0+gL2u74VjLCaE5rQ6XDio8WPcUfKIc54OxQ2+pHthxejAEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="PQLa/7bC";
-	arc=none smtp.remote-ip=43.163.128.54
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwSKWIKz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC1A606A327;
-	Mon, 14 Dec 2026 10:14:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC1A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B626606A327
+	for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 10:26:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=PQLa/7bC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797243239; bh=TZTy8PSQugdtkKzd4l860NInVxyPkdGzK5ZIA0c3Pes=;
-	h=From:To:Cc:Subject:Date;
-	b=PQLa/7bC96lWNYS0gIwALRYLu3ps5bAfXZ1Bvo/zEGhOCM/SyjDK/YUUnqC2cKI3I
-	 mAfBgp8pkczt8apkKof2w7bj7wTrpvNR8DkM9SBTVAZgpVfuCsEDYhXicXsA76jCNm
-	 mQ0k0rA0uv20+ZG7K1WjuUXsQo89sa6DwI72ZN34=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 372326E0; Mon, 14 Dec 2026 18:13:50 +0800
-X-QQ-mid: xmsmtpt1797243230tjdm84zer
-Message-ID: <tencent_2088095E0E0DA6C5F9F4CF1D5C37A5E24A05@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoejPdkWNtWugxKinE2n8J3w5hzW3yjuFJDqQ8II+X/TpkRKO8yGQ
-	 OLg7XIWBaPltNooo8f0B1rDuyPeqY2kYkRJxaQHjP5BymXy7r8Da1s+jMxdp8bn/zP6hxylmvgrN
-	 1KGNwSLmfOTgWWneNZhYYqTl96oGzTymwKL8FCd40X4MNgBLl6wp2BD3hU3hFsOmmDJ9dWX0M8dC
-	 bX9QYPAENJqDv0M1lpG4NVrLmWUsUczSHWPOX7Zz66epWhrWBIDRGabkOPBRdvj5YiLfmvg4E5G2
-	 LcjmDB9LH9HeHi2vq37CXWKWxd26HT3lhJw2nGiBTsH4MRG4fgWoh6FxCZhWXrA7s4p5Tzd7LM4V
-	 A9Iy4z3Cqvo7PQrnSkty0D1VD4zSmNPkjmK2klW5lTtCtTeLhaFiJlFyZySv4lu0qMtRN7KZyVbR
-	 I1QSK0k0vXQ8uij2sIAEtxFMOxV/1IT56+wM0Wj7oY5+KPR7UgpQ6kE63xM6RI0DWB7m8WGNDk5d
-	 mqp7/KtFq9tDVH7KfJ20jsUgIIwb21UkQIu7WG9u70nwSy5WH51rcfYx6hQOHwTzJMl+ESXcaETc
-	 qGs2i1ZBa7ytZAdyYnpvUPAqOIvEASAQrKjv6Uc8IxeU1F2+LYhJMXdN/zxNJTMIvoZc/TyDvRCj
-	 5+5qLVM457ud4J4ghtXSIe5/HxawTTc5NmxhtANu3nmmDi4zGEJrz0cRR4m8dBZtWBThtC+5GEOM
-	 Cu4jtiUqyfEgwcA6wGFB6zvXpEFEL5KNsJ7ZqVZ4fIo3KQi5leSYW4uNI8cM6WKTwumjReZ3PQ5E
-	 WkQpNpShnoN6RFx8T+6JDCeEPiT0lSRLK9Rkyfbno1f18ZH22JL48u49a+1BkczX6lhYn8hcG5hk
-	 ZLPThDn3fEO9YX4ilXHqgJIOumFyXECWRbBnJx7hTL9QQjTyIsUH2xvY40hNJH/9lx0eQybAUEyL
-	 ERdIu6OE7A4bCBoxzN2t895KctdujUlY31IW+sl5kGeJtl+SJB6HmroEh5RbpVzYbWIhKlz/yFUJ
-	 LCHgY1AWeCa9LOLIpBHM73uD4vLT3RX3G2Grk2v0fc+n/wq0oFIpHUkwR+dXw=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Jingyi Sun <1045704958@qq.com>
-To: Russell King <linux@armlinux.org.uk>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] serial: amba-pl011: avoid 32-bit overflow in pl011_set_termios()
-Date: Mon, 14 Dec 2026 18:13:45 +0800
-X-OQ-MSGID: <20261214101345.109310-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HwSKWIKz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A847A1F01566;
+	Mon, 14 Dec 2026 10:26:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797244013;
+	bh=iroxMtL+2OywqcSIYREuKc9mxiDbjuhHSdER+42wLa8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HwSKWIKzhO0d38mZWdrmdX4ahu15zzWub5S10XJMey1GxqyDMANJkcwyiHF8DxFOp
+	 Xw0EyXmcZHplVSh9fqARIHwgYF4ytWJFidX/JjiKQSIdp65BXj5bMGATvUdC0AZ8H8
+	 48ium2Y3fsKTDzLO3dWgJumJJiZsk6dWydg6ooEXdyRSLbCmfUjobNRDu0CCtBBWKG
+	 +MmXybzRS2Q3ThKgvH53sMGTvQXBse2XxU7xqd+paN2udGd7IL6936onN/uU2ewZ74
+	 XOXt3Q1FqftXm7ZaetdRkrNwEb14M+01b5W2BK2FtTz72DJEFOGchFQXe8yNjEbuPo
+	 KXXKQXVqcQlxw==
+Message-ID: <sashiko-outbox-268303@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] serial: amba-pl011: avoid 32-bit overflow in
+ pl011_set_termios()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jingyi Sun" <1045704958@qq.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <tencent_2088095E0E0DA6C5F9F4CF1D5C37A5E24A05@qq.com>
+References: <tencent_2088095E0E0DA6C5F9F4CF1D5C37A5E24A05@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -80,52 +60,42 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 10:26:53 +0000
 
-In pl011_set_termios(), bits is returned by tty_get_frame_size() (at
-least 7 for 5N1 and up to 12 for 8-bit with parity and 2 stop bits)
-and NSEC_PER_SEC is 1000000000L. On 32-bit architectures where long is
-32 bits, bits * NSEC_PER_SEC always overflows 32-bit arithmetic
-(7 * 10^9 > UINT_MAX) before dividing by baud.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] serial: amba-pl011: include linux/math.h directly instead of
+  linux/math64.h
+--
 
-For example, with standard 8N1 (bits = 10) at 115200 baud, the product
-wraps modulo 2^32 to 1410065408 and produces 12241 ns instead of
-86806 ns (~7.1x too short); with bits = 9 it produces 3560 ns instead
-of 78125 ns (~22x too short).
+commit a4e869168c4632fa3bf388498cad15e33a62c711
+Author: Jingyi Sun <1045704958@qq.com>
 
-Use DIV_ROUND_UP_ULL() with a 64-bit multiplication to compute the
-character transmission time without overflowing.
+serial: amba-pl011: avoid 32-bit overflow in pl011_set_termios()
 
-Fixes: 2c1fd53af21b ("serial: amba-pl011: Fix RTS handling in RS485 mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
----
- drivers/tty/serial/amba-pl011.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+This commit switches the RS485 TX drain interval calculation in
+pl011_set_termios() to DIV_ROUND_UP_ULL() with a 64-bit multiplication to
+avoid 32-bit overflow.
 
-diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
-index 7b1f99395f6c..37bce32f0de4 100644
---- a/drivers/tty/serial/amba-pl011.c
-+++ b/drivers/tty/serial/amba-pl011.c
-@@ -40,6 +40,7 @@
- #include <linux/pinctrl/consumer.h>
- #include <linux/sizes.h>
- #include <linux/io.h>
-+#include <linux/math64.h>
- #include <linux/acpi.h>
- 
- #define UART_NR			14
-@@ -2327,7 +2328,8 @@ pl011_set_termios(struct uart_port *port, struct ktermios *termios,
- 	 * with the given baud rate. We use this as the poll interval when we
- 	 * wait for the tx queue to empty.
- 	 */
--	uap->rs485_tx_drain_interval = ns_to_ktime(DIV_ROUND_UP(bits * NSEC_PER_SEC, baud));
-+	uap->rs485_tx_drain_interval =
-+		ns_to_ktime(DIV_ROUND_UP_ULL((u64)bits * NSEC_PER_SEC, baud));
- 
- 	pl011_setup_status_masks(port, termios);
- 
--- 
-2.43.0
+> diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl=
+011.c
+> index 7b1f99395f6c7..37bce32f0de48 100644
+> --- a/drivers/tty/serial/amba-pl011.c
+> +++ b/drivers/tty/serial/amba-pl011.c
+> @@ -40,6 +40,7 @@
+>  #include <linux/pinctrl/consumer.h>
+>  #include <linux/sizes.h>
+>  #include <linux/io.h>
+> +#include <linux/math64.h>
+>  #include <linux/acpi.h>
 
+[Severity: Low]
+Should this include linux/math.h instead of linux/math64.h?
 
+DIV_ROUND_UP_ULL() is defined in linux/math.h, and amba-pl011.c does not
+use any symbols from linux/math64.h.  Including linux/math.h directly
+avoids relying on transitive inclusion through linux/math64.h.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_2088095E0E0=
+DA6C5F9F4CF1D5C37A5E24A05@qq.com?part=3D1
