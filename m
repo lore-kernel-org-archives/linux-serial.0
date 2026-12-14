@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267601;
-	b=qZqOK9arrihnomysn0vIAoR+gwf10OOZuWDkri5njEb1CcXPU/TGffBykBHqRf/qPzwM
-	 EZTxjueaPKz4wcT+/F4Vv6eAmgrkFQ8BE7G3TPgIv6YeFK0P00X4JEpWGbTuYbZJdThP5
-	 96qxUBI012e7V0+AqgMUmfaS2clQSSeRI8VAlUdOscy8IfPl+dosv1TYNwD/4ugV0C+go
-	 /8rhNET5My1Fcb0GecjXC4JtLQfyslpkaTg3mVhcX2RQBh5bvzJJF3oodX1xaH6Mvuouq
-	 KzGvdTcIzxjuAsf1DfQExrvYm2Ghy+E2CGWSiwIr78ju/yqN/egw4BUejw5tqpuRpLg==
+	t=1797267646;
+	b=zOiG94RvNpIL3WUKBuumReOK3JbsXk8vnNts6gFpG/D70N5wq98K4LELMIuAm14wNaly
+	 mFlBuW5moOmiVcLrCiRxFBNNNkcgMO+/reAroDkrSA1ZybAkv22m0DZgMfmTedV6JC5ed
+	 p7IodsSodP9HPOkNugk4Eb0DmTLlqDgr5wPKTptAnGAZKvXZjNBhJlEhK2iu4N5vYY5ZZ
+	 IGTAHsuR6Uz21LGHXGl4/58h+cmPMiZcJ7F/kwwpoKTBbuTR/dRtvzJ25vyn+I7qxwvDz
+	 2Yib77GzQMfrdH8qkYVp+ZSe/sekD8wNK2ZqK0W3/pe0QWo42h0FWDF8DdY399m2xTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267601;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=v071jHo/yByh1+HzjjVVtP9al8N4dvv5tLLuNvAzaP4=;
-	b=qWofyAVTdeZuZ5vWArTsKf0+3WF5EdkCvBARtKU/xoTXcK5AVkb0P5zV3ozb6uxJIGCu
-	 kAalhmmbrDsLRVKjaMZFIzCH/G9sNlEJj35N8TG0CGuFEeKOh/RJX7BA8VMMGwY9mgLU3
-	 9fnyqhSHHi9h7g4K0Ba37oJT3UJV+zjmh+PuIQjFoiAQvKQcL0/VGVyUAsEVhe+aIPHvu
-	 Bthogkj7t3RsGVXy8LJ7bZbd2h7kGFL+FNMV/4IjW69BlXfwwbCVF4GQweVYZHU/hNItX
-	 RVTk1nOEVKhqTAMKo+Ou7NQxffsQGAkp3ExdtmxdLXgBYzmX8XHA+1tkgfPdEQF5CDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267646;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=x0gh2C2b1uRHM0+oSG0litgmQzUFIt/eRXgfUoiJp2g=;
+	b=EhW6ITXczaS2pJAiZ7GBbPUr453l3ZwCUWmZpe4qPJuFkWKECczY720dvAgQ4eEhssqY
+	 VjPbgB3/CEGnS9WhZK/4beKyGcJq9z4f7+rbISItvt/hUCam9kcesN71NpHksOj8bTYgK
+	 +z24WCoguyZ3DjoXTtjKucZLJs17rdroAuG41E8NaFV+576S4AkSYHhQWXlPI5ROKL94x
+	 B3Cw8oBaAatsVMLY07jSSQGdUetC81n/+/IdurZmYLNVzMME8Mo0fBFMk4GQsLKqPCwr5
+	 pkh0TgAtbgQj6Hyfo2kuycQmHTV6sKV/NI6bSYNqQv+uxLKIMaIeyLYE7cy+btculFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qhvohqt7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBleXH0Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48893606A33F;
-	Mon, 14 Dec 2026 17:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5580A606A31D;
+	Mon, 14 Dec 2026 17:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qhvohqt7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E67A1F00936;
-	Mon, 14 Dec 2026 16:59:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797267600;
-	bh=v071jHo/yByh1+HzjjVVtP9al8N4dvv5tLLuNvAzaP4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=qhvohqt7b5FVZ1rW8muL/sSAcXW5PQdH6gJtXwzH0+qy3xw+C8ykoFNdVgn32C+w5
-	 KIGW2njVqInikRu4gBS26GpHYz6Mljc2alwWUtqZPt3fNEPSJjQXN8PLWmnTRWHQ/4
-	 DUsufxRjS1zseu5Zk7l5aW6X4o08Re6kvemTbjNc=
-Date: Mon, 14 Dec 2026 17:54:38 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com,
-	syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH] tty: n_tty: hold termios_rwsem in
- n_tty_lookahead_flow_ctrl()
-Message-ID: <2026121421-replica-jailhouse-258e@gregkh>
-References: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBleXH0Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 043EA1F01565;
+	Mon, 14 Dec 2026 17:00:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267646;
+	bh=x0gh2C2b1uRHM0+oSG0litgmQzUFIt/eRXgfUoiJp2g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PBleXH0ZRR8Eos44BmEwFtBAz/tLZ/wV+koscJ7X3divXOENJeV6Fp7R11T+0gVIf
+	 fYycPqCof0YnjaWWeYTb7wsba8pV+B3BVTW6c31WrcHuVymRslhlk3RHEoMIKz/+MQ
+	 iWGnuuzIiQr9nY+CLJRqSXgqUokxZqo3yX8AQ9nL0iUcbCDIgL00s7EsWdmzCoNfn9
+	 gnpuBdauN7WRm4Lkjskx7EqBYSIfP/V2lqAyT3s4LHXYYw6ahqQMoLGxdej2qDEI3i
+	 QBjiaaIaNu14qLDe8GQ7rxSEZ5u91aQcn5Hubg+fcQclQ7BXq8I8rhUAoOgxrFNrvj
+	 ZTE1NnZPH+klw==
+Message-ID: <sashiko-outbox-269098@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] tty: tty_port: release ldisc before shutting down
+ port on close
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Johan Hovold" <johan@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-usb@vger.kernel.org
+In-Reply-To: <20261214163841.2828495-2-johan@kernel.org>
+References: <20261214163841.2828495-1-johan@kernel.org>
+ <20261214163841.2828495-2-johan@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -59,87 +61,114 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202180854.4154340-1-zhangjiayi1014@gmail.com>
+Date: Mon, 14 Dec 2026 17:00:45 +0000
 
-On Wed, Dec 02, 2026 at 06:08:54PM +0000, Jiayi Zhang wrote:
-> syzbot reports a data race between the XON/XOFF lookahead and TCSETS:
-> 
->   BUG: KCSAN: data-race in n_tty_lookahead_flow_ctrl / tty_set_termios
-> 
->   write to 0xffff88811a4798e0 of 44 bytes by task 9666 on cpu 1:
->    tty_set_termios+0xc0/0x900 drivers/tty/tty_ioctl.c:335
->    set_termios+0x36e/0x4b0 drivers/tty/tty_ioctl.c:516
->    ...
->   read to 0xffff88811a4798fa of 1 bytes by task 9026 on cpu 0:
->    n_tty_is_char_flow_ctrl drivers/tty/n_tty.c:1196 [inline]
->    n_tty_receive_char_flow_ctrl drivers/tty/n_tty.c:1217 [inline]
->    n_tty_lookahead_flow_ctrl+0x1b0/0x2d0 drivers/tty/n_tty.c:1492
->    tty_port_default_lookahead_buf+0x91/0xc0 drivers/tty/tty_port.c:59
->    lookahead_bufs drivers/tty/tty_buffer.c:435 [inline]
->    flush_to_ldisc+0x28b/0x350 drivers/tty/tty_buffer.c:505
-> 
-> and a second one between the lookahead and a hangup:
-> 
->   BUG: KCSAN: data-race in n_tty_flush_buffer / n_tty_lookahead_flow_ctrl
-> 
->   read-write to 0xffffc90002eed270 of 8 bytes by task 368 on cpu 1:
->    n_tty_lookahead_flow_ctrl+0x52/0x2d0 drivers/tty/n_tty.c:1483
->    tty_port_default_lookahead_buf+0x91/0xc0 drivers/tty/tty_port.c:59
->    ...
->   write to 0xffffc90002eed270 of 8 bytes by task 19255 on cpu 0:
->    reset_buffer_flags drivers/tty/n_tty.c:322 [inline]
->    n_tty_flush_buffer+0xa8/0x180 drivers/tty/n_tty.c:350
->    tty_ldisc_hangup+0x77/0x480 drivers/tty/tty_ldisc.c:699
->    ...
-> 
-> n_tty protects the termios and its buffer state with tty->termios_rwsem.
-> tty_set_termios() replaces tty->termios and n_tty_flush_buffer() resets
-> ldata->lookahead_count with the semaphore held for writing, and
-> n_tty_receive_buf_common() holds it for reading while it processes
-> received characters. n_tty_lookahead_flow_ctrl() reads the termios
-> (I_IXON(), START_CHAR(), STOP_CHAR()) and updates lookahead_count
-> without the semaphore. So the lookahead can see a TCSETS half done and
-> start or stop the tty on a character that is no longer a flow control
-> character. Its update of lookahead_count can also undo the reset done
-> by a concurrent n_tty_flush_buffer(). For tcflush(TCIFLUSH), tty_ioctl()
-> first empties the flip buffer, and the ldisc flush then resets the
-> count, so a lost reset keeps counting characters that were discarded.
-> The receive path then treats that many new characters as already
-> handled by the lookahead and skips their flow control action.
-> 
-> Take termios_rwsem for reading in n_tty_lookahead_flow_ctrl(), as
-> n_tty_receive_buf_common() does. Both are called from flush_to_ldisc()
-> with port->buf.lock held, so this adds no new lock order.
-> 
-> Fixes: 6bb6fa6908eb ("tty: Implement lookahead to process XON/XOFF timely")
-> Reported-by: syzbot+0479f67e520e4910d370@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=0479f67e520e4910d370
-> Reported-by: syzbot+2430ce6b487fe0119d03@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=2430ce6b487fe0119d03
-> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
-> ---
-> Both syzbot reports are still in moderation and were not sent to the
-> list; the Closes: links show them.
-> 
-> Tested in QEMU on 946d9ed1aa02 with the syzbot C reproducer and the
-> kernel config of the first report. The second report has no reproducer
-> and was not tested. The reproducer runs for 5 seconds and does not
-> turn KCSAN on (the config does not set CONFIG_KCSAN_EARLY_ENABLE), so
-> for the test it ran for 9 minutes, wrote "on" to
-> /sys/kernel/debug/kcsan, and filtered four unrelated races
-> (move_linked_works, queue_work_on, process_one_work, ksys_read).
-> Without the patch 5 of 5 instances reported this race within seconds;
-> with the patch none of 5 did. Three of the patched instances later
-> reported a race between copy_from_read_buf() and
-> n_tty_receive_buf_common(), which this patch does not touch.
-> 
-> AI tools assisted with the analysis, the code and the changelog.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tty: tty_port_close_start() releases ldisc while tty->count >
+  1
+- [Medium] tty: nested tty_lock() with same subclass on N_GSM0710 close
+--
 
-Please delete the changelog, as it is unreadable, and write it from
-scratch in your own words.
+commit 3d3440fb8b05bf2782117a98c74004347fd0a3da
+Author: Johan Hovold <johan@kernel.org>
 
-thanks,
+tty: tty_port: release ldisc before shutting down port on close
 
-greg k-h
+This commit moves tty_ldisc_release() into tty_port_close_start() so the
+line discipline is torn down before the port is shut down on final close,
+and replaces tty_ldisc_flush() in tty_port_close_end() with
+tty_buffer_flush().
+
+Link: https://lore.kernel.org/20261130114616.31927-1-25031212351@stu.xidian=
+.edu.cn
+
+> diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
+> index 4ca4796d13097..61d5f201cacf3 100644
+> --- a/drivers/tty/tty_port.c
+> +++ b/drivers/tty/tty_port.c
+
+[ ... ]
+
+> @@ -673,8 +673,11 @@ int tty_port_close_start(struct tty_port *port,
+>  		if (port->drain_delay)
+>  			tty_port_drain_delay(port, tty);
+>  	}
+> -	/* Flush the ldisc buffering */
+> -	tty_ldisc_flush(tty);
+> +
+> +	/* Release the ldisc */
+> +	tty_ldisc_release(tty);
+> +
+> +	tty->closing =3D 0;
+> =20
+>  	/* Report to caller this is the last port reference */
+>  	return 1;
+
+[Severity: Medium]
+Can tty_ldisc_release() here tear down the line discipline while another
+task still holds a reference to the tty?
+
+tty_ldisc_release() assumes a final tty close: it clears tty->ldisc and
+leaves TTY_LDISC_HALTED set in tty->flags.  However, tty_port_close_start()
+runs when port->count reaches 0, which can happen while tty->count > 1 if
+another opener is sleeping in tty_port_block_til_ready():
+
+CPU0 (close)                      CPU1 (blocking open)
+                                  tty_reopen() (tty->count =3D 2)
+                                  tty_port_block_til_ready()
+                                    port->count-- (port->count =3D 1)
+                                    port->blocked_open++
+                                    tty_unlock(tty)
+                                    sleep on port->open_wait
+tty_release()
+  tty_lock(tty)
+  tty_port_close_start()
+    --port->count =3D=3D 0
+    tty_ldisc_release(tty)        <-- tty->ldisc =3D NULL, TTY_LDISC_HALTED
+  tty_port_shutdown_locked()      (skipped: port->console is set)
+  tty_port_close_end()
+    wake_up(&port->open_wait)
+  tty_unlock(tty)
+                                  (carrier rises)
+                                  tty_port_block_til_ready()
+                                    port->count++
+                                    return 0  <-- open succeeds, no ldisc
+
+On a console port with CLOCAL cleared and carrier low,
+tty_port_shutdown_locked() leaves TTY_PORT_INITIALIZED set and
+tty_port_close() skips TTY_IO_ERROR.  When carrier rises, open(2)
+succeeds without re-running tty_reopen().
+
+The caller then holds a broken fd whose read(2), write(2), poll(2), and
+TIOCSETD calls fail as hung up and whose RX input is dropped.
+
+gsmtty_close() in drivers/tty/n_gsm.c hits the same mismatch because
+gsm_dlci_begin_close() closes asynchronously without clearing
+TTY_PORT_INITIALIZED before tty_port_close_end() wakes blocked openers.
+
+[Severity: Medium]
+Does calling tty_ldisc_release() under tty_lock() trigger a lockdep
+recursive-locking warning when closing a port with N_GSM0710 attached?
+
+Previously tty_release() dropped tty_lock(tty) before tty_release_struct()
+called tty_ldisc_release().  Now tty_port_close_start() runs it while
+tty->legacy_mutex is held, which nests tty_lock() on the virtual DLCI tty:
+
+  tty_release(phy_tty)             [tty_lock(phy_tty)]
+    tty_port_close_start()
+      tty_ldisc_release(phy_tty)
+        gsmld_close()
+          gsm_cleanup_mux()
+            gsm_dlci_release()
+              tty_vhangup(dlci_tty)
+                __tty_hangup()
+                  tty_lock(dlci_tty)  <-- same lockdep subclass
+
+Because tty_set_lock_subclass() is only called for PTY slaves, both
+phy_tty and dlci_tty use TTY_LOCK_NORMAL, causing a lockdep splat on
+normal close of any tty_port serial device with an open /dev/gsmttyN DLCI.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214163841.2828=
+495-1-johan@kernel.org?part=3D1
