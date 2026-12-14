@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797248605;
-	b=syHQS9it6EEdYv258VJ1eeCilKGps9bpIDrU7KiOQWmlEOC0JNpdBhiMIRARAnP9Kcn3
-	 k7lP5WQ4in+xBm9Og72jVkZy+d8PeayOPsL2dxahZkKx90CbdxGV8BZA6UP6FFSE/tlwq
-	 UTme9dmsT5r+PhcayoWaANYLnM23o2OZOH0y7Z1B3w+9J/raLuzC2clxKMlE37B2ocneQ
-	 5/Y96DV7okq6uxtQ+HgGTVHwCks0ITqnWOnnjD4rcILMy+ykg1FbAKSxm71+XGSmAaz4Z
-	 9wnQO47h9tgcc4kf08ibDp0phxC+D7n+ue08AYR0z8SaeI+XRNy5ygmujj7pD6PEK3Q==
+	b=VtJIqA2vS96Ne2A4THHrIxsHLfTYoTfroaG9RVr02pUej5ur+lRUOAptreAGAExfAVYT
+	 ausSD0YC98otBk8vlonlzgEJuwlVFW1uLSAXTIkI9px4VTijryewKxx72cqqvwp5wuRGz
+	 EN8CrKUiFiFGzGl04PaLFBWp5eqbLDunt1jt4teiZPB5zRX2qcISt0hKRl6vXngRcAPyI
+	 NymiwhPw13z0cW/wSk9zSOfZf8dLr9oWCJvHGZrJDp6/OcFXFyW5sXbpuR1kcHR54pCxc
+	 t01QeBdkzNW/RTwz5ol7kIdrIbP5BKWdnXpY22Qh72PonPusNr6/VfIuXdEOtvN8/dg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797248605;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=L4e5oKmtUFcfE1Af+Ko14fnnsyuAaIs72k026A53W3o=;
-	b=P1C6P64aZr9/vFIE7RL82cV0SPkLJVYartHSZuaJx52etitqbv01y3VoMYneR+85eAbF
-	 OYt1hhKpkFh7BSiJDTOrbNdvBu1o0aSPCbPdiWvj8kpw003fTjyanVUpkVFgPKA0OzbbZ
-	 hd/Fjasu5DGwC+DWxtFoo6madtLUEEJqJgOQRbiCagoR+VYfXMb9paQKRx7xUVKkEURsa
-	 ri8RH+Gww1Ve9mbfHOg1UBJse3ON+2p90j/qqonBZEhHB3yA7bc8YPBhXJd70VGgWh4B3
-	 JB3eSBpOdHstxPnJn5WlzC0MV4UKerBAJTnQqGsD42PiqijQNAS3Sp3pK3QhQ8LjZIw==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VoO5psaD9DFnzn5bc1zZcOjZ9Zx/iOn4te5QyeYQEoQ=;
+	b=0Enc17hczZLV39VxoaBCmLUjYnHBVxnYED1aOejOtdMIkcMxJJGKOmBnxzCp8ZB4bkbH
+	 7hHe6nh/FaddpUTO4+Fb4fFIbKFCSa5grkPjrv6HkNS8Dtik8jzpOd9GE3qyuu/LK89Lq
+	 JPPVRQ8+p0cmGrIv68BswKCmTEAtCCFzRq5f5ExLOHwQDW2wkI/8ozA55JFvafoRkUcdS
+	 vETcXE6tLE7KqKzXqZ82Ai12k7+yPxt2sV5m70VmcphJAnPoaIIb/D6AKOvMK1/7oFlKX
+	 vNY3cNtmBEfl3nFadx7E9q/K4zma1OiD2XJ8WcSL83QAkCdouwjpi1Y1RfE6dhRLeVQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWJzC5YP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgyqjBlC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FE3606A684;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 673C8606A691;
 	Mon, 14 Dec 2026 11:43:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWJzC5YP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgyqjBlC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797248605;
-	b=ijdjQvChhOxQ4LmYmx0pUwsXT5zjIx6JFOyI8S/QPPDAAwafwfaVYlr/DsiKCOAnjgM5
-	 8+Osa2hHamFlx8zwIoqii2zGJNxjnOXtAzgNBIS85jVSYsgfK5SeURPy/QJt5fzIDjKcO
-	 /SBY8Rl7g91ibDAOTIkNXWqQDmRrZa63zwTS8Ymt1M/F9Z32I1D7It4pSZCIynHOgJSdt
-	 PskDJ1SGLkU20LSfIcmW8Y/yXtWgRKo5x4XxiR62aXIbYgKyi+2qHx4fYF70RlrBQ50vQ
-	 Kqp4Ydn6J8lBf3ZIr2dJkInWUl7PuHh9+A+EKNW8RLec+DGpBqo71DzZiVo0kewq0Hw==
+	b=BOkt1aGOeOikoosnSfVf1gXHqThe6u3RU8Ku8b3+EN8JI+5YtWw0uiRW5T0ep9aiBsNZ
+	 4Pxzw9Jgtm5rgWYoT5Q7uN60L0/uP9D68UWgDuVSZTxu82KZJxJZlbYF9sC44oGLWCkYj
+	 XmM5Khb9wVuKRX92jG9kkMQNYlj039NE5eLgZTlObL9Es7abrDaUYvZvXvyRvEeQyC33n
+	 EZQ6HQCxJq9aWhip5g/ee5p0ulpMCTzRQXIIzqPFVagl1FLdy1ARzPEGnRG0VmkXp9PcX
+	 /I7I8ujC2th1RLrrTWe4LssS9Amf1Pi3oHpTiM176VL2acnw8RGZzKM9ww3iDy3Soeg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797248605;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=L4e5oKmtUFcfE1Af+Ko14fnnsyuAaIs72k026A53W3o=;
-	b=u3JaRbR8GphvWXxaZ3jT2uhHAZEwsRucArjzFjq6ukWhuX3+ilKLDAmEBKu9+iu/wfhz
-	 LZd7yassV9cMhhezmFaPmfAP8jqBpmkLNZ8mAUYurGRGslB7ws39YtZSfjqe9OmN3WQ7b
-	 NBL+S8ynJ76/+CYXfe3xstNJPYqJf8wOjb8uinQOZqoeGG/ONzGeDicAfRzqxFitopC20
-	 8PDIUCPbDsfjwmI74omjUytSsDePkzLUcaTcw9SQrWS//cdF9qomq/Fl8CgqzgHsrpR88
-	 d75A4FbkLAsOnorYte9hwrA1a7vqca6NhKrpuEczAhSKY+adYJnFrpIsUY5VabujWkw==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VoO5psaD9DFnzn5bc1zZcOjZ9Zx/iOn4te5QyeYQEoQ=;
+	b=vtvwtuIr50QXXgk2kZ3LVG9BMR0LoCXdp6fJyNVuUdKGkubmiP9yzrGRNTTLQRo8X41R
+	 Oo3EZFy1VelHFH/TVYlMLMYCGRQLwmPaMp0ak9p9LLSyNtNIVkb0fHCj/si1m+D+JYGY1
+	 SvOhnKfyI7y47Cnw1C8tnkA8qxLkA26wwID9HetYP1gtrLztQp8G35qam1KKIEjXI/Jlb
+	 fpbcKhOSlLX+01SEPW6PB6YNi0HfzbKMtrUrk0KniHiI6tiGEnpD6lilE5mDOjHEkF5nf
+	 CVAps9NAN+uX0itgPt1+PL3CfP3BrEImVQqHod0U+lCUJrapa46LM/hP5w+4R4IqQVA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3FDC71F01572;
-	Mon, 14 Dec 2026 11:43:23 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D48CE1F0156D;
+	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797248605;
-	bh=L4e5oKmtUFcfE1Af+Ko14fnnsyuAaIs72k026A53W3o=;
+	bh=VoO5psaD9DFnzn5bc1zZcOjZ9Zx/iOn4te5QyeYQEoQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XWJzC5YPY2TqohjVtu+ttH9gcKznUayv5XfA4GsJPvnz4J3bVpc/3iw4Wry3tyGkN
-	 4DJXnt5sd9GzxYiQ/94BYfWUjW1rVLbUXkWfTECiwJRu+yIAIK3+SuQUvF2g0KqvbB
-	 3k37LI18x4lKSjHX3KAijnbSrzbDsUwH5PweBx9esSGK9/Y2L3JScR2mrEucDupZpI
-	 8TFcjzBAVpjB/sJFpAg+q4vLbiCAUsuBhbU/AuYPtgD8eSXlG7OOQ8/KjDkixDQ6Nc
-	 tTrALDqtAvkO4H1CFi7tvujnKu7EmCAsuOYolgXN51LN9942jGQVPmDrIqQYJFHtTh
-	 7gkFHtLCbOc1w==
+	b=UgyqjBlCyiQASYV/5WiuxPNYJDU8GhWzx1txTdfjcCFM+2lNnHys8r6luXM1ew8Oh
+	 WDPwIJMvND733jeKyG8+hRYhECEZJtN/WMH/3dnbA1Eu+kiS8xIdQP2CRMxNENkKg1
+	 BPBqQ8OPJoB8ERh+iNtmyh14dDpjv/nw/3TjsVKZHWSHO1w0brVwOmSEY+PNglLueH
+	 vwn7BjdMdV/baeyLdfQE+w8DGbPJuPa91ix5Kn2NPZxYwxGkbI1y1ipn95w9wSfVlv
+	 w8K0GCHajBvHaVwu2mEOnVNuM+T6uv61US6gRMbwNZ73x6XlNox79GJIdfSYXT+lEM
+	 ibwEHT99Prypw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B8E8653B5B;
+	by lkml.kernel.org (Postfix) with ESMTP id 181CB53B50;
 	Mon, 14 Dec 2026 11:43:22 +0000 (UTC)
 From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Mon, 14 Dec 2026 19:43:16 +0800
-Subject: [PATCH v5 08/12] riscv: dts: zhihe: add A210 UARTs
+Date: Mon, 14 Dec 2026 19:43:13 +0800
+Subject: [PATCH v5 05/12] dt-bindings: timer: add Zhihe A210 CLINT
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -83,8 +83,7 @@ List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-a210-scmi-v5-8-11697f355c38@iscas.ac.cn>
+Message-Id: <20261214-a210-scmi-v5-5-11697f355c38@iscas.ac.cn>
 References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 In-Reply-To: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -106,209 +105,43 @@ To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
 Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org, Paul Walmsley <paul.walmsley@sifive.com>, 
  linux-serial@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Han Gao <gaohan@iscas.ac.cn>
+ Han Gao <gaohan@iscas.ac.cn>, Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=6182;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248598; l=860;
  i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=aV26Bv0H4DnQU99f48ClmZkdYBpmq0m9an1LQ3A5MWQ=;
- b=JzjQSzTKJ45DUilDcclO7/+XmZbiA5wwGRZv2H8VSfhXqfrt2JOvQ1HX3CKkK7L8l/0UJdg1I
- FN8P9y/KHvkDLPVNzzIWbZtf8IVJopFkBT9QGXBe06FP3sGW4MJ1PbR
+ bh=xDW3mj4crTCYIjLMrm7hiotLvXuQDaJfNmGBDmcpw/Y=;
+ b=PVrmtl98TNKBuFR3H85ZE/pUycFqMTVy5iec+75H75apkiTdl3AJpv+1eW4BOtYIVMSJPeVfI
+ 5JhDx5jPCCIDr1nkgHIE5r0fvFg5p/nmXQrFgoRVIgJdGLRaPf4wInt
 X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
  pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
 X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
  auth_id=1262
 X-Original-From: Han Gao <gaohan@iscas.ac.cn>
 Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
-From: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Describe the ten DW APB UARTs with SCMI clocks and their separate APB
-and serial resets.
+Add the A210 CLINT compatible with the thead,c900-clint fallback.
 
-Signed-off-by: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- arch/riscv/boot/dts/zhihe/a210.dtsi | 160 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 160 insertions(+)
+ Documentation/devicetree/bindings/timer/sifive,clint.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/riscv/boot/dts/zhihe/a210.dtsi b/arch/riscv/boot/dts/zhihe/a210.dtsi
-index ea80728b5315..fb49a3546839 100644
---- a/arch/riscv/boot/dts/zhihe/a210.dtsi
-+++ b/arch/riscv/boot/dts/zhihe/a210.dtsi
-@@ -383,6 +383,70 @@ mbox_e902: mailbox@320000 {
- 			#mbox-cells = <2>;
- 		};
- 
-+		uart0: serial@2014000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x02014000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(0)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(0)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <321 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(0)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(0)>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart1: serial@2015000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x02015000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(1)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(1)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <322 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(1)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(1)>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart2: serial@2016000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x02016000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(2)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(2)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <323 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(2)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(2)>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart3: serial@2017000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x02017000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(3)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(3)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <324 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(3)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(3)>;
-+
-+			status = "disabled";
-+		};
-+
- 		peri1_padctrl: pinctrl@2026000 {
- 			compatible = "zhihe,a210-peri1-pinctrl";
- 			reg = <0x0 0x02026000 0x0 0x1000>;
-@@ -393,6 +457,102 @@ peri1_padctrl: pinctrl@2026000 {
- 			status = "disabled";
- 		};
- 
-+		uart4: serial@8401000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x08401000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(4)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(4)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <325 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(4)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(4)>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart5: serial@8402000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x08402000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(5)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(5)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <326 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(5)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(5)>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart6: serial@8403000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x08403000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(6)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(6)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <327 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(6)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(6)>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart7: serial@8404000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x08404000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(7)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(7)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <328 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(7)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(7)>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart8: serial@8405000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x08405000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(8)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(8)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <329 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(8)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(8)>;
-+
-+			status = "disabled";
-+		};
-+
-+		uart9: serial@8406000 {
-+			compatible = "zhihe,a210-uart", "snps,dw-apb-uart";
-+			reg = <0x0 0x08406000 0x0 0x1000>;
-+			clocks = <&scmi_clk A210_CLK_UART_SCLK(9)>,
-+				 <&scmi_clk A210_CLK_UART_PCLK(9)>;
-+			clock-names = "baudclk", "apb_pclk";
-+			interrupt-parent = <&intc>;
-+			interrupts = <330 IRQ_TYPE_LEVEL_HIGH>;
-+			reg-io-width = <4>;
-+			reg-shift = <2>;
-+			resets = <&scmi_reset A210_RESET_UART_PRST(9)>,
-+				 <&scmi_reset A210_RESET_UART_SRST(9)>;
-+
-+			status = "disabled";
-+		};
-+
- 		peri2_padctrl: pinctrl@8411000 {
- 			compatible = "zhihe,a210-peri2-pinctrl";
- 			reg = <0x0 0x08411000 0x0 0x1000>;
+diff --git a/Documentation/devicetree/bindings/timer/sifive,clint.yaml b/Documentation/devicetree/bindings/timer/sifive,clint.yaml
+index d53f52e80d88..6480c8dacf6b 100644
+--- a/Documentation/devicetree/bindings/timer/sifive,clint.yaml
++++ b/Documentation/devicetree/bindings/timer/sifive,clint.yaml
+@@ -55,6 +55,7 @@ properties:
+               - sophgo,sg2000-clint
+               - sophgo,sg2002-clint
+               - thead,th1520-clint
++              - zhihe,a210-clint
+           - const: thead,c900-clint
+       - items:
+           - const: sifive,clint0
 
 -- 
 2.55.0
