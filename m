@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797248811;
-	b=vxl1u68U141eKsd1uz91hCZXyIkef2a0FPwW95mIx9DFoDxP0/kaaeP/tjtxUOcocVbk
-	 FcVeRwcGxMKAu68+D3SqEqN3sCwB6FLyrvoFnUQHac5pjq+zP2PeNUP0q7Sk3tLrR+44D
-	 8Own9ub7sm1IMYrZqA+D1YZ7on8P1YnFvDjmooZX7TWle2OuJjvGau1QIOevAgxxk+yxU
-	 IxHpVKb64AJPt3jg6wb+rEZpg2XcWS1gSEqx8439umiIFBY2oU1BOUA83eZZsS/MkDv9g
-	 bzFqVq9rnq330uTyJaLkRxNG1OtnNdzL0xcdIdxaJCkWOHFMgFytC20DVmFRUUORCcA==
+	t=1797249169;
+	b=YfiVMFFLeY67lZuaMo5WlJlg+bGFTA55JVjLHLHBT5b4/8xturwSCqvlm46Bfxrpirid
+	 Aq1Ye5zYZPdz3I5GawMj4rIrzGeJ3V50vpvSKaEmHYCoKUVyIS/GU51/NzvOgvrJk2+lS
+	 ZIgrIdPxSuk7AF+AM1hxvGme59HWnQcCamL5oP30Aq5jMZRGyxdt6AHyKPzKquUkO37qj
+	 SMkosY+kiXGvn0oAu2XPi917oq+eqo1EYCC1JHMEbG0waSU/CtOPfO5hSgAhiK/xlBbtY
+	 r0tY1B+byybW3VEGD9L9g2JvfP2jg9umQxwvjay8iBNRlcnsSBpbeglrSK90ohNw+3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797248811;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=u97WDT6g5wmK7VK4B7UdQS+EMs9JimP4xZq8VOuInHA=;
-	b=pmvcc1Vk5kKf7AQ85Xfm7Ozspy2EGz4BIED9vLFJgShTD2ADnV2SKALEjaup0fxxZpgR
-	 VB3s1snPBvVMRkj89FyC2DHtwV/mQRZU57Snp3j6swy3XA7+x1wvXM7BoIeydOgmtA9KF
-	 lmls7bxmE0Eu8UDk+Rk68pxkr6j0swI6wRs+pExU4xnrb5jn6Yud0dyl514xCjsi4Gks1
-	 dXMpfJSnQW4tl3QAYq0kuxhFDgXdDXOIN65tAyKCyVZPfTxTC/4N1dc2zBVKVqMemm/gE
-	 F+Bl9pYsZjfWnfH/LL0zbOrxVBh1mwpQz5/zhSn/WisAeACc+4Om2GSPlJQInhBrktA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249169;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WEzEdEsKReY1UNERaKw4lHd0jSwAg7asQsIaVJCU0ns=;
+	b=fhxBzXX3T5Xmp314i5+qqf9jQQuZCicTxi+tgO7Qba5W7ZS+7AMUEbZzT9f/PdlVdSKM
+	 XH+fj++uf0tUfHEQV/doprWLRd03GKslSeZ/cjUR57zggQOlNxH0p51J5Km8mD8bLBgoi
+	 2eKD1WsIuw4GQ68/2qS8aLK6MCjM8Q5IcnwcWDJOsRbwKtctgtEavuOtsyVvUmhz8IaqG
+	 qClzTdq9GISKnr+nsEwDThNiATPJXOHr64jjsVmpHfKO0NOMxw9xCcAKdcnie6CPIAvQm
+	 c6yn3SREs1tTMBdksEWM8Er6JQHLqMjjWv/so0L5k4AcvpeurcqbUZeUrgLlC4dZzfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="AD/Hd3lU";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C946606A329;
-	Mon, 14 Dec 2026 11:46:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C946606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih7ThFx2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984F6606A31D;
+	Mon, 14 Dec 2026 11:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AD/Hd3lU
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F19681476;
-	Mon, 14 Dec 2026 03:46:45 -0800 (PST)
-Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0B5883F632;
-	Mon, 14 Dec 2026 03:46:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797248808; bh=I4UxrIcmbRqud/IOgqmsLNRXOPu+G3R/MohymTnXtLI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=AD/Hd3lUmYILsdTL8IL4pjADFml08viRdJ9LwZcTi7xuHKT0sBB04ak2OkYalJOeW
-	 3vgb+gObF/BSgSktFsG0yvGpCRoivEkZ6HiuJj/+xtlD1fMUD8tQ31ke6816pC/FI8
-	 QUbQPyLBwL0o+m7b3IaacR0so5qVq9eulv8+ekbE=
-Message-ID: <f411f718-3f4f-4451-9f17-1edfc4263150@arm.com>
-Date: Mon, 14 Dec 2026 11:46:43 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih7ThFx2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4558A1F00936;
+	Mon, 14 Dec 2026 11:52:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797249169;
+	bh=WEzEdEsKReY1UNERaKw4lHd0jSwAg7asQsIaVJCU0ns=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ih7ThFx27QV0K/ew7q0QAl+PdNd79RKgbNbI+NTMClPchHR5yHoHLUeTsvop5/GfJ
+	 mBpgniTrDrMnjP6QIki0AFYlQoMb0iLnUouTp164immH8HrFSp74Lr8UEsE9NOxa7H
+	 8VcL7Hq9MKq/Do49XfoNrG6VRhgKqfotk9FwnsU8LGncEP88/exUBvKj6tpQ8A4zCm
+	 FaIDDmFi55G9BEgS4a2NHchVrDXSTPRNFdn08x9EyzbMeb+iWhKGZSowPub5V/kFri
+	 mBMEirzKeT23TS7wpKOQQHJjnrlWju1rPeHZI6NE99IjXLt3f/OdG11EZ/2rNshdoo
+	 eMfHLf53w6qHA==
+Message-ID: <sashiko-outbox-268488@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 07/12] riscv: dts: zhihe: add A210 core support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Han Gao" <gaohan@iscas.ac.cn>
+Cc: devicetree@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214-a210-scmi-v5-7-11697f355c38@iscas.ac.cn>
+References: <20261214-a210-scmi-v5-0-11697f355c38@iscas.ac.cn>
+ <20261214-a210-scmi-v5-7-11697f355c38@iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -53,77 +60,103 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] serial: mps2-uart: unregister the UART port on removal
-To: Lingfei Cheng <chenglingfei@foxmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>
-Cc: Liviu Dudau <liviu.dudau@arm.com>, Sudeep Holla
- <sudeep.holla@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- linux-serial@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
- stable@vger.kernel.org, arnd@kernel.org, paul.gortmaker@windriver.com
-References: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
-Content-Language: en-GB
-From: Vladimir Murzin <vladimir.murzin@arm.com>
-In-Reply-To: <tencent_07BB8FE7242EFF8704B2050C5A2751740305@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 11:52:48 +0000
 
-On 12/12/26 12:21, Lingfei Cheng wrote:
-> The MPS2 UART driver suppresses the sysfs bind and unbind attributes,
-> but its platform device can still be removed. Without a remove
-> callback, devres frees the mps2_uart_port while the UART port remains
-> registered. A subsequent open of the tty can dereference the freed port.
-> 
->   BUG: KASAN: slab-use-after-free in uart_port_activate+0x76/0x180
->   Call Trace:
->    uart_port_activate+0x76/0x180
->    tty_port_open+0x152/0x280
->    uart_open+0x39/0x80
->    tty_open+0x26a/0xe40
->    chrdev_open+0x1d9/0x500
->    do_dentry_open+0x490/0xcc0
-> 
-> Call uart_remove_one_port() before devres releases the port and remove
-> the corresponding entry from ports_idr so that the port number can be
-> reused.
-> 
-> Fixes: ce87122911f8 ("serial: mps2-uart: make driver explicitly non-modular")
-> Cc: stable@vger.kernel.org
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
-> ---
-> Tested on Linux v7.4-rc6 (292ac9b693fa) in QEMU with a synthetic
-> platform device. Without the fix, opening the tty after device removal
-> triggered a KASAN slab-use-after-free in uart_port_activate(), followed
-> by a page fault in mps2_uart_startup().
-> 
-> With the fix, the tty node disappeared after device removal and open()
-> returned ENOENT in all three runs. Repeated device registration and
-> removal cycled through ttyMPS1, ttyMPS2 and ttyMPS0, confirming that
-> the port number could be reused.
-> 
-> A reproducer is available privately on request.
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] riscv: dts: zhihe: missing TH1520 mailbox header, binding, and
+  driver support
+- [Low] riscv: dts: zhihe: use generic timer node name for CLINT in
+  a210.dtsi
+--
 
-I'd like to clarify a few things:
+commit 55ae447c181c100103a081cc3af64c59d3aef97c
+Author: Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>
 
-- This driver is only used on a NOMMU platform, where any code
-  can write to any memory location, so the security impact of
-  this issue is likely minimal
+riscv: dts: zhihe: add A210 core support
 
-- The only platform that uses this driver is deprecated and
-  scheduled for removal [1], with the driver to be removed
-  afterwards
+This commit adds the core devicetree include for the Zhihe A210 SoC
+along with its SCMI clock and reset ID headers.  It describes the CPU
+clusters, PLIC, CLINT, pad controllers, E902 mailbox, and SCMI firmware
+interface.
 
-Remove callback was dropped by ce87122911f8 ("serial: mps2-uart: make driver
-explicitly non-modular") following report [2] from Paul, so if that is real
-issue then other drivers could suffer form that as well. What has been done
-to trigger platform device removal?
+> diff --git a/arch/riscv/boot/dts/zhihe/a210.dtsi b/arch/riscv/boot/dts/zh=
+ihe/a210.dtsi
+> new file mode 100644
+> index 0000000000000..ea80728b53156
+> --- /dev/null
+> +++ b/arch/riscv/boot/dts/zhihe/a210.dtsi
+> @@ -0,0 +1,463 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +/*
+> + * Copyright (C) 2021 Alibaba Group Holding Limited.
+> + */
+> +
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/mailbox/thead,th1520-mbox.h>
 
-Cheers
-Vladimir
+[ ... ]
 
-[1] https://lore.kernel.org/linux-arm-kernel/20260908152808.3928630-12-arnd@kernel.org/
-[2] https://lore.kernel.org/linux-arm-kernel/CAP=VYLopd8erCP9J9cTyZ+YubafKjWi3bHQp-swmyfyn2eZ_Ww@mail.gmail.com/
+> +	firmware {
+> +		scmi {
+> +			compatible =3D "arm,scmi";
+> +			/* E902 takes no ACK interrupt. SCMI marks TX done itself. */
+> +			mboxes =3D <&mbox_e902 0 (TH1520_MBOX_REMOTE_POLL_ACK |
+> +						TH1520_MBOX_LOCAL_POLL_ACK)>,
+> +				 <&mbox_e902 2 (TH1520_MBOX_REMOTE_POLL_ACK |
+> +						TH1520_MBOX_LOCAL_POLL_ACK)>;
+> +			mbox-names =3D "tx", "rx";
+
+[ ... ]
+
+> +		mbox_e902: mailbox@320000 {
+> +			compatible =3D "zhihe,a210-mbox-ap";
+> +			reg =3D <0 0x00320000 0 0x4000>,
+> +			      <0 0x00311000 0 0x1000>,
+> +			      <0 0x00312000 0 0x1000>,
+> +			      <0 0x00313000 0 0x1000>;
+> +			reg-names =3D "local", "remote-icu0", "remote-icu1",
+> +				    "remote-icu2";
+> +			clocks =3D <&mbox1_pclk>, <&mbox0_pclk>, <&mbox0_pclk>,
+> +				 <&mbox0_pclk>;
+> +			clock-names =3D "clk-local", "clk-remote-icu0",
+> +				      "clk-remote-icu1", "clk-remote-icu2";
+> +			interrupt-parent =3D <&intc>;
+> +			interrupts =3D <336 IRQ_TYPE_LEVEL_HIGH>;
+> +			#mbox-cells =3D <2>;
+> +		};
+
+[Severity: High]
+Are the prerequisite TH1520 mailbox header, binding, and driver updates
+missing from this tree and series?
+
+dt-bindings/mailbox/thead,th1520-mbox.h does not exist in the tree, and
+TH1520_MBOX_REMOTE_POLL_ACK and TH1520_MBOX_LOCAL_POLL_ACK are undefined,
+so compiling any board DTB that includes a210.dtsi fails in preprocessing.
+
+In addition, thead,th1520-mbox.yaml only permits compatible
+"thead,th1520-mbox" and #mbox-cells =3D <1>, and mailbox-th1520.c only
+matches "thead,th1520-mbox", so dtbs_check fails and no driver binds to
+mbox_e902, leaving SCMI and its clock and reset consumers deferred.
+
+The current mailbox-th1520.c driver is also incompatible with this node:
+th1520_mbox_probe() subtracts 0x4000 from the 0x1000 remote-icu0 size,
+th1520_mbox_xlate() rejects 2-cell specifiers and channel 0, and
+txdone_irq =3D true blocks SCMI from marking TX done itself.
+
+th1520_mbox_send_data() also dereferences data unconditionally, which
+would fault when SCMI clears the channel with NULL.
+
+[ ... ]
+
+> +		clint0: clint@1c000000 {
+> +			compatible =3D "zhihe,a210-clint", "thead,c900-clint";
+
+[Severity: Low]
+Should this node use the generic name timer@1c000000 instead of
+clint@1c000000 to match Devicetree node-naming conventions and
+Documentation/devicetree/bindings/timer/sifive,clint.yaml?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-a210-scmi-=
+v5-0-11697f355c38@iscas.ac.cn?part=3D7
