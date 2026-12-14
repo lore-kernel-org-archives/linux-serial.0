@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239286;
-	b=VSL+/41dGlRAE2DewH7xSsYnjZSORahgtP/4qHW/Whe03GrVgypLiOpHWeFvEPVkScKL
-	 h31PH29SisWtZu/hrEnCA5DNfLmtq0wB5/cHD2ksanju9M8phj7Hy5D8E0DDY8JWRYuSH
-	 1PzaN7eN/al4cLV0cfUD63QpwFVUmBnjhOwJBLlZYBUJ1dKhooNET1YOA71cYNshtPuQh
-	 LFxfJX6wNYzYQFOoRAeg72kiQ+4/1CRPHNgEpCQ/SfQuKXtB48gBz2u3AH9MDt/G9AlYY
-	 aMHavu9Dv/5JSwINQGe6jmqwbKyebbUdpvE5av17vl0PxMSsG79oVr+cu0a6Ry37Ymw==
+	t=1797239429;
+	b=e82jen9jZFd1x6q5wntfLGTlwAoAbFXK+CvZv/hFWHzTVu7HcUhH8km6iI2VXt5ZAbFY
+	 Jq4N6GFsvcSkxDa6L5zlwFPKOUoqAMYE7P2DNJYxdReMxy3TGaLN0QhGBHwa+UEyStG2q
+	 lcypGcRcuuOnlOMmar7tCxOC67n9vgGl1mJhWvLT3/D38yYwPBpSAY6vKRNRUP62Gurpg
+	 ERA4/Ej744+47fA0yoDVI9BfDLshyOt5Qlev1l7LE9CSis+lcjTKYjQSczs7nntZBtNzD
+	 CLYT4K/IZisqBz7fK9tRRWm+I9ttaNi4daWNNN4i+GYo5IiryJXBEApn5Z9kDYiwncA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=22NgxZ/ZPkZRBB6Kp+KkAi3CrycQml0wVEgV2NR9bVg=;
-	b=AQsEpgRrBII1F4QBRztMHsl93QIQCdY7Yxhf63xz6ne32B4yLy3eKebm/3ZRlTiu0EUr
-	 qYAPnbkKi7pVJoHuFEHqZ9xoWe/MGtsWzfpcs1ir8xRYzjeXEDfBR3qvLCaQZsO1fx8Vz
-	 B28fwUPC7qaeak2+Ye3m1eqvyutIPt8mA7N8exex5lbHMakFNLcZbcU7Dq3++8uClpADW
-	 axaqV7qwRuJC78luPmglAwQrg4XDo/8LoHaRf3zCNr1hy7Jiqn/kbOnhUr2VycZJg4eid
-	 mqdhj29eVT9L2wTxx41QmD8KdtwMPFXb172sE071QyjcjgFsvbgXDxjp9928mBGkDSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239429;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=FoEK1cXLj1xVF/WHWKF0uJdf0cg1uYlblLL3UjFAjvQ=;
+	b=urwNNzNsEOOVBkPtH9Yca3loQAw20AVKsuFNi04Vo4k2Zt/Vs+H06xw/j3BRX9lz0Lkv
+	 /dJPn80YTTS7EcjE2vwxWaomrhgs+s3TvyLU7hq4dw2Wm118Kg0pmaSDc8F/OcytVcCw1
+	 Zqn5es72ySulstwzLwrCK11rzp8Qvm+ERTnU0EnMP7SYH1ywCAG43Qi4Iek1y/dPS/h91
+	 mXgPXGD4d5x2GGX2n8sUZPIVFjIK5R+KYsnN6nD4VM4rrmnCUiZClGfG7Y27RdYKh9upx
+	 XPBDx5nbBuuoP4axNnOiW/YPTrdjWYi+xgtYgUISthY/zXdpoT9yCL6SFFqC6Y4Jyug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KLw/02XN";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=foFhp4Ff;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B27C6074A99;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E726606A32D;
+	Mon, 14 Dec 2026 09:10:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E726606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLw/02XN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704B71F01D68;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239286;
-	bh=22NgxZ/ZPkZRBB6Kp+KkAi3CrycQml0wVEgV2NR9bVg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KLw/02XNwZ9IC5Y6hhmIIuVhlA02JEcK/VP4W3uzNA+0weWpQPcQo52QfhFjH+mHd
-	 hl2uiJOovXGoBJROCsqACU7vIqWCajeNzE3VtQJLCmtjqO6y7gYkkXjF+JwHgz+TN5
-	 +UMPzl4AkfsaWDdBPkdFOnbM4KN844KOwifoio//9GlzZ/49kM1QFDV+5fJNGkYQus
-	 hY4B5YO0dU8BIn2+NghLNCCm/UPvxV5a6EGnqkT/qqCE77yRolQ0BkDVuXvTxmFYIS
-	 dd/Apt02juY6Uj6Csp7RHcaS7vOrdnaFJBLeC1djqroDp8Di8hB8BSId55t3UTDgsS
-	 uieKDfvxSj6ag==
-Date: Mon, 14 Dec 2026 10:08:03 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, andriy.shevchenko@linux.intel.com, 
-	stable@vger.kernel.org, jakub.turek@elsta.tech, soren.brinkmann@xilinx.com, 
-	kees+treewide@kernel.org, jirislaby@kernel.org, michal.simek@amd.com, 
-	linux-serial@vger.kernel.org, linux-arm-kernel@lists.infradead.org, gregkh@linuxfoundation.org
-Subject: Re: [PATCH] serial: xilinx_uartps: register clk notifier after port
- setup
-Message-ID: <20261214-bird-of-strange-imagination-0a7f2b@quoll>
-References: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=foFhp4Ff
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797239429; x=1828775429;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=FoEK1cXLj1xVF/WHWKF0uJdf0cg1uYlblLL3UjFAjvQ=;
+  b=foFhp4Ff57iQFolL2pZU9L0s9z1Qbp1lHg8st2fRk55F6tCwRQh0ogtd
+   wcPe3GQh69oFyH7hPUii7ENpHwRBQq9OBhUEEWml9XwwC0FEhODpPfuJ0
+   ZhTsubzom+TviYpUxOcItzKHiNPqJJ/lgZPaB9MxiWlMEJYI6i3vwdjfQ
+   ELEHxDJDKbSpH9CaXoAQbJA1bCd3MtVa6wM3SZNsvgdNOKJboQnjmKTVR
+   rgtP2kT6eAHaXwfrXUZeFofa+02RvLtr1fUIsC2bv7knVXrPvWVR9Z0td
+   6uPhQajAtTpURhY0Bij6yMz/dv90g9d1cvuqJAFOC6oml3YV4BOU/dMLL
+   g==;
+X-CSE-ConnectionGUID: M7i+RKWIQ/yVb454OB/HdA==
+X-CSE-MsgGUID: wOPLUMMdSl2bGS7ddsrElg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6370879"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6370879"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:10:28 -0800
+X-CSE-ConnectionGUID: AXv2onZZTI+dsQcBnbxsFA==
+X-CSE-MsgGUID: kdi4/mDHQu6wPWj05OaKsQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18225857"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 01:10:26 -0800
+Date: Mon, 14 Dec 2026 11:10:24 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250: Check THRE in the LSR on polled ports
+Message-ID: <ax-ygBnSd5hm7Uy9@ashevche-desk.local>
+References: <20261211-serial-8250-polled-thre-v1-1-4ec23e18149f@telaak.dev>
+ <ax0FbCZrYomZaZlt@ashevche-desk.local>
+ <20261213212818.21672-1-joseph@telaak.dev>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -59,103 +81,29 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211145343.1637616-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261213212818.21672-1-joseph@telaak.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-
-On Fri, 11 Dec 2026 22:53:42 +0800, Yuanfu Xie wrote:
-> cdns_uart_probe() publishes the clock rate-change callback before the
-> port pointer it uses exists: clk_notifier_register() is called at
-> drivers/tty/serial/xilinx_uartps.c:1754, while
-> 	cdns_uart_data->port = port;
-> only happens at :1784 (master 07aa4b02beee).  The callback resolves the
-> driver data with to_cdns_uart(nb) and dereferences the port at once, so
-> a rate change on uartclk delivered in that window runs with
-> cdns_uart->port == NULL.
+On Sun, Dec 13, 2026 at 04:28:18PM -0500, Joseph Telaak wrote:
+> On Sat, Dec 12, 2026 at 10:27:24AM +0200, Andy Shevchenko wrote:
+> > Wow, which variant of quirks does this use? I mean if it from CE4100 family?
 > 
-> cdns_uart_clk_notifier_cb() reads port->suspended before it handles the
-> event; that load faults as a NULL pointer dereference at offset 0x1c4
-> (offsetof(struct uart_port, suspended)) and kills the task running the
-> notifier chain.
-> 
-> Observed on a v7.4-rc6 test kernel with KASAN, with the driver bound to a
-> stub clock whose rate is changed in that window:
-> 
->  BUG: KASAN: null-ptr-deref in cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
->  Read of size 1 at addr 00000000000001c4 by task repro/83
->  CPU: 1 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   cdns_uart_clk_notifier_cb+0x97/0x760 [xilinx_uartps]
->   notifier_call_chain+0x5d/0x1e0
->   __clk_notify+0xe4/0x140
->   clk_propagate_rate_change+0xf9/0x110
->   clk_set_rate+0x48/0xa0
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 00000000000001c4
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> Move the clk_notifier_register() call after uart_add_one_port() has
-> succeeded, so the callback cannot run before cdns_uart->port is set.
-> The registration only warns and continues on failure, so no later
-> failure path needs to unregister; the err_out_clk_notifier label and
-> its clk_notifier_unregister() are removed, and the two failure exits
-> that previously jumped there now go straight to err_out_clk_disable.
-> 
-> Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested in a QEMU guest on a v7.4-rc6 kernel with KASAN and lockdep
-> (CONFIG_COMMON_CLK=y), with the xilinx_uartps module built from the
-> unmodified source bound to a stub clock and platform device from a
-> test module; a kretprobe test module holds the probe thread after
-> clk_notifier_register() and the stub module's thread calls
-> clk_set_rate() on the stub clock inside that window: the NULL
-> dereference in cdns_uart_clk_notifier_cb() reproduced in 3/3 runs;
-> with this patch applied, no NULL dereference in 1/1 run (that run
-> still hits a separate bug introduced by the same commit, a division
-> by zero in cdns_uart_calc_baud_divs() with cdns_uart->baud == 0,
-> left for a separate fix).  checkpatch --strict: no errors or
-> warnings, one CHECK on the alignment of the moved block, left
-> unchanged.  The patch applies to master 07aa4b02beee.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/tty/serial/xilinx_uartps.c | 24 ++++++++++--------------
->  1 file changed, 10 insertions(+), 14 deletions(-)
-> 
+> Yes, it's the same XScale UART as on the CE4100, but none of the CE4100
+> quirks apply here. The IIR workaround in 8250_ce4100.c is installed by
+> sdv_serial_fixup() from the CE4100 subarch setup, and X86_INTEL_CE
+> depends on X86_32. This runs a 64-bit kernel, and the UARTs are
+> described in DT as "intel,xscale-uart" on the legacy I/O ports, so they
+> go through 8250_of as plain PORT_XSCALE with no interrupt (the IRQ is
+> routed through ACPI, which DT can't name).
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
+Wait, it has ACPI tables as well as DT? Or I didn't get the last part in the
+parentheses about ACPI.
 
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
-
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
-
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
-Best regards,
-Krzysztof
-
-
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
