@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266161;
-	b=4dggOPK8QscKLE/mJRg8FAUJG2s4uq6Sfe0WPySaHnU6KjazLHo9/+RI7P+m26VsAl3i
-	 n7mJgfndSurMOgc31RkBCuMMYeDaNHiRkQUofoNpCRhbnIYO+JkVUM4iuUrdr48vORSw1
-	 /nFeYnCqwYkaiMPEGqZRJjNThm+DGi5TSRPZMu1x1kAZ1cka6Me7pf7Z6RpBDgVkFZgoR
-	 EmvNRHNUJpBfCDrCpCw5QASUpn54qumLjDAd82T0iBFR/xNToTWnnOpdfOe/6ZmwNZuge
-	 jYZpeWTnfKBi1VwnzVN2hHEXcruZFX5rj4ewbnSyrKHEpjKy+sauajbyYO+YBlTkwhg==
+	t=1797266163;
+	b=aQFMU1ebYN8CiGYp3IGJEkz2VrIrZLDKZOo6AIu/1VayvDdIeQSwE8HGwMxycbX7KvT1
+	 LXEVlL7ArnvRJJs3xCPz9rOUTWX9U7xvtLfes9YjiMfWcFWhA1WZeT1QiJJBS4EM2CMlZ
+	 zVydzTJXWZltDx3JRlHNm2hvN9G3A94gj9swPRWmCyekUSWuniKE3l9mf0yEOC0XHJW1z
+	 vZWooPjL+X9Dv3Es6cN/UgVjjVMAkiuS8anLk2APnGb6//Al+zHlpvzDI2c5IvAlUT953
+	 HcOJdQHqERCHpiFOY4yWBuukgDeVkl38GUmyaje0/b1QIJU+PFYmKFNbp0StBO1ANCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266163;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xKbiDp9BjN2YDygbnIk9+HWI8+W9j4XOyK0wemHSysw=;
-	b=5bsPOVSmogro+JCSSbz9wpf9l+4S91AKRAr0Or2oOVPMnhBtqHgIVMTngnSGpiOH4M6z
-	 oYGpDDiRY6bB03F/zzc5nzKTtTbLVEgX+7ZifbTAFrodCyLBHXKWeyGdVfInkmQ3Zc3ZH
-	 1dNxD71zfLLWokxOZDBn30i0kNclbrcNT6flf/U8qr0UveLNBoFH+cPqOdWTNCErcovoF
-	 1SgjD5ztGPIrGvnfB1hPBQVRec6nuIjpx8vzZL60R10ZEv4+iPskEwkQj3S+mTuh1NVs4
-	 ZzlgP1+eyzyOJ/4cl1nGC+Phm/+ef8qGrY69T4ttggVt/DC8YFDVhTah5ZfgtEodwNg==
+	bh=heU4TkNjZg+kKgtXD5R13OfaZi5pNEZpFivqooIcr9s=;
+	b=x8G6/JTI3uRK5UoWdU19BH4Gf4iPJK7fyfqv+yHik6QJZ6IzLV7jixlN9Jka9Wd5ep0H
+	 t1gr4JOv+SCtW3lYVrtDJTM60sVyoGY7Ywe4G24i8AFS0JeON9YpCBFtsxupxkPUawDOV
+	 K+O2eBoFN/eIvf1stCWQseGeCxcdX1sPJuPJUmLjdY4aEHc72Vlx6fxFZMVzJD6kDSvcg
+	 NHmV/rHG/RSo5U89c5RmgwO24OV9OmV5xkqROrjN42D/0wXVyY5Xv0oPRpiQbWDeOFgsp
+	 1v7B2M6iFhr95WN1DbNpsmpnZx88qtFwiyajVJuwp+r8yUa2Sl4tA3z2OUuzS2E2X2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZeaQ8P0E;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dk+mGLsK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12217606A31D;
-	Mon, 14 Dec 2026 16:36:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 805D7606A334;
+	Mon, 14 Dec 2026 16:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZeaQ8P0E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29971F00936;
-	Mon, 14 Dec 2026 16:35:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dk+mGLsK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F00471F0156A;
+	Mon, 14 Dec 2026 16:36:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797266160;
-	bh=xKbiDp9BjN2YDygbnIk9+HWI8+W9j4XOyK0wemHSysw=;
+	s=korg; t=1797266163;
+	bh=heU4TkNjZg+kKgtXD5R13OfaZi5pNEZpFivqooIcr9s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZeaQ8P0EZM9jasdlvoseSZwXCmXYYr9v7yhSq/+Cat5+m4OgfGxc9tie2OY1SDeJc
-	 KTjOx2ltfkuMMKRxgtL4rUBGrkoQEI/7QkIRKFbhxHIfFsAh+gbny0xo4SZUKSbudA
-	 FLiypCAf2CiQZh4PxpyzRyzV3xCaF+DiKw0jTceg=
-Date: Mon, 14 Dec 2026 17:29:05 +0100
+	b=dk+mGLsK6ZsKl6qGX76bPDsWaUQKw70kApC2N22BtWTbYgn6g3Iwb9j8ig/1Y7MOW
+	 8Y9CyrP/VxJBA9KkujLUrcH3dvk/L8vp9bfEblLUFbmRCME2q3HpRO+WRlc0cTwYnD
+	 so+qMHPw39kqDBStj4h8YENKe7MlaQI6kk5NarnY=
+Date: Mon, 14 Dec 2026 17:31:22 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Igor Velkov <iav@iav.lv>
-Cc: sashiko-reviews@lists.linux.dev, Jiri Slaby <jirislaby@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] serial: meson: Restore the port after hibernation
-Message-ID: <2026121445-linguini-book-fc32@gregkh>
-References: <20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv>
- <sashiko-outbox-267213@kernel.org>
- <20261213-re-sashiko-meson-uart-pm-v1@iav.lv>
+To: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Hugo Villeneuve <hugo@hugovil.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] serial: max310x: transmit path fixes
+Message-ID: <2026121408-reggae-cruelty-7b91@gregkh>
+References: <20261117-max310x-tx-fixes-v2-0-b395126fd23d@vaisala.com>
+ <1b948244-06be-43a9-af5a-aa53ec0f5c71@vaisala.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -62,29 +57,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213-re-sashiko-meson-uart-pm-v1@iav.lv>
+In-Reply-To: <1b948244-06be-43a9-af5a-aa53ec0f5c71@vaisala.com>
 
-On Sun, Dec 13, 2026 at 09:46:56PM +0000, Igor Velkov wrote:
-> 1 (startup() before the line settings): the serial core uses the same
-> order on every open, uart_port_startup() calls startup() and then
-> uart_change_line_settings(), and startup() set TX_INT_EN before this
-> patch. Not changed here.
+On Mon, Dec 14, 2026 at 08:34:17AM +0200, Tapio Reijonen wrote:
+> Hi Greg, Jiri,
 > 
-> 2 (clocks): pclk, xtal and baud stay enabled, as before. The kernel that
-> loads the image enables them when it probes the UART. Gating them in
-> suspend is a separate change.
+> A gentle ping on this series of four max310x transmit path fixes:
 > 
-> 3 (TX after a restore with no_console_suspend): right, the core skips
-> start_tx() there; queued bytes go out with the next write. Not changed
-> here.
+>   1/4 stops the transmit work from advancing the TX fifo past a
+>       flush, after which tcdrain() never returns. Cc stable.
+>   2/4 to 4/4 fix 33632215e1bb ("serial: max310x: drive RTS in
+>       software when hardware delays are too short"), which is new
+>       in v7.4: data could leave after RTS was released or before
+>       it was asserted, and a flush could leave RTS asserted.
 > 
-> 4 (start_rx() on a closed console): right. v2 will touch AML_UART_MISC
-> and RX_INT_EN only for an initialized port, and reset the RX FIFO and
-> clear the error bits before enabling the interrupt.
+> There has been no review since v2 was posted on 2026-11-17.
 > 
-> 5 (TX_EN): only startup() and the console setup write it, and nothing
-> clears it; it read 1 after every restore here. Not changed.
+> The series still applies to tty-next as of today (9fad79584d4d). It
+> and the max310x teardown fixes v2 of 2026-12-12 touch the same file
+> and apply in either order.
 > 
+> Is anything else needed from my side?
 
-This email makes no sense at all to me, always use proper context and do
-not let a LLM send emails on your behalf :(
+Yes, handle all of the issues that sashiko found with this series.
