@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256025;
-	b=kmgI7/q1Dsslpu5nai4qsiqtl6EzuzAH5NvaVowFd7ztCtEWoYw/gIuLLMNfIjLGsPn4
-	 HK8KhWe1a6ADOjQwh/qU3HH1ywDqxlP58lFON+ZIBDI5z6QqddZv+GEayD4OYHwHLcMIV
-	 3bHwDC9xozWXSAx20lMKoOj81+ODw0BYePkQcxRFBtcYg4s3kXNKqM0JpUEkyXWljijQF
-	 7CrVhDOuTgvq3LWmEO31YV78pjpaROxvPQ8hvfb5oAckugxZ04KmPj3tMZT6D/X1tc0yX
-	 iIN9qt8vlixISSDP2uAiXfeuWdWGjsS1c561w5Abfqm1uGXXIFmP/gW8GqIoT2RCW4A==
+	t=1797266161;
+	b=4dggOPK8QscKLE/mJRg8FAUJG2s4uq6Sfe0WPySaHnU6KjazLHo9/+RI7P+m26VsAl3i
+	 n7mJgfndSurMOgc31RkBCuMMYeDaNHiRkQUofoNpCRhbnIYO+JkVUM4iuUrdr48vORSw1
+	 /nFeYnCqwYkaiMPEGqZRJjNThm+DGi5TSRPZMu1x1kAZ1cka6Me7pf7Z6RpBDgVkFZgoR
+	 EmvNRHNUJpBfCDrCpCw5QASUpn54qumLjDAd82T0iBFR/xNToTWnnOpdfOe/6ZmwNZuge
+	 jYZpeWTnfKBi1VwnzVN2hHEXcruZFX5rj4ewbnSyrKHEpjKy+sauajbyYO+YBlTkwhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256025;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=v7Nh3ceLVIeWvb74qUm/oo8ojhqatDole1JhRyVqbio=;
-	b=teQmBSs/PDRXQL1J0f965nUDQdCIffhpJ3kj2s17PnsXvBeQYacKXVCAhlopFig2hlUr
-	 3nnJlw6/nEDb+2hVdPGn/MDZAjcty9My3PYPc0MOFmiogM5xkK2TrTsIzZLo6J1Z1SsQb
-	 2GoHaaG/xY9hKMksfeIc4ErqCjmBa27qwplcaGwOE0vRQd9GwCRk7aJiXIY5X1azIaWyt
-	 U7YajlJQ9G5t0LHA3W8yH8mdebz2OgoErLe5ZYWKPdoQ46WizvnB2bRSrydj6PZezWtPp
-	 M+9u1qfNeqoqlKYQas7fWVOk0LPA48knij5R79ebuJHii5V3SLeDERepCCUsjN55iiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266161;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xKbiDp9BjN2YDygbnIk9+HWI8+W9j4XOyK0wemHSysw=;
+	b=5bsPOVSmogro+JCSSbz9wpf9l+4S91AKRAr0Or2oOVPMnhBtqHgIVMTngnSGpiOH4M6z
+	 oYGpDDiRY6bB03F/zzc5nzKTtTbLVEgX+7ZifbTAFrodCyLBHXKWeyGdVfInkmQ3Zc3ZH
+	 1dNxD71zfLLWokxOZDBn30i0kNclbrcNT6flf/U8qr0UveLNBoFH+cPqOdWTNCErcovoF
+	 1SgjD5ztGPIrGvnfB1hPBQVRec6nuIjpx8vzZL60R10ZEv4+iPskEwkQj3S+mTuh1NVs4
+	 ZzlgP1+eyzyOJ/4cl1nGC+Phm/+ef8qGrY69T4ttggVt/DC8YFDVhTah5ZfgtEodwNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ze5lOBMp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZeaQ8P0E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5F5606A31D
-	for <linux-serial@vger.kernel.org>; Mon, 14 Dec 2026 13:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12217606A31D;
+	Mon, 14 Dec 2026 16:36:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ze5lOBMp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 779D01F00936;
-	Mon, 14 Dec 2026 13:47:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797256025;
-	bh=v7Nh3ceLVIeWvb74qUm/oo8ojhqatDole1JhRyVqbio=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ze5lOBMp45MVorcEy0x0eQsYt6KYJu+SiBhgewskyzaeCdXDc5+h42Sx71nMV0xFi
-	 37AHqrZUKL5ee2tvS8cf+busEsf24dppBUQcsTotvHjd0HgnVVL+5CV+P+LO+XfkTH
-	 169Cj2o8sMGGZswFEPU69eHYdR/UZ8/QVYl4tDVBeJPydnoP09QlgZSxPy+Loz7+UI
-	 iWRBN3bhONAcRKe9pEWLhe4jOYoNXUckNv9/CInAHfk2AcKVLVVfpGDhIL+02VC0oR
-	 QUeRSrrQ/dunWrRIAa/4vgGaLdDtc3b+XWoDraHgQwgc65m6n/RXLU3NAp1I55HHV8
-	 R3wq3XHv7o5UA==
-Message-ID: <sashiko-outbox-268640@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2] serial: 8250: enable auto flow control for
- XScale UARTs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SW1yZSBWw6FyYWRp?= <varadi@v-m.hu>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261214133342.69714-1-varadi@v-m.hu>
-References: <20261214133342.69714-1-varadi@v-m.hu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZeaQ8P0E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29971F00936;
+	Mon, 14 Dec 2026 16:35:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797266160;
+	bh=xKbiDp9BjN2YDygbnIk9+HWI8+W9j4XOyK0wemHSysw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZeaQ8P0EZM9jasdlvoseSZwXCmXYYr9v7yhSq/+Cat5+m4OgfGxc9tie2OY1SDeJc
+	 KTjOx2ltfkuMMKRxgtL4rUBGrkoQEI/7QkIRKFbhxHIfFsAh+gbny0xo4SZUKSbudA
+	 FLiypCAf2CiQZh4PxpyzRyzV3xCaF+DiKw0jTceg=
+Date: Mon, 14 Dec 2026 17:29:05 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Igor Velkov <iav@iav.lv>
+Cc: sashiko-reviews@lists.linux.dev, Jiri Slaby <jirislaby@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] serial: meson: Restore the port after hibernation
+Message-ID: <2026121445-linguini-book-fc32@gregkh>
+References: <20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv>
+ <sashiko-outbox-267213@kernel.org>
+ <20261213-re-sashiko-meson-uart-pm-v1@iav.lv>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,54 +60,31 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 13:47:05 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213-re-sashiko-meson-uart-pm-v1@iav.lv>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] serial: 8250: serial8250_set_afe() enables AFE with
-  cts-gpios/rts-gpios
---
+On Sun, Dec 13, 2026 at 09:46:56PM +0000, Igor Velkov wrote:
+> 1 (startup() before the line settings): the serial core uses the same
+> order on every open, uart_port_startup() calls startup() and then
+> uart_change_line_settings(), and startup() set TX_INT_EN before this
+> patch. Not changed here.
+> 
+> 2 (clocks): pclk, xtal and baud stay enabled, as before. The kernel that
+> loads the image enables them when it probes the UART. Gating them in
+> suspend is a separate change.
+> 
+> 3 (TX after a restore with no_console_suspend): right, the core skips
+> start_tx() there; queued bytes go out with the next write. Not changed
+> here.
+> 
+> 4 (start_rx() on a closed console): right. v2 will touch AML_UART_MISC
+> and RX_INT_EN only for an initialized port, and reset the RX FIFO and
+> clear the error bits before enabling the interrupt.
+> 
+> 5 (TX_EN): only startup() and the console setup write it, and nothing
+> clears it; it read 1 after every restore here. Not changed.
+> 
 
-commit 39dcc52795025d23da065386f8bc0f2042f84c7f
-Author: Imre V=C3=A1radi <varadi@v-m.hu>
-
-serial: 8250: enable auto flow control for XScale UARTs
-
-This commit adds UART_CAP_AFE to uart_config[PORT_XSCALE] and to the
-PORT_XSCALE branch of autoconfig_16550a() so that XScale UARTs enable
-hardware auto flow control when CRTSCTS is requested.
-
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 462441237a90b..d9d843083593f 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-> @@ -149,7 +149,8 @@ static const struct serial8250_config uart_config[] =
-=3D {
->  		.fifo_size	=3D 32,
->  		.tx_loadsz	=3D 32,
->  		.fcr		=3D UART_FCR_ENABLE_FIFO | UART_FCR_R_TRIG_10,
-> -		.flags		=3D UART_CAP_FIFO | UART_CAP_UUE | UART_CAP_RTOIE,
-> +		.flags		=3D UART_CAP_FIFO | UART_CAP_UUE | UART_CAP_RTOIE |
-> +				  UART_CAP_AFE,
->  	},
-
-[Severity: Medium]
-Can this break PORT_XSCALE boards that use cts-gpios or rts-gpios with
-CRTSCTS?
-
-__serial8250_register_8250_port() initializes mctrl GPIOs for non-ACPI
-8250 ports, but serial8250_set_afe() sets UART_MCR_AFE whenever CRTSCTS
-is requested without checking up->gpios.
-
-On a board where the native CTS pin is unused or muxed elsewhere and flow
-control uses cts-gpios, enabling UART_MCR_AFE activates hardware auto-CTS
-on the native pin and stalls TX if that pin reads inactive.
-
-Should serial8250_set_afe() skip setting UART_MCR_AFE when UART_GPIO_CTS
-or UART_GPIO_RTS is configured in up->gpios, as omap_8250_set_termios()
-does?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214133342.6971=
-4-1-varadi@v-m.hu?part=3D1
+This email makes no sense at all to me, always use proper context and do
+not let a LLM send emails on your behalf :(
