@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323605;
-	b=HAVdMsdQp3M0LtsWW2ra4ddlO71C2lgM89RnuaPq1Grys8SR7b48fUDtpglgzLt/MU0V
-	 8HJsEsZV2eK/pQ2ye/MRjiy5s6PXbwviupCiviqpEzGeHQ9MGIxU6oifIG1yo/iYXex0v
-	 yznvNJNV6np+Y83aJMgptQnDa00nvaGFX+jpvuBeonx+gN0AdIdMge86IpJcBM2l38C0y
-	 QLPkYk7ab6hG1PGvJ0iCAJJzLO/2V+Bw8fJziLFhXZOJQxd5EUzpRWbMvC3f36rF27j9l
-	 SCKHhFt6gEAzTQ7tvRm7GCqvrLJBh8GorzCTnqXrW/4dQt6+cX0L/uZBhZBxU8ohaEg==
+	t=1797323709;
+	b=SbvxPvicFcPBi/Ye3YnVco8/tUiYC/yUekNDwV5pTnW1NMsRxWBGhqAUBylRSIwxp73S
+	 yW12sC7t1KWaK4SnBTT+d2tQ7+IXUqO6rQqMyPKlypY/FlH+lpYfVKMddOkhQEPR6Gcmm
+	 oOA15fXLnLbzThRKzqywZEvGSfUv89Qvo/QhcQU3G5vJF+xTbsIhIQxgWQ+AzXsI64NOz
+	 tzPxyv5Qt2Sl3kuymNuZMni6PHmKm6CxNJlGYe2RBIcRJiXjTWrARmR/B/3hH+AtQRhJu
+	 5kwjduTsZ+QRQRve3ShdnDYoRXlJ1r1Ku93iBRpwXS7zGt8kMaolhn5IntoyrQUO3rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323709;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/jBhCQjiQTzRcQKJgd9+Q7C49ljWKTpwfuZkVryXVQ8=;
-	b=hVkLsi6vnfs6iZggTwNbXpkpgEjkZf6NwI8LqpRuG/noHinwDSaclafIGPORROiYjfQ+
-	 x4BbkR5r6Z6ScVF7Y68Hc8foTx0vcKJxiQN8u4vk2S3LS5LUBjD9bd0RoMt+1duFCu05A
-	 eFRdtHWFWsE0Bx3PPFIip12Bpj8Hl+TgqYahtxn9niFriOR9exltoDXNwWVMH1kEexhb2
-	 Yiaalxep+rzdqby/NL6S2zTslXssGGBpfgP8YP89JeFzXSRSsPnWoNi5bD7m57fH30k0q
-	 0vJYHf/23zOaaSqhNHvmXZrPrYCPrGw4I41QJQJ3ZMwK+Sh2lNEIbmssSXfWtkyM1iA==
+	bh=J4Udb7x0Zgpy59S62aQxthQ3mtuk28hgY0KMGJDOyCU=;
+	b=uH+I25VGMtF3Fd4noSoYL9rl9orYvs943oZgk3X+HczHdKL5SNgMvFFf4o48qU0mPznn
+	 2CAXW0p/H2NQAkwPTT2hxGCSzZ1TQY5D4XhhcKDtqQJ5zFsfARz6WjA0/Iw16wHo4GAz3
+	 i59xf2ffZhKK/OLngBzVd3f/hHT2AzOmqMvhmuvN4YWsK+NR0zsXrYdBhU8sYVjP720NM
+	 dptoj7gvCZWKLvJaQR++g/WolufmUkrF/M1PVeUqoRa/r0wTsKqSam2/SkvWm+HN2Ufrh
+	 WdpLtcX222SwzLNdeXlGEj48M7/l8ITEHer5NE5whNLet+i4s8YIU9scgziV4kPhAew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZVuQdAX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kwy/YCWF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540C1606A31D
-	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 08:33:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F4C606A31D
+	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 08:35:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZVuQdAX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F265F1F00936;
-	Tue, 15 Dec 2026 08:33:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kwy/YCWF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC121F00936;
+	Tue, 15 Dec 2026 08:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797323605;
-	bh=/jBhCQjiQTzRcQKJgd9+Q7C49ljWKTpwfuZkVryXVQ8=;
+	s=k20260515; t=1797323709;
+	bh=J4Udb7x0Zgpy59S62aQxthQ3mtuk28hgY0KMGJDOyCU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YZVuQdAX80Xaqa+ADrOz5FT7Uajq6sxl3fexBvPWSoqx+VZCFxkVL1ZNnqcyvm9ZE
-	 7F6HjOixWmop104DwDXH+RYVHR73FXP6VyHEehL2wTME6sRgZ+KhalM64nTS5gUZG8
-	 DK6xZf5PyGv2PDhKtj68z9JbD+p42hWaJTQrChrLmoRkyS8zCJMbnhrmMSLfMn4dlr
-	 2p7l/kwuxVJbjniUfmK3F4w5qY7k4CAqqVOH2kv8Fbgdn7AwIXpMS3i8RkpEnmssgE
-	 j6yKvFQxMFJxabt5+cYxPXi1LrBz940gcYEqTLhJtHrRaXhJXwf2JR6PyJ5ONnR1oj
-	 +Rp0Z7b7iceXA==
-Message-ID: <sashiko-outbox-270216@kernel.org>
+	b=Kwy/YCWFyNND0+L7i33ANM5EWVfHkVlqj+lBeBo/cPUjqBkh0Yia+u8epOLzSrFIb
+	 1mMFCcolr/Qi1qAt7KnsaAU5MyuSVHzQsEVwK6bezJa1quPL26pGj+pu5kape1kAIS
+	 t3erGagnIfWEva2TMkx//sOY3nCdeSG1FM7KCBNgeEQ8QkK/ga4mJ4ClXagaTTb3pY
+	 zoc1T5PNjY1K41k1UoCNFKrzqJlQmJfTOClpVT78EGl5tkjENIpxmkoA/Q/MtddbLo
+	 ftDUB1Q3gEsIeSYWXrM92488FSuKCPKlJA+Q4BC/92N4qOCdMw3tcTJzFAPOv+m5bM
+	 ru1sLhA2WYGMQ==
+Message-ID: <sashiko-outbox-270220@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/16] serial: 8250: release the transmit PM reference
- on shutdown
+Subject: Re: [PATCH 14/16] serial: 8250: keep RS-485 direction through TX
+ DMA completion and flush
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v1-16-3bdc9adf25a1@gmail.com>
+In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v1-14-3bdc9adf25a1@gmail.com>
 References: <20261215-submit-serial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com>
- <20261215-submit-serial-8250-fixes-v1-v1-16-3bdc9adf25a1@gmail.com>
+ <20261215-submit-serial-8250-fixes-v1-v1-14-3bdc9adf25a1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,63 +61,89 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:33:24 +0000
+Date: Tue, 15 Dec 2026 08:35:08 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] serial: 8250: long uninterruptible sleep in
-  serial8250_em485_drain()
+- [Medium] serial: 8250_dma: bypassing UART_BUG_TXEN leaves RS-485 stuck
+  in TX
 --
 
-commit c30e01b896f5117b8fffc1b2e17e2aef9043f749
+commit 595b604cc2f04ded9db36a28d7aa8ab444589ed2
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: 8250: release the transmit PM reference on shutdown
+serial: 8250: keep RS-485 direction through TX DMA completion and flush
 
-This commit blocks new transmit activity and cancels RS-485 timers during
-8250 port shutdown so any remaining transmit runtime PM reference is
-released and active RS-485 transmissions drain before resetting the FIFOs.
+This commit delays RS-485 TX stop until TX DMA finishes or is synchronized
+in a workqueue after an asynchronous flush, routes DMA restarts through
+start_tx(), and updates OMAP DMA and register-restore handling for software
+RS-485.
 
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 7639256278875..5b1def7f72850 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
+> diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/825=
+0.h
+> index b866ecef39886..59b37f7ec6f8b 100644
+> --- a/drivers/tty/serial/8250/8250.h
+> +++ b/drivers/tty/serial/8250/8250.h
 
 [ ... ]
 
-> +static ktime_t serial8250_em485_drain(struct uart_8250_port *up)
+> @@ -394,7 +399,39 @@ static inline bool serial8250_tx_dma_running(struct =
+uart_8250_port *p)
+
+[ ... ]
+
+> +/* Called with the port locked after DMA completion or cancellation. */
+> +static inline void serial8250_tx_dma_restart(struct uart_8250_port *p,
+> +					     bool force_thri)
 > +{
-> +	unsigned long timeout =3D jiffies + 2 * uart_fifo_timeout(&up->port);
-> +	u64 delay;
-> +
-> +	/* As in uart_wait_until_sent(), bound the wait for a stuck UART. */
-> +	for (;;) {
-> +		scoped_guard(uart_port_lock_irqsave, &up->port) {
-> +			if (serial8250_em485_stop_delay(up, &delay) ||
-> +			    time_after_eq(jiffies, timeout))
-> +				return ktime_add_ns(ktime_get(), delay);
-> +		}
-> +		usleep_range(1000, 2000);
-> +	}
->  }
 
-[Severity: High]
-Can serial8250_em485_drain() sleep uninterruptibly for minutes during port
-shutdown while holding tty_lock(tty) and port->mutex?
+[ ... ]
 
-An unprivileged user with an open tty can enable software RS-485 via
-TIOCSRS485, set a low baud rate with TCSETS2 (down to port->uartclk / 16 /
-UART_DIV_MAX), fill the TX FIFO, and trigger shutdown via hangup or close()
-with SIGKILL.  At low baud rates, 2 * uart_fifo_timeout() reaches minutes.
+> +	if (p->dma->tx_dma(p) || (force_thri && !p->dma->tx_running))
+> +		serial8250_set_THRI(p);
+> +}
 
-Unlike uart_wait_until_sent(), this loop uses TASK_UNINTERRUPTIBLE with no
-signal check or upper cap.  It stalls system_wq in uart_hangup(), leaves
-killed closing tasks unkillable, triggers hung-task warnings, and bypasses
-uart_suspend_port()'s 30 ms drain cap during suspend.
+[ ... ]
 
-Should the drain timeout be capped to a short upper bound?
+> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
+/8250_dma.c
+> index 48f0bc0e3a56c..b867ab1570ded 100644
+> --- a/drivers/tty/serial/8250/8250_dma.c
+> +++ b/drivers/tty/serial/8250/8250_dma.c
+
+[ ... ]
+
+> @@ -117,7 +114,9 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+>  	}
+> =20
+>  	if (uart_tx_stopped(&p->port) || kfifo_is_empty(&tport->xmit_fifo)) {
+> -		/* We have been called from __dma_tx_complete() */
+> +		/* A delayed start can expire after TX is stopped or emptied. */
+> +		if (p->em485)
+> +			serial8250_set_THRI(p);
+>  		return 0;
+>  	}
+
+[Severity: Medium]
+Can calling serial8250_set_THRI() directly here and in
+serial8250_tx_dma_restart() leave a UART_BUG_TXEN port stuck in RS-485
+transmit mode?
+
+On generic 8250 DMA ports where serial8250_iir_txen_test() sets
+UART_BUG_TXEN, enabling UART_IER_THRI while UART_LSR_THRE is already
+asserted does not raise a THRE interrupt. The workaround in __start_tx()
+only runs when up->dma->tx_dma(up) returns non-zero.
+
+When a delayed RS-485 start expires after TX is stopped or emptied,
+UART_LSR_THRE is already set; serial8250_tx_dma() enables THRI and returns
+0, so __start_tx() skips the workaround. The same happens in
+serial8250_tx_dma_restart() after dmaengine_synchronize() lets TX drain.
+
+Without a THRE interrupt, __stop_tx() never runs, leaving the port in
+transmit mode with RTS asserted and half-duplex RX interrupts disabled until
+the next transmit. Applying the UART_BUG_TXEN fallback after
+serial8250_set_THRI() in both paths would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-ser=
-ial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com?part=3D16
+ial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com?part=3D14
