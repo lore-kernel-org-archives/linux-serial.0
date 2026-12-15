@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797327151;
-	b=vFkBbLrlPNULmQqH0Q2OYsa/pGoL1pRNcXx6I4EupUebUt54XHuJNv3Q0y/jDvZHtfry
-	 gQBiPGZ2Gk1KDjQGY6cO6HAUapeIQA0A4Li3eAmSN6WiP1IC4RLysN7ALxiFUf9BrhRqE
-	 wo6tS4HLVkKLrPhnQFk0ZdxLa+7Uw6WkgHIEodrHm3FQy7fC/o9ZCUe28PvKGdR5j5bVH
-	 HRa2ItVns8RwHdg73TZEF8IDAEMYa0yRKB+sj2R+y318fOYIbuP7dZDgwXUUuO3qxxu5q
-	 miWBTvXRmOBcKXXYzYbZ9DM/7NWCFwjo8TPx52Sww09ZIVF56aKLadbTpdjwDPaYpdg==
+	t=1797327394;
+	b=XNp/ZlgQDvRtFXYVY5a75HGfYCK5DB7pjV+cHXKfi10QQ2Gk+dFqI+Ev5pFZlXCZ+sJq
+	 n8xVkbPHVFXHIWfuEkSXhtM9vha//Y25hLugPlDkxTyLwP9N8RCKM1qRJBuD16gosBaYu
+	 FWMOKFJ9m/xjUi4lK/n3Y2gWn8+DaSoq8zYYvANlCGc8aLfjmTZxdomUGSNSwUx2IOBoA
+	 f1XXOsRO3t7bx37G+hLfr6NH6YwZv8WcLLt3/r77ATqM70JVVTObu78xMdOb9F59kT6la
+	 6QhsgMvjlX38Jit1AzPsM4UCDCrNXHeiQZYdFmPbXWcYeGJLfFHTLkc+q6ZNyJEGA/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327394;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IdzhFQhj/0p+JEARISKQ7jzNtZwI5szQxM4pd+dDZXw=;
-	b=bbBagqqpiMvvvKZ8MAPM+ToSwduorJIpkdUjbTspuf/5UacqBknPo62IWlElXEuKYbM5
-	 admMZ8n4g2zB2BPxOSYObKgRzxu+tcOmtW9MSQE6N07jx1ppusB9xGHKJamnsStJ693ke
-	 WJHYSSBBKDfaY+D6Hhds26Bb6s/CYyIbKnDAVY4yxT6iYobl6tBYC6xugVmJKzhW2epRQ
-	 I3WzXRERsQ/VsNATpvL3ESWymzKjC53SV5oJiyDGiJn9MOTT0qE6Q5YlqB0/pADgIcrUM
-	 qWBDCllfuXX8I+K8kX+ZdWm8ZC1nX8HV01iVpRXBng3qfXSBIvweE2hCOqIdb26qIuw==
+	bh=QgBRxHWambHqymKrvDtm4Y7B1SeEscodIVhuijTH9Kw=;
+	b=hpMH7qLCdA2LtkcqT2RTGjcCXr9mAvDsnIt30LqBbC4RMJelZ7+27F9TdCIQh9F54Iz0
+	 Z7NFQOUeWo0n1NsrFwwBWFHJ8DW/ViNPhJjoXdvzcCDezxcUBhG+4w4Mac8WpE/97+i+r
+	 aP9PJdCMwLZ+S39tr7W4a3DRwqURQl7TQli8zYsAYnnyRpEZO/jIc7vzzdMUoPl7qC5Kh
+	 Gjob7vwpSrGUwXCKLr5kWlg6jEMLRaTc6e1meek5r6IPwU/WCJjPLhZiHi1/RxJmEu7WV
+	 Rup1Iem+MHKewd79spp8RqI4nLngEHCgpaIqF5noiNK4e2yQv+drSrZf7qfoGktZxvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HF37AHo6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErGQeodO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57017606A321;
-	Tue, 15 Dec 2026 09:32:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E6F606A31D;
+	Tue, 15 Dec 2026 09:36:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HF37AHo6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4661F01564;
-	Tue, 15 Dec 2026 09:32:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErGQeodO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D3871F01564;
+	Tue, 15 Dec 2026 09:36:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797327151;
-	bh=IdzhFQhj/0p+JEARISKQ7jzNtZwI5szQxM4pd+dDZXw=;
+	s=k20260515; t=1797327394;
+	bh=QgBRxHWambHqymKrvDtm4Y7B1SeEscodIVhuijTH9Kw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HF37AHo6T496GSEcWcTtzfqST1LKX65DJTFuR+oXk9cv3To3Gx+HWqZBNL1Zr6i95
-	 ArRrBae0PRSPMqPjG+KbAdX0s8kdxLmprVGnkcIgz5Vt6h9WAmTq97OF2EgIzzCivz
-	 NfliLC14XFhdwSv6cg5kwnTOkY5hFSynpqrFXmJmbTgEZRpcr736snygoYVduDaBGq
-	 VHPehnFjXfWGclJPcg1SeKJzS6dXmSDJ2+IapL1FZHBR4AheC6+wlaa55JuZzpVDhi
-	 2z82Qn5gQJOZh048EGcdu7T2R5gUCPUtxHSpMU05h0SMTWsAZbENJobCGNT0Wpfqxk
-	 6WqSu5CbdQvJw==
-Message-ID: <sashiko-outbox-270314@kernel.org>
+	b=ErGQeodOktUDxdfjbQ2c3jO1Hh8+3iC4RnkZz8wKDQvs4Xx59pZmSdtoGk4Orxhw0
+	 z4/bKY7xkhPSysnUX3eb9QHWM7mOv0CEBpY5ygtw29KwNiukQ9AiXIZvxDUYa8cHFe
+	 J1DYv58qFQbRyJxzaxDMF5Ps8KDOygrrmuXJs5xOYI5UD1olJGwuldib1I9Qi0IJ0G
+	 7O/IpKvg/NKQ8rkEWkUkVoKxDyboxgbwYtswO4U3A4bPwg1oL7wXNxsIt4U06ijk/H
+	 5eVdoQiI7qr/9SLF3v/qbaRir1J6FTTm9ptzESUF+okJhjO94+krh9QL62jFgPaSGS
+	 r8+0+rKi6laAQ==
+Message-ID: <sashiko-outbox-270319@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] serial: qcom-geni: Select the sleep state before
- requesting the wakeup IRQ
+Subject: Re: [PATCH v2 2/2] pinctrl: qcom: Warn if requesting an IRQ remuxes
+ the pin
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org
-In-Reply-To: <20261215-rb2-bt-fix-v2-1-4917e6ff4a5d@oss.qualcomm.com>
+In-Reply-To: <20261215-rb2-bt-fix-v2-2-4917e6ff4a5d@oss.qualcomm.com>
 References: <20261215-rb2-bt-fix-v2-0-4917e6ff4a5d@oss.qualcomm.com>
- <20261215-rb2-bt-fix-v2-1-4917e6ff4a5d@oss.qualcomm.com>
+ <20261215-rb2-bt-fix-v2-2-4917e6ff4a5d@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,65 +61,92 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 09:32:30 +0000
+Date: Tue, 15 Dec 2026 09:36:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] serial: qcom-geni: silent pinctrl no-op in probe() without
-  sleep state
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pinctrl: qcom: msm_pinmux_free() clears func_muxed unlocked
+  and races with mux
+- [Medium] pinctrl: qcom: missing gpio_disable_free clears func_muxed on
+  GPIO release
 --
 
-commit 7c61dc7a44c802ab3943d77bc368d7a0ded0a54f
+commit cf81a0050c808b5fcc4f7d3cc080b8a1008a2b69
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-serial: qcom-geni: Select the sleep state before requesting the wakeup IRQ
+pinctrl: qcom: Warn if requesting an IRQ remuxes the pin
 
-This commit selects the sleep pinctrl state in qcom_geni_serial_probe()
-before requesting the dedicated wakeup IRQ so the subsequent runtime
-resume switches the pins back to the default state.
+This commit tracks pins that pinctrl has muxed to a non-GPIO function in
+a func_muxed bitmap and logs a warning if an IRQ request remuxes one of
+them back to GPIO.
 
-> diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/q=
-com_geni_serial.c
-> index 123d1395c7ce3..35cf65c240de2 100644
-> --- a/drivers/tty/serial/qcom_geni_serial.c
-> +++ b/drivers/tty/serial/qcom_geni_serial.c
+> diff --git a/drivers/pinctrl/qcom/pinctrl-msm.c b/drivers/pinctrl/qcom/pi=
+nctrl-msm.c
+> index 7230780ee8d29..793a525d61dbf 100644
+> --- a/drivers/pinctrl/qcom/pinctrl-msm.c
+> +++ b/drivers/pinctrl/qcom/pinctrl-msm.c
 
 [ ... ]
 
-> @@ -1995,6 +1996,11 @@ static int qcom_geni_serial_probe(struct platform_=
-device *pdev)
->  		goto error;
-> =20
->  	if (port->wakeup_irq > 0) {
-> +		/* The wakeup IRQ requires RX to be muxed to GPIO */
-> +		ret =3D pinctrl_pm_select_sleep_state(&pdev->dev);
-> +		if (ret)
-> +			goto error;
+> +static int msm_pinmux_free(struct pinctrl_dev *pctldev, unsigned int off=
+set)
+> +{
+> +	struct msm_pinctrl *pctrl =3D pinctrl_dev_get_drvdata(pctldev);
 > +
->  		device_init_wakeup(&pdev->dev, true);
->  		ret =3D dev_pm_set_dedicated_wake_irq(&pdev->dev,
->  						port->wakeup_irq);
+> +	clear_bit(offset, pctrl->func_muxed);
+> =20
+>  	return 0;
+>  }
 
 [Severity: Medium]
-What happens here when a DT node defines a wakeup IRQ without a sleep
-pinctrl state?
+Can msm_pinmux_free() race with concurrent muxing and clear func_muxed for
+an active pin?
 
-pinctrl_pm_select_sleep_state() calls pinctrl_select_bound_state(), which
-silently returns 0 without changing pins->p->state when sleep_state is
-missing.  dev_pm_set_dedicated_wake_irq() then muxes RX to GPIO via
-msm_gpio_irq_reqres() behind pinctrl's back.
+The commit message says func_muxed is updated under the same lock as the
+mux register, but msm_pinmux_free() clears the bit without pctrl->lock.
+Even with pctrl->lock, pin_free() in drivers/pinctrl/pinmux.c drops
+desc->mux_lock before calling ops->free():
 
-When pm_runtime_resume_and_get() later runs pinctrl_pm_select_default_state=
-(),
-pinctrl_select_state() sees p->state =3D=3D state and returns 0 without wri=
-ting
-the hardware, leaving UART RX permanently unable to receive data.
+CPU0                              CPU1
+pin_free()
+  desc->mux_owner =3D NULL
+  unlock(&desc->mux_lock)
+                                  pinctrl_select_state()
+                                    pin_request()
+                                    msm_pinmux_set_mux()
+                                      set_bit(pin, func_muxed)
+  msm_pinmux_free()
+    clear_bit(pin, func_muxed)    <-- clobbers CPU1's bit
 
-The qcom,serial-geni-qcom.yaml binding allows two interrupts with only a
-default pinctrl state, and arch/arm64/boot/dts/qcom/shikra.dtsi already
-defines uart2 that way.  Should probe check that a sleep state is present
-when configuring wakeup_irq?
+CPU1's active non-GPIO pin is then left untracked, so a later
+msm_gpio_irq_reqres() silently remuxes it to GPIO without warning.
+
+[ ... ]
+
+> @@ -289,6 +320,7 @@ static int msm_pinmux_request_gpio(struct pinctrl_dev=
+ *pctldev,
+> =20
+>  static const struct pinmux_ops msm_pinmux_ops =3D {
+>  	.request		=3D msm_pinmux_request,
+> +	.free			=3D msm_pinmux_free,
+
+[Severity: Medium]
+Does leaving .gpio_disable_free unset cause GPIO release to clear
+func_muxed on a pin that is still muxed to a non-GPIO function?
+
+msm_gpio_template uses gpiochip_generic_free(), which reaches pin_free()
+in drivers/pinctrl/pinmux.c.  Because ops->gpio_disable_free is NULL,
+pin_free() falls through to ops->free() and runs msm_pinmux_free().
+
+Even with .strict =3D true, a pin can hold both desc->gpio_owner and an
+active non-GPIO mux if a GPIO is requested while desc->mux_setting is
+NULL, since pin_request() then allows a later pinctrl state to mux it.
+
+When that GPIO is later freed, pin_free() clears func_muxed while the
+non-GPIO mux remains active, so a subsequent msm_gpio_irq_reqres()
+silently remuxes the pin without warning.  Providing a no-op
+.gpio_disable_free callback would avoid clearing func_muxed on release.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-rb2-bt-fix=
--v2-0-4917e6ff4a5d@oss.qualcomm.com?part=3D1
+-v2-0-4917e6ff4a5d@oss.qualcomm.com?part=3D2
