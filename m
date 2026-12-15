@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331264;
-	b=JJ6pJ6FMLEmd7lFKllpL/KUs3EuJ8uAIj+raeoCskPY4YCyEyas2+GFbU7XxhCdvqVBx
-	 deb11EEGCAdzvlh2jU0YDkWgFaxqPjbBWSCAxbCx2SLya+ldPz1LeS2/HRL9KAg1ud7Nz
-	 tKi1myRioEaC0T5Y+OjC3w/7lOl4CR6+PrjtZ1y7VPVuRFhiehir3EX9kuGGRCFQ58ZZu
-	 MDrrnq9CCeOIiWleobV/9Tk9eKy0PMMUWr/iRuGpJatjH82pMZPeuzWx1GJl6GOChOztX
-	 KgerT4oxbRSEZx++1z2evKHLlP0Vq4jePxMDsJgaacIF7pqm3gchM10LEJAz2+uVOmg==
+	t=1797332728;
+	b=IysIjB0qBKA64bUwCTMzx8TSRVrSa5k/AlhPY6sYOLyv3m1A8qjlA3r4hPYym+R6EZtI
+	 zM0qFOSuuDeFOVgry3MyX6Uc4kXvqFMVKVxnypAihfqyRb6xkY0LQaAkJvbSTD9UHeQnW
+	 ZTK750S6liW+2HOqJf8oLUy8JfZTqskPsW16EkspPUbu+2M2spesYPy8WAEuVoFzdDpd1
+	 zc+wWub8eLDjeh09CAaIsf0fSFn+hjixryYl2ZClNoK8cPDQkWM/A+mdgApmWRZTjwqxh
+	 A67AQJBKPATuuxZoPn2ZSuxiC4nNLKAN4sfy+Q9T1ff9ShxUnmG+AHNMyu/yFuh4QOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331264;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332728;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Hg/ciDg+AzudM+Q+AH/FzCmz1zAWs1/oievzN3fjBTs=;
-	b=1Io3ABMUTNHt0eyLKKEybPCUB05rDoircUPl04Q/HYhNy7m4Ocf+gh9sYsYzPIwxpzRl
-	 tL/WxBxusgbzhYoIDAUy9jC/Kas4LjE7PuHcQJay/Xj/Nz7lYDoREbETTtR+9f+9v60Po
-	 lRaIFZGUBibf4W63Aj/4dyJeWK/6jzIQ/DKBZXg6L51cui9Acm5T/ripCy8vwNxiIpcNZ
-	 ydyfZu/EoRJm3dAJUMjiU6UdDzdqOZfsBY8VZMbiUfZx+UpbMsoLADkF2zgdevd/uiK15
-	 GOPkH303ZKCDbdDFC98hJhyAlGcrWia/9x6mLFtdT4g1BL0R4MOirAktWgbP+TuQtZg==
+	bh=Dzof5qNQEQeoAorDZFYdRN4/FJifAqwY47HwO7FKgAA=;
+	b=WzWtUkHhEX3IqGOyMgnbJ7SeWIxrwI8B4Q7T8fp6X5DcR8qf+cuCwDyf6JB+FxSZcLqU
+	 /Jt9rGGGfXZiiTr4AhW5u3EUcCQ9TtIJ+YrQ71/9mdPyJ4jNCgKzOwYq8ZB+McA7qiknn
+	 KB4IuzVpAusZjEJdc9gnwVdCN31f3EX8hFXaS7HIzziFecQOYLC9jsuMZhcRsVJPxCJs6
+	 4FnCH70lbaAFHr97RXlE/zX3ETmxTsPdfsNmqohvF5aCjugNxHm8NFuKM+AVI22ASKXpx
+	 dchdpguHRuqWsX6ngSLs+IQUZsIuv9GsafKoNoii+W4hI6Arjijxq+TDBcDTit8vdyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZmXy7Kxk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFjDsVod;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91913606A31D;
-	Tue, 15 Dec 2026 10:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4D2606A68A;
+	Tue, 15 Dec 2026 11:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZmXy7Kxk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8B51F01567;
-	Tue, 15 Dec 2026 10:41:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797331264;
-	bh=Hg/ciDg+AzudM+Q+AH/FzCmz1zAWs1/oievzN3fjBTs=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFjDsVod
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0E31F01565;
+	Tue, 15 Dec 2026 11:05:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797332728;
+	bh=Dzof5qNQEQeoAorDZFYdRN4/FJifAqwY47HwO7FKgAA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZmXy7Kxk1u2Yb3KtEMfOE9vyYJB6GEo1gGkU6W1FpjpYDecxgl14IkLMHIukVXo/w
-	 zGaHWg/7cXAXF3/bqwCh4qR/K+MWytD4LZ0v1QGh5eNL+Td47PS8Y4nx9AUg1OMy+X
-	 wIu8lJtV1RxT8U3caZW3pijHwSfVG5M02lcHJugc=
-Date: Tue, 15 Dec 2026 11:39:53 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Daan De Meyer <daan@amutable.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org,
-	linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
-	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 0/6] tty: support IOCB_NOWAIT for reads and writes
-Message-ID: <2026121550-glowworm-masculine-b9d5@gregkh>
-References: <20261214-nowait-tty-v3-0-cdb54db6d94f@kernel.dk>
+	b=TFjDsVodFDTKElA2PSWhBP+uoIkQyLD2NikTUm04OK7R6ZJQcEhcjvbsK4j6mazxR
+	 8h9UzbkuIA/aBGZeGxFW1yvyR7XU/6hGyioLhXoaUaAAU7QQIFR6y4T7Wv/AOzSTxa
+	 lgQ8NcezyMyYklMeeJ/PpfQtZru/qWzP+ZMZO0J2iP9E3aTgHyHcIIBUg2IcBGcBOD
+	 k5zaDd/54/BQp+1zA+EgaUzZdK+oGBcso4WoelxaRKM2QcwKEqq2vxwPtuj7wJk5Fe
+	 PDx3+AjSWRlDtzdn+RcymsmtZH8bKHskayhMUEXKuLDBDv2c+gmw7Wcw/8nkK+fm5c
+	 H7bDCq7p/xccw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xdQLV-0000000CIPT-3Xqx;
+	Tue, 15 Dec 2026 12:05:25 +0100
+Date: Tue, 15 Dec 2026 12:05:25 +0100
+From: Johan Hovold <johan@kernel.org>
+To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Peter Hurley <peter@hurleysoftware.com>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH v2] tty: do not drop hangups during reopen
+Message-ID: <ayEe9VnG86A1EmLA@hovoldconsulting.com>
+References: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -69,33 +66,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-nowait-tty-v3-0-cdb54db6d94f@kernel.dk>
+In-Reply-To: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn>
 
-On Mon, Dec 14, 2026 at 04:56:24PM -0700, Jens Axboe wrote:
-> Hi,
+On Tue, Dec 01, 2026 at 12:12:04AM +0800, YuanZhe Liu wrote:
+> TTY_HUPPED is only cleared after ->open() has returned.  A tty that is
+> reopened while still being referenced by another process therefore
+> remains marked as hung up for the duration of the new open, including
+> while a blocking open sleeps in tty_port_block_til_ready().
 > 
-> ttys have no way of being told that a single read or write shouldn't
-> block. IOCB_NOWAIT is never looked at, and the files don't set
-> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
-> io-wq or issues it inline once poll says the tty is ready, where it can
-> then sleep in io_uring_enter().
+> __tty_hangup() ignores hangup requests while TTY_HUPPED is set, so a
+> hangup (e.g. from USB disconnect) that races with such an open is
+> dropped: the line discipline and the new file reference are not hung up,
+> and the port remains initialised while the driver tears down its port
+> data.  The blocked open then calls into the driver with the port data
+> already gone.
 > 
-> Patches 1-2 are prep. The line discipline read and write ops get the
-> kiocb rather than the file, and the read op becomes an iov_iter based
-> one, which gets rid of the 64 byte bounce loop and the cookie
-> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
-> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
-> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
-> failing a nowait write with -EINTR because io_uring task work is
-> pending, and patch 6 adds a selftest for the io_uring case.
+> Clear TTY_HUPPED when reopening the tty, while holding the tty lock, so
+> that a hangup racing with the open is not ignored and the line
+> discipline and file references are hung up in one go.
+>
+> This was found while analysing a NULL-pointer dereference in
+> pl2303_dtr_rts() on USB disconnect.  Only compile-tested on x86_64.
 > 
-> One behavior change to note from patch 2: with VMIN above 64, a
-> non-canonical read no longer returns after the first 64 bytes.
-> 
-> Signed-off-by: Jens Axboe <axboe@kernel.dk>
+> Fixes: d4855e1fc03c ("tty: Reset hupped state on open")
 
-I've applied these now, thanks!  Let's see if testing has any problems,
-and if you want to address the sashiko comments, feel free to send
-follow-on patches.
+You should also have:
 
-greg k-h
+Fixes: cb50e5235b8a ("tty: Only hangup once")
+
+for the commit that introduced this particular issue.
+
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+
+This looks correct, and I have reproduced the issue and can confirm that
+the patch fixes it:
+
+Reviewed-by: Johan Hovold <johan@kernel.org>
+Tested-by: Johan Hovold <johan@kernel.org>
+
+Johan
