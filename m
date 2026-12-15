@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313719;
-	b=w6nhMMf2qD0cTggsOfTM0XlnHByox9C5RZlYV+hUVGuv1c0VLF1qgT+A5Ul7p/66kL6i
-	 q1PbjjgM1gKYlDDHjoxiJxIQ+H/y1JfWSlnLIGJ/38fLigYWIm0wqgLtV0Yig9foDpY12
-	 /pg5rA1FvUWNPPTXQTHltX1wgr0oliIi2Kkymds/SR1oaT66BGyFlbrNTi4Dgycx4PKoh
-	 TDyebyqVt+DsrASAfCAE1lQ1nuukrcQ4YMzxRJTxjFCgTOvnGFQASoeUNgRv9gejC1YPy
-	 EhXuv1ca6bKPxJ0wSD9cJdRYrSL66Coj9jVFn7AUjCJWNw6/lc0m9d+pfTagDSQDv/A==
+	t=1797314731;
+	b=kNNa2/sWtZ7eKoa1smOvzbK8TjPmMJbOqbckOr/W23Mi/LVNP5rBwaMmCY/evR3fNpMV
+	 HTX6QrcrPqM4QwFMXCivcHXEgZzv2LFgJfh4egU5U5YYA6NhoHq8gNWosY6USPVDuTo8d
+	 ru0zuPiw4tuJnHHOPsuQ62U7S+kXPwqi7RGWVYGmnAk/TMpbYIYWZwD16X6wX5ylKb2sk
+	 6joPBpKF6fHzZpwwzsTwU2WgQIEmYttNkH8pELVsPxGywHiiQdmgGfUMH1drDkV+Jn0ZT
+	 QGGFbSrFWBNZs+wG8BZg4iMIkO8FlwEV0gIfmu3O2S/WZBLOf5KP53ya/lYO9OaNn7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313719;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gRqwH/b3DJ/PuxWGo0UN36z63tBfAq5TTbigbPhKf0c=;
-	b=W7mB2wb7PoD/MqADRY1iNDxF1jQnWvVWRTiof+AcDXJG5LIGBzyzSUAFiT1tIdvj7Bwa
-	 Pbg3aRLXR7ylAmpdfKMJmnuP10iYlbFbXfryKN5FZ1Vqd+vuGBJNee4daggR3JM666fEd
-	 ZahBAhdJYhfCySqt/8vIVcEtZ+X10qIf34exk3PrlREImiHaDeWT5gwGa1dLB19UzRNvl
-	 CmL9rYr7i5ilmyp0oE68TIQ20p1TXnCRShEgqeSU3lyCrwVB9iH9THAAUGbbcRZZOwmmQ
-	 lJBU0wZWioKyfjLOERr600SsiPPGi2SyVP1PDC7nlzndQ747hfpPaeAbQpU37yLQsOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314731;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xMWC26WLAzkCBobGShzMqJ+Lv+f9/oN7T6yt3R/pqpw=;
+	b=2K726P2d8PZKd8c/DsPs67FwoMDeUJlZ4ycj3rEqAh/PZoYcZ5K3Uy929xyTZaQQsHoz
+	 O3fITXanqkOIkwAbQMCcC7ga5vMYENZ1Q4IdkF8Ys9gDuzZsIhYQQqAOwzIhIAWXyJZET
+	 2tjI8AgMHf6D8h5L3lmSfv+Q0owgwBz6ctpJhM14TjhbVrEQs7prciC6CXvrhXlzjE9fB
+	 JQd323wijjvN4vEDhjPtbOgRDOCCm3iw8RTZG2QuJWlkj2kBkctsCWnYNHHpFPWP8s1mo
+	 uiBZmOQ58FAxhmyW3GM+fEMjDPsfRozhoGESB01OYBXuKEHKx2GTcyY5hyCD2t+FEdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=YMeM01G0;
-	arc=none smtp.remote-ip=43.163.128.52
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNryn21Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BB3606A31D;
-	Tue, 15 Dec 2026 05:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BB3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE73606A31D
+	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 06:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=YMeM01G0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797313708;
-	bh=gRqwH/b3DJ/PuxWGo0UN36z63tBfAq5TTbigbPhKf0c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YMeM01G0EBkaJrbyAMeRkk7reuGzjT5/1cuVwo6MqwA7/dwb4Nzn4/WOegWPzIDd5
-	 Vz5vaB36jmV3fBWNPfp5gmwFPm1/ca3HnkvzOmMJZq6joe8oQSsgO2KGoSU1Of0Ff4
-	 HMijwQX3Af54Smwba55qs7tT97bCUJjVLal5ubxg=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id C19822D5; Tue, 15 Dec 2026 13:48:25 +0800
-X-QQ-mid: xmsmtpt1797313705t7ofz3eni
-Message-ID: <tencent_7BDF3FCF906E60EB3A78A24BD84A3C877108@qq.com>
-X-QQ-XMAILINFO: NbgegmlEc3Juq7nKapzW0mzeXko0l2U+EqOrmd9q/bDCiQe2wrDtR45/xCXvx0
-	 YAB2DjsST3YHMi3jYxNf2aTHfw5IZZ9C3QIcrle1lPTr1rdPmLOuAVNmaV67Ic9A2X61iRcJIZCZ
-	 BxwnD+OBbuHGWNmaKSheM24YPrqaFzyTXbGAMNX30f4+z/KpJw76CJi6LAA3BX489sfdBn8jyaoX
-	 qAgLYanIMdASicL3J3sLEyt6R0mQqIFJgJoOzdWmbBpnCv3B9/BwhzZCDVa7fu5p4NiyhRLib+Xm
-	 TWVz9cGj+aAbYLnnpHK1/MtV8eZ19pPezsHP+2aiDMo4WOd+oNjl5CHujexQaE/b6pmCDxDXDUKq
-	 SV1GI0jyMZsYoRavLes0ab2OJVDtxNpkC7D00jLrlrcs93/tSOaouIIkufs97QNvGz8xO2zH3KF6
-	 mpoOMwiEqtVK/aIbJeS5nNeWMEn83o0dfSDfxLsUVNveLo/QVRG4COl+evziT6bwkZeU+cijpZkg
-	 thOVb12o7blU7jZwcHILAkvHCquYsjU1CuZlfeDR8YB1TjnEcSCe/JTBC9BTnN5O6HgdfCekbu8w
-	 tqIPuLFoKtOBpDwexCzvSYKFkGmSAlD+F8qouHBC2J89Tw2ZzEeGXG9ZRStzGr1q7ztN+sdY2BRB
-	 uZR31pyL3pZccnZ++962N6MKlH8ANtza4h2GluoQorZzFPUgzb5pHQThjBfPace5m73uKL4Ej2KO
-	 lrE2loCV4Zco8cfnqbCGI/8XPMikfUMhsHoi6KBk45Yo0aUcijZl8nx5Fhmxgb6+LajjQ6Q3hw9s
-	 5k1M2lCwaXtR4omcUFJWyAh918GiTayqnfLV6Ztkku/N2l1K////AsHHY4QSBVF8clF05wMpzJ2p
-	 orG7wbxCUjf8kXiAPu4jV4kYTGewXh1Zys/1VJN4j9A5FwB+33251PNbO1DCgn/1Ef6+bCgsfZbx
-	 +PHvfA6IvIBJ/YCsFB+qz+HdM+D29jnt9S4EZFLeyPKDCvp0cESZBeOLnMjBiuzXalrcg5q9ee7P
-	 1sEiiigvpxjQYDVA7IkJPmiXCKn/AQRUVJ0uRobXHAJ6nwP2jSRy4kj+QCaNHQITBAlbcOiMU9bT
-	 jZjA8SKoESQWesjxYW4t/S6ri8z29M9T0qOs7S0ClQMzJZnCs=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Al Cooper <alcooperx@gmail.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] serial: 8250_bcm7271: release DMA IRQ before freeing buffers
-Date: Tue, 15 Dec 2026 05:48:22 +0000
-X-OQ-MSGID: <20261215054822.2352638-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-267728@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNryn21Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FE11F00936;
+	Tue, 15 Dec 2026 06:05:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797314730;
+	bh=xMWC26WLAzkCBobGShzMqJ+Lv+f9/oN7T6yt3R/pqpw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hNryn21YZ56c6X3J58sbFsz5C7+uWmRYHL4bXsKu/RHZkrvvNusyytzRTL8DqL4Ao
+	 m7nCRZ4l6KI9LGRQY8A1l7tYeIQNBIHkJZA6ZT93BNv6/LWAwuMBcrOB4i3+ULAcAz
+	 z9T1LQpwhCApZB4Neif+Dhw+I7Ja5v1WH0C+1XxLUgQ7FMkYn9EjWT4PlUNWVfcdsH
+	 zsYK4kiZNUB1gQIu6xN2yjvfgAI9IN177vKO8nLfS1rfQyzElE2t4dQ9qOm6Kaptl2
+	 6DQdQ15oqHEHQH8qXzAkAMuygzm5kekuRq+oAVr5JqTXeqCPIwFwz+6LXR1hMAHAB6
+	 Jl2SfMKAPstNw==
+Message-ID: <sashiko-outbox-270034@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] serial: 8250_bcm7271: release DMA IRQ before freeing
+ buffers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lingfei Cheng" <chenglingfei@foxmail.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <tencent_7BDF3FCF906E60EB3A78A24BD84A3C877108@qq.com>
 References: <sashiko-outbox-267728@kernel.org>
+ <tencent_7BDF3FCF906E60EB3A78A24BD84A3C877108@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -88,131 +61,129 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 06:05:30 +0000
 
-brcmuart_remove() frees the RX and TX DMA buffers while the DMA IRQ
-handler is still registered. serial8250_unregister_port() releases the
-port IRQ, but the driver requests the separate DMA IRQ with
-devm_request_irq(), so devres releases it only after brcmuart_remove()
-returns.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] serial: 8250_bcm7271: brcmuart_quiesce_dma() does not wait
+  for DMA aborts
+- [Medium] serial: 8250_bcm7271: quiesce and free_irq() before
+  unregister race with TTY
+--
 
-Port shutdown masks DMA interrupts, but brcmuart_isr() does not check
-priv->shutdown. If it handles an RX completion after the buffers have
-been freed, brcmuart_rx_buf_done_isr() can copy data from the freed RX
-buffer into the tty flip buffer.
+commit 95adfd21f8073e3c64b4dc7f104a5408be584ebb
+Author: Lingfei Cheng <chenglingfei@foxmail.com>
 
-KASAN reported this use-after-free with a synthetic device.
+serial: 8250_bcm7271: release DMA IRQ before freeing buffers
 
-  BUG: KASAN: use-after-free in __tty_insert_flip_string_flags+0x104/0x280
-  Read of size 1792
-  Call Trace:
-   __tty_insert_flip_string_flags+0x104/0x280
-   brcmuart_rx_buf_done_isr+0x1d5/0x440 [8250_bcm7271]
-   brcmuart_isr+0x3d5/0x8c0 [8250_bcm7271]
+This commit switches the named DMA IRQ from devm_request_irq() to
+request_irq(), adds brcmuart_quiesce_dma() to stop DMA and mask
+interrupts, and frees the DMA IRQ before serial8250_unregister_port() in
+brcmuart_remove().  It also makes brcmuart_isr() return early once
+priv->shutdown is set.
 
-The DMA IRQ handler can also run while serial8250_unregister_port()
-tears down the port and reinitializes its lock. Its out-of-sequence RX
-path can restart DMA after shutdown, leaving RX DMA active when
-brcmuart_free_bufs() frees the buffers.
+Link: https://lore.kernel.org/r/tencent_70081D455165EC179E8BB8BE9F2A4835300=
+7@qq.com
 
-Use request_irq() for the named DMA IRQ, quiesce the DMA engine, and
-release the IRQ with free_irq() before serial8250_unregister_port().
-Make brcmuart_isr() ignore events after priv->shutdown. free_irq() waits
-for any running handler to complete before port teardown and buffer
-release.
+> diff --git a/drivers/tty/serial/8250/8250_bcm7271.c b/drivers/tty/serial/=
+8250/8250_bcm7271.c
+> index 65df87a65a469..267ad60a00fb3 100644
+> --- a/drivers/tty/serial/8250/8250_bcm7271.c
+> +++ b/drivers/tty/serial/8250/8250_bcm7271.c
 
-Fixes: 41a469482de2 ("serial: 8250: Add new 8250-core based Broadcom STB driver")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
+[ ... ]
 
-Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN and a synthetic UART
-in QEMU using separate port and DMA IRQs. A kretprobe extended the window
-after dma_free_attrs() by 2000 ms during unbind. With an RX-ready DMA
-IRQ injected via hard irq_work, the unmodified driver hit a page-level
-use-after-free in all three runs.
+> @@ -949,6 +955,21 @@ static void brcmuart_init_debugfs(struct brcmuart_pr=
+iv *priv,
+>  }
+> =20
+> =20
+> +static void brcmuart_quiesce_dma(struct brcmuart_priv *priv)
+> +{
+> +	struct uart_8250_port *up =3D priv->uport;
+> +	unsigned long flags;
+> +
+> +	uart_port_lock_irqsave(&up->port, &flags);
+> +	priv->shutdown =3D true;
+> +	stop_rx_dma(up);
+> +	stop_tx_dma(up);
+> +	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_MASK_SET,
+> +		    UDMA_RX_INTERRUPTS | UDMA_TX_INTERRUPTS);
+> +	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_CLEAR, 0xffffffff);
+> +	uart_port_unlock_irqrestore(&up->port, flags);
+> +}
 
-A reproducer is available privately on request.
+[Severity: Medium]
+Does brcmuart_quiesce_dma() return before the DMA engines have actually
+halted?
 
- drivers/tty/serial/8250/8250_bcm7271.c | 30 ++++++++++++++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+stop_rx_dma() and stop_tx_dma() only set UDMA_RX_CTRL_ABORT and
+UDMA_TX_CTRL_ABORT, which complete asynchronously, and neither clears
+UDMA_RX_CTRL_ENA or UDMA_TX_CTRL_ENA.  Without polling hardware status to
+confirm both engines are idle, in-flight DMA transfers can still access
+the coherent buffers after brcmuart_free_bufs() calls dma_free_coherent(),
+causing memory corruption or an IOMMU fault.
 
-Changes in v2:
-- Quiesce DMA and free the DMA IRQ before serial8250_unregister_port(),
-  as suggested by Sashiko.
-- Replace devm_request_irq() with request_irq() and free_irq().
-- Ignore DMA events after shutdown.
+There are three smaller issues in the same helper:
 
-Link: https://lore.kernel.org/r/tencent_70081D455165EC179E8BB8BE9F2A48353007@qq.com
+- stop_rx_dma() checks only priv->rx_running instead of the hardware
+  enable bit and never clears priv->rx_running, so it does nothing if an
+  RX error already cleared priv->rx_running while RX DMA is still enabled.
+- Writing UDMA_INTR_CLEAR immediately after requesting abort can clear
+  status before the asynchronous aborts finish, letting abort status bits
+  latch afterward.
+- Masking only UDMA_RX_INTERRUPTS | UDMA_TX_INTERRUPTS instead of
+  0xffffffff leaves the other dma_intr2 interrupt bits unmasked if the
+  device is removed without ever being opened.
 
-diff --git a/drivers/tty/serial/8250/8250_bcm7271.c b/drivers/tty/serial/8250/8250_bcm7271.c
-index 65df87a..267ad60 100644
---- a/drivers/tty/serial/8250/8250_bcm7271.c
-+++ b/drivers/tty/serial/8250/8250_bcm7271.c
-@@ -211,6 +211,7 @@ struct brcmuart_priv {
- 	const u32	*rate_table;
- 	ktime_t		char_wait;
- 	struct uart_8250_port *uport;
-+	int		dma_irq;
- 	struct hrtimer	hrt;
- 	bool		shutdown;
- 	bool		dma_enabled;
-@@ -569,6 +570,11 @@ static irqreturn_t brcmuart_isr(int irq, void *dev_id)
- 	/* Clear all interrupts */
- 	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_CLEAR, interrupts);
- 
-+	if (priv->shutdown) {
-+		uart_port_unlock_irqrestore(up, flags);
-+		return IRQ_HANDLED;
-+	}
-+
- 	rval = UDMA_IS_RX_INTERRUPT(interrupts);
- 	if (rval)
- 		brcmuart_rx_isr(up, rval);
-@@ -949,6 +955,21 @@ static void brcmuart_init_debugfs(struct brcmuart_priv *priv,
- }
- 
- 
-+static void brcmuart_quiesce_dma(struct brcmuart_priv *priv)
-+{
-+	struct uart_8250_port *up = priv->uport;
-+	unsigned long flags;
-+
-+	uart_port_lock_irqsave(&up->port, &flags);
-+	priv->shutdown = true;
-+	stop_rx_dma(up);
-+	stop_tx_dma(up);
-+	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_MASK_SET,
-+		    UDMA_RX_INTERRUPTS | UDMA_TX_INTERRUPTS);
-+	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_CLEAR, 0xffffffff);
-+	uart_port_unlock_irqrestore(&up->port, flags);
-+}
-+
- static int brcmuart_probe(struct platform_device *pdev)
- {
- 	struct resource *regs;
-@@ -1093,8 +1114,9 @@ static int brcmuart_probe(struct platform_device *pdev)
- 			ret = dev_err_probe(dev, dma_irq, "no IRQ resource info\n");
- 			goto err1;
- 		}
--		ret = devm_request_irq(dev, dma_irq, brcmuart_isr,
--				IRQF_SHARED, "uart DMA irq", &priv->uport->port);
-+		priv->dma_irq = dma_irq;
-+		ret = request_irq(dma_irq, brcmuart_isr, IRQF_SHARED,
-+				  "uart DMA irq", &priv->uport->port);
- 		if (ret)
- 			goto err1;
- 	}
-@@ -1117,6 +1139,10 @@ static void brcmuart_remove(struct platform_device *pdev)
- 	struct brcmuart_priv *priv = platform_get_drvdata(pdev);
- 
- 	debugfs_remove_recursive(priv->debugfs_dir);
-+	if (priv->dma_enabled) {
-+		brcmuart_quiesce_dma(priv);
-+		free_irq(priv->dma_irq, &priv->uport->port);
-+	}
- 	serial8250_unregister_port(priv->uport);
- 	hrtimer_cancel(&priv->hrt);
- 	brcmuart_free_bufs(&pdev->dev, priv);
+[ ... ]
 
+> @@ -1117,6 +1139,10 @@ static void brcmuart_remove(struct platform_device=
+ *pdev)
+>  	struct brcmuart_priv *priv =3D platform_get_drvdata(pdev);
+> =20
+>  	debugfs_remove_recursive(priv->debugfs_dir);
+> +	if (priv->dma_enabled) {
+> +		brcmuart_quiesce_dma(priv);
+> +		free_irq(priv->dma_irq, &priv->uport->port);
+> +	}
+>  	serial8250_unregister_port(priv->uport);
+>  	hrtimer_cancel(&priv->hrt);
+>  	brcmuart_free_bufs(&pdev->dev, priv);
+
+[Severity: Medium]
+Can calling brcmuart_quiesce_dma() and free_irq() before
+serial8250_unregister_port() race with live tty operations?
+
+Until serial8250_unregister_port() unregisters and hangs up the tty
+device, a concurrent open() can re-enable DMA and unmask interrupts after
+the DMA IRQ handler has already been detached:
+
+CPU0                              CPU1
+brcmuart_remove()
+  brcmuart_quiesce_dma()
+    priv->shutdown =3D true;
+  free_irq(priv->dma_irq, ...)
+                                  tty_open() -> brcmuart_startup()
+                                    priv->shutdown =3D false;
+                                    brcmuart_init_dma_hardware()
+                                    start_rx_dma()  <-- no IRQ handler
+  serial8250_unregister_port()
+  brcmuart_free_bufs()
+
+Because the DMA IRQ uses IRQF_SHARED, unmasking interrupts with no
+registered brcmuart_isr() can cause an unhandled interrupt storm.  If
+serial8250_do_startup() fails during that racing open(),
+tty_port_initialized() stays false so uart_shutdown() skips
+brcmuart_shutdown(), leaving RX DMA active across brcmuart_free_bufs().
+
+On an already-open port, brcmuart_quiesce_dma() clears priv->tx_running
+without clearing up->dma, so a concurrent write() into brcmuart_tx_dma()
+or TCSETS into brcmstb_set_termios() can also restart TX or RX DMA because
+neither checks priv->shutdown.  Consider blocking DMA restarts with a
+permanent removal flag checked under port->lock (and clearing up->dma), or
+tying the DMA IRQ lifecycle to port startup and shutdown.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_7BDF3FCF906=
+E60EB3A78A24BD84A3C877108@qq.com?part=3D1
