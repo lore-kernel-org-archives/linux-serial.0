@@ -1,77 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348357;
-	b=pUh7eSZT7p3rwRPI61cL8gd9Wtjy6W+wsgJ/ovtOlN9l7KV2OvVRK6xJXC88QFn31pUH
-	 kss95EBodufHlRfjf49ICKIjdgumaZ6h9dezv/Z4qrJgN6Z1kLoupTQE9e1dTjZebpy7j
-	 v31ZwBG1iRaTZI/m7TVzDUPMglql6MGhZf5C/LshsNpi5yr66udfd3iW+SxydRM4RlmyU
-	 BajXFocK1ePLxZpVUrZ1oyc9GE7xbed0Rq8x7mQDh9jvh5lWbcd/xFOMDzR7umPypVF0Z
-	 /sGnKPtg9yybNhsf+NrF5AAJDkdzaYmMoqhAvgRhw3rAgcNLFFhAGkFTEbW0mLj88uQ==
+	t=1797353418;
+	b=T856UR6F4fHXxaNbFxslb80f4lSlpfOkLvHK5YZp5aaPDMPR6OVNQPc5gEcYptEwKWwv
+	 WZLM7xSkFivjGCMBj6QWnJlfxU2sZBYlfbHmSgDvwwlplqsT0BOE03OrX6DyilXZ9TWXp
+	 H/vQnG9yY70+MqFI3Nrq0Ua4sC8LQ0PrfaoDQxkFn+LX4YPr4eHmcZRD78sKCROxZ6D34
+	 PcW+iC/PpD+SOGkgX3cHhRkZ3Ghyo3iIiGKkJhxYp+KWRwOOaOfqtpp7rXKmLv2vIUXuE
+	 M8sq1gn4AnDRYJSVZFIYysUD2+EZrYeobS7CKQSNChbaO4p630ljU85/+43s8nnYL7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348357;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=BZvWiQjnGf7h7fjb7Qu7H3vA0NyU9Dang928a6uasSk=;
-	b=d7As0t0fJgibvfW/Pen9++CF0KQ+Rhe/aNYlXQ/gcO438mjLgs8lXKrkAjLHibAkBKpl
-	 unnwWGCrJX9aGyC4OHM5z+7AHb7JXuhdcQYCzaLZB/+ydzSWbAt31Zt1ZId6vM7zPWav9
-	 MwCg1e4HARSAOecUS4He8QLnikRqxuIaLMWk/mw8ITDAHKaoE2j4yq/8+IZYPJFrWTQIZ
-	 fM9VlWE+krxvwkEE8v9yQugkxlPjEALweNbk/sxeBDUC+2cUUa0ufxSzVLbe9S48HJRvu
-	 02SHSH6aRXbGsAmAgvW4PKkTTCaFuE1R1XGrgn1JaHc08Uqn6V9sg3FKKfM3J967KNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353418;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=gv+lG470Ka/L5O2nKsHtsvvrLvkZ3JKLvEsOZ2u+cwc=;
+	b=KD9lO0bahbjX7DN1KN9WHjnGbC2EEEQ45VJR1q7P6+Wasfb+C0yXv7vaGRbz9C9NHVuC
+	 Nw89f1Ac18WP9uz857cA91EzF2YFqLzJCWKnBNpSnhqFcxp05ZXc/E3OWCVfH0QgzvsJV
+	 87zsG0dqsEdP+1nFuERvRmtZmxiQNSEKkow4nTuuPIe8dpezmIrqtVXc2i32AP0puOVwV
+	 9BhDnkuUwjEulFoYY+nIblRLThGLLgntg55XlsVH6KFSAAzC3j5qMnIVGk8fEC4CtJ/kt
+	 dSYvLJYAKSn8yl9XmFqXEkTgtsjnlXVmc5Qg9bSPo7tJ0hEquo1tvQcZgO7F0jtdaIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j0SMFFD+;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C35606A31F
-	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 15:25:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73C35606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j0SMFFD+
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AB28606A31D;
+	Tue, 15 Dec 2026 16:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AB28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797348357; x=1828884357;
-  h=date:from:to:cc:subject:message-id;
-  bh=BZvWiQjnGf7h7fjb7Qu7H3vA0NyU9Dang928a6uasSk=;
-  b=j0SMFFD+KDFxZfHNpVAx0r5+G4UEsMs0pPlLldnCji8zoyXbP9JLcSeS
-   GVc0cj21BN2xh/aLy7t2Tse0HRgbXxYiUqPiD0yULF5PMr7wWXmT+UwhZ
-   AQWjNUEUladGDk+utfK0h9aDWlYt/ziCw85H1n4Ie6rD6qdi6pfTQX+24
-   ZfuoVdWyIrYt+WCGxQzwpLy23VTg7THpXeSa3Q8cJtM+Ry6hDAUoewbEh
-   WHwE4e0zQw+99e4J70ke4eAiyd0fOrFpD70FZ25emFVdIW3rb/+DOFTFe
-   4Fbc9dbQYLItmUooJXK54DQWwAWXJToZoXg7ukCrzB9UWfMfv2t1OYsqr
-   w==;
-X-CSE-ConnectionGUID: P7s5IU68QhG8ESVvbSH4EQ==
-X-CSE-MsgGUID: hgBphU9UQUCzdWrWzn6gVQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6298338"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6298338"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:25:56 -0800
-X-CSE-ConnectionGUID: ClZadPwhQI+u7My/Bf6Okg==
-X-CSE-MsgGUID: eNcvs/QFRTWlayPfh3+1cA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17140574"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 15 Dec 2026 07:25:54 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdUPX-000000003KT-30Zd;
-	Tue, 15 Dec 2026 15:25:51 +0000
-Date: Tue, 15 Dec 2026 16:25:24 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: oe-kbuild-all@lists.linux.dev, linux-serial@vger.kernel.org,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
-Subject: [tty:tty-testing 66/71] drivers/tty/n_hdlc.c:544:21: error:
- use of undeclared identifier 'file'
-Message-ID: <20261215162120.Mh6MmTHi-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
+	Content-Transfer-Encoding; bh=gv+lG470Ka/L5O2nKsHtsvvrLvkZ3JKLvE
+	sOZ2u+cwc=; b=yiJNX4YFsWPWqfeChexBZ93rpkEm2A1RFl3WO13reT5AOF0PG9
+	W8ltIkW0j3euqFvFGDAnXw0Zt9IUYej8IUF5801e64bjCnsSrrjXTtdOqKubl07y
+	/gtUj2OvnRL1FzCGrZ5/Re+ygFy+XT366bGgeFOZOLceGA8vJINpvmBLc=
+Received: from localhost.localdomain (unknown [113.200.174.29])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDGjZSybyFrnBNRAA--.62740S2;
+	Wed, 16 Dec 2026 00:49:55 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Peter Hurley <peter@hurleysoftware.com>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH v2] tty: do not drop hangups during reopen
+Date: Wed, 16 Dec 2026 00:49:40 +0800
+Message-ID: <179735336885.18928.4397808741752923451@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.45.1.windows.1
+In-Reply-To: <ayEe9VnG86A1EmLA@hovoldconsulting.com>
+References: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn> <ayEe9VnG86A1EmLA@hovoldconsulting.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -80,108 +63,131 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkDGjZSybyFrnBNRAA--.62740S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxKrW8Kr43tw45WFy7JF17trb_yoW7Aw1kpa
+	y8KFyakr4kJF1xArn7Za1I9a4Fq395ta9xGwn8G3y5uan8Ar10qr4F9F4UZa4UArySkw1Y
+	yr4Yqw1vk3Z0vaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
+	BIdaVFxhVjvjDU0xZFpf9x07b2kskUUUUU=
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUID2shUwEYewABs5
 
-Hi Jens,
+Hi Johan and Greg,
 
-FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
+Thanks to both of you for reviewing my patches. Johan, thank you for
+reproducing the issue and testing v2. I've noted your suggestion to
+add a Fixes tag for cb50e5235b8a.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-testing
-head:   8d0b3aabe3bd59d4ae740b8f8f3687cf2564aa48
-commit: ad3ec6df4b89359fd0b6577f6eaae6a4a12b8ed2 [66/71] tty: pass the kiocb to the line discipline read and write ops
-config: mips-randconfig-r2106-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215162120.Mh6MmTHi-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 2026b46b7de9262c76a75cc97c8daf3af7bc261e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215162120.Mh6MmTHi-lkp@intel.com/reproduce)
+Greg, I should have replied when you asked me to slow down in the lp
+thread. I'm sorry I didn't. I sent more patches than I could properly
+test and follow up on. I appreciate the time you and other reviewers
+put into my submissions, and I regret the extra work I caused by
+sending several revisions in quick succession.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215162120.Mh6MmTHi-lkp@intel.com/
+For this TTY issue, my reply to your questions is in the v1 thread
+[1]. I sent it shortly after posting v2 and should have made it easier
+to find. The report came from syzkaller with an emulated PL2303 device.
+At that point, I had only compile-tested the fix on x86_64.
 
-All errors (new ones prefixed by >>):
+I manage this mailbox myself and decide what to send and how to
+respond. While writing our paper, I missed some messages and was slow
+to answer others. I relied heavily on AI to help draft patches in
+subsystems I knew less well, and I rushed some revisions after reading
+Sashiko's feedback [2]. I take responsibility for every patch I send.
 
->> drivers/tty/n_hdlc.c:544:21: error: use of undeclared identifier 'file'
-     544 |                 if (tty_hung_up_p(file)) {
-         |                                   ^~~~
-   1 error generated.
+I'd also like to explain where so many of these reports came from.
+Our research group has been developing a new USB fuzzing tool for
+the Linux kernel, built on top of syzkaller. Since our paper has not
+yet been published, I hope you'll forgive me for not being able to
+share more technical details on a public mailing list.
 
+We use syzkaller to exercise the kernel and QEMU to emulate the USB
+hardware. For each USB driver we tested, we used an LLM to generate
+a virtual device model in QEMU tailored to that driver. We tried to
+reproduce the functionality and behavior of the corresponding
+physical device as faithfully as possible.
 
-vim +/file +544 drivers/tty/n_hdlc.c
+In our experiments, having a dedicated device model for each driver
+let us reach the target driver much more quickly than we could with
+syzkaller's standard Raw Gadget setup.
 
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  512  
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  513  /**
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  514   * n_hdlc_tty_write - write a single frame of data to device
-724ac070ffc7a1 drivers/tty/n_hdlc.c  Jiri Slaby        2020-08-18  515   * @tty: pointer to associated tty device instance data
-ad3ec6df4b8935 drivers/tty/n_hdlc.c  Jens Axboe        2026-12-14  516   * @iocb: the write's kiocb
-724ac070ffc7a1 drivers/tty/n_hdlc.c  Jiri Slaby        2020-08-18  517   * @data: pointer to transmit data (one frame)
-724ac070ffc7a1 drivers/tty/n_hdlc.c  Jiri Slaby        2020-08-18  518   * @count: size of transmit frame in bytes
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  519   *
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  520   * Returns the number of bytes written (or error code).
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  521   */
-ad3ec6df4b8935 drivers/tty/n_hdlc.c  Jens Axboe        2026-12-14  522  static ssize_t n_hdlc_tty_write(struct tty_struct *tty, struct kiocb *iocb,
-49b8220cee4aa3 drivers/tty/n_hdlc.c  Jiri Slaby (SUSE  2023-08-10  523) 				const u8 *data, size_t count)
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  524  {
-75011682e7c57b drivers/tty/n_hdlc.c  Jiri Slaby        2020-02-19  525  	struct n_hdlc *n_hdlc = tty->disc_data;
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  526  	DECLARE_WAITQUEUE(wait, current);
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  527  	struct n_hdlc_buf *tbuf;
-5655b16ea5cf00 drivers/tty/n_hdlc.c  Jiri Slaby (SUSE  2023-12-06  528) 	ssize_t error = 0;
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  529  
-b18d1c2efa47f7 drivers/tty/n_hdlc.c  Jiri Slaby        2020-03-16  530  	pr_debug("%s() called count=%zd\n", __func__, count);
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  531  
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  532  	/* verify frame size */
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  533  	if (count > maxframe) {
-f3c2e27750ea42 drivers/tty/n_hdlc.c  Jiri Slaby        2020-02-19  534  		pr_debug("%s: truncating user packet from %zu to %d\n",
-f3c2e27750ea42 drivers/tty/n_hdlc.c  Jiri Slaby        2020-02-19  535  				__func__, count, maxframe);
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  536  		count = maxframe;
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  537  	}
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  538  
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  539  	add_wait_queue(&tty->write_wait, &wait);
-1035b63d3c6fc3 drivers/tty/n_hdlc.c  Paul Fulghum      2011-01-18  540  
-1035b63d3c6fc3 drivers/tty/n_hdlc.c  Paul Fulghum      2011-01-18  541  	for (;;) {
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  542  		set_current_state(TASK_INTERRUPTIBLE);
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  543  
-2f4e83537161c2 drivers/tty/n_hdlc.c  Johan Hovold      2026-10-28 @544  		if (tty_hung_up_p(file)) {
-2f4e83537161c2 drivers/tty/n_hdlc.c  Johan Hovold      2026-10-28  545  			error = -EIO;
-2f4e83537161c2 drivers/tty/n_hdlc.c  Johan Hovold      2026-10-28  546  			break;
-2f4e83537161c2 drivers/tty/n_hdlc.c  Johan Hovold      2026-10-28  547  		}
-2f4e83537161c2 drivers/tty/n_hdlc.c  Johan Hovold      2026-10-28  548  
-1035b63d3c6fc3 drivers/tty/n_hdlc.c  Paul Fulghum      2011-01-18  549  		tbuf = n_hdlc_buf_get(&n_hdlc->tx_free_buf_list);
-1035b63d3c6fc3 drivers/tty/n_hdlc.c  Paul Fulghum      2011-01-18  550  		if (tbuf)
-1035b63d3c6fc3 drivers/tty/n_hdlc.c  Paul Fulghum      2011-01-18  551  			break;
-1035b63d3c6fc3 drivers/tty/n_hdlc.c  Paul Fulghum      2011-01-18  552  
-ad3ec6df4b8935 drivers/tty/n_hdlc.c  Jens Axboe        2026-12-14  553  		if (tty_io_nonblock(tty, iocb)) {
-c72f527c104cae drivers/char/n_hdlc.c Paul Fulghum      2008-07-22  554  			error = -EAGAIN;
-c72f527c104cae drivers/char/n_hdlc.c Paul Fulghum      2008-07-22  555  			break;
-c72f527c104cae drivers/char/n_hdlc.c Paul Fulghum      2008-07-22  556  		}
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  557  		schedule();
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  558  
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  559  		if (signal_pending(current)) {
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  560  			error = -EINTR;
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  561  			break;
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  562  		}
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  563  	}
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  564  
-1035b63d3c6fc3 drivers/tty/n_hdlc.c  Paul Fulghum      2011-01-18  565  	__set_current_state(TASK_RUNNING);
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  566  	remove_wait_queue(&tty->write_wait, &wait);
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  567  
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  568  	if (!error) {
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  569  		/* Retrieve the user's buffer */
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  570  		memcpy(tbuf->buf, data, count);
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  571  
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  572  		/* Send the data */
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  573  		tbuf->count = error = count;
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  574  		n_hdlc_buf_put(&n_hdlc->tx_buf_list, tbuf);
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  575  		n_hdlc_send_frames(n_hdlc, tty);
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  576  	}
-1035b63d3c6fc3 drivers/tty/n_hdlc.c  Paul Fulghum      2011-01-18  577  
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  578  	return error;
-^1da177e4c3f41 drivers/char/n_hdlc.c Linus Torvalds    2005-04-16  579  
+We only counted crashes that we actually observed at runtime on
+unmodified kernels. One limitation is that a generated model may
+behave in ways that a physical device never would. This leaves some
+uncertainty about which failures can also occur on real hardware.
 
-:::::: The code at line 544 was first introduced by commit
-:::::: 2f4e83537161c2337471b9189dd22e7f0125f736 tty: n_hdlc: fix missing write() hangup check
+During one three-day testing campaign covering all USB drivers, we
+observed 88 crashes. Including earlier runs during development, we
+recorded 189 crashes across 11 kernel subsystems, 95 of which we
+believe were previously unreported.
 
-:::::: TO: Johan Hovold <johan@kernel.org>
-:::::: CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+I investigated the root causes and set aside cases I could trace to
+problems outside the kernel. My aim was to share our findings with
+the maintainers and offer a possible fix for each issue. With a paper
+deadline approaching, I tried to share too many of them at once.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+I'll slow down and acknowledge feedback in each thread even when
+testing will take time. With each revision, I'll explain what I
+changed, what I tested and what remains unverified.
+
+I'm working on retesting fixes with the same QEMU models that
+produced the original reports. Johan, I'll work through your recent
+review comments and follow up in each thread with the results. We
+lack the physical devices, so I'd also welcome any insight into
+whether the behavior we observed is possible on real hardware.
+
+I'd like to suggest trying our tool as part of USB driver review
+and regression testing. In our experiments, running the fuzzer for
+about an hour per driver was generally enough to exercise a
+substantial portion of the driver and uncover most of the crashes
+we eventually observed for that driver.
+
+While testing Viperboard [3], we found that a change to gpiolib could
+cause a kernel warning on a routine read of a GPIO line's direction.
+The change hadn't touched the driver itself. Bartosz Golaszewski
+fixed the regression by reverting the change in the GPIO core [4].
+
+The mm81x Wi-Fi HaLow driver first shipped in Linux 7.3 [5]. About
+five weeks later, I submitted three patches for its USB support.
+Two are now in wireless-next [6, 7]. Both address issues present
+from the start.
+
+For changes to shared code like gpiolib, I'd suggest running a short
+regression test against a few of the drivers that depend on it.
+For a new USB driver like mm81x, I'd suggest testing it with its
+virtual device during review, while there's still time to address
+any issues before the driver is merged.
+
+Would this fit into your current testing process, or is there
+another approach you'd recommend? If you're interested in trying
+the tool or discussing it further, please feel free to contact me
+by email.
+
+I know trust takes time to earn. I hope to earn yours through more
+careful submissions and consistent follow-up.
+
+Thank you again for your time and patience.
+
+Best regards,
+YuanZhe Liu
+
+[1] https://lore.kernel.org/r/20261130162740.5539-1-25031212351@stu.xidian.edu.cn
+[2] https://sashiko.dev/#/
+[3] https://lore.kernel.org/all/20261205165253.4264-1-25031212351@stu.xidian.edu.cn/
+[4] https://git.kernel.org/brgl/c/e57842b1326c864a0d91c6bc8531496e8b70d948
+[5] https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/b1906cea00b021acea22460225401d5b27bc7c36
+[6] https://kernel.googlesource.com/pub/scm/linux/kernel/git/wireless/wireless-next/+/680136148021ca3ed8987d93b616a67c7f2a3f81
+[7] https://kernel.googlesource.com/pub/scm/linux/kernel/git/wireless/wireless-next/+/a0aa7094746b5d30d84e75e8a664353205ebf5b5
+
