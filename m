@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322003;
-	b=Tyxh82AZw13nmQ+mqd2IlDtPh6qssbH0G+h2wGfXExBRL0CjwJFVxVfi4LtL7eoedhPc
-	 yJIqYfvaoljXxF5LHV0ng8fVU+Tyw1e7wDdCPzP6fmZvvTkiCg0kZN20qmICQd1XpnVDi
-	 4Pj/cneo1m3ksjz6+2WJKQYvcG4BddKcatnwMnM0LPOQ8M3b37+2QroAtzAerRD5SH2qv
-	 VAxaTH1Ts6QKzCr1AL4dYeklrQcuYcseU9V/O+DaWcP4qujfrYb7JgOkuHBVwh59xugiG
-	 ZGnuogED2i8GuQ8lqyaUJyqAkUo1ExhMUVwyD4R1y1hUE0xn+Deabndg7iPh6lGbRGA==
+	t=1797322191;
+	b=F60GVYJqHx49QEI8omuU5qsvlw5S5PNBisj1gJqxccvyYWrqllNInMlja33Vigx2IKcy
+	 FM9XPwlI9/nlft85Fd05S23+XWP4MyT8+ig2q+CxK3GUp4OgJH0uCgdJfsw6z+IM0kYBZ
+	 9ZHEgGQSXe421pgQa90RjkypavRaOPvfGK3Xzo02qO9gtHon3cBK5/jsTS2MoI51MDv+M
+	 tJB7hpBCHHo3x3QOcxXWUE/h/8JUBZreGdOMCNh9RYaVxSG0dwSAdY0UWw7QpwnCLJcID
+	 UdHxtyEPRqUdgW0jLn1eF5G9dDI0SLWRitl4wGP8IZTEB1OracJxEm5I+davCsd6MKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322003;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Cu1mlswLpMe9vqeWo4vs9pWw749Db8LHyKMVv6CCVEU=;
-	b=GXSIppfxO9dftSsKh5P/lNuYcbuQ2zfv6TEjYEB62LsrNhoM1dLU/yoMnv4MoqHvppsu
-	 Hlf1fR6Z2ZF4wgmILqZqD8ctDtv70tf/fig0poNgAMDzIoadmkXV3JCytBYoXpUa0zQDm
-	 dK+IsirBOztdIBylGaXAxhnusFm2kQpyBWdMiYdJ/gWRmbA2rfsI5thKWY0DwRygB6CmY
-	 wuxLFrgFk9hJaSMiJTliIB+Hu1Cbtw7veWQdk1fdxFE4Alj22BCs8QKTMbt9L9DjMhqgR
-	 LxZ2updpylr3D+PLSCilDuljyn6BY96Wesxs1hYH4T+aIHFeUUrxCTFhDyUioV2+RvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322191;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DQ3jHTwVWq7QM67m7GbHvsL+gcvUSJh4RNRzyZ2a+wo=;
+	b=peWlo4PYx4kCr218JRoIknCkeq6/PRlBOpVYp27fb7yt04BO+U1QWYWgvOYe23TQVZ7O
+	 BMHJml7NzPe731ncKYxvxH2z/bhrX2+/qex4lYX5Wqu0LsN5yYDPpw5cx8daDYdYWoCKF
+	 /r5kPwNkLt7OBtc5FaIawj3kdza/u0KKQJylyW6R3tQ5SgsKYHhzSi+sgSqajned9zJLk
+	 nqQ7zEmj6u/0ID6dYAOhvOJ2dg3WwccWVhLvUS1F7Vbs7eW3G+5MydV44NicaHf9/t01h
+	 RrNgG/JVC/DKQavpW2g+TdUgkQn0Q2m5OlTZzObjOTX0EesurNTSjsY3fXbwXiXI2Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDuMM96k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzLxhtAm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A97606A31D
-	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 08:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D566606A326
+	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 08:09:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDuMM96k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 231341F01564;
-	Tue, 15 Dec 2026 08:06:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzLxhtAm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE26D1F00936;
+	Tue, 15 Dec 2026 08:09:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797322003;
-	bh=Cu1mlswLpMe9vqeWo4vs9pWw749Db8LHyKMVv6CCVEU=;
-	h=From:To:Cc:Subject:Date;
-	b=iDuMM96kywSKudb3tA7PeZDjF7bgRhk4pnsU5vJtbFBzF6cyIsgY+pPyWvTeDawT4
-	 Lr9bibm9z3sjTajsGGcy/RUfhEQASw0CGSECLqUw0ibz/H1XzQxIlSUkDU2CfhZp4v
-	 hc9cWnKkKwBkxXAop5MtKtVFsa1FxHWvzMhs7RzoouX3ma/2kr0To0FosEAP0eLvKh
-	 qM6OIzUmr/XJ/+cSgmTi9s1xa1NFegQ+1DZCP2YTkR1ZrGd7JbD9pVjhyqaJqcy3kD
-	 uTu3PiH0qGP/GJRdZtCPxSKCk2Il8zuVAQ/43Fn2KYBB2rLZnaFmVHkzUH5ZqRGJmR
-	 7AhFbkNV6Traw==
-From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: linux-serial@vger.kernel.org,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: [PATCH] tty: vt_ioctl: use list_for_each_entry()
-Date: Tue, 15 Dec 2026 09:06:40 +0100
-Message-ID: <20261215080640.44236-1-jirislaby@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1797322190;
+	bh=DQ3jHTwVWq7QM67m7GbHvsL+gcvUSJh4RNRzyZ2a+wo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BzLxhtAm46oF+s72sjazmuhfPlo6mAukfERpATLOGl9iY94NF0CF4jarNEwmCEBzt
+	 WvXgvjOMyP2hgXfDJ+cqoMg58volqnKu9sYpK8Ojp1z7zpCk7sOIcB06Pxy9tmJlxt
+	 Iq6rqohwMXaAEW1jHUlGu3g1duK5jZryGeOk6HxWPHN0M7u0wGchq8ACkzYRjeqwyo
+	 0asIdM3loOnNeHyk566Zh/dvwn5VAxoFtUu1bt4r21xh7gBLXZ8gJOnu87V4UUoXtY
+	 FaafmrEk/u36IgDbzQhCrjGtXFpKanVMnDBy152fBpLfb/cGS5WE4Skjssojx343Ap
+	 lpwChkkNI8x5Q==
+Message-ID: <sashiko-outbox-270166@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] tty: vt_ioctl: use list_for_each_entry()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?SmlyaSBTbGFieSAoU1VTRSk=?= <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261215080640.44236-1-jirislaby@kernel.org>
+References: <20261215080640.44236-1-jirislaby@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -56,44 +59,17 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 08:09:50 +0000
 
-vt_event_post() iterates vt_events using list_for_each() and converts
-each node using list_entry(). Use list_for_each_entry() instead. This
-makes the pos and head variables unnecessary, so drop them.
+> vt_event_post() iterates vt_events using list_for_each() and converts
+> each node using list_entry(). Use list_for_each_entry() instead. This
+> makes the pos and head variables unnecessary, so drop them.
+>=20
+> Assisted-by: LLM
+> Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 
-Assisted-by: LLM
-Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
----
- drivers/tty/vt/vt_ioctl.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Sashiko has reviewed this patch and found no issues.
 
-diff --git a/drivers/tty/vt/vt_ioctl.c b/drivers/tty/vt/vt_ioctl.c
-index ecefe4a666f2..18e55a89f4f6 100644
---- a/drivers/tty/vt/vt_ioctl.c
-+++ b/drivers/tty/vt/vt_ioctl.c
-@@ -110,18 +110,15 @@ static DECLARE_WAIT_QUEUE_HEAD(vt_event_waitqueue);
- 
- void vt_event_post(unsigned int event, unsigned int old, unsigned int new)
- {
--	struct list_head *pos, *head;
-+	struct vt_event_wait *ve;
- 	unsigned long flags;
- 	int wake = 0;
- 
- 	spin_lock_irqsave(&vt_event_lock, flags);
--	head = &vt_events;
--
--	list_for_each(pos, head) {
--		struct vt_event_wait *ve = list_entry(pos,
--						struct vt_event_wait, list);
-+	list_for_each_entry(ve, &vt_events, list) {
- 		if (!(ve->event.event & event))
- 			continue;
-+
- 		ve->event.event = event;
- 		/* kernel view is consoles 0..n-1, user space view is
- 		   console 1..n with 0 meaning current, so we must bias */
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215080640.4423=
+6-1-jirislaby@kernel.org?part=3D1
