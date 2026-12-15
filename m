@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322787;
-	b=li+5f9EfibK48fFThtS22L7cD9ZvO4oyN3xkuP2UlCUWzTcw6osxnuWAb3G5OeuLA25j
-	 U/sEtU5g7sHQ68UoXgNAxbo6nusUXyKloX/yz+DE3MYMN3FdrS9j5lOHmRAm2FrT+WQbf
-	 jKUE0cZADCR9F5F7pfNOw/ouQZ2QBZCOh741n8u47zoZ/PXuhKFas0PwJz9q7Z6DV/TWL
-	 Qb3N5ea/bJRvKz6bB91Uj1GbCHN3QljNewc6A2wHc0Vi0TYbsiBMBquWiPwkaLcpXX/uk
-	 nnHRMkPs50BkfRylevrtaH86makQAFi+LweTMM9XawRsgO+FRFSAZNJxl+8pSvKdCdQ==
+	t=1797323495;
+	b=PSHSDYZlIW0T1NN8+x/MDJSFfhMqPpQnOaGkyqWzdFMo0yFnCuXGFfyZZ1GnzQX82iRN
+	 Fe8m7muMjIVRrphmEZHB97At8YQJ7wbon1TF4WeTHnGHgSlJgHJYanMnDriq5PUeyNuGQ
+	 HcvUiCf93dUUQT3V47s70jMYjV2m2iWdBsfMhroSUSeTjIMQ6whuYfNWp2pE+KWaqNu5s
+	 J3QeKZSTasj6+GqM6yPaNtOA6KPvB7NFANKGxIF2FLsfuMHoCKucpXdicBRbthcl1XiKi
+	 RvAWnJqKaBk//18frIaJ/hvCtm71sAkVlnER6ejZKT+f56Jov7y4g6BFA49OUGBGgVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323495;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wd/wPWvrADhqTULcofQgHeuq5UzEgDdKp+KDjGIkyyI=;
-	b=meKPIhj62p4pA7JMy4XpwiN6YJK0OG+OPOVabaFYUeH97JQn+9JIsLTtLGvL3iGEYM+7
-	 wJEbIVbJhdrlq67r1TDaNCP+PMJcVT8xSaVyuHPu3WuulDv552BdoXaZPmBQOE6jAy0e6
-	 idtT+EofWBeuUcnmPezK04TGxhZ3i4pOniZxp733oF5Tntz3munGdHJkF1MYTihOlb1dD
-	 NMPcd/B0Yvjs/DRUK1oJM4J7n2Yodmg0bOTbmKvsXjms3THaG1g3MSu+dGGipB9Aa8DE7
-	 hB1LbE/qKwoTfuJ4YthtBoj7FVVwxgLxYGBaEoisDYzM1zUE2bB7qsoEgWUf4Uzi+OA==
+	bh=WE7gE31pVUSRRJ6sXoWy5kKQNMjeutqDTOQSQ7DhwiE=;
+	b=jN6c2hfxNX/e0HCOwPjPg+TJB2SrVYfPgOPFodarPTfuwJjMl0iHoFMWPhoGDquOGwQj
+	 q+/3nYHgGdHlKaoq5OaXgXGTnBIjVLWdR1JmO/e5ofDEygrRREMz4wHbxwkOsm1MPOkES
+	 qAGdNwFT0R37AZGDAYcZy5GRi2TyU6s/NKpjBpKEERCkKd5q4SXmYnbCyedgpcJwCslXl
+	 Kv6B2l5BMcT60IuXtk5YoG+qEMnt9P5TcoVBs5n53wmwR6LU2ntk1Ql7H5Whs0f6mRErl
+	 at4DuqkEeZaP/WbsI8V9sj3AE7KxChIJ/r6QQIs/QF3nv8h2gMkaAtQNnFLBy41pQnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLFZiKKm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Egciu913;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3A5606A31D
-	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 08:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D2B606A31D
+	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 08:31:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLFZiKKm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B4F01F00936;
-	Tue, 15 Dec 2026 08:19:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Egciu913
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03EB91F00936;
+	Tue, 15 Dec 2026 08:31:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797322787;
-	bh=wd/wPWvrADhqTULcofQgHeuq5UzEgDdKp+KDjGIkyyI=;
+	s=k20260515; t=1797323495;
+	bh=WE7gE31pVUSRRJ6sXoWy5kKQNMjeutqDTOQSQ7DhwiE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oLFZiKKmvwpOQM6fClpN/aqanWbj3++yWpZr51x1dKN/xGnPYCj6iom2Uh7vHshls
-	 j1io8Elr1IBFAHBwxgfzKY+jiLs8HV9oUewR3zAjJ/qnOK1UTp8/LoTUcNmPuZ2iA5
-	 3vsht3su46Unp0rUhX6SrCGhTVIZvua+zS+j//TWe4hbN8+XmwoHHRjVJ1yH/wNJ4C
-	 PmlvAwWI8pkVbllFybw2IFFDlY+oZBV3elXNiuqURdGdnaNmbq90lz6wuxMaKYbl/Z
-	 EEYNr0VUwQ92YCdzHl3tOQdiOmXnM15g0PJ0Nr/n2ae2VdNo3FDRR7/ZzOGwzhfnz1
-	 aPgfEo6kNSmgQ==
-Message-ID: <sashiko-outbox-270183@kernel.org>
+	b=Egciu913rJzKJaNvPW5omu5UPe8zdgZQuduqscZ11XhfGas01NUhWFtxLi1MNKGtw
+	 HyWvinfMfwuiG5iqCCUVRMJQC9tIBkt0MFcMMSuJgGJR+GPIZGxmQokEVF6aEhIH41
+	 yQ+Jdk8Fi0/oTFHinldjUyN7Mqdfxis+W4vSoFKTKfiuVkSQv78ZsncrC4ZShC4PCp
+	 +ls3uX85jRDzqE+7Su/b915KHDaMxmtWO6nFh+o0yh/S/VRA8rZCECIoD0VPuk8EiL
+	 JbD3KydUn3GK2Dz/XtEcOOX22iFK3P6NpyxG0wvE8KBTry/antr0KfU3FBijYQtRC9
+	 oOglbk2QYiCOQ==
+Message-ID: <sashiko-outbox-270213@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/16] serial: 8250_dw: preserve BUSY-safe fractional
- divisor programming
+Subject: Re: [PATCH 15/16] serial: 8250: serialize live RS-485 changes with
+ transmission
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v1-3-3bdc9adf25a1@gmail.com>
+In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v1-15-3bdc9adf25a1@gmail.com>
 References: <20261215-submit-serial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com>
- <20261215-submit-serial-8250-fixes-v1-v1-3-3bdc9adf25a1@gmail.com>
+ <20261215-submit-serial-8250-fixes-v1-v1-15-3bdc9adf25a1@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,159 +61,199 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:19:46 +0000
+Date: Tue, 15 Dec 2026 08:31:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] serial: 8250_dw: BUSY race and false DLAB check in
-  dw8250_try_set_divisor()
-- [Medium] serial: 8250_dw: active DMA aliases UART_DLL during
-  dw8250_try_set_divisor()
-- [Medium] serial: 8250_dw: DLAB left stuck set on -EBUSY after
-  dw8250_try_set_divisor()
+- [Medium] serial: core: TOCTOU race with unregister_console() in
+  uart_set_rs485_config()
+- [Medium] serial: core: unprivileged TIOCSRS485 calls
+  console_suspend()/console_resume()
+- [Medium] serial: core: unconditional console_suspend() stall on
+  TIOCSRS485 retries
+- [Low] serial: 8250: serial8250_em485_tx_busy() omits UART_LSR_THRE
+  check
 --
 
-commit 5729c1952b58c6df43adb279c45a3fceb577fe14
+commit 87ed7051f327270396c8cd81de8baf200eab6dac
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: 8250_dw: preserve BUSY-safe fractional divisor programming
+serial: 8250: serialize live RS-485 changes with transmission
 
-This commit adds a fast path for DesignWare UARTs with fractional divisors
-that tries setting DLAB without forcing the UART idle, falling back to the
-loopback idle sequence if DLAB does not latch.  It also saves and restores
-the live IER value inside dw8250_idle_enter() so atomic console restore can
-run under console ownership.
+This patch rejects live RS-485 configuration changes in the 8250 driver
+while transmission is active, and defers RS-485 GPIO updates until after
+rs485_config() succeeds while pausing any enabled console on the port.
 
-> diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/=
-8250_dw.c
-> index a5e893e459593..b4ed52965bd38 100644
-> --- a/drivers/tty/serial/8250/8250_dw.c
-> +++ b/drivers/tty/serial/8250/8250_dw.c
+> diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/825=
+0.h
+> index 59b37f7ec6f8b..09882bbc4cfac 100644
+> --- a/drivers/tty/serial/8250/8250.h
+> +++ b/drivers/tty/serial/8250/8250.h
 
 [ ... ]
 
-> @@ -187,40 +199,61 @@ static int dw8250_idle_enter(struct uart_port *p)
->  	return 0;
->  }
+> @@ -479,6 +483,33 @@ static inline void serial8250_tx_dma_pause(struct ua=
+rt_8250_port *p) { }
+>  static inline void serial8250_tx_dma_resume(struct uart_8250_port *p) { }
+>  #endif
 > =20
-> -static void dw8250_set_divisor(struct uart_port *p, unsigned int baud,
-> -			       unsigned int quot, unsigned int quot_frac)
-> +static bool dw8250_set_dlab(struct uart_port *p)
->  {
->  	struct uart_8250_port *up =3D up_to_u8250p(p);
-> -	int ret;
-> -
-> -	ret =3D dw8250_idle_enter(p);
-> -	if (ret < 0)
-> -		return;
-> =20
->  	serial_port_out(p, UART_LCR, up->lcr | UART_LCR_DLAB);
-> -	if (!(serial_port_in(p, UART_LCR) & UART_LCR_DLAB))
-> -		goto idle_failed;
-> +	return serial_port_in(p, UART_LCR) & UART_LCR_DLAB;
-> +}
-> =20
-> +static void dw8250_write_divisor(struct uart_port *p, unsigned int quot,=
- unsigned int quot_frac)
+> +static inline bool serial8250_em485_tx_busy(struct uart_8250_port *p)
 > +{
-> +	struct uart_8250_port *up =3D up_to_u8250p(p);
+> +	struct uart_port *port =3D &p->port;
+> +	int pm_ref =3D -EINVAL;
+> +	bool busy;
 > +
-> +	dw8250_set_divisor_dlf(p, quot_frac);
->  	serial_dl_write(up, quot);
-> -	serial_port_out(p, UART_LCR, up->lcr);
+> +	lockdep_assert_held_once(&port->lock);
+> +
+> +	if ((p->em485 && (!p->em485->tx_stopped || p->em485->active_timer)) ||
+> +	    serial8250_tx_dma_running(p) || (p->ier & UART_IER_THRI))
+> +		return true;
+> +
+> +	if (!port->state || !tty_port_initialized(&port->state->port) ||
+> +	    READ_ONCE(port->suspended))
+> +		return false;
+> +	if (port->dev) {
+> +		pm_ref =3D pm_runtime_get_if_active(port->dev);
+> +		if (!pm_ref)
+> +			return false;
+> +	}
+> +
+> +	busy =3D !(serial_lsr_in(p) & UART_LSR_TEMT);
+> +	if (pm_ref > 0)
+> +		pm_runtime_put_autosuspend(port->dev);
+> +	return busy;
 > +}
 
+[Severity: Low]
+Should this check !uart_lsr_tx_empty(serial_lsr_in(p)) instead of only
+UART_LSR_TEMT?
+
+On non-UART_CAP_RPM ports before em485 is enabled, serial8250_tx_chars()
+clears UART_IER_THRI while bytes remain in the hardware TX FIFO, making
+this LSR read the only busy check.  On 8250 implementations where
+UART_LSR_TEMT can read set while UART_LSR_THRE is clear, TIOCSRS485 could
+toggle RTS or RS-485 GPIOs before the FIFO drains and corrupt trailing
+bytes.  Sibling checks like serial8250_tx_empty() test both bits via
+uart_lsr_tx_empty().
+
 [ ... ]
 
-> +static void dw8250_try_set_divisor(struct uart_port *p, unsigned int bau=
-d,
-> +				   unsigned int quot, unsigned int quot_frac)
-> +{
-> +	struct dw8250_data *d =3D to_dw8250_data(p->private_data);
-> +	bool latched;
+> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
+_core.c
+> index 98c78e2c7e875..09e8678b351c3 100644
+> --- a/drivers/tty/serial/serial_core.c
+> +++ b/drivers/tty/serial/serial_core.c
+
+[ ... ]
+
+> @@ -1501,8 +1511,25 @@ static int uart_set_rs485_config(struct tty_struct=
+ *tty, struct uart_port *port,
+>  	if (ret)
+>  		return ret;
+>  	uart_sanitize_serial_rs485(port, &rs485);
+> -	uart_set_rs485_termination(port, &rs485);
+> -	uart_set_rs485_rx_during_tx(port, &rs485);
 > +
-> +	/* Retry the whole update in loopback if the UART rejects DLAB. */
-> +	d->skip_lcr_retry =3D 1;
-> +	latched =3D dw8250_set_dlab(p);
-> +	d->skip_lcr_retry =3D 0;
+> +	/* A busy rejection cannot undo a GPIO transition during TX. */
+> +	defer_gpios =3D port->quirks & UPQ_RS485_GPIO_AFTER_CONFIG;
+> +	if (!defer_gpios)
+> +		uart_set_rs485_gpios(port, &rs485);
 > +
-> +	/* On success the caller restores LCR, as for the dwlib setter. */
-> +	if (latched)
-> +		dw8250_write_divisor(p, quot, quot_frac);
-> +	else
-> +		dw8250_set_divisor(p, baud, quot, quot_frac);
-> +}
-
-[Severity: Medium]
-Can dw8250_try_set_divisor() silently drop or tear a divisor update if
-DW_UART_USR_BUSY asserts after dw8250_set_dlab() succeeds?
-
-Outside loopback, incoming RX traffic can assert BUSY between setting
-UART_LCR_DLAB and serial_dl_write() writing UART_DLL and UART_DLM.  Because
-dw8250_write_divisor() does not verify the divisor registers, a dropped or
-torn write leaves the wrong baud rate without falling back to loopback.
-
-Separately, dw8250_set_dlab() only checks that UART_LCR_DLAB reads back
-set.  If DLAB was already latched on entry while BUSY is asserted, it still
-returns true and writes the divisor against a busy UART.
-
-[ ... ]
-
-> @@ -229,9 +262,6 @@ static void dw8250_check_lcr(struct uart_port *p, uns=
-igned int offset, u32 value
->  	if ((value & ~UART_LCR_SPAR) =3D=3D (lcr & ~UART_LCR_SPAR))
->  		return;
-> =20
-> -	if (d->in_idle)
-> -		goto write_err;
-> -
->  	ret =3D dw8250_idle_enter(p);
->  	if (ret < 0)
->  		goto write_err;
-
-[Severity: Medium]
-What happens if dw8250_idle_enter() returns -EBUSY when restoring LCR after
-dw8250_try_set_divisor()?
-
-Because dw8250_try_set_divisor() leaves UART_LCR_DLAB set outside loopback
-for the caller to clear, incoming RX can assert BUSY before that write and
-trigger dw8250_check_lcr().  If BUSY persists across all four FIFO-clear
-retries, dw8250_check_lcr() jumps to write_err with DLAB still set.
-
-Later UART_TX and UART_IER writes, such as in serial8250_console_write(),
-then overwrite UART_DLL and UART_DLM instead of transmitting or restoring
-interrupts.
-
-[ ... ]
-
-> @@ -768,6 +797,13 @@ static int dw8250_probe(struct platform_device *pdev)
->  	if (!data->skip_autocfg)
->  		dw8250_setup_port(p);
-> =20
 > +	/*
-> +	 * Try DLAB first on ports where dwlib installed a fractional
-> +	 * setter. Forcing idle on every write would discard pending RX.
-> +	 * Integer-only ports retain their unconditional idle sequence.
+> +	 * Console writes bypass start_tx(). Drain existing writers and
+> +	 * hold new records until both pins match the accepted settings.
+> +	 * The tty port mutex serializes console sysfs changes and suspend.
 > +	 */
-> +	p->set_divisor =3D p->set_divisor ? dw8250_try_set_divisor : dw8250_set=
-_divisor;
-> +
->  	/* If we have a valid fifosize, try hooking up DMA */
->  	if (p->fifosize) {
->  		data->data.dma.rxconf.src_maxburst =3D p->fifosize / 4;
+> +	if (defer_gpios && (rs485.flags & SER_RS485_ENABLED) && uart_console(po=
+rt)) {
+> +		console_list_lock();
+> +		if (uart_console_registered_locked(port) && (port->cons->flags & CON_E=
+NABLED))
+> +			cons =3D port->cons;
+> +		console_list_unlock();
+> +		if (cons)
+> +			console_suspend(cons);
+> +	}
 
 [Severity: Medium]
-Can active DMA corrupt UART_DLL or the RX stream while
-dw8250_try_set_divisor() has UART_LCR_DLAB set?
+Can an unprivileged user suppress kernel console output by calling
+TIOCSRS485 here?
 
-serial8250_request_dma() points both RX and TX DMA at register offset 0
-(UART_RX / UART_TX), which aliases UART_DLL whenever DLAB is set.  Holding
-port->lock does not pause external DMA, and skipping dw8250_idle_enter() on
-the fast path leaves RX DMA unflushed and TX DMA running.
+uart_ioctl() dispatches TIOCSRS485 without a capability check, so any
+local user with an open console tty can trigger console_suspend().  That
+clears CON_ENABLED regardless of no_console_suspend, disabling both
+normal and atomic panic printing while the ioctl and sleeping GPIO writes
+run, and looping the ioctl repeatedly contends the global console_lock,
+console_list_lock, and console_srcu.
 
-If a termios change sets DLAB while DMA is active, RX DMA reads UART_DLL
-bytes into the TTY stream and TX DMA overwrites UART_DLL with TX payload.
+[Severity: Medium]
+Does suspending the console unconditionally before port->rs485_config()
+turn -EBUSY retries and non-GPIO RS-485 updates into global stalls?
+
+uart_ioctl() holds tty->termios_rwsem for writing and port->mutex across
+this call.  Because console_suspend() runs before checking whether TX is
+busy or whether SER_RS485_TERMINATE_BUS / SER_RS485_RX_DURING_TX actually
+changed, every -EBUSY retry incurs two console_list_lock acquisitions,
+two synchronize_srcu(&console_srcu) grace periods, and two __pr_flush()
+waits, stalling TTY operations on the port and contending printk
+globally.
+
+[ ... ]
+
+> @@ -1512,16 +1539,25 @@ static int uart_set_rs485_config(struct tty_struc=
+t *tty, struct uart_port *port,
+>  			/* Reset RTS and other mctrl lines when disabling RS485 */
+>  			if (!(rs485.flags & SER_RS485_ENABLED))
+>  				port->ops->set_mctrl(port, port->mctrl);
+> +			else if (defer_gpios)
+> +				port->rs485_configuring =3D true;
+>  		}
+>  	}
+> -	if (ret) {
+> +	if (ret && !defer_gpios) {
+>  		/* restore old GPIO settings */
+>  		gpiod_set_value_cansleep(port->rs485_term_gpio,
+>  			!!(port->rs485.flags & SER_RS485_TERMINATE_BUS));
+>  		gpiod_set_value_cansleep(port->rs485_rx_during_tx_gpio,
+>  			!!(port->rs485.flags & SER_RS485_RX_DURING_TX));
+> -		return ret;
+>  	}
+> +	if (!ret && defer_gpios && (rs485.flags & SER_RS485_ENABLED)) {
+> +		uart_set_rs485_gpios(port, &rs485);
+> +		uart_finish_rs485_config(port);
+> +	}
+> +	if (cons)
+> +		console_resume(cons);
+
+[Severity: Medium]
+Can this console_resume() re-enable a console that was concurrently
+unregistered by serial_core_remove_one_port()?
+
+serial_core_remove_one_port() drops port->mutex before calling
+tty_port_tty_vhangup() and unregister_console(uport->cons).  When the
+port is open via /dev/console, __tty_hangup() skips hanging up the
+console fd, so TIOCSRS485 can still acquire port->mutex and snapshot
+port->cons while removal is in progress:
+
+CPU0 (/dev/console TIOCSRS485)    CPU1 (port removal)
+                                  serial_core_remove_one_port()
+                                    unlock(&port->mutex)
+                                    tty_port_tty_vhangup()
+uart_ioctl()
+  lock(&port->mutex)
+  uart_set_rs485_config()
+    cons =3D port->cons
+    console_suspend(cons)
+                                    unregister_console(uport->cons)
+                                    lock(&port->mutex)  /* blocks */
+    uart_set_rs485_gpios()
+    console_resume(cons)  <-- re-sets CON_ENABLED after unregister
+
+console_resume() sets CON_ENABLED unconditionally without checking
+console_is_registered_locked().  That leaves CON_ENABLED set on the
+unregistered static struct console, so a later register_console() treats
+it as pre-enabled and bypasses match() and setup().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-ser=
-ial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com?part=3D3
+ial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com?part=3D15
