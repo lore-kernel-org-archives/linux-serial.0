@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334291;
-	b=pTp9gACqjEPsJIX1RPVGwr2yMT8Hh+bMissGyl6cIYHIJCHwYO7KoJ7iuGXK5DGVQMc1
-	 T6yu7z++aEtwqQw4Vn0/kiwVHrNzh1Z8yEVCW6NwPc+VYn3yCLQfk1DXKdOTAqT1f4u3m
-	 Z2Cu3mMEM/xxXKciXhF8FG7Wm9dM+WQGz/fV/8LX3Ut5M9rPVI2Vkte1XxhjaXQJcDsha
-	 G7w9U9mLkWJZ0rbPQKSPHkFTSOUjAgoyA8OUrF8mD6M4Jo49lZT0myUvIymWWZfaQeGdJ
-	 X4UmV97XX9Dnd/7iIbVDKy8XvjI4V6osVJcpJ+KmZUWiOjEh4M/ORRTTD/KiYRGKdeg==
+	t=1797334622;
+	b=q8UPsSSX8YIQz1wbNlYPAIpYwTpJOHfWeHpjAGsdbAZoxkmUixDR5+z9zJv8dUg1m45V
+	 zYJRh0KUw2mWEbJs+1xk/bxJDfAEO5OpDDrnaWUeOTOw6r7XffA2hwkTghpFsonMhhkx4
+	 DZ0g3HOhAPdUmbsEcmFAlIQFC5UCFWU/fP9JTxbDLr8J6LtND7mcjkQwc7jm+4au0OgYX
+	 Qx+yl2jAvkrqqT1+sZTSoEBsK/dZiKN/qbWMa7TaUISGfl4TFFkJprqooN9NRkLDxMIDx
+	 eNowCspt0RuGQspPAkV3+VBU3Xvlhpk4+gCPmqyU8P0iGrlLWkJnQ5tjsX0i0jadhPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334291;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KF7f69RNscW86spiaqPMinRrQ7ZB5tEFSvCgMbiRme0=;
-	b=NkD41PczeUtYTUHezbqEye4GPgWEE1RJNEGNcCPLMEAj6Zzhc7zer7c05FWRtmVwEKxi
-	 /CvsWInGGAOrOjCUSUhHAAeeTF1P5iKS/8I5M7sg4ojvFOWDRC1Gg1bR5TwW4caV8pFiS
-	 bPszyuVa1k7a0PtpCenB1LGzzWU7bMFNfCd5USs3Xi5bjGAqMkhIS/+GDoLG2fKmqV5qo
-	 Qe73vwrBabdq/yuB29K5Yk0VUrUKnSQn3WVdlsOmAENfzvLR1QR2S6EmFYIrbPzhuJW8s
-	 spRA+llovw7d/ClDbAHVdlAbcOTd69ChAJEdqiafZEC17Ruvr+Qq4tCBTBQDiLPRNyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334622;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LJ1GyZE6EE+qIViV+d//vFZsCPh4SC1wclvmoWSAtGQ=;
+	b=ikL2g3pAmDDEnLblj/Vj/lZEAN1P74QpcH5S+9c+4HVuFyEdxcd6WBOrE0esCFN9K1na
+	 tnba9egK7llsJNstjmjbErFitHqJcwa7XylBQy/ujMhEIsZmtJyd2zpx4Uj1Ob5ir0p8J
+	 DJD/PuVN7obgABpsvzQ1fr4jv4g+X72/ThhtHzISJhfwSxbBW+hri8kifCMXDVxOBYFd3
+	 +4JJDuF0AJ+FzGe9opMaFVraFaZy0K62AWfheWdKT9OfcX7jqT3UaIl9sKwhtPheU6yV5
+	 Dvnd0M6PdRgtikZiB61w4s1mO9uQl0LLGBcf/g4EwlXzHXzyUr54QArXCmklJOZPLtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HKeYzAfQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IlnrLQtp;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACJ4lZkU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E73606A31D
-	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 11:31:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0E73606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC72606A31D
+	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 11:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HKeYzAfQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IlnrLQtp
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9CCji4125896
-	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 11:31:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KF7f69RNscW86spiaqPMinRrQ7ZB5tEFSvCgMbiRme0=; b=HKeYzAfQ0mlyncRu
-	oBhxsW98ZW0KQ43HlrPLhff2Ctm3M4souOrBg0zFjv3YT8BZPKgUMAcPCil/4X1B
-	MgaKJVabY90lQZ7N8h9mV6A6MWCeVKdsKFuOAf21ZHttG4V9TViSmBvejba6q9+3
-	l3Vwa52+rMs+axLpxWXHgzjEkMNMRmcvCPoT4SU9BVNBAr1om2d1hW04woew7vIy
-	+ojxbDbWLe1DXgpaVhmkDl96erNledNe//39Mtwh+NL7NZKeEsSoRLKENAjDlcdY
-	1i/+rtQgSrY7VjaXYND/bJFHHDFAYdkWzSHKMLBNQioj7eSegSm4DQqd5NeDyOfg
-	v9+GfA==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf2ge2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 11:31:30 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7cc081f3066so9128137.1
-        for <linux-serial@vger.kernel.org>; Tue, 15 Dec 2026 03:31:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797334289; x=1797939089; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KF7f69RNscW86spiaqPMinRrQ7ZB5tEFSvCgMbiRme0=;
-        b=IlnrLQtpRLXfMQMpAah9z75aej/SMTEmLgTwGkYs4RDkYqZN6aQapZbiihbR52JUSm
-         2ltCzVIvOGkG9xJQ5M9DbpVGtAuV7qvgMwMnYlmgZU6EZt9RJqlbojQFAWtl1xITeXho
-         06mzQC3/qqVqg1Pd16OhdQs3rVBw6gLjILUWgfgKC78G3EcS3X1ojIKDTX9+EbFYIwzO
-         DvafWfley5aob7BDIhH2jc/mwqeiOA8w3DV+4NS/BgRKMG8BL/IF9FhnkA6BNKHINVsN
-         DK0Og+7AoFOkGnYgz0zU/5oCaVpi6J83/ttbUJA5M8UsoahsQ1ArAtzxgG8weRFo2kq8
-         fZqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797334289; x=1797939089;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KF7f69RNscW86spiaqPMinRrQ7ZB5tEFSvCgMbiRme0=;
-        b=1QS+OEezzxkJfE24BXdfCcH1gE3xlSU5IJD1DSl6+cDOsjttzEPo2sPOiH3g4AIiQn
-         r5wGbjnq6CuSuLcWmnQcbYd1ADSQHTbjeikGn6XDr9u1Mz1TClNxGm8nY/fuZFecwH9o
-         p2QrHdkk/o4FMR6uIJN+IHccLJSVTvmYIjmWrPh/DhYtYCP4czMqRMKtDvOUHylGHqHl
-         JdC3xvXy1NzmhRrp+dXypAc0Paf7VjfxpV6nOMYkAaTWJOlvGPg+hXvHZpbWBFMenscw
-         1BIo01WBHfyLGkbv3xIs+m0lLOzOTgFT27icc15WrWAdDxW09sI6CEYrUzx3hMU0DAv0
-         Am+w==
-X-Forwarded-Encrypted: i=1; AL+hErFuAPHh7sYW3BVYrWdpkvE5b6Zl90zoqkSCX0Bn+l49CUgVxnaNRiSDDJ6i2Db4aWctxWpJB/dqUPHqcys=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGutNmFCgHL3TldZaMWG2RNBIckfYG32QF03Y9zqJBFSlg8u7TA
-	XjntDVD425cJcdJpgC7KQOiQca+CIZhpn8Wyu9YRuyRyHdrpt+m2yinDiad44UJdy+CLCWewEHw
-	pPGcZVu6z4OOjGe5Z3xF+CEuqNRD3D5LRE3joRR9kQYJdgg5i8Z3guxi74Tfii7ETRwI=
-X-Gm-Gg: AZFdTZdnhGnyEo3BzQ1q9jYYBdDOeejrnjRpZuH4nEU+W8+0ro/Xr/oMElo8PRhTSNv
-	4Z+GMklsJtmONam+p1igp8B2QxJbbb/iuKgki8aOTGjyrAQ16kiuZHzrJgPmDucOOLLBnzQyuuZ
-	H4b/qwpKjr2q1by/ivXmSmCcH1sSOEDeAsLKlLhVpg4uv91+d+Td76762uY0Vi9Xy4/40zd2h4H
-	YohCG3PfsfrzDh4fe+6n5BprlZMRj9nurqFFLMV1hX2uSPHimjxI7GGzXxV/uwDUpzvFyZk3YZa
-	d4fSetbmTlg3J4w5PEpNy86cREUFJ8e0f75/VePmZHxATi+2xYKf3P2HKtkWZNv8hiEEPRV9Jnh
-	jwuf5SeqH/epKoW9cRJ+GJ2yszGWe/uuDKb9P87dAunA0szoLP8sYQ58pHd7BPy5XoKqmNjY=
-X-Received: by 2002:a05:6102:6315:20b0:7db:2865:f44 with SMTP id ada2fe7eead31-7db7c32c8fdmr6410391137.2.1797334289053;
-        Tue, 15 Dec 2026 03:31:29 -0800 (PST)
-X-Received: by 2002:a05:6102:6315:20b0:7db:2865:f44 with SMTP id ada2fe7eead31-7db7c32c8fdmr6410358137.2.1797334288593;
-        Tue, 15 Dec 2026 03:31:28 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b286d2sm562220a12.17.2026.12.15.03.31.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 03:31:27 -0800 (PST)
-Message-ID: <47347d5a-4b91-4f4f-a0cf-3563c4326a05@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 12:31:24 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACJ4lZkU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 976501F00936;
+	Tue, 15 Dec 2026 11:37:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797334621;
+	bh=LJ1GyZE6EE+qIViV+d//vFZsCPh4SC1wclvmoWSAtGQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ACJ4lZkUh2WZ0XXS7mY42yn2zAivWEy3n44hfd9IrozM1EhvJT5pmravOYgutd4Sl
+	 A5I/LFpC2eN++0P+bOF5qlmz2d3ipZe1tDWTewWvs18kI8g5kX9xEcpBrNS/vfamto
+	 4Qvg+28oCrAmBiLDuo49Kr7WKQQBDUZOk/j1KATgGcAPaO/SOeWsyDhkNDT3aDtJgh
+	 KzQw9lSOdOIAIUDdvI5mJ/fsGfHKGMCVW5SSrchHMqmiY0nqzBiyAGiWUDe+6t6ZNb
+	 43RwKa33cL2VPRVXpQYoxSI90QFb2k97X/DQvKxQAicjzDFKUTvwOvBMDCUIgTCi23
+	 7a5d325jTjC/A==
+Message-ID: <sashiko-outbox-270513@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] serial: qcom-geni: Add tracepoints for SE reg dump
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Praveen Talari" <praveen.talari@oss.qualcomm.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261215-add-tracepoints-for-se-reg-dump-uart-v2-1-cf13fcf22d63@oss.qualcomm.com>
+References: <20261215-add-tracepoints-for-se-reg-dump-uart-v2-1-cf13fcf22d63@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -115,72 +59,185 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] serial: qcom-geni: Add tracepoints for SE reg dump
-To: Praveen Talari <praveen.talari@oss.qualcomm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Jiri Slaby <jirislaby@kernel.org>
-Cc: chandana.chiluveru@oss.qualcomm.com, mukesh.savaliya@oss.qualcomm.com,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-serial@vger.kernel.org
-References: <20261215-add-tracepoints-for-se-reg-dump-uart-v2-1-cf13fcf22d63@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215-add-tracepoints-for-se-reg-dump-uart-v2-1-cf13fcf22d63@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b212512 cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=03F27Ke5zbcmhi08f5gA:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-GUID: VPkasAGMzUQ02F4weeR20tQEO9Rk53Uw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NSBTYWx0ZWRfX6K+SuI0SYiYK
- yagSFJ06qBWdJeGCNUV5UYgcJ6nwYV2fRmHrqD76wdqGhFyyQ67BNmD3gQXNqShZgAn8nlqGjRS
- /TqEomv2K8IIpR2YE+RoZyy8QfqmWkD9w95i+SYfr29N0Yj2REC7POuxCSfLHefbAAHhoecBqfb
- vvDTQRwhrxut0jGM0bCex8IDUw7m5jnbENX6r4oUZWVQYimvDgn4JyYPLgrOEaz3HDoe6WJlqxo
- UN/hgVKc7VMLfBOvfN2iF9FBbJKu0ndlUSvwmqdl4eFPaaEBokS4eUJrr+eZbrtoAiRRafPd9/1
- q2VvY2c2MvlVe9+VsMt1iUKbDffSgXet/Z2myB6FkBjXkblpEq2XGTC8et1eYwlRU8YGbs4I8Qj
- zTZBya2zkW83XmbpPYdAgTQ1lpG4NNGXSOqsbFBKQjHd7GapL5JEoPkf2ujYxf25KqI6VkYxPUV
- ShT6v+mfp/yzh+oEMdw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NSBTYWx0ZWRfX6J6gb4fVGJ9G
- yX0TsQF9a8qTQusSO4tGXNVqBE0jv+b5gl5v7RD78JGW/8Eh9PDVhO/ztxlwMh/LO6iHMaEcq8/
- RV8ommQlRcrjfA1WxYsQEzby1qQnu+M=
-X-Proofpoint-ORIG-GUID: VPkasAGMzUQ02F4weeR20tQEO9Rk53Uw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- lowpriorityscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150045
+Date: Tue, 15 Dec 2026 11:37:01 +0000
 
-On 12/15/26 12:20 PM, Praveen Talari wrote:
-> The GENI serial driver reports various transfer failures such as M_CMD
-> abort/cancel timeouts, DMA TX/RX FSM reset timeouts, RX FIFO write
-> errors, illegal command interrupts, and DMA parity errors. However,
-> diagnosing the root cause of these failures is difficult as the hardware
-> state is not captured when the error occurs.
-> 
-> Add trace_geni_se_regs() calls at critical serial error handling paths to
-> automatically capture GENI serial engine debug registers when failures
-> are detected. This includes M_CMD abort/cancel timeouts, DMA TX/RX FSM
-> reset timeouts, unexpected zero-byte RX DMA completions, RX FIFO write
-> errors, illegal command interrupt status, and RX DMA parity errors.
-> 
-> Also improve error logging by reporting failures when M_CMD abort and
-> DMA FSM reset polling times out.
-> 
-> Dumping the SE debug registers at the time of failure provides additional
-> hardware context and significantly improves post-mortem analysis of
-> serial transfer issues without affecting normal operation.
-> 
-> Signed-off-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] serial: qcom-geni: printk re-entrancy in
+  __qcom_geni_serial_cancel_tx_cmd()
+- [Medium] serial: qcom-geni: trace_geni_se_regs() violates RCU/nbcon
+  rules on TX cancel
+- [Medium] serial: qcom-geni: IRQ status cleared before
+  trace_geni_se_regs() in ISR
+- [Low] serial: qcom-geni: lockdep inversion from printk under port lock
+  in RX stop
+- [Low] serial: qcom-geni: heavy MMIO tracing in ISR delays RX drain and
+  DMA re-arm
+--
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+commit fd61549f8c9e87b35ee19c36b466690194a59089
+Author: Praveen Talari <praveen.talari@oss.qualcomm.com>
 
-Konrad
+serial: qcom-geni: Add tracepoints for SE reg dump
+
+This commit adds trace_geni_se_regs() calls to several error paths in the
+Qualcomm GENI serial driver to dump serial engine registers on failure, and
+adds error logging when M_CMD abort or DMA FSM reset polling times out.
+
+> diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/q=
+com_geni_serial.c
+> index 123d1395c7ce3..aa1d6c4d06f81 100644
+> --- a/drivers/tty/serial/qcom_geni_serial.c
+> +++ b/drivers/tty/serial/qcom_geni_serial.c
+
+[ ... ]
+
+> @@ -923,8 +927,11 @@ static void __qcom_geni_serial_cancel_tx_cmd(struct =
+uart_port *uport)
+>  	if (!qcom_geni_serial_poll_bit(uport, SE_GENI_M_IRQ_STATUS,
+>  						M_CMD_CANCEL_EN, true)) {
+>  		geni_se_abort_m_cmd(&port->se);
+> -		qcom_geni_serial_poll_bit(uport, SE_GENI_M_IRQ_STATUS,
+> -						M_CMD_ABORT_EN, true);
+> +		if (!qcom_geni_serial_poll_bit(uport, SE_GENI_M_IRQ_STATUS,
+> +					       M_CMD_ABORT_EN, true)) {
+> +			dev_err_ratelimited(uport->dev, "M_CMD_ABORT_EN not set");
+> +			trace_geni_se_regs(&port->se);
+> +		}
+>  		writel(M_CMD_ABORT_EN, uport->membase + SE_GENI_M_IRQ_CLEAR);
+>  	}
+>  	writel(M_CMD_CANCEL_EN, uport->membase + SE_GENI_M_IRQ_CLEAR);
+
+[Severity: High]
+Can calling dev_err_ratelimited() here violate the nbcon write_atomic()
+contract and re-enter console output?
+
+__qcom_geni_serial_cancel_tx_cmd() is reached from
+qcom_geni_serial_console_write_atomic() ->
+qcom_geni_serial_console_takeover() inside nbcon_enter_unsafe() with hard
+IRQs disabled, where struct console::write_atomic forbids locking.
+dev_err_ratelimited() takes rs->lock and calls vprintk_emit(), which can
+run legacy console write() callbacks (taking non-raw spinlocks under IRQs
+disabled, breaking PREEMPT_RT and raw-lock nesting) and appends a new
+printk record:
+
+nbcon_atomic_flush_pending_con()
+  qcom_geni_serial_console_write_atomic()
+    nbcon_enter_unsafe()
+    qcom_geni_serial_console_takeover()
+      __qcom_geni_serial_cancel_tx_cmd()
+        dev_err_ratelimited()       <-- locks and appends prb record
+  nbcon_atomic_flush_pending_con()  <-- goto again; re-enters write_atomic
+
+That drives a self-feeding burst of failing TX-cancel polls with IRQs
+disabled.  From qcom_geni_serial_console_write_thread(), uport->lock is
+already held, so vprintk_emit() -> console_trylock_spinning() also creates
+a lockdep ABBA inversion between port_lock_key and console_owner_dep_map.
+
+From qcom_geni_serial_poll_put_char() (KGDB), dev_err_ratelimited()
+bypasses vprintk()'s kdb_trap_printk guard and can re-enter
+qcom_geni_serial_console_write_atomic() on the same UART without nbcon
+ownership, corrupting TX MMIO state.  qcom_geni_serial_panic_notifier()
+also reaches the new dev_err_ratelimited() calls via
+qcom_geni_serial_stop_tx() and qcom_geni_serial_stop_rx() during panic.
+
+[Severity: Medium]
+Is trace_geni_se_regs() safe to call from nbcon write_atomic() and KGDB
+poll_put_char()?
+
+Standard TRACE_EVENT tracepoints use guard(srcu_fast_notrace) when enabled
+and unconditionally run WARN_ONCE(!rcu_is_watching(), ...) under
+CONFIG_LOCKDEP even when disabled.  nbcon_atomic_flush_pending() permits
+RCU-idle callers, KDB invokes write_atomic() via nbcon_kdb_try_acquire(),
+and KGDB invokes qcom_geni_serial_poll_put_char() while CPUs are stopped.
+
+Under CONFIG_LOCKDEP, this triggers WARN_ONCE(!rcu_is_watching()) inside
+write_atomic() or KGDB; when enabled, srcu_read_lock_fast() runs outside an
+RCU-watched context and executes arbitrary attached probes inside
+nbcon_enter_unsafe(), violating write_atomic()'s no-locking contract.
+Consider limiting the logging and tracing to non-console, non-atomic
+callers instead of __qcom_geni_serial_cancel_tx_cmd().
+
+[ ... ]
+
+> @@ -1006,8 +1013,11 @@ static void qcom_geni_serial_stop_rx_dma(struct ua=
+rt_port *uport)
+>  		qcom_geni_serial_abort_rx(uport);
+> =20
+>  		writel(1, uport->membase + SE_DMA_RX_FSM_RST);
+> -		qcom_geni_serial_poll_bit(uport, SE_DMA_RX_IRQ_STAT,
+> -				RX_RESET_DONE, true);
+> +		if (!qcom_geni_serial_poll_bit(uport, SE_DMA_RX_IRQ_STAT,
+> +					       RX_RESET_DONE, true)) {
+> +			dev_err_ratelimited(uport->dev, "RX DMA reset failed");
+> +			trace_geni_se_regs(&port->se);
+> +		}
+>  		writel(RX_RESET_DONE | RX_DMA_DONE,
+>  				uport->membase + SE_DMA_RX_IRQ_CLR);
+>  	}
+
+[Severity: Low]
+Will calling dev_err_ratelimited() here trigger a lockdep inversion under
+CONFIG_PROVE_LOCKING?
+
+qcom_geni_serial_stop_rx_dma() runs with uport->lock held (for example from
+qcom_geni_serial_shutdown()), and uart_port_spin_lock_init() assigns every
+uart_port lock to the shared port_lock_key class.  When a legacy UART
+console is registered, vprintk_emit() -> console_trylock_spinning() ->
+console_unlock() acquires console_owner_dep_map and then port_lock_key,
+producing an ABBA inversion and recursive port_lock_key lockdep warning.
+
+[ ... ]
+
+> @@ -1223,6 +1234,7 @@ static irqreturn_t qcom_geni_serial_isr(int isr, vo=
+id *dev)
+>  	if (s_irq_status & S_RX_FIFO_WR_ERR_EN) {
+>  		uport->icount.overrun++;
+>  		tty_insert_flip_char(tport, 0, TTY_OVERRUN);
+> +		trace_geni_se_regs(&port->se);
+>  	}
+
+[Severity: Low]
+Can un-ratelimited trace_geni_se_regs() calls in qcom_geni_serial_isr()
+worsen RX FIFO overruns and hardirq latency when tracing is enabled?
+
+geni_se_regs performs 49 readl() MMIO accesses (each serialized by
+dma_rmb() and a control dependency on arm64) while holding uport->lock in
+hardirq context.  When the global qcom_geni_se:geni_se_regs tracepoint is
+enabled, this stalls an overflowing RX FIFO before handle_rx drains it, and
+delays RX DMA re-arming on RX_DMA_PARITY_ERR and zero-byte completions in
+qcom_geni_serial_handle_rx_dma(), with up to four un-deduplicated dumps in
+one ISR invocation.
+
+[ ... ]
+
+> @@ -1246,8 +1258,10 @@ static irqreturn_t qcom_geni_serial_isr(int isr, v=
+oid *dev)
+>  	writel(m_irq_status, uport->membase + SE_GENI_M_IRQ_CLEAR);
+>  	writel(dma_tx_status, uport->membase + SE_DMA_TX_IRQ_CLR);
+> =20
+> -	if (WARN_ON(m_irq_status & M_ILLEGAL_CMD_EN))
+> +	if (WARN_ON(m_irq_status & M_ILLEGAL_CMD_EN)) {
+> +		trace_geni_se_regs(&port->se);
+>  		goto handle_rx;
+> +	}
+
+[Severity: Medium]
+Should trace_geni_se_regs() run before clearing the IRQ status registers
+and before WARN_ON()?
+
+trace_geni_se_regs() reads live hardware MMIO registers including
+SE_GENI_M_IRQ_STATUS, SE_GENI_S_IRQ_STATUS, SE_DMA_TX_IRQ_STAT, and
+SE_DMA_RX_IRQ_STAT.  Because qcom_geni_serial_isr() writes the clear
+registers first, all four ISR error sites (S_RX_FIFO_WR_ERR_EN,
+M_ILLEGAL_CMD_EN, RX_DMA_PARITY_ERR, and zero-byte RX DMA in
+qcom_geni_serial_handle_rx_dma()) capture already-cleared IRQ status
+registers, unlike geni_spi_isr() in drivers/spi/spi-geni-qcom.c.
+
+For M_ILLEGAL_CMD_EN, running WARN_ON() first also delays the register
+snapshot while printing the stack trace and skips it entirely when
+panic_on_warn is enabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-add-tracep=
+oints-for-se-reg-dump-uart-v2-1-cf13fcf22d63@oss.qualcomm.com?part=3D1
