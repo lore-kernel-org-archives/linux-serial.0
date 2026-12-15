@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316530;
-	b=q1rfR+DJehKvIgwIFOJj1ezQzq1YyzwoDi4puEZ2tyAHH7eMGwasce0LXg44O7c4skJu
-	 7FMDYm1sglpo1Xkzkqj+nxjnO+o+2P/gC9S6b40cNlsdjHGVcIaHmXCl5XoupUySeMCKl
-	 4CU46IZ+uRddV9/6YcxDPEebrFLF5856DMp/hpPmBnJRPW14li0LCY+c47tAWrphjTlqO
-	 j4Oc5Uj4XeMzLP3oDn8lOvxJ5hERusJp1CkHvX7uwB25s/v7XvkxAEN/cNFM1AzlyH04M
-	 VwD5WIeoWvxsVzRKqhKbHrgW9T29+xUZjixS/jSLZCp3TmYEqYsYDfLnD4+uT7tDNXg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316530;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MKTL+nY/ZYAW9nCVwPkWD1ehGjgA0NHPR7kHTntECWY=;
-	b=URaLudyeTtqW1EpWRlca69AkAwTIiiWBJOl9/mzgce5cD8HnO89gYo+dzHYatm3aRsti
-	 YPV5b1bwcJT8tqt0+qnImkLh9xGG5w/Mge2UCUaphrzcnLxQTKu3kJFBNrOWF6cv5OyeR
-	 eik/PBiTv7G4MX98vBdejtWylIr7zsdgYXjLig6oXuTbswbeI1DnYXCrUHRdoIiuJeKCz
-	 1Npoprw1kKcYUL/zgbNg8pxIEAiQ3Upl6wK2pjsWqx4xNp9aI7u0z3OgPZSejmST/IuOk
-	 +TfIk1d7S5KsFeMyi33uUe31TdG2Fb4EiaKV9B7ElqZL+0aNIgQ+y8AkWM+duoM3CGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXj1J3ZI;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797316947;
+	b=1qAcxJvliGT52dhsdBV6Z2K0E0Ecnr84y3b1iqvp2VmjtrrKEcgozHWpoYsSFxBgs67S
+	 GBmczw/YVPxr0uqfsEYfK5RGN78LQ/HaZA6ZCUTFQwAFytlcUw0hTuubk81tZ8d8OCBBe
+	 STVS9+xhlKf7+jkwYe8b9DRh6jQm6q5QYJ/YYe/+Tx1vsIBEQzpLJCSZvePqESTy3C5oo
+	 nvEMl/IT99N6ISAKROT4qiMPyyAZVxJnjP0gyY/4+jTKyRSk/fbWbe7VtYUFAKC9u2Wsr
+	 2vSCrvX90K9+vE+3zFNbM0Myex3ttKitmQbzNy5LbynIzQk7XFRnXV3fYIe7ndcELbQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316947;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pnenRR3G3O10q/gb2USFg0DqZTithGLSVO4XCFFBsRk=;
+	b=jVUhvu+6hjqlWzIrJPA4OxwLvwh4pcEEBXl6Mt5eohswVQTTEwt0kF5Abe0+foZp7yjJ
+	 Sc4DtNhNf5tXLA9VS1Gs9ubiK5tsTPDFerw5krgU6eJVuB0M26RbupCg2bFVCe4xT25xR
+	 GggFjyNPWqFHlrOgG7ShRHpmkoDmmN/vLyYpNYB4EBSKxhV2JefhUKee2jYTepvkcgAfX
+	 bqt0F/Tz091JDjNlVVIvru4j6KbGvPYAKwRx5Q1zKR4aAdRisM9Cbv6rcjQOsZguoU9rd
+	 xiX5TmJgg8VYFxyp9T47edfGtrk811hh+UEWIzrnR32WSJ/e6L3L8ylNW1ffaEjLRww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhsR4+qj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2ADB606A31D;
-	Tue, 15 Dec 2026 06:35:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67EF606A32E;
+	Tue, 15 Dec 2026 06:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXj1J3ZI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21C631F01564;
-	Tue, 15 Dec 2026 06:35:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhsR4+qj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797316947;
+	b=Y1KhkS2TvV//lJE1vfx39KgV91E248pGbwI3RL7abL74YFBJWYJSPM6AaHhVJZv2r8G9
+	 WJLAQ8nG0lK90QP362t4+mcU1Q/7ia3EdfLbjURsIlpwDOSAYD+jeas7aJjjmXkJpDkF5
+	 sCq1aZoYEwhILgf7S5r9h2b03X1+3cR4wMm/a6O7ZXsQ7OPNzV/hi6+tZJOqRtE9uNkyf
+	 ncZ7P2VHdVlHMmsK3p18NiWHMgKNk5L1jM1S+Evte0jmZ/4lu5TqXSI8/CzjfegVXSe1k
+	 O35EDQotl3Olu6TJdIGX5jT6ZGw6CqN3mHIgkCp4gEEDYyPm6g+2BL9T/neftAU0Y1g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797316947;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pnenRR3G3O10q/gb2USFg0DqZTithGLSVO4XCFFBsRk=;
+	b=1mggJStcsaVrorM423lA2aVmWH1VPD+sYfSMegI2XKnfrLvG8/mDcUr7w8DU9xCvBirv
+	 dN0ItmFJDy53EkVjW0ynjoV3+tsrxrq1Ae6nAWlbhjNPYjxDOg0s+t82U/kLIjhbdMZl2
+	 mfSzsV9AoeUP+5QeTXJh9yEnXAk3r5eqW0jF5aONKPro/Sm+HvSwcc35tqet/ndIYpSfQ
+	 08Cr4nlm2MFvcDLnOE35nKWYGygO95D0qXa+SlT0zgUDHIcyDJFNCIMR4jssWlUgjja5x
+	 zHWTfOZeTEnqmm+c8/5c4oawjwMsqawUuQulQZoxCxNDawkIt8gbaRg/iTyOrGaEgig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BD3751F01564;
+	Tue, 15 Dec 2026 06:42:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797316530;
-	bh=MKTL+nY/ZYAW9nCVwPkWD1ehGjgA0NHPR7kHTntECWY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iXj1J3ZIh318pabmF0GxXL1FFBgrY0Ui7kT+TnHKviqyQB0ZN+pFa1Zg7HVBG7sXm
-	 h3DATqBbFWD+UGJw6uQN6kG4R74eSJ42ZOcoEeIkao02C6FWAxxSREPzaguR6RUgXt
-	 O7Zfld2RabFr3UvQ8RSn4mU9yHMCqqhgQYjXSCxk0F+gyOhNz4jwF6eK2SW+kkmyDj
-	 r2IeB87DMKe8H+l6kXQ0K1MxQcn/73AFspRcWYiyoaz8DZFxiMRrUjS5jPrGO/JadU
-	 4l3M1feLUnfCvnYpBL7vMinYl/GnSIZ4QRVFLtGVqXQGr5fvQu0g+pA7E2vv+bgdHe
-	 JOQnPidHHf+Cw==
-Message-ID: <sashiko-outbox-270062@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/6] tty: turn the line discipline read op into a
- read_iter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Axboe" <axboe@kernel.dk>
-Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261214-nowait-tty-v3-2-cdb54db6d94f@kernel.dk>
-References: <20261214-nowait-tty-v3-0-cdb54db6d94f@kernel.dk>
- <20261214-nowait-tty-v3-2-cdb54db6d94f@kernel.dk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797316947;
+	bh=pnenRR3G3O10q/gb2USFg0DqZTithGLSVO4XCFFBsRk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nhsR4+qjidStJ7tCDaesCjHcUowFXSfJCI+juDlUc44O0aV9bmBxUeW9RVmUqu6f7
+	 hUbKG3wgZLzv0adP12oyl5zr3dElAgHwFeAvxY5XWm/mDBBrshfOU86eJBC/kSlpfH
+	 eBy+kI81OYtf6lDqgJz9RgfV977JWVQfkuoKQe2CVqzLJA9+L/sXTaU7S63lrXf57g
+	 lUllg+Sk65WORsGgdlfCD8gxOWNX5p4gTsPpaHFJCI0HrbfnmJt9utSqFCrcb/rF7I
+	 NlSaMNlf9E1kD0zcyzh2Ai1sGa/q56rvv7QSKiQhq6/aW4FbSPJlYt1Ft6XkawNxay
+	 3Wr3YOKHcntRw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1767B53FEC;
+	Tue, 15 Dec 2026 06:42:26 +0000 (UTC)
+From: Charlie Jenkins via B4 Relay <devnull+charjenkins.tesla.com@kernel.org>
+Date: Mon, 14 Dec 2026 22:42:21 -0800
+Subject: [PATCH v2] tty: serial: samsung: Use clk_is_match() in
+ set_termios()
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -61,153 +83,92 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 06:35:29 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-samsung_tty_enable-v2-1-60286f850444@tesla.com>
+X-B4-Tracking: v=1; b=H4sIAEzhIGsC/32NQQ6CMBBFr0JmbU1bDY2uvIchZCgD1EBrOoVIC
+ HcXcO/yJe+/vwBTdMRwzxaINDl2wW+gTxnYDn1LwtUbg5Y6V1pdBePAo2/LlOaSPFY9CXuzEk0
+ tc2MkbMN3pMZ9juiz+DGP1Yts2ku70TlOIc7H66R27+/BpIQSzSVXjUFtsDaPRNzj2YYBinVdv
+ 3OuuZjGAAAA
+X-Change-ID: 20261214-samsung_tty_enable-c9c0a7d06770
+To: Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Charlie Jenkins <charjenkins@tesla.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797316945; l=1984;
+ i=charjenkins@tesla.com; s=20261111; h=from:subject:message-id;
+ bh=7+ru4MaMr3+tOoSuepcuBnsKD0vhglfBNjEeDO1K5BM=;
+ b=25df87LXSMpH0I8LDY1II3SZ2q27nnQMLYLXJUplFGVz4ZEUb5uqz3e7lCM2Qq1n6QgHewuGi
+ NwDSC5zMjijDkp0cvpLWTqOSEHObSxDvF4m14ToLfA240OPvklUTzn0
+X-Developer-Key: i=charjenkins@tesla.com; a=ed25519;
+ pk=UcHY2MxMlGrG4OWEpbHAPZ2iB7xhVAktL8U7+7y1MhU=
+X-Endpoint-Received: by B4 Relay for charjenkins@tesla.com/20261111 with
+ auth_id=1484
+X-Original-From: Charlie Jenkins <charjenkins@tesla.com>
+Reply-To: charjenkins@tesla.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] tty: n_tty_read() can miss PTY packet-mode status wakeups
-- [Medium] tty: n_tty_read() cycles termios_rwsem every 64 bytes on
-  multi-chunk reads
---
+From: Charlie Jenkins <charjenkins@tesla.com>
 
-commit 731888d0bbd770dfa53d9262f505645d04e9f9c8
-Author: Jens Axboe <axboe@kernel.dk>
+Each call of set_termios() on this samsung serial driver ends up calling
+clk_get() to populate the value of clk. clk_get() always returns a new
+struct clk. ourport->baudclk will never match clk since the clk reference
+is newly allocated. As a result, every set_termios() call needlessly
+prepares and enables the clock handle again, and then disables and
+unprepares the old handle.
 
-tty: turn the line discipline read op into a read_iter
+Use clk_is_match() to compare the underlying clocks so this is skipped when
+the clock source has not changed.
 
-This commit converts the tty_ldisc_ops read() callback to take a struct
-iov_iter directly instead of a 64-byte kernel bounce buffer with a cookie
-and offset, moving the bounce-buffer loop into n_tty_read().
+Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
+---
+Changes in v2:
+- Fixed up clock setup when the clock doesn't change [sashiko]
+- Link to v1: https://patch.msgid.link/20261214-samsung_tty_enable-v1-1-f361f7a27ad7@tesla.com
+---
+ drivers/tty/serial/samsung_tty.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-> diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
-> index 0279ad5f0db9a..e4b43a555fba5 100644
-> --- a/drivers/tty/n_tty.c
-> +++ b/drivers/tty/n_tty.c
+diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
+index 782d0175cfe5e..76da9bd065ff7 100644
+--- a/drivers/tty/serial/samsung_tty.c
++++ b/drivers/tty/serial/samsung_tty.c
+@@ -1494,7 +1494,7 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,
+ 
+ 	/* check to see if we need  to change clock source */
+ 
+-	if (ourport->baudclk != clk) {
++	if (!clk_is_match(ourport->baudclk, clk)) {
+ 		clk_prepare_enable(clk);
+ 
+ 		s3c24xx_serial_setsource(port, clk_sel);
+@@ -1506,11 +1506,14 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,
+ 		}
+ 
+ 		ourport->baudclk = clk;
+-		ourport->baudclk_rate = clk ? clk_get_rate(clk) : 0;
+ 	} else {
++		s3c24xx_serial_setsource(port, clk_sel);
+ 		clk_put(clk);
+ 	}
+ 
++	ourport->baudclk_rate = ourport->baudclk ?
++				clk_get_rate(ourport->baudclk) : 0;
++
+ 	if (ourport->info->has_divslot) {
+ 		unsigned int div = ourport->baudclk_rate / baud;
+ 
 
-[ ... ]
+---
+base-commit: c1bfad76b83cd66f588688f3bed274c497bd9677
+change-id: 20261214-samsung_tty_enable-c9c0a7d06770
 
-> @@ -2229,14 +2197,34 @@ static ssize_t n_tty_read(struct tty_struct *tty,=
- struct kiocb *iocb, u8 *kbuf,
->  	}
-> =20
->  	packet =3D tty->ctrl.packet;
-> -	old_tail =3D ldata->read_tail;
-> +	for (;;) {
-> +		if (!nr) {
-> +			size_t n =3D kb - kbuf, c;
-> +
-> +			if (copied + n =3D=3D count)
-> +				break;
-> +
-> +			/*
-> +			 * The kernel buffer is full but the read isn't, hand
-> +			 * it over first. atomic_read_lock stays held, so the
-> +			 * read still returns contiguous data.
-> +			 */
-> +			up_read(&tty->termios_rwsem);
-> +			c =3D copy_to_iter(kbuf, n, to);
-> +			down_read(&tty->termios_rwsem);
-> +			copied +=3D c;
-> +			kb =3D kbuf;
-> +			if (c !=3D n) {
-> +				retval =3D -EFAULT;
-> +				break;
-> +			}
-> +			nr =3D min(count - copied, sizeof(kbuf));
-> +		}
+Best regards,
+--  
+Charlie Jenkins <charjenkins@tesla.com>
 
-[Severity: Medium]
-Does cycling tty->termios_rwsem on every 64-byte kbuf chunk regress
-streaming read performance?
 
-Previously n_tty_read() held termios_rwsem across all continuation chunks,
-taking one down_read()/up_read() pair per read.  With the 64-byte stack
-buffer, a 4096-byte read now executes 64 down_read()/up_read() pairs.
-
-During streaming pty/tty reads, flush_to_ldisc() ->
-n_tty_receive_buf_common() on another CPU also acquires termios_rwsem for
-read (and TIOCINQ in n_tty_ioctl() takes it for write), so mutating the
-rwsem every 64 bytes bounces its cacheline across CPUs.  Using a larger
-bounce buffer for multi-chunk reads would keep copy_to_iter() outside
-termios_rwsem while amortizing the lock churn.
-
-> =20
->  		/* First test for status change. */
->  		if (packet && tty->link->ctrl.pktstatus) {
->  			u8 cs;
-> -			if (kb !=3D kbuf)
-> +			if (copied || kb !=3D kbuf)
->  				break;
->  			scoped_guard(spinlock_irq, &tty->link->ctrl.lock) {
->  				cs =3D tty->link->ctrl.pktstatus;
-> @@ -2248,70 +2236,98 @@ static ssize_t n_tty_read(struct tty_struct *tty,=
- struct kiocb *iocb, u8 *kbuf,
->  		}
-> =20
->  		if (!input_available_p(tty, 0)) {
-> +			/*
-> +			 * The input was flushed while termios_rwsem was
-> +			 * dropped for the copy above. Don't wait for more if
-> +			 * what was handed over already satisfies the read.
-> +			 */
-> +			if (copied && copied >=3D minimum)
-> +				break;
->  			up_read(&tty->termios_rwsem);
->  			tty_buffer_flush_work(tty->port);
->  			down_read(&tty->termios_rwsem);
-> +			/*
-> +			 * Only be on the wait queue for the wait, and not
-> +			 * while copying to userspace.
-> +			 */
-> +			add_wait_queue(&tty->read_wait, &wait);
->  			if (!input_available_p(tty, 0)) {
->  				int ret =3D n_tty_wait_for_input(tty, iocb, &wait,
->  							       &timeout);
-> +				remove_wait_queue(&tty->read_wait, &wait);
->  				if (ret <=3D 0) {
->  					retval =3D ret;
->  					break;
->  				}
->  				continue;
->  			}
-> +			remove_wait_queue(&tty->read_wait, &wait);
->  		}
-
-[Severity: High]
-Can n_tty_read() miss a pty packet-mode status wakeup now that
-add_wait_queue() happens after the pktstatus check?
-
-Previously the reader was added to tty->read_wait before entering the
-loop.  Now pktstatus is checked while not on read_wait, and the reader
-drops termios_rwsem and calls tty_buffer_flush_work() before queuing
-wait:
-
-CPU0 (pty master)                 CPU1 (pty slave)
-n_tty_read()
-  if (packet && ...->pktstatus)
-  if (!input_available_p(tty, 0))
-    up_read(&tty->termios_rwsem)
-    tty_buffer_flush_work(...)
-                                  pty_flush_buffer()
-                                    tty->ctrl.pktstatus |=3D TIOCPKT_FLUSHW=
-RITE
-                                    wake_up_interruptible(&to->read_wait)
-    down_read(&tty->termios_rwsem)
-    add_wait_queue(&tty->read_wait, &wait)
-    if (!input_available_p(tty, 0))
-      n_tty_wait_for_input(...)
-        wait_woken(...)  <-- sleeps forever
-
-Slave-side packet status updates (such as pty_flush_buffer() or
-n_tty_packet_mode_flush()) only set pktstatus and wake master->read_wait
-without adding data to read_buf.  Because only input_available_p() is
-rechecked after add_wait_queue(), a blocking master reader can hang
-indefinitely with a status byte pending, or a non-blocking reader can
-return -EAGAIN.
-
-Rechecking packet && tty->link->ctrl.pktstatus after add_wait_queue() and
-continuing the loop if set closes this race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-nowait-tty=
--v3-0-cdb54db6d94f@kernel.dk?part=3D2
