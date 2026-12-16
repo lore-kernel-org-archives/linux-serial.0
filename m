@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435360;
-	b=i3ITx5nxYU6norcWU6raCBh7YCLXx0VvPvVGZ8IgQerTaKqQWvFFRS0ePMX3M19en16M
-	 tSuiTPeAwV74i0ryDEc3eNqaSU74OIQouPhylxgKCUmlgowYtH1tPacGoaf7JMW7xac8H
-	 Bu/7T3o5NMMRpnGw6M1bEaHALlpwI8ozPEex2WItvnJY9OIhFn0NzuYIbFlO3pmW4wf9n
-	 P9C8H+WXWm/SfNbBG+MhKR2IPrmbdAUdF86vP9yR09wr9uqbvjWdn400eEsHeGUbiMoTO
-	 JpHsAgqe2lx2lzVT3rH88V5moF/K4vp6wVY1LVgJd+5swCAg9KQdKf6K7KrfZRdxG2w==
+	t=1797436162;
+	b=PCeJLDwFGG28epkwFlOqXUO6ut40fHz3RGrOq8s62CKoQJ+YYQ7vuTPcg0baJ7U16IeN
+	 9xzDdv2lVK7Ysi7K6CT4/vHH/ELBUzVDdJ7IfnGH+rRZOCFc1EMo4GHgSFXPSvPQJJ79n
+	 CHyxW/ZONqL+k4HpWTJPD4ary0/ogj/vbE9M3YBY+zWD+S0HW1J8znO/EO4sLZ4TfDp1i
+	 uZGXqxSYClvgOPPeL7OeTeK6OV11bew/72Heg+ZfMGNDonjC0pALFNT+4YRyI0X8SxFRA
+	 FeuFT9gucTGpSCc5kgZ+cGqsEwWu/JU3fTyvYmuBhMCC/MOUS0gcQenUDIw6NXFgX8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+NLcAVkBFbvVWqGa7IyPpcsTEpEmDPtkSJRsDx/RJUU=;
-	b=rz51EaxwNC99efOCIyO4qHdjJ43Cx7rw8C54P6WkvSSH2tANpH/mALRuYcSECFUAi3tq
-	 9BNUTMnVYeVHSd6UUPAq+dDIMU6JSq5DPp/6QwOJF1GuR9j+HfNR+c1rYynUDqnf91kn1
-	 s7C4JnWzSyLukj2Ju0LbANSA1K/xK1t++jadwFhGjb4ZirUTBS5XOAVFYc4L6PRSr5cJo
-	 0Qb8m+EWurS2TVOjoMRewYbQyWzwAAbNpb1YOK8bKq0Mm87lzF6Vzb0Fm1zD27x18CpCK
-	 TCHMYw+QaVoqvH2C77cZuDRX8TGw+maZJVAMqlc1pIP4G5kUhwnJvkvhlNx90OSKaXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436162;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rTeJjCGPRG9RZNAouTVoW4fB1iOu+sbbqgTMjtjoqWY=;
+	b=YjKNUA58sq+VZGfgA4smF3O0qe9npO4ZbSR9EzVa3xeAjq765SdAm0TsVJRBOjMb+QeT
+	 YL8XrksYug0cUsIEHwI3/DqpgylhikrEi552O8sw0J/VChNQachtxtF/THoh4+HaKhAOU
+	 jXhogw6s+LdILm30wNIump0gem5DL4g/aquGRdtkvCjz8YoBhDIJfGaKvFaB4z1Wwv/vR
+	 264bPqjpIEQEZ+UV9dxw35uX5GlVk5CdZ/fQCY09bI561YbC6s3oIGPw+sep/hSl/VwDj
+	 jckiD8K9ghNN8WJ+EOTq1PutnmUc8BCTKeSpwmolZr4IuNyvG+LXq/6oIiqEg5HfPjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZdQqU3x;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSmnmVIF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D1F606A321
-	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 15:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D1F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB916606A324
+	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 15:49:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZdQqU3x
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48e47347279so1541956f8f.1
-        for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 07:35:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797435358; x=1798040158; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+NLcAVkBFbvVWqGa7IyPpcsTEpEmDPtkSJRsDx/RJUU=;
-        b=yZdQqU3xNjbtnnunCZ2wjtWd6N9zj+Wz13D4ZL6MdCvuWd6JThdZoVe2tSJI/PBgLE
-         ZweJjuxgOSSgDFjXLbp9DZtH+PXRZ/HABSx9XafZqiMSX+fQPABAcZLI2uzgOgsttOMx
-         plp+vM9S4XBsYNBcaBIRpA6q4AMa6q7EoLPQDJRpuQHAsrv3BIsXZTDJki/0+HCWFOgo
-         8SzsNDFKCeoPyfjhBmcenmymLLqADoThN8v3VHxuVxqQ2GtYvce1iL4+RcMNk5Ku/Eph
-         CFj7agjS0AHJD64mYDEFenyw+oSbGWdvNmzPwOBOVx1GbtOsvEEHc7sw3KiRM26sacY/
-         Vylw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435358; x=1798040158;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+NLcAVkBFbvVWqGa7IyPpcsTEpEmDPtkSJRsDx/RJUU=;
-        b=Z6toGnmUA9GJNfAjLUCV0k2ak6VtnL1PETXii+eACpdJvMw3CkJ8lTMiCSm+30KMKi
-         R0xR+aIYwuF4v3W/WT9ASlPy1WSZnidYc7t6sl33+JDCShx2JAZUUH7Vaj7GVUtrNlmM
-         SGTWiitu+3MAkAC8pmbztE9Y985SCmL6wKAiWZp8lb/sNM7vG9xv7HeMAsi056AUtb6e
-         WIaTAPkdQ8uNLl4Gql+RtjYeHE38VC3680xflat0eenlPt4j1gFc1I+cNr57aZl8GQFJ
-         brAWAPer3yXx5mqVkQS9xWUjWnDOXVWaIo5PwZ3/mYePvHfwjQRWul+yLojyjPFef6ui
-         9MZg==
-X-Forwarded-Encrypted: i=1; AL+hErFR+OKQ77TMX8n6Jf9f7ni3zoXuCSuG8E4Qpp1tS+1yeXVprYYDIh0oeSMFGv2XHPRpG0aEOlbSa683x6w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWh91bBJMkFkLgdDd787nXbD2+Jp22kuVMYfhdG4mD7uZc86IW
-	VCPKgD7OwApLXxsK+mZj6NuljBSGpDPGNGty414xdBU+Bc+yTI6v2OhE
-X-Gm-Gg: AZFdTZdLef2dGGgWABIiIO5M8VgC6EDGRt+6+mkDApyoe30dTbzblRNWQYgUmPH9VWM
-	Hi6oTsSHbKtn8qN0JAyPCIgFV5sgP3jkIIdgwfJPlNM/EZ6HWS0mtFAb1yju+lzFX3RO8OD3t1v
-	8I+UkkcywxqmMvEMaShFyPrY0QZVAk54QGldByLtQQm/wKPEo3kTOrr9em6GxBAcXGo/YGG4O9B
-	4uESYxjTStE3QNkbX3dE9AwujZmu+sZaqavobSMhNHYz48Yp+pFGYaJeplOUGlCvHBOi7E3LhM8
-	WK107a7i0ArGllB8al4ewgQcJcv6Dj0Cr+LP6M+cF7MCpi8J3XGxGIlbv/4kYGrsnKh1lyVeucN
-	N6SkjXuQpwGhBzUdaTMM3DYmSRbXp9Xi2ikp8DfyyqlzxOGMLV4su71JKoNqpjFoZWrkCMAKcMl
-	RwdjsHUCRYa3itrbnEKpAGGeDfIz6DkQobjGZ+fW/O5Fp7VToMm9dmGwruC+nbGI9m/PEFd91mx
-	lOkn8NZCC+eUs0YMF9pMVWqRNLiaeBsYxY+jWccA1Yr96IP6ICsJdpqE8A5zhiN+f/7gtLWc/iO
-	/XAPtyXE7g2wckGDxvKFBhNY/l1agH32aiNMbyUMu1L0GRk+F3I8AEOM1hNmEdH+j5d9T7bh
-X-Received: by 2002:a05:6000:4503:b0:4eb:248a:67a with SMTP id ffacd0b85a97d-4eb248a0964mr2072235f8f.8.1797435357998;
-        Wed, 16 Dec 2026 07:35:57 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm1285211f8f.25.2026.12.16.07.35.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:35:57 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-serial@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] serial: 8250: keep driver capabilities in autoconfig
-Date: Wed, 16 Dec 2026 16:35:55 +0100
-Message-ID: <20261216153555.3036905-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSmnmVIF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 648B61F00936;
+	Wed, 16 Dec 2026 15:49:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436162;
+	bh=rTeJjCGPRG9RZNAouTVoW4fB1iOu+sbbqgTMjtjoqWY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=TSmnmVIFz5RH5tBve+9VrQr+Z9kb3enko30Zg559sexBek8rs9t9S9WZgtLMSePev
+	 DCX3O0C44FWGF9fuEsBsdfkKYwgNd3heWxX3A/udyRZZciNk97sWb6SjCVieTkkziT
+	 oBUaXWlDoP6kg/MKQBCCt4nycjcAnoJs66UijZ+bp9/JpPLCKgUlB2UgyP4bao+5J1
+	 jk47H7Xynsvkphy+UmeSHjUTTKpHk4qc1hcJwDz9L+Yb1jP3oEeU5T1vU7OyM8HSpF
+	 IeAXrBt5NoaZw1dFgbLD54kxnNL2Xe6k63TTwiuSc0pOm8wdfc7IWEQxGkTZhPtty1
+	 dBcL6TJKRKoKg==
+Message-ID: <sashiko-outbox-273362@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] serial: 8250: keep driver capabilities in autoconfig
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>, linux-serial@vger.kernel.org
+In-Reply-To: <20261216153555.3036905-1-angelo.compagnucci@gmail.com>
+References: <20261216153555.3036905-1-angelo.compagnucci@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -99,98 +58,172 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 15:49:21 +0000
 
-The driver sets some capabilities, and autoconfig() does not probe for
-them:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] serial: 8250: unlocked capabilities restore and RPM race in
+  autoconfig()
+- [Medium] serial: 8250: UART_CAP_DRIVER_MASK omits driver-set hardware
+  capabilities
+- [Medium] serial: 8250: autoconfig() drops driver_caps on early returns
+  and PORT_UNKNOWN
+- [Medium] serial: 8250: UPF_FIXED_TYPE ports still clobbered on
+  TIOCSERCONFIG
+- [Low] serial: 8250: autoconfig() leaks PORT_16550A_FSL64
+  UART_CAP_NOTEMT on re-probe
+--
 
-- UART_CAP_RPM
-- UART_CAP_IRDA
-- UART_CAP_MINI
-- UART_CAP_NOTEMT
+commit 85847b22b138f5f11568327af92bd53957c81166
+Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-autoconfig() clears the capabilities and sets only the ones of the
-detected port type, so it drops these bits. No warning is printed, as
-the warning compares the detected bits against the expected ones.
+serial: 8250: keep driver capabilities in autoconfig
 
-autoconfig() runs at registration when the port type is not fixed. It
-also runs on ports with a fixed type on TIOCSERCONFIG, as
-uart_do_autoconfig() always asks for UART_CONFIG_TYPE. Today:
+This commit defines UART_CAP_DRIVER_MASK for driver-configured capability
+bits and preserves those bits across autoconfig() when a UART is detected.
 
-- At registration, DesignWare UARTs whose CPR reads 0 or reports no
-  FIFO lose UART_CAP_NOTEMT. With SIR and no FIFO in CPR, they also
-  lose UART_CAP_IRDA.
-- On TIOCSERCONFIG, the BCM2835 mini UART loses UART_CAP_MINI, the
-  Microchip Core16550 loses UART_CAP_NOTEMT, and DesignWare UARTs lose
-  UART_CAP_NOTEMT and UART_CAP_IRDA.
+> diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/825=
+0.h
+> index 6225027ed7b43..39d177ed6265f 100644
+> --- a/drivers/tty/serial/8250/8250.h
+> +++ b/drivers/tty/serial/8250/8250.h
+> @@ -93,6 +93,10 @@ enum uart_port_type {
+>  					 */
+>  #define UART_CAP_NOTEMT	BIT(18)	/* UART without interrupt on TEMT availa=
+ble */
+> =20
+> +/* Set by the driver: autoconfig() keeps them */
+> +#define UART_CAP_DRIVER_MASK	(UART_CAP_RPM | UART_CAP_IRDA | \
+> +				 UART_CAP_MINI | UART_CAP_NOTEMT)
+> +
+>  #define UART_BUG_QUOT	BIT(0)	/* UART has buggy quot LSB */
 
-UART_CAP_NOTEMT tells the em485 code that the UART has no interrupt
-when the shift register is empty. The em485 code then stops the
-transmission on a timer, one frame after the FIFO is empty. Without
-the flag, __stop_tx() waits for a TEMT interrupt that never comes. RTS
-stays asserted after the first transmission and later writes block.
-On the Allwinner T113-S3 this keeps an RS485 transceiver driving the
-bus: the board can send but never receive.
+[Severity: Medium]
+Does UART_CAP_DRIVER_MASK miss other driver-configured capabilities such as
+UART_CAP_AFE, UART_CAP_EFR, UART_CAP_RTOIE, and UART_CAP_UUE?
 
-Keep the bits that the driver set when autoconfig() finds a UART.
-Restore them after the warning check, so they don't trigger it. When
-no UART is found, leave the capabilities at 0, as before:
-serial8250_do_startup() then sets the defaults of the port type, if
-the user sets one later.
+dw8250_setup_port() sets UART_CAP_AFE from DW_UART_CPR_AFCE_MODE right next
+to UART_CAP_IRDA, and autoconfig_16550a() does not probe UART_MCR_AFE.  When
+CPR reports AFCE without FIFO mode (or on TIOCSERCONFIG for drivers like
+8250_of and 8250_lpss), autoconfig() still drops UART_CAP_AFE, so
+serial8250_set_afe() returns early and silently fails to enable hardware
+flow control on CRTSCTS.
 
-Fixes: 5ff33917faca7 ("serial: 8250_dwlib: Implement SW half duplex support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- drivers/tty/serial/8250/8250.h      | 4 ++++
- drivers/tty/serial/8250/8250_port.c | 5 +++++
- 2 files changed, 9 insertions(+)
+Under the x86 default CONFIG_SERIAL_8250_16550A_VARIANTS=3Dn,
+autoconfig_16550a() also returns early as PORT_16550A and drops
+UART_CAP_UUE (8250_ce4100), UART_CAP_RTOIE (8250_ingenic), and
+UART_CAP_EFR (8250_ni).  Tracking driver-declared capabilities separately
+from probed capabilities would avoid a static bitmask that collides with
+uart_config[] flags.
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 6225027ed7b43..39d177ed6265f 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -93,6 +93,10 @@ enum uart_port_type {
- 					 */
- #define UART_CAP_NOTEMT	BIT(18)	/* UART without interrupt on TEMT available */
- 
-+/* Set by the driver: autoconfig() keeps them */
-+#define UART_CAP_DRIVER_MASK	(UART_CAP_RPM | UART_CAP_IRDA | \
-+				 UART_CAP_MINI | UART_CAP_NOTEMT)
-+
- #define UART_BUG_QUOT	BIT(0)	/* UART has buggy quot LSB */
- #define UART_BUG_TXEN	BIT(1)	/* UART has buggy TX IIR status */
- #define UART_BUG_NOMSR	BIT(2)	/* UART has buggy MSR status bits (Au1x00) */
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 462441237a90b..308731e4df353 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -1080,6 +1080,7 @@ static void autoconfig(struct uart_8250_port *up)
- 	struct uart_port *port = &up->port;
- 	unsigned long flags;
- 	unsigned int old_capabilities;
-+	unsigned int driver_caps;
- 
- 	if (!port->iobase && !port->mapbase && !port->membase)
- 		return;
-@@ -1092,6 +1093,7 @@ static void autoconfig(struct uart_8250_port *up)
- 	 */
- 	uart_port_lock_irqsave(port, &flags);
- 
-+	driver_caps = up->capabilities & UART_CAP_DRIVER_MASK;
- 	up->capabilities = 0;
- 	up->bugs = 0;
- 
-@@ -1215,6 +1217,9 @@ static void autoconfig(struct uart_8250_port *up)
- 		dev_warn(port->dev, "detected caps %08x should be %08x\n",
- 			 old_capabilities, up->capabilities);
- 	}
-+
-+	if (port->type != PORT_UNKNOWN)
-+		up->capabilities |= driver_caps;
- }
- 
- static void autoconfig_irq(struct uart_8250_port *up)
--- 
-2.53.0
+[Severity: Low]
+Can including UART_CAP_NOTEMT in UART_CAP_DRIVER_MASK leak that bit from
+PORT_16550A_FSL64 onto an unrelated UART type on re-probe?
 
+uart_config[PORT_16550A_FSL64].flags also sets UART_CAP_NOTEMT, and
+PORT_16550A_FSL64 is both probed by autoconfig_16550a() and selectable via
+TIOCSSERIAL.  Because uart_change_port() does not clear up->capabilities,
+retargeting a non-UPF_FIXED_PORT device via TIOCSSERIAL and running
+TIOCSERCONFIG carries the stale UART_CAP_NOTEMT onto the new UART, forcing
+timer-delayed RS485 TX stop even if the new hardware supports TEMT
+interrupts.
+
+[Severity: Medium]
+Does preserving UART_CAP_DRIVER_MASK in autoconfig() still leave
+UPF_FIXED_TYPE ports with their driver-configured type, fifosize, tx_loadsz,
+and UART_CAP_FIFO overwritten on TIOCSERCONFIG?
+
+For example, bcm2835aux_serial_probe() sets PORT_16550, UPF_FIXED_TYPE,
+fifosize =3D 8, and UART_CAP_FIFO | UART_CAP_MINI.  Running TIOCSERCONFIG
+still invokes autoconfig(), overwriting fifosize and tx_loadsz to 1
+(dropping UART_CAP_FIFO) or to 16 (exceeding the 8-byte hardware FIFO).
+omap8250_probe() likewise sets PORT_8250, UPF_FIXED_TYPE, and tx_loadsz =3D=
+ 64
+to avoid probing, yet TIOCSERCONFIG probes and clobbers those fields.
+Honoring UPF_FIXED_TYPE on TIOCSERCONFIG and storing driver capabilities
+separately for non-fixed-type ports would avoid clobbering these drivers.
+
+> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
+0/8250_port.c
+> index 462441237a90b..308731e4df353 100644
+> --- a/drivers/tty/serial/8250/8250_port.c
+> +++ b/drivers/tty/serial/8250/8250_port.c
+
+[ ... ]
+
+> @@ -1092,6 +1093,7 @@ static void autoconfig(struct uart_8250_port *up)
+>  	 */
+>  	uart_port_lock_irqsave(port, &flags);
+> =20
+> +	driver_caps =3D up->capabilities & UART_CAP_DRIVER_MASK;
+>  	up->capabilities =3D 0;
+>  	up->bugs =3D 0;
+
+[Severity: Medium]
+Does zeroing up->capabilities here discard driver_caps on the IER existence
+and loopback test early returns while leaving port->type active?
+
+On TIOCSERCONFIG, uart_do_autoconfig() does not reset port->type to
+PORT_UNKNOWN before calling config_port(), and immediately calls
+uart_startup() afterward.  On an 8250_dw port with dsr-override (which does
+not set UPF_SKIP_TEST), dw8250_modify_msr() forces UART_MSR_DSR high so the
+loopback test returns early with up->capabilities =3D=3D 0.
+serial8250_do_startup() then repopulates up->capabilities solely from
+uart_config[port->type].flags, losing UART_CAP_NOTEMT and UART_CAP_IRDA.
+
+Any early return or PORT_UNKNOWN result also permanently discards
+driver_caps from up->capabilities, so a later TIOCSSERIAL/TIOCSERCONFIG
+retry cannot recover them.
+
+[ ... ]
+
+> @@ -1215,6 +1217,9 @@ static void autoconfig(struct uart_8250_port *up)
+>  		dev_warn(port->dev, "detected caps %08x should be %08x\n",
+>  			 old_capabilities, up->capabilities);
+>  	}
+> +
+> +	if (port->type !=3D PORT_UNKNOWN)
+> +		up->capabilities |=3D driver_caps;
+>  }
+
+[Severity: Medium]
+Can restoring driver_caps after releasing port->lock cause a runtime PM
+usage_count underflow or leak and a data race on up->capabilities?
+
+serial8250_rpm_get() and serial8250_rpm_put() test p->capabilities &
+UART_CAP_RPM without holding port->lock.  With a concurrent TCXONC/TCOOFF
+on a shared fd (n_tty_ioctl_helper() -> uart_stop(), which takes only
+port->lock), clearing UART_CAP_RPM at the start of autoconfig() and ORing it
+back unlocked here creates a regression:
+
+CPU0 (TIOCSERCONFIG)            CPU1 (TCXONC/TCOOFF)
+autoconfig()
+  uart_port_lock_irqsave()
+  up->capabilities =3D 0
+  ...
+  uart_port_unlock_irqrestore()
+                                uart_stop()
+                                  serial8250_stop_tx()
+                                    serial8250_rpm_get()
+                                      // UART_CAP_RPM is 0, no get
+                                    __stop_tx()
+  up->capabilities |=3D driver_caps
+                                    serial8250_rpm_put()
+                                      // UART_CAP_RPM is 1
+                                      pm_runtime_put_autosuspend()
+                                        <-- usage_count underflow
+
+The opposite interleaving with lockless guard(serial8250_rpm) users such as
+serial8250_em485_handle_stop_tx() (not canceled by uart_shutdown()) can see
+UART_CAP_RPM set on get and cleared on put, leaking a runtime PM reference.
+Concurrent nbcon console output in serial8250_console_write() (including
+dev_warn() right above) also reads up->capabilities without tty_port.mutex,
+racing with the unlocked write and observing UART_CAP_MINI cleared.
+
+Probing into a local capabilities variable without clearing driver_caps in
+up->capabilities and updating up->capabilities inside port->lock avoids both
+the unlocked read-modify-write and the transient drop of UART_CAP_RPM.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216153555.3036=
+905-1-angelo.compagnucci@gmail.com?part=3D1
