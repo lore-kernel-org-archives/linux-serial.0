@@ -1,83 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421797;
-	b=tzUOAtIzFO2V8p5YJmkP66AoekBeHrlzZX2WH7bERw4hWK3mN1+z9/tewUStjKtbLZDD
-	 JLflWqsSPYJzE/TtU30VxzaQs2BQnN6ev3X0PfwLlflg+OIFHH/utfBnpWkP2GHmRTnaR
-	 V0pExx+YznpTkPnjGL03VPlj6UaZVMxTZ/Ti7IRksxoMOsWzbHGUXaE28INmrWq2nTPA7
-	 GyG468BflsKX+e3D118JtcuhxZiU/3dtQfz/F79dbGRci5lRgJLF1MZNXNeuyxcezmHLj
-	 Oy/269q9KQsBkk09blhDcnFkXfWwToMGACP7joS1f81FpqIt5R2f3vE8ufDQjLDkGlg==
+	t=1797422981;
+	b=p3fsp/gZBQW6rvpg9A5dVVbbnEdeU/hXhxYE45KbdclGc/BAZ7bg/8Zmz//bO6GFpdN1
+	 7pOcxKsyx2rg9j0aKh6Q5Rsy7BuclDZoJY+RuxGsGCfkhWDqyXviuQlQtKI7aOya2C2Vs
+	 h41QP0AdhW7ahmgQou77rmopysSWIZwPrf4yG3EdFP3KlCvdXGUR2eSomCtyZfo7YrBdz
+	 UrOlHVlZQWFiAgPhBt++Nlx9/uFSTrRKqTGwA8dpfVMay4cYaqDassl8ilbaC/7AmK2+c
+	 sCLOp9ifN1Qr5S5KVEoNGjrTuEQqPX1C9jk4HrqRsrjMw73m0P6vih4ho+khZuey4mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421797;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WJRt8Bny91zVlRCuuN2bbH2NsEynv1rhAtK341Uyz2U=;
-	b=n/YLbGv2HveW2oeyqIrMWic0WR4tIgvDQwH4wRQdtnLr/UNFjb9dsgINsY2nlhfaxCkR
-	 HGaNHsFaYpc6MeVP12ut42Y29qSEaV9RXDaiREF6gPaTahywwtoLcX1xxDUSV0xuJK1aQ
-	 G7+Bsu9mDF9wZtoDKypqM4GqHT1v36DUkvBjSzNsdUZOcfB0WrXTMPEL8xVUrlbG+tBF8
-	 rVjS5ZBYkjOZbJTM8jCXZNDFL1CfDYhr7CfZaGOYWYI7X63Hmex6413U/esyQTKao3Hdc
-	 6Cs/NeQS9VEF5K7KueYfy4Oe4mJnPes3uffsFtUONcc/fchPNqZP2n632dN258tf3fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422981;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=bKiTAdss/J2Qk0uJVbH9Huo4c/Oml29ia7h+wV64O/8=;
+	b=EfIdjCID93/swPYjNp6BKgfRWInNlc9B9Wo2NZQashaoO0wNQ/w2LPgZycOK5GYANr99
+	 0MVO6NQfhzOf0CDB/AapYaaDgHhyIm/hB0lQ4prVUva4EvzQ3tvcd75bSatfOq2Pe294v
+	 /4pN8AtnyrU7lZUMrPjm2XRyzs5/zjQfL/hqIOHrWWiRx/6Cvix9mLo4JQrG2bN3ehiO/
+	 +BfyowO5Y065w8GvTKq5G38A4uboW1K6wfk3JErlDsqUDhHxzIW5se5X8altfdw1kw/3R
+	 y9ZMxKzEjOVOdU4OqteOJ7LGyhGx0FXDNAVG6JuHc7NeuAEEn7zQ3nuDPLHQG5u8aXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMAoBpGb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oo25y3R4;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 618C6606A321;
-	Wed, 16 Dec 2026 11:49:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE13606A321;
+	Wed, 16 Dec 2026 12:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE13606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMAoBpGb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C24D1F00936;
-	Wed, 16 Dec 2026 11:49:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421797;
-	bh=WJRt8Bny91zVlRCuuN2bbH2NsEynv1rhAtK341Uyz2U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZMAoBpGbO/+LAxdppk/OuHSmFigD8FLJmmpI49E9IaGTt6ZxAdCxyK7ExsDF/pcOS
-	 7SfXswdlA8645Xar2eEXxjiga6VOu4RTTExbzhtCZnHbgPEul9GNdmsQ0ySQZbQlck
-	 IG3dcxvhqT0K+yjOsI2pDF5QTwtRag2JZWZ2EMSUVnL1hZCedKXZf+645vJHAfT9VS
-	 TpjCzgpRH+4DsqDMwvALCPzCHtueEihlJMf4ifk4V38LJha0CdLKyrImH/v4CXzUFu
-	 9Mn+P+sD5iA8kpOiOAlWIOElpiSd90+1p/RTjXqukv1tTX4kEu/gh9LmWjA2udL7Jm
-	 DVWPLUifdR7yA==
-Message-ID: <sashiko-outbox-272935@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v24 2/5] rust: types: add Ownable/Owned types
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
- Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Lyude Paul" <lyude@redhat.com>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Christian Brauner" <brauner@kernel.org>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
- Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
- Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
- Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
- Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Pavel
- Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Ira
- Weiny" <iweiny@kernel.org>, "Matthew Brost" <matthew.brost@intel.com>,
- =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>, "Johan
- Hovold" <johan@kernel.org>, "Sumit Semwal" <sumit.semwal@linaro.org>,
- =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Dave
- Jiang" <dave.jiang@intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Saeed
- Mahameed" <saeedm@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Jonathan
- Cameron" <jic23@kernel.org>, "Markus Probst" <markus.probst@posteo.de>
-Cc: "Philipp Stanner" <phasta@kernel.org>, "Oliver Mangold" <oliver.mangold@pm.me>,
- =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@kernel.org>,
- =?utf-8?b?QmVub8OudCBkdSBHYXJyZWF1?= <benoit@dugarreau.fr>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, linux-serial@vger.kernel.org, "Asahi
- Lina" <lina+kernel@asahilina.net>, media-ci@linuxtv.org
-In-Reply-To: <20261215-unique-ref-v24-2-ceae387e3f20@kernel.org>
-References: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
- <20261215-unique-ref-v24-2-ceae387e3f20@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oo25y3R4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=bK
+	iTAdss/J2Qk0uJVbH9Huo4c/Oml29ia7h+wV64O/8=; b=oo25y3R4ofoSCzZIM7
+	kx1tP6ZKvmM/L3rETWBcqk+ckQ7SErsSWTsGXnNE5vFASPu/slrVJzlO9Fn4QCX8
+	zKfU9G69J84BOmLjcwF4itUSR7nsqo3XaZig+Hxr2NKXDWSfyRQF4WXC8Qez9nUl
+	ihe4OB90B89gF/6Qv77Iu2qMw=
+Received: from atx2 (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDnpDs7fyJrSwQ5MQ--.48211S2;
+	Wed, 16 Dec 2026 20:08:37 +0800 (CST)
+From: Xionggui Chen <evers_chen@163.com>
+To: jason.wessel@windriver.com,
+	danielt@kernel.org,
+	gregkh@linuxfoundation.org,
+	jirislaby@kernel.org
+Cc: dianders@chromium.org,
+	kgdb-bugreport@lists.sourceforge.net,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	chenxionggui@lanxincomputing.com,
+	evers_chen@163.com
+Subject: [BUG] kgdboc: Intermittent GDB connection failures with nokgdbroundup
+Date: Wed, 16 Dec 2026 20:08:25 +0800
+Message-ID: <20261216120825.1396323-1-evers_chen@163.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -87,60 +66,81 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:49:54 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgDnpDs7fyJrSwQ5MQ--.48211S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tF47Aw4xXw1UCFW5XFW5ZFb_yoW8tFy5pF
+	Z3Kr4Iyr1DJr4rXFy2kw4qgFZ8JFy8JFW7tF1DWFWFvas8CFW8u3s5tFy0qay7GrWvqa1S
+	qFs0qr1rAF15AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pio5l5UUUUU=
+X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7AVUXmsif0VVEQAA3U
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] rust: owned: Owned<T> covariance allows UAF with coexisting
-  references
---
+Hi KGDB and serial maintainers,
 
-commit f57cebe8df25d3673e8abff950d8f2557598e49b
-Author: Asahi Lina <lina+kernel@asahilina.net>
+I see intermittent GDB connection failures on unmodified Linux
+7.4-rc1 (6628e7d4c6b2) when ttyS0 is shared by the console and
+kgdboc. With nokgdbroundup, the outcome appears to depend on which
+CPU handles the UART interrupt relative to the CPU entering KGDB.
 
-rust: types: add Ownable/Owned types
+Environment
+-----------
 
-This commit introduces the Ownable trait and Owned<T> unique owning pointer
-type in rust/kernel/owned.rs and re-exports them from kernel::types.
+QEMU 10.2.1, virt,aia=aplic-imsic, TCG, four RV64 CPUs, GDB 17.1.
+CONFIG_SMP, CONFIG_KGDB, CONFIG_KGDB_KDB, CONFIG_KGDB_SERIAL_CONSOLE
+and CONFIG_SERIAL_8250_CONSOLE are enabled. The host connects to the
+guest's 8250 UART through a Unix socket.
 
-Link: https://lore.kernel.org/all/20250202-rust-page-v1-1-e3170d7fe55e@asah=
-ilina.net/
+Reproduction
+------------
 
-> diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
-> new file mode 100644
-> index 0000000000000..ce36322ee5d25
-> --- /dev/null
-> +++ b/rust/kernel/owned.rs
-> @@ -0,0 +1,268 @@
+1. Boot with console=ttyS0 kgdboc=ttyS0,115200 nokgdbroundup.
+2. Find the ttyS0 IRQ in /proc/interrupts. In the guest, with IRQ
+   set to that number, run:
 
-[ ... ]
+       echo 0 > /proc/irq/$IRQ/smp_affinity_list
+       cat /proc/irq/$IRQ/effective_affinity_list
+       taskset 2 sh -c 'echo g > /proc/sysrq-trigger'
 
-> +pub struct Owned<T: Ownable> {
-> +    ptr: NonNull<T>,
-> +}
+3. Disconnect the serial client and attach GDB to the same UART:
 
-[Severity: Medium]
-Can Owned<T> being covariant in T allow a use-after-free in safe Rust when
-coexisting references such as ARef<T> are permitted?
+       set architecture riscv:rv64
+       set remotetimeout 3
+       set debug remote on
+       target remote /path/to/guest-serial.sock
+       p/x $pc
+       detach
 
-Because Owned<T> holds only NonNull<T>, it is covariant in T.  Ownable
-allows a !Unpin type T to coexist with other handles like ARef<T> without
-requiring T to be invariant, while Owned::as_pin_mut() hands out
-Pin<&mut T> to safe code.
+4. Repeat with the IRQ on CPU1 and taskset mask 1 (CPU0).
+   For controls, use the same CPU for both, or omit nokgdbroundup.
 
-Consider a covariant !Unpin type Foo<'a> that allows ARef<Foo<'a>> to
-coexist with Owned<Foo<'a>>, stores a &'a u8 via Pin<&mut Self>, and reads
-Option<&'a u8> via &Self.
+Results
+-------
 
-From a valid pair of Owned<Foo<'static>> and ARef<Foo<'static>>, safe code
-can coerce the Owned handle to Owned<Foo<'local>>, store a reference to a
-stack local through as_pin_mut(), and read it back via the ARef as
-&'static u8 after the local leaves scope.
+Four fresh boots per configuration, including the initial run.
+A pass required a clean handshake, a successful PC read, detach
+and a responsive guest shell.
 
-Making Owned<T> invariant in T (for example with PhantomData<*mut T>,
-matching UnsafePinned<T>) or requiring T to be invariant whenever
-coexisting references are allowed would close this soundness hole.
+    Roundup   IRQ CPU   SysRq CPU   Failures / boots
+    disabled     0         1           3/4
+    disabled     1         0           4/4
+    disabled     0         0           0/4
+    disabled     1         1           0/4
+    enabled      0         1           0/4
+    enabled      1         0           0/4
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-unique-ref=
--v24-0-ceae387e3f20@kernel.org?part=3D2
+Some failing sessions showed unexpected characters during RSP
+negotiation. Examples include a bad checksum and a timeout followed
+by a register reply length mismatch (expected 264, got 288 bytes).
+
+The comment above kgdb_do_roundup warns of interference from other
+CPUs. The exact cause of the packet corruption is unconfirmed.
+These tests deliberately disabled roundup or used normal roundup.
+They did not simulate a CPU failing to respond to a roundup request.
+
+Is this an expected limitation of nokgdbroundup? Would it help to
+document the shared-console behavior and CPU affinity workaround,
+or should kgdboc provide exclusive access to the receive path while
+polling?
+
+Thanks,
+Xionggui Chen
+
