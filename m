@@ -1,76 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437764;
-	b=cJ5VmkqOIcIBFURxbR0mIRrgyNGx0UJ/gywpio7pj8qC0S0i+ikmLg/rQrvTRd9Fczyy
-	 MOfI7NkUorQ48hj+NEEQE3HBu6tzbmUB5LnqEnfaAqG48mmJSW4DdYsvwZw8FQuumdvzl
-	 wbMj/ILuyN8n+DsL6C+m967CDzglC064QYj20wM+yG6q/cp48mbVhw2cdokxoUuVlhMgQ
-	 CeG8BeQ9bYg2doxBBcE6u++BswrAxhHKHeLRAnJlN+XpLdLbELTjW5jRXAog9SrlG8CEE
-	 n4WoUROdEBPgaxLrbIJE4TzxEP+e6T1+cBLn8pHfflPY1IM9vPDryN+T9pZqyhhfGug==
+	t=1797437821;
+	b=MsKc0tnWGJYWNsyhPvhidsmxbROd9PMLNGDpW8gNxb2IiaFGYwPGiI2FmdBpalpGAwsW
+	 CftT1kqsyEF97yqbQUsCYxZmA8UOET8fal1crhnypAjAwOrjTw2jyRtkxJ+mAlYK5QSen
+	 03NCmX+GcUJdmQX+uIhQbf0I70d/dyh0j6opirFzm0veZwvNx7VySGNuwmekMfTo/ME9c
+	 xv/Mm0A3yn9NOrlsvBQQKUu2uEfUhm6zI6bFr627EVqHPxKjN9rGN7/NLr/yWCJzTWt4R
+	 UL2rSbNt7zqmicT0gtkyoalCZ6fb87hyTVYi0b3FhgJjjh2SwyImF4rml66viYDfheg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437764;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=IimC1V2o7pCjz/XQq+9qdaFPFy51Nm7ThoNd/+eEhZI=;
-	b=rChRZ2f84l9hFQ5sa+9EQwjYgyYmoRY37YTGSGsDOjXaJVjtfbQVphhLFV6kT7K6Txoa
-	 Lnqe2tAR/WYZvWFhcGBdEqOf+qUDPhYG+5ePilrtSBUt67KKGmf90WBcQoWmjaC+A8Ei/
-	 cp0MXNWKCbUjm/yOxOFkkDJj0uMSvBsBdn+2Euhlj7QOGkn8tnnI0/zIHM5WpHBRV+NT3
-	 c6Ptp7ArMs2iU9lCJ3HCM5n5rIX2ods3Suatqt0SVi5J8G3QrY893q9HNEJernKffJLQG
-	 0+1Mqp21rXqXuyOOm8KgqOVpoWkYwmXvEdTp/JOBrs9YaFHXuOu57jDAkiqCPomILJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437821;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+oNaePpEi9khDSCh5JbbsCBPfHWE4zIPuJGU2dzwijg=;
+	b=MmBFlJ+hqOt6SGnOGRwO0UuYdyaBpVlFK5rq/bpOBKK8+w3svrW5QdG7wpJnZxk0Lflm
+	 q3Yn6g9BoEFNR3Xr/fYRdk5a6hhkQJi5DVdiBeAAI0wg7NAF2a3RYSH//Hiu7dyBgh/eh
+	 zG/qVnQCHdqQu0OhC85OjcF1k+7F41DCJhs93IpFOUmByZpfmhEYD5uHipXcpTspTZeik
+	 yIbSMT31EuloY3Wngu39VcCFLzKqBBWrJk53SiPZ09UOydf1si29c8PabK2XOZhVtybnn
+	 0hDZKdniBh0ZVzEc+XTDJQvRSKTSTJNqgs31u8BDmVbY2HIcqJg9LV3TE8vlut7XQQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nVSXP2RP;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WDHZaxlz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9319E606A322;
-	Wed, 16 Dec 2026 16:16:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9319E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6131606A31D;
+	Wed, 16 Dec 2026 16:17:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nVSXP2RP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797437764; x=1828973764;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=IimC1V2o7pCjz/XQq+9qdaFPFy51Nm7ThoNd/+eEhZI=;
-  b=nVSXP2RP8lQXh3dsWAh6KMnUlXabSjVpEk50dDxHTE41vlukFRaPOV0c
-   PMJbRcgQ7oEkHL0FEQ/EZ8GhP7+25hT28mr/WBLk4sULqVtEfDHmg31Kz
-   rq8bpfiNA/dG70PKmYruxT7be82YhDyM77Q7xmy/Pis6Ow4ia8FOjUbQT
-   FPhvGMLs1AslxcUyKg4ACFLestzZDZBgKJHYEuDYxxgtvykIimqKWNvIm
-   8slv/PZWvPHgMS/mu6TO3uDqNZyWYfeDmuiaU4q3sQDihgoJwQZNCNvq4
-   aJtpIBy/P4fsPHivfcAgs9Ggy5/G5hf/8ivx8z9riy7GN31JCZAsrauy7
-   Q==;
-X-CSE-ConnectionGUID: TMnrmpxWQD2kGwh/gip+7w==
-X-CSE-MsgGUID: yrnljMv0QuieME/46/tL7w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6487621"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6487621"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:15:58 -0800
-X-CSE-ConnectionGUID: YhMUbDXrRuChGx9iQo8w/w==
-X-CSE-MsgGUID: OFbtEnJ4TPCfGjp/BgaKpg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17176348"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:15:56 -0800
-Date: Wed, 16 Dec 2026 18:15:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WDHZaxlz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D09EE1F00936;
+	Wed, 16 Dec 2026 16:17:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797437821;
+	bh=+oNaePpEi9khDSCh5JbbsCBPfHWE4zIPuJGU2dzwijg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WDHZaxlzZxA+7UhgcJGeQ/f2KDkYZXSo4eM36Nu1WgI41vlpfmbQve4fKyhXChOo1
+	 oaodQh00NEXav4jqQ1Dr1CCTK2nIO+DXw9uQ8kHppotmaU0MLFpR6Zv/d2Nai4KoZ3
+	 v4+e6dvfR4M0wLtw+/rKayLZSzDw8uWz2oWgoPoI=
+Date: Wed, 16 Dec 2026 17:09:15 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
 	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250: keep driver capabilities in autoconfig
-Message-ID: <ayK5Ol0vfYbNjlWq@ashevche-desk.local>
-References: <20261216153555.3036905-1-angelo.compagnucci@gmail.com>
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
+	Raul E Rangel <rrangel@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ferry Toth <ftoth@exalondelft.nl>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Tony Lindgren <tony@atomide.com>,
+	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	John Keeping <jkeeping@inmusicbrands.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
+ DMA handling
+Message-ID: <2026121630-duct-subduing-f71a@gregkh>
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local>
+ <2026121609-stinging-audio-9594@gregkh>
+ <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -82,60 +77,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216153555.3036905-1-angelo.compagnucci@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
 
-On Wed, Dec 16, 2026 at 04:35:55PM +0100, Angelo Compagnucci wrote:
-> The driver sets some capabilities, and autoconfig() does not probe for
-> them:
+On Wed, Dec 16, 2026 at 09:01:33AM -0700, James Hilliard wrote:
+> > Yeah, frankly I'm just ignoring these as it seems like nothing is being
+> > tested locally and they are using us for a CI service for some reason.
 > 
-> - UART_CAP_RPM
-> - UART_CAP_IRDA
-> - UART_CAP_MINI
-> - UART_CAP_NOTEMT
+> I have been testing with local sashiko runs as well, but it doesn't
+> seem to always match up well with the public version running on the
+> list, that could be due to different model configurations though.
+
+Perhaps, also due to not good enough testing?
+
+> > Perhaps a LLM gone rogue?
 > 
-> autoconfig() clears the capabilities and sets only the ones of the
-> detected port type, so it drops these bits. No warning is printed, as
-> the warning compares the detected bits against the expected ones.
-> 
-> autoconfig() runs at registration when the port type is not fixed. It
-> also runs on ports with a fixed type on TIOCSERCONFIG, as
-> uart_do_autoconfig() always asks for UART_CONFIG_TYPE. Today:
-> 
-> - At registration, DesignWare UARTs whose CPR reads 0 or reports no
->   FIFO lose UART_CAP_NOTEMT. With SIR and no FIFO in CPR, they also
->   lose UART_CAP_IRDA.
-> - On TIOCSERCONFIG, the BCM2835 mini UART loses UART_CAP_MINI, the
->   Microchip Core16550 loses UART_CAP_NOTEMT, and DesignWare UARTs lose
->   UART_CAP_NOTEMT and UART_CAP_IRDA.
-> 
-> UART_CAP_NOTEMT tells the em485 code that the UART has no interrupt
-> when the shift register is empty. The em485 code then stops the
-> transmission on a timer, one frame after the FIFO is empty. Without
-> the flag, __stop_tx() waits for a TEMT interrupt that never comes. RTS
-> stays asserted after the first transmission and later writes block.
-> On the Allwinner T113-S3 this keeps an RS485 transceiver driving the
-> bus: the board can send but never receive.
-> 
-> Keep the bits that the driver set when autoconfig() finds a UART.
-> Restore them after the warning check, so they don't trigger it. When
-> no UART is found, leave the capabilities at 0, as before:
-> serial8250_do_startup() then sets the defaults of the port type, if
-> the user sets one later.
+> You asked me to combine many of the patches into a single series which
+> seems to have made the sashiko bot more prone to picking up additional
+> pre-existing issues in surrounding code. I had kept patches split up before
+> to narrow the scope of the issues sashiko picks up.
 
-...
+Putting things in a series shouldn't have messed with sashiko, as the
+underlying issue is still there.
 
-> +/* Set by the driver: autoconfig() keeps them */
-> +#define UART_CAP_DRIVER_MASK	(UART_CAP_RPM | UART_CAP_IRDA | \
-> +				 UART_CAP_MINI | UART_CAP_NOTEMT)
+The point is you are "churning" out patches faster than we can review
+them, which implies that you are not actually testing them and they are
+being created by a llm, not a person :(
 
-Doesn't this meant those should be split from UART_CAP_* completely and be
-driver specific ones? In such a case we wouldn't need to mask/unmask/handle
-the mixture of the two.
+Take some time off, relax, there's no rush here.
 
--- 
-With Best Regards,
-Andy Shevchenko
+thanks,
 
-
+greg k-h
