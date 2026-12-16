@@ -1,80 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421794;
-	b=GwXRY9CY1+vdEImPYttByXB2LfT2g2CF5TxBvGLdYhxrq5ayvlRIli2Qv7RLWrI1riHB
-	 Zl1iaOWVgHBjXfpAUOlGKPCk6YFNTq5P/qqbkLvT+7NW74MuU0/FoS1zFU8kuivTbXzYc
-	 qeOfUizkS7K84fGMqySVB/664L4D12nhcQirmRsyqvSrxWZ+A1xjs7vsU2+gnC3rN5Vy0
-	 l8pKwQKWZwL0Q0iGQ2znbYc2upuGxHqDptXhilR64tkpcbrVJaYxWkB3vHrn836xpOO18
-	 zhTOrSNRYQvWLt+l9s9yx3Zd0t2xGslcsCFcyjYDT3yyLapxysUy5PpG/l692XstjnA==
+	t=1797421799;
+	b=0fA5COIA1dFBf94BLDO4RpBKOifRvCM5LiPPkiQSHn8vKKhefAIAaTyUM+uzaDVwJPe5
+	 BTUgeg4g0Vl5FQjZvBx0SjL6zIt2Wyik2CBzT3kKABp1EU0iDBB0DMCdN+u7VSU0xM8ML
+	 rBoFVBNwlB77uN8HECH7KXxHQXYRRico7A3Ok3JhsQ3GoTwmfo/4HkwFb1lm2OZFaFhUR
+	 z7keeojUzj/i4/1JStnzGOCG3qX9T1tiJaDCum8jp44yA0/Bmf520JrJwGmVpTRP4kU27
+	 /Tce45T3mmw4ft/felOfd4YoNjSku4jfkosT6rkB3KzRlRU6ecINTAw+o/gWAjtWPlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421799;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GtviEPrPZ3h4S7vDumjovLbbCSfpp5HdhU3gRB8jjEY=;
-	b=dy1BKg3TSzEBO8WKnhBgRQiQE3RO+Jbuoef2yJ7dfRqhuOM5nivz6i+VleZ1ZoOBBshs
-	 Fgk/3YMkaFO4OojuN15K9Z1VrOhiYnvVay95tm7MupfYXQCHVDAgy1FIXuvFKUWfigMyJ
-	 t527p3hxsevFIePe2Lu+K6Eo1v2OorPkL71F+/inu+jRkNes68evGT32+vZYV6g/w78i+
-	 6NVNj9J/vbzmM4wZR0IcF9dSGwfXjnuFidYKInK/COxalUnAak32KRCHq/3xnD0OgB03r
-	 2mYtj34RXVEZc2VA+oxT1hZxlzhpdFkIlMODkpX4l2Uau2WtGAcer823DErUmU2nZjw==
+	bh=ekZZ2xjU3sHArnj2rdB1Zk1vuNnie2OQGfgcSi078x4=;
+	b=0/ZmKypHkopQ1NKaM96Mnns0sMDXJ6jAzVfiUJFWPT+7ALZ5byDYUyz84WMczkq6kS6K
+	 siwsFdKUoBGCIeGEqwPqmINtapHjjUtaiqVT4GzS/cASM53V4j9wPwDYp3mNLT17WoMd1
+	 CwP7TJZsvtAaqm77CKLxkOfFnYk9gOXDNjVxO7Cp20aTx4CgN0oWBqn5E26Fd39YjOC58
+	 RqGbfRox0gbQtOrvZSKxATRuoWa3aH1n7pRe2CD4oakyFqVCW1DcJ6YgdLcdqRwuDxugY
+	 xgmDw+z09/FbtYJadDrwUlAr7i6VaBMzgeXa3P8br5jR/Sl7ze+B7ioC101pv52ZOoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+QybRa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAer8NVZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A1B606A31D;
-	Wed, 16 Dec 2026 11:49:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BFF606A326;
+	Wed, 16 Dec 2026 11:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+QybRa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C78E1F00936;
-	Wed, 16 Dec 2026 11:49:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAer8NVZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B347C1F00936;
+	Wed, 16 Dec 2026 11:49:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421793;
-	bh=GtviEPrPZ3h4S7vDumjovLbbCSfpp5HdhU3gRB8jjEY=;
+	s=k20260515; t=1797421799;
+	bh=ekZZ2xjU3sHArnj2rdB1Zk1vuNnie2OQGfgcSi078x4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UB+QybRa7XD1wXYqGUbFATqLR5CXGyRWgtKuuPqvpz49LPJLtxsus9rbQmcgCao/3
-	 pz51QATQVkLY9/u7Pd9+4GMY1uYV4+CpB3i3w1WBEWGZbegJizIMNaiGRXbDkYz/1s
-	 2n/Dh02YdwIiVVTkoFPs4rp54UdX9epYf6oHMWRRVygkRndAyeeu7GWjIWfFySwsox
-	 Cm9CFlKTVlyKR92uk+BSlPOZfebzf/BC1mt00N1A6SMUezyzmqBYmLzEFGMdZAaIGD
-	 cf8qWhggoMUKI1ItjkyIckPoU5ysvB4iGtqdGSNO88FEFdJiMdI1TXlgATbWX87vWl
-	 mySwnVbksZ3Fg==
-Message-ID: <sashiko-outbox-272934@kernel.org>
+	b=IAer8NVZeNeh6/ir/lzwPD5iTKAQGftIfSCuI9tNZM9XQ/BmT9jNjTnYtrTYwyD7A
+	 UIFv8DreO+W2FuePlWtMMiY5gF9xG8RO7uKxhLis0p/1GGTn5aSt95YDer375BvI1I
+	 HOkiVFlTG6M11V3jSFEaeO3PFx1SKzCQEmd4ToTA55JqfDicM3FljdxLkCVBDgnleX
+	 0PPVKLxJacjzMeHnB0PaDevpSkfv8r5/0HwQrwVcU6mWGsu2OVAtMm7Y+1lX4Ug/0m
+	 SoMY8iNoFDtd88IInruJYxAWyZEODwNWJT102yFtm9D3FS0rM6LrLCzrmUI88VJgkX
+	 SIiE/KdLRLNkw==
+Message-ID: <sashiko-outbox-272939@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v24 1/5] rust: alloc: add `KBox::into_non_null`
+Subject: Re: [PATCH v24 0/5] rust: add `Ownable` trait and `Owned` type
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Danilo Krummrich" <dakr@kernel.org>, "Lorenzo
- Stoakes" <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
- Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Lyude Paul" <lyude@redhat.com>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Christian Brauner" <brauner@kernel.org>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Dave Ertman" <david.m.ertman@intel.com>, "Leon
- Romanovsky" <leon@kernel.org>, "Paul Moore" <paul@paul-moore.com>, "Serge
- Hallyn" <sergeh@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan
- Kara" <jack@suse.cz>, "Igor Korotin" <igor.korotin@linux.dev>, "Viresh
- Kumar" <vireshk@kernel.org>, "Nishanth Menon" <nm@ti.com>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Pavel
- Tikhomirov" <ptikhomirov@virtuozzo.com>, "Michal Wilczynski" <m.wilczynski@samsung.com>, "Ira
- Weiny" <iweiny@kernel.org>, "Matthew Brost" <matthew.brost@intel.com>,
- =?utf-8?b?VGhvbWFzIEhlbGxzdHLDtm0=?= <thomas.hellstrom@linux.intel.com>, "Johan
- Hovold" <johan@kernel.org>, "Sumit Semwal" <sumit.semwal@linaro.org>,
- =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, "Dave
- Jiang" <dave.jiang@intel.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Saeed
- Mahameed" <saeedm@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Jonathan
- Cameron" <jic23@kernel.org>, "Markus Probst" <markus.probst@posteo.de>
-Cc: "Philipp Stanner" <phasta@kernel.org>, "Oliver Mangold" <oliver.mangold@pm.me>,
- =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <ukleinek@kernel.org>,
- =?utf-8?b?QmVub8OudCBkdSBHYXJyZWF1?= <benoit@dugarreau.fr>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, linux-serial@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-unique-ref-v24-1-ceae387e3f20@kernel.org>
+To: "Andreas Hindborg" <a.hindborg@kernel.org>
+Cc: linux-security-module@vger.kernel.org, linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, linux-serial@vger.kernel.org
+In-Reply-To: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
 References: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
- <20261215-unique-ref-v24-1-ceae387e3f20@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -86,47 +59,18 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:49:50 +0000
+Date: Wed, 16 Dec 2026 11:49:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] rust: alloc: unnecessary unsafe block in Box::into_non_null()
---
+Sashiko has finished reviewing this 5-patch series:
 
-commit ceb269cb7d7c098e974bfbe3aea34d762150fc54
-Author: Andreas Hindborg <a.hindborg@kernel.org>
+- Patches 3-5: no issues found.
+- Patch 1 ("rust: alloc: add `KBox::into_non_null`"): 1 potential issue
+  (1 Low)
+- Patch 2 ("rust: types: add Ownable/Owned types"): 1 potential issue (1
+  Medium)
 
-rust: alloc: add KBox::into_non_null
-
-This commit adds Box::into_non_null() to consume a Box<T, A> and return its
-inner pointer as a NonNull<T>.
-
-> diff --git a/rust/kernel/alloc/kbox.rs b/rust/kernel/alloc/kbox.rs
-> index 2c929eb1c3d65..7e8ce3b366739 100644
-> --- a/rust/kernel/alloc/kbox.rs
-> +++ b/rust/kernel/alloc/kbox.rs
-> @@ -211,6 +211,15 @@ pub fn leak<'a>(b: Self) -> &'a mut T {
->          // which points to an initialized instance of `T`.
->          unsafe { &mut *Box::into_raw(b) }
->      }
-> +
-> +    /// Consumes the `Box<T, A>` and returns a `NonNull<T>`.
-> +    ///
-> +    /// Like [`Self::into_raw`], but returns a `NonNull`.
-> +    #[inline]
-> +    pub fn into_non_null(b: Self) -> NonNull<T> {
-> +        // SAFETY: `Box::into_raw` returns a valid pointer.
-> +        unsafe { NonNull::new_unchecked(Self::into_raw(b)) }
-> +    }
-
-[Severity: Low]
-Does Box::into_non_null() need an unsafe block here?
-
-Box<T, A> already stores its pointer as a NonNull<T> in field 0, which
-Box::into_raw() extracts in safe code via ManuallyDrop::new(b).0.as_ptr().
-Returning ManuallyDrop::new(b).0 directly avoids the round-trip through a
-raw pointer and drops the unsafe block.
+Detailed reviews have been sent as separate replies to patches 1 and 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-unique-ref=
--v24-0-ceae387e3f20@kernel.org?part=3D1
+-v24-0-ceae387e3f20@kernel.org
