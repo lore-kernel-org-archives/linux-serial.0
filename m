@@ -1,52 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426212;
-	b=Q7xj+ordcoaM5tCjQjg/jvuWoRZm3u8V4EAM2A5ijslNnlIAggSwXfgmc74MKj3mQ7dB
-	 O9KP3/9bRZ6RwhpK+7jELotFX2u8ug90rolVYQTeg6byzEbNzP0QE4CpmRFT3XQzuqPQy
-	 kxnNDLywEen7akNhqjR8wYtnEJCxYUFX6K73Eq6yIBZbMn2nCsdmWgbxEDhaNYxl2wAFG
-	 Zm8tDhPQ4xO74myECWIwGT4L85RGzOfwSCL1MiTnuAZ/gzCk9nlURYcEYj1GygYuMpPcO
-	 q8Bv7oVmYmdJPmlq5xT6WG46SCVUGfqiWexadi5GeF+XK2YbmGtirrTxsipmXbsSziA==
+	t=1797427953;
+	b=yQzk4h14uYSEIh59N36uLY23572BoEPY25G/EldukuIQDUwRzLXDt+TydnNCI98S0zP4
+	 P4AbZJIf817MvK27RzgOtD98fMpZKmZ8j7teIRGjMfXk3WDbIdZAdrPGLNJiOWkNtgS3V
+	 ip8WKliHY61Ec6Q5wrXl709KTJiaO9wRwyx5XFRRVkWCRP2t7gOSw9WVmvo9L/I6aiCTI
+	 ghX7LYDqLkM4oDriHzOpMAz0HCJLkJK+pMYBfjq8J9/b73E+gYq12dxi77uDnEPdDRlxm
+	 FcF3is+KTN3cbohpiz/qRB2A28eKZDKp/iYOPRoGW9hkYzqd8s5kEALtI9GR9DuAumQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426212;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Et4/yrYmPaynFyrX8ZUuNpgR/X39kcMSyPkTkblDQGo=;
-	b=M1wgkM3fUU/JYLfD5ONO+LNnHOe4mz0L5ZrX31tGYLQ3utOQ3RXRgKvKh9oR3xD5ch6c
-	 rVwoTjMAtFM9D5noDvdTtgsKcSPKznzT3yyJjtlAu9yKwEzMNCrNbmMbJ4jRSf+xDU7te
-	 F3VeJnCLsiQpPiwdALD52+E9lodzFjulpt2iNjsXGt5yRJOdhugaJBLzNnVG4N1O06pua
-	 HCzSWNov2xBzJJFy2Mw2pCiWhik51TqDNRo3b7Km2CvW0vuhlBRtfV4naN3SIuPnIUgNA
-	 02ao/3scKPrd7Mx5/Tdi4wuOWVM/Fsm6jyLsXfL9Lt0fbR1KeyZPsleHRIoPjjvFrdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427953;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=1DA2LWz5Cuxd+ftAzBKn25maXq2JyNM10WnAj4WVLcI=;
+	b=LRxSkYCilozWsT8hQUt/ULd17lOUrDjTyGslymij66an+GV1v3Uc0kuy3VdbIy+81MEb
+	 H7G4UzzQlAnIi1vhkeJb8ttH7h3Oz3UOOQlH1CUtnplgzNU0Et/IYXyta7db0liiFbv3n
+	 C+nYaAudjk8hMYv3S4fMe005ftJXH/SV4AGo1JIpmIXkH/czL2kCaekuH9UVpSSLzABMs
+	 N6XHVUDrOHVK521zRwaKPXxMuGH4OXdg+oBiEtWfJ4TZwTdHjPhhbsMSPXd/JdjW0liPw
+	 f1sw5T146DW9ns+hjo+TZVOpt0FO0XHPGuWf0NIDXqnjuX24DWKIz/95CPUwPFnOeDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cGYxrSn+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EmbuPmZq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ojilt3pN;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F3A606A31D;
-	Wed, 16 Dec 2026 13:03:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003B2606A320;
+	Wed, 16 Dec 2026 13:32:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 003B2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cGYxrSn+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7CB1F00936;
-	Wed, 16 Dec 2026 13:03:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797426212;
-	bh=Et4/yrYmPaynFyrX8ZUuNpgR/X39kcMSyPkTkblDQGo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cGYxrSn+PplneoISTvpRVWYzGbhI4fnyi7zI+IXz/uFf+HhFme8Hfhhax6kuumKkx
-	 QlI/WSpXH56ter3wt3KB1LIiMZCDbyC8x7HI691j9rOPHp8sj9dsRt12Vjk42dciB+
-	 9RkJzhSOV4KBlPtnhW2U10htCYFZjMyle9w+P/Ms=
-Date: Wed, 16 Dec 2026 13:49:12 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Xionggui Chen <evers_chen@163.com>
-Cc: jason.wessel@windriver.com, danielt@kernel.org, jirislaby@kernel.org,
-	dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org, chenxionggui@lanxincomputing.com
-Subject: Re: [BUG] kgdboc: Intermittent GDB connection failures with
- nokgdbroundup
-Message-ID: <2026121620-gallery-stoppage-0cf0@gregkh>
-References: <20261216120825.1396323-1-evers_chen@163.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=EmbuPmZq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ojilt3pN
+Date: Wed, 16 Dec 2026 14:32:28 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797427950;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1DA2LWz5Cuxd+ftAzBKn25maXq2JyNM10WnAj4WVLcI=;
+	b=EmbuPmZqmSIae1r0Znjbc9w/3S78hRlEzoAmYwEb+Jq4L5BSYHo8BZozGF38U3Rcdjusov
+	xSf3LFbBv/uxSX+MqoX/uTdQO0Gn9EUCesANXUEoMpsnkJ+qeTKPOKbChRsA0y63SzKB2i
+	i1ffdk76y6gotwMIrjDSZ905FrGspTYO6DMuCsPtVKFNYrf9o7IlKcszzfr/0w+DnGcSiV
+	RUSAgBF4VEGg3Azwd+4S54kuRP5AfpdlmDyerpARgvDQd5tUXQiNlDosGDVlPVLQjg/VXV
+	QZi1Y6t7N4YlWS4NeEfbgCWR5ELYuRY95YTzaSI08VazKvf69jX2nRaivZmTlA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797427950;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1DA2LWz5Cuxd+ftAzBKn25maXq2JyNM10WnAj4WVLcI=;
+	b=ojilt3pNdfvkZEL1Tdo/f6Kjk/u184bqnDtdtkddmKsFA3fACVYdhWkFUvusYS80Vi0RTW
+	kVKrjL1rr7c4FAAw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Cristian Birsan <cristian.birsan@microchip.com>,
+	Joshua Henderson <joshua.henderson@microchip.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Brian Masney <bmasney@redhat.com>,
+	Andrei Pistirica <andrei.pistirica@microchip.com>,
+	Alan Cox <alan@linux.intel.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH v3 1/3] irqchip/irq-pic32-evic: Set IRQCHIP_EOI_THREADED
+ for level IRQs
+Message-ID: <20261216133228.oFIdlLnp@linutronix.de>
+References: <20261216094352.137749-1-shanshanzhang711@gmail.com>
+ <20261216094352.137749-2-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -56,21 +85,30 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216120825.1396323-1-evers_chen@163.com>
+In-Reply-To: <20261216094352.137749-2-shanshanzhang711@gmail.com>
 
-On Wed, Dec 16, 2026 at 08:08:25PM +0800, Xionggui Chen wrote:
-> Hi KGDB and serial maintainers,
-> 
-> I see intermittent GDB connection failures on unmodified Linux
-> 7.4-rc1 (6628e7d4c6b2) when ttyS0 is shared by the console and
-> kgdboc. With nokgdbroundup, the outcome appears to depend on which
-> CPU handles the UART interrupt relative to the CPU entering KGDB.
+On 2026-12-16 17:43:50 [+0800], ShanShanZhang wrote:
+> PIC32 EVIC level/persistent interrupts require the peripheral condition
+> to be cleared before the IFS bit can be acked.  The ->irq_eoi callback
+> writes IFSCLR for that purpose.
 
-Has this ever worked?  Sharing a tty is generally never a good idea, and
-usually never works.
+This information is based on the comment in pic32_of_init().
 
-thanks,
+> When such an interrupt is handled by a threaded handler,
 
-greg k-h
+forced-threaded handler or ONESHOT mode. If it is voluntary threaded
+then it is different.
+
+> handle_fasteoi_irq() masks the interrupt and wakes the thread.  Without
+> IRQCHIP_EOI_THREADED, cond_unmask_eoi_irq() calls ->irq_eoi before the
+> threaded handler has cleared the peripheral condition.  Unmasking the
+> interrupt after the thread completes can therefore retrigger the same
+> level interrupt.
+
+This makes me wonder why this behaviour is not default.
+
+You might want to combine this with IRQCHIP_EOI_IF_HANDLED.
+
+Sebastian
