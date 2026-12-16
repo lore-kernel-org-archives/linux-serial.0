@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413417;
-	b=TDX2EoBxQ9AmcRn5LDCh6h4yHcuWb2RIsronoDa8qrXZl2Hmpt5Eggfdoqdt/2TcQgaH
-	 02iBk2a/LVyQ0AfERWY7V1+GRAKI11HhSNtS9ddW9KTiwdiTbbJtiXfY7prR0vbTeqHyG
-	 qzhkBEyeTwfWHBOqkq5wlYl90eCeaWjFuzbsNPTCfM23rGkNyTy59MauNxdzlneSZrndd
-	 oHatrnqSDePd4x0b014Ug1PZDjVM9lJ2Le6Uchm2rv0ZCenp4CP9SfgQwLmOCNPgZWjoz
-	 cjGpULR0sT4SCmTGvONfV0/mN8DTLEmKS08s6g6WrHnR4iZJ8XH/95jpdnZcNS97PYw==
+	t=1797413519;
+	b=S7fLEZmkkr6i4v1tjDGRBxa7rNnAXAtAUJA7RqU+6jd9tYJS/1RcfWIyL7dCD+eCNQHC
+	 k1tj3mpmpZFJF5xJYh3yL9N982xtTvBkDSElRwbEBgFz0i2akWsJaFmBkjl+njovmgpwa
+	 sxndeThuRYL5+WVMbt3Gcz++wxAengDouo0v8y7NuH85/QQoz8fVblUYOUxAUUY25mdz1
+	 verKkNeVF6I09k7+dKnJpMYx1qLnsR5RaaQB6/eu8jszMFvFjEHBEtdxWSL9zYeeLe8tL
+	 4LNvtIe5+8MAeO5RnkTPkYydSWa+yzl9xX1KyUoygqPjNkazGOL7DitewTaRXDxQXew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413417;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7oACeZL3y/9l5yuE7cC+P+SbFpZlLU7FK43e7L3+0aI=;
-	b=jpJZr/FIYCO1g5okHxZpdiUQj/R6d3A7Mwl65B5riGfAF38PyWH82nVEfp6BO1Q/ZNVk
-	 5Zpn697MT+D2nrUKp09bg7KSC7/QMOSaTwEvK0zbzLaiCiZFb07SL6CUOzliXplwQ+GjF
-	 J+1qx/tnnlrMEFz7ct8utGeQ2FRkDhcCQ0GKZW0RR80ooTj23EFGdO3xmSyWSEebLOII4
-	 KNoeOGzkWEnfTUN1Bmn389kVvfQ4MHCEIuEY+/PXFKhfHNwh8RQofnbm9R18oWXE05kvY
-	 ItrjL18B6eveS/jo8Q0lSNlInxjaB++xFwizUdZHwlQ3D2eq6FlNIuWazit0/6asbyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413519;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=x6LIZwEBUw6OIssW4y2W8gKj0fNPTJIXnEek0MqXWTI=;
+	b=pci+P+qr9R1f91FN59A23IfstqLFXLPPv+HFBj6tzGZraOLtxMyFPsy+U+73QMllO2Yc
+	 bCiHOLQH7M+XdhgI/yrkBWtIMI3CdG+FUppDfwihN5X9nN5Kl4jW+04v902q/alXBHvuL
+	 Cn+oUiesMCmwWsHmOnA2cpvN83hFNl6TMaEuX3kCMiE8Xll/OXJ3YaIkI70m7+j53QBmZ
+	 LmnFC/dY36I0+yvP0Ra6kS3Ks2h6Xh3kaoVFkCoFwoFY/glylJ4Mg23eRAgIjfZX1lGBm
+	 djcoMLtQaiLIXcQqYdObPLUSxDR2/0LAA+5bduIzLsQppZDvX5dn4DNIgU0yUeB6NLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrAfhVBp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzxgUwTg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723AF606A31F
-	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 09:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAFF606A32D
+	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 09:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrAfhVBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2CC11F01565;
-	Wed, 16 Dec 2026 09:30:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzxgUwTg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5C41F00936;
+	Wed, 16 Dec 2026 09:31:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797413417;
-	bh=7oACeZL3y/9l5yuE7cC+P+SbFpZlLU7FK43e7L3+0aI=;
-	h=From:To:Cc:Subject:Date;
-	b=GrAfhVBp0jqkJ24tp6oJ3zLP+P8GTZrNNIdwjSZ+RSO2wphN/SvW/e3aiFBvvqpCI
-	 b66Puh1enxMtJHbHbyNbqk6kyfYE/MpZV6IbpUrvdOYpmYh6Vox85WsBPKhMqbZTQD
-	 55tfSRLwrhJApEM+MlVVDLsTXdTMO4I1Qj2DoVDcaxJPgn9JOmKz83/APQuP5SurcO
-	 j0FkQKzTBhMwAo/mkvQ6E1XGHsCgfgtNyt/bT/mTEpS2Co6YPgt9n6G8EqLgdbffEy
-	 0mZ+0lzSnBJXsnJ1rsaBgC57eot4bWizV5hZp1CsBe4Nk4rutL5S0bRO/l4IPBVzjA
-	 Ljtkm8tuixUjw==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Julia Lawall <Julia.Lawall@inria.fr>,
-	Nicolas Palix <nicolas.palix@imag.fr>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-serial@vger.kernel.org,
-	cocci@inria.fr,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>,
-	Julia Lawall <julia.lawall@inria.fr>
-Subject: [PATCH v2] coccinelle: of_table: Update Keywords for SPI device ID tables
-Date: Wed, 16 Dec 2026 10:30:10 +0100
-Message-ID: <45edf46990f2a355148692a08fbb2449bbb30dc6.1797413242.git.geert+renesas@glider.be>
-X-Mailer: git-send-email 2.43.0
+	s=k20260515; t=1797413518;
+	bh=x6LIZwEBUw6OIssW4y2W8gKj0fNPTJIXnEek0MqXWTI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MzxgUwTg/jb2cmSkSmNM/ls3ecIueSbJlnJfjCIrmjDE9oLHWJekJUHUONh29MOKO
+	 8IGidd3CzJm/RWyn62ylNCLJv6rtWrqHpQDsLXu5t2mGy0iNGgTFi5YFICrYt3vGkh
+	 2HBzDqTslzPQnL71WJK9cEpOk1PBn8ZZ0PJ95313pFyOaZqOkh+f6Ios+qm92jaw1A
+	 XFSs2c6DEmQBL+eARvEaFGFtYZ8Yg/fwwkZXmodY3/3rFPrvavQjCE8ncxXK7otfhQ
+	 LOL+jMubzw6AA5QrwSRh5PVwqSwx11hhPlUHEML+Gqk+RXCPaAjxOdhIeUQHxVmmRK
+	 XGZ4AAUTloiaw==
+Message-ID: <sashiko-outbox-272644@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] coccinelle: of_table: Update Keywords for SPI device
+ ID tables
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Geert Uytterhoeven" <geert@kernel.org>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <45edf46990f2a355148692a08fbb2449bbb30dc6.1797413242.git.geert+renesas@glider.be>
+References: <45edf46990f2a355148692a08fbb2449bbb30dc6.1797413242.git.geert+renesas@glider.be>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -63,41 +60,19 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 09:31:58 +0000
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+>=20
+> When adding support for SPI device ID tables, the keywords in the header
+> were not updated.
+>=20
+> Fixes: 347b564599fb01d8 ("coccinelle: of_table: handle SPI device ID tabl=
+es")
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-When adding support for SPI device ID tables, the keywords in the header
-were not updated.
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: 347b564599fb01d8 ("coccinelle: of_table: handle SPI device ID tables")
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
-Reviewed-by: Julia Lawall <julia.lawall@inria.fr>
----
-Against tty-next, as that tree added a new table.
-
-v2:
-  - Add Reviewed-by,
-  - Rebase on top of commit d3b245616fff48f2 ("serdev: handle devices
-    without an ACPI or device tree node") in tty-next.
----
- scripts/coccinelle/misc/of_table.cocci | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/scripts/coccinelle/misc/of_table.cocci b/scripts/coccinelle/misc/of_table.cocci
-index 63b2d378e7c27aa2..8df7b78aca03b625 100644
---- a/scripts/coccinelle/misc/of_table.cocci
-+++ b/scripts/coccinelle/misc/of_table.cocci
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- /// Make sure (of/i2c/platform/serdev/spi)_device_id tables are NULL terminated
- //
--// Keywords: of_table i2c_table platform_table serdev_table
-+// Keywords: of_table i2c_table platform_table serdev_table spi_table
- // Confidence: Medium
- // Options: --include-headers
- 
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/45edf46990f2a355148=
+692a08fbb2449bbb30dc6.1797413242.git.geert+renesas@glider.be?part=3D1
