@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440136;
-	b=Smpon2d11Kn1bh5JBIOh3V0Tt07/Dcf2LYzK18YxZPr78l0nQLactoDvzUhujBRfRg8g
-	 2I1OrLKT0yivUDGBerO7serEFqMtEdDI7NWE93mYb3pYl3RgoDXnXXiUsYcR9eOmlXei6
-	 0K++YNIIMVdLEWbkoNCiHFaSLWY0XXkIKFe7uYlJ1LLN3ncdvNZZxcRUzsWIHBugAu4xQ
-	 XTpPmXiDFCUhqCq3qHYkxAHSyIwUmiwSQPq1+UcPbbA7jfxlwTm2SXWNnWY5KNUrlbSMk
-	 aVM0T3Is2vr9RrWct/fa7NMKBX41eIOUDRneL7NNdqC7pJB9SixzhjyDqrewp++3v9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440136;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797442319;
+	b=JnIHkCpNF8MT4GY/zFPDUIZ5UUdtkeR3XzT3u/NpYrlV20poGK6oA8vdNFVRq3ZuEj4I
+	 xY0/hd/bPzk/xnHHFTTEyLM79M2fDdZCALMla9rBJRu6pNkA/PMPlyXEPoH7YzQJd0SIX
+	 tO5cvrDJ/zQHvCFV1gbwoTVf2uHhfis5ZJ5F4IAS+jUyjLzpugj6JOcHN7ERdJiVMoDf2
+	 v0hdgUg5NLgVdNBKkkPYZgSM3vptu66vfXpuMKmT/6Oo6ci7HOmThkDO8wOdXLSuN0jY+
+	 qwK8HHFFg9DkmaK8k5YPr+jTqSODJnlwOTISPGSZa4lTiZ6Ik/1rKy2H5Z+OzGQSEDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=BD7TE1Ey5BsECOAoR3TYTf+MYKKdFv7TTnBh6760Q0g=;
-	b=0hc8a7+Twl7yv6aZ4wNWeRmu5nNgTzcbBw8Kc4/2RVRUcgxDDK+tDizuU4FtQFOOxQXE
-	 EPBSqf3cgpp+sC3IEyoFX/t/Yzfoqs1VfoOQXUxRCYJYwPgvv+dlQu41osAL3M/FlStBE
-	 XSiDMY+jRN3QBKBoXVswkREPsykPf01r4cuz9hUVQ1+oqcVv9yK7KwW2OZVgCN0wWfovt
-	 rzIg4mzUATgwaZZlL70sgp6B21fPjOr42CNXHWuOqycP0Hb/joLAwT1AmU/MVg0XIwThY
-	 vfkIPf2pGts0bRKD8hMdxxDq063gGOVD7q7QhVzst50qyV01pKg3yVzN2YLaU9wQ8IQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vLP7IizXb9tZ/38ZlTDebSZ8ckwMk5xK9Qac74OD/iU=;
+	b=DLsWuzdp89WnKKNStPL+zABHS6qY0Sr38Ef+2/P89OJ0/ERjuopXGk1zIbspXs6hii4A
+	 uPaf7cSy0zIB0Q+R8do9PpJMCs98IC6l5TE6k5Za8vMwIrlVYJwrsusZcKaqB7twwAWJi
+	 4H0++8b/zkNj+fGWCkaVVNQxM7XVKNOOR6OE40eVFycUC9sDJ4EnaiavklpW9QeCcEo8N
+	 XSZxSnGBAvnUFF/rJ6FAUHKPF9fRcKDqh4UDjpiIUvKFa3vhfptcqhz6scqNSETcOLIUM
+	 eNaW5HOcsRViv0I871HfYtLJcJZjShpUyRjIu75/azD7C4e0yEHIS0I9NfHclG3dwMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rfEu/QTE";
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MpenF9TF;
+	arc=fail smtp.remote-ip=209.85.222.53
+Received: from mail-ua1-f53.google.com (mail-ua1-f53.google.com [209.85.222.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1569D606A327
-	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 16:55:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1569D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48B8606A31D
+	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 17:31:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C48B8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfEu/QTE
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2353707c88.0
-        for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 08:55:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MpenF9TF
+Received: by mail-ua1-f53.google.com with SMTP id a1e0cc1a2514c-9a183bb5d2aso233451241.0
+        for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 09:31:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797442318; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D5x1xDctsSn7MhW69+q15f4MncHRdyk5akCjh+/Dtue8Xl4cjYHt/+hs9bTUnILG+K
+         gkWAwEHdQTcYbQzyWSAnwzcPHJIQRmofTQronknZmOzc32NKSrjbT7k77wr7Q+/rkPKI
+         260jUMjn8S5spickoPIOKyyejJvqv+aUBB1ZDkeMDJZ41kn3rMiBJ0v13ouAiUebaY5T
+         hx+nEhCS1HpNN9kqxKIPgXckP5bIMnP5RV+1l/FOMVtn8MN1EDFNC8MDvgMppBEKbyFM
+         jZJQl4TVAQ5uv4qD6o7xZVvUaKajBjwdzIkJbdtNc4jd/cusIDx2RCkpGIZMa1WfVEno
+         kOIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vLP7IizXb9tZ/38ZlTDebSZ8ckwMk5xK9Qac74OD/iU=;
+        fh=w4jWedmbUxyARbFMgZnzuChESXq1WW1wTp3tq1B7w1w=;
+        b=iKxNnklqQQ5Qo10rvcXarg+3uZJ8loCK2lAgSK/S1vz+ywLLV1VqcCsH9wprdHYYEb
+         ZYK2yEiP6/K7aAHkDIBVdYzUx53QSMJ1y7imM79Lo/Cs1aEPZBkOB5ajFtO+v0Y2R8ja
+         JwJY6oJJBoOzrAdp82riG9+jnXrjmFlZgUXBfgN36hAST9GQpv86ywcN5NOf+F+0DYgp
+         mPiFPkYoElZ3C15BePeB5m7C0ei5wpkdnJ1TIb4Cl+X6g2vUfNKgud33A1DEuT7gpQvT
+         8zWoCzRyjMKMqfDz1gDAtCcY8aYzBocaiR/F1rKzXXZfNZnG6MjNLLem3H51Kfi1VJ7T
+         3+jA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440135; x=1798044935; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797442318; x=1798047118; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BD7TE1Ey5BsECOAoR3TYTf+MYKKdFv7TTnBh6760Q0g=;
-        b=rfEu/QTEDIDLbqbUDVVewZBh0Lfet4QLCyVdev9t4mMe3uOiv+S2rtwYcrESGKwxQV
-         HkmnQrwRgHNND9+Om7MxwfhM7jBJ4IjruXgl1vpq67BtIf6hRopVLG9pylSDY5pYqMrU
-         yIWpB3PFy4V2913yuBslL5eUdjWassoBI6MHAs4QGtb+jI1Nchw+r0SEz7MZoSRB9l02
-         XAsZw5K6xzvs6R+vgioVdpIVG4ojcQaFQGW86SsgrG8k1dCOK6/bPcsQUUPakN4x91MM
-         NfyDX3W/5Rf+Z9YNZNZ6hbBrFD+3XhmsuqMla70UZdR9pbGjVmy7F75U0vVTutm3paLa
-         D4hw==
+        bh=vLP7IizXb9tZ/38ZlTDebSZ8ckwMk5xK9Qac74OD/iU=;
+        b=MpenF9TFIu72YpARQQ5RSGV8lsT8q+owt/BoUmGe9zPE40yfY29kq4weGnY/GTMxm4
+         jeJjMFEMbfo1Uh5VgbnS0qCANW+jdRmiw/a29bQ+LRm+WyEpvqVQjwQ/GQS4gtqDE80K
+         IW17hqJrofS6ZftUb14CuWQeNttw1oTJeCn99wDd5WpIv1ZsGkr8ZawO+VyHLLVoFnTb
+         E7EwuDKSx/OnwDnwz2uoGbDR6phKBkLZObLUGSoyGgDqbKm8rqyhExCikzmncGAgqRub
+         c+snhjFlcvfgLW0CB+NBpQKqISTqX1gO8vKZRpGtUGoQghqv1aonDCVbG6MgQg++zVEy
+         nOvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440135; x=1798044935;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797442318; x=1798047118;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BD7TE1Ey5BsECOAoR3TYTf+MYKKdFv7TTnBh6760Q0g=;
-        b=PeXpX1DViIfxU9FxPenBhhP6hG/9xekCjqu2mMsjvD0Hgl1jvbJZz2Fm0jK03yqFJr
-         p5m1DBh9i7rVIV3OwiJ5UoPU4nqBn0yVvhl4XAa2Q1+bWVyXXgtijb5lRohC0JGY1HGo
-         uBiC2vVLlXPfbiLU4M/uXZbPZZttOO87i6tr93xp55lQuUi8Xh1ylULLCHh0jvBvHAdD
-         b/AYWJkag5DmGK6LT5QZnVO3GhLtishuG0iO1TNhbRbU1jDCKsiWDm6aSdLHl1va3VqP
-         OVnZnD19aWAz2Nn1Y5UOJr10XkhT2yghozQTp+sW6dK8BjttbbyANNZXk+hNWLmj4JNi
-         ckCA==
-X-Forwarded-Encrypted: i=1; AL+hErE9qDV6+Iy+V1Xz9Hd3ev+/iLpE8Kzv1hBJXCNDEYX0s9vJX/0sullhq0OQvk53RPgxs0PZiwZpnWCNo+k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXnPvj5kUtRlSlvo1M7bjswXlVEY2yeUF/e1qvzxCegQWl+p47
-	FAipt/l3UUnl/0x2GDByegyYKNWUHhlNDrMIAlF2Du2dh3ZSLGtTSQme
-X-Gm-Gg: AZFdTZcvw5cUOJy6JdkaE2NM1PZrwMdpKtkpQdAAVMTBNhvmgaGrM8+M9Uyhd1sOj31
-	NtXShbz7Q0+J1sAFy+0S9rKJX5RzNKKRmmsSrSI5jBb3XTlj8biYZdVyfgVrC7JsDgd2MhbmiKD
-	fB2G3fUlPwBGhxPQuWbKQ8T4HkPfpD4dglcc38Wf8WboNWyXUUypFwjXaQdxa30roa28FSA5ybc
-	KfJCW7mLDIvgfiK6Gr1AAHwZH1Ef5EJOMbeDk7mbR8zxlnuH/usU6WGHHQA0dTRtfoQOybGklYe
-	k125hgUsPpqspN17u1g8EcXXZD9tYH5D67S4JJAEKtyiQ0aiB8QJsUN9L5AwWXE26Y32e1XuJvP
-	JzZ/XQihi7fPiPHmiYoEKmIUAOuMk8JzWGNLEzYRY6UxVKgY7DTDvS/BFkSTO2plHL5flZERNbL
-	7K6wjcDjrGXnmlE2F2MadO3lzcoM8fqqhUoK6vuhhIT4XL/8LTTxKIYcQ4sYpW4pCh0v/sa1haY
-	efS8LPzBh2JouqN+fwrVSbLtyDGzeRopBPY09OBI4V5AidARqN1vaUTLcOe08mRkZuFRJSvha7E
-	kODYS8th6fKXINHPUpQS3+kjZYgNk4q6bJPGSaJdC4sUTVQ4PVJU3XJHh+f0DZJ3V2ulA9JrVLv
-	c+kz+5cDlb+OpgRT/
-X-Received: by 2002:a05:7022:28b:10b0:1b7:7c3d:5521 with SMTP id a92af1059eb24-1b8ebb09c0amr2806783c88.15.1797440134900;
-        Wed, 16 Dec 2026 08:55:34 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:aebb:3d9a:cefc:f825])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a59c5sm12068642c88.7.2026.12.16.08.55.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:55:34 -0800 (PST)
-Date: Wed, 16 Dec 2026 08:55:31 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Zixun LI <admin@hifiphile.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jiri Slaby <jirislaby@kernel.org>, Samuel Thibault <samuel.thibault@ens-lyon.org>, 
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, linux-serial@vger.kernel.org, 
-	linux-input@vger.kernel.org, linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
-Message-ID: <ayLBOfO01IvIcyfv@google.com>
-References: <2026121639-surrender-nimbly-dc51@gregkh>
- <20261216161551.1120431-1-admin@hifiphile.com>
- <ayK-cabdeW4cXc6n@google.com>
+        bh=vLP7IizXb9tZ/38ZlTDebSZ8ckwMk5xK9Qac74OD/iU=;
+        b=uXZMMFOEBU3QgmtvP5y5eL3n9NE7b1N16oLKc/Bd90XL11f0tQIvuy/CkWpZc/8v+o
+         EX5/G39oHVMwbfJ0j6wGJ1DcUb/0pi8xjqevA8SdNwNlgTOAtWe2J6LigC9yjk9H6Qmi
+         SiBrqu6j/OKya56LZRgWl2GkEBi7A+ArEzRAUB5ICNEjPicvqRfkg3vNRT55MFYS+bPu
+         cq/p4Y5S/+xOTmoS9SOQf5yQ5seWDYUNSTNJc/m/BY4jabnhKFr8LvrNvJ6RzhITcxnd
+         CGfmGGQVLzFpzEQ3h9j7FRBrC9YyLmwgBP6YG3xlp58mwWO1ifzjnQooimpDpafl2mt4
+         RUDQ==
+X-Forwarded-Encrypted: i=1; AL+hErHSn/M7tJNQjkonjnUXbZN599H8Pjryo5lZn19gBcZ5Uj7fjIjrHSrmMHfrPBxDP82Xn4yiSrI5MFajMGQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnWy9PMEZROQMnrwRNcvDjTT8e6PfNu5IQdwn1KBd54WsQ7juY
+	JbOOQ6h2PBA7Y3re+Ukv85hysK2ps+hDmYrEdcCU4gfPqSF4bqzdZ4N1dkFA1ZNTbVP+DUakjTI
+	Ka9GatFIXmNNBnrC70WSGHB3I66rufNg=
+X-Gm-Gg: AZFdTZfHwXGQmvFyqjv+eI78ANbRKimX//dQIDePRwP3rDLlgazehLw4q0qZ7nk2zWT
+	/OwVET86ZrSlweVx8rnn32I5fZLffsCA2A3yPKA00vVOyRIT9p6r+1MGdbNZI9sG9HHxY/4e99s
+	Px6NRdozOs0Y8G4PM24F5Do4PrgD8WoOAtU/It7NMobDIrwI2qOzjQZ15bu+UzSMGkjpEx3IFPv
+	hKkaCXkWIZhYlv5Sw8UHUfPPtg8vDSl81FQPiuvDTZT/by4oOPZ+E1OH1bhRKbXBA6m3K4rrdO7
+	lrarr9l8R4wSTZHxpMM1IdR2ZzSYaWYsJIWG6x8S6hPwyFrJCpQFEeFjUlGF8lqC6wDAK/l9ODC
+	Q/qQgxNr7LW6Kh8OI0LVujOU/gZeJgO5yR3wOJ+qvD+CcNA8e7dToMVM2wVnGIq2invZK/oJ90O
+	OrrlVEqQQlyNd5ltD0c5ECfg7JBjfMMTgW6hEKIaghp2yvz5TK1xw83D0PsY4I3kTHqRdMIfrRs
+	GtCj6YQROPE1sXfRCFrGkE/rbfaNlcdkKI+LUBBd396Jmmtp72iUtb+OJsKbk+UkFB0OmlD8w==
+X-Received: by 2002:a05:6122:6b83:10b0:5f1:9ff7:f424 with SMTP id
+ 71dfb90a1353d-5f1ab6aacf1mr1555634e0c.15.1797442317542; Wed, 16 Dec 2026
+ 09:31:57 -0800 (PST)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -101,58 +106,114 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayK-cabdeW4cXc6n@google.com>
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local> <2026121609-stinging-audio-9594@gregkh>
+ <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com> <2026121630-duct-subduing-f71a@gregkh>
+In-Reply-To: <2026121630-duct-subduing-f71a@gregkh>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 16 Dec 2026 10:31:46 -0700
+X-Gm-Features: Aa3M54qr-4dQiJxILlYtCwwjsx0jhTsaIEFjwQyIDGgsAhMb5HjebEu386UXdIk
+Message-ID: <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and DMA handling
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Jisheng Zhang <jszhang@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>, 
+	Raul E Rangel <rrangel@chromium.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>, "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, 
+	Vinod Koul <vkoul@kernel.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Ferry Toth <ftoth@exalondelft.nl>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, John Keeping <jkeeping@inmusicbrands.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 08:42:37AM -0800, Dmitry Torokhov wrote:
-> Hi Zixun,
-> 
-> On Wed, Dec 16, 2026 at 05:15:50PM +0100, Zixun LI wrote:
-> > On Wed, Dec 16, 2026 at 08:45:16AM +0100, Greg Kroah-Hartman wrote:
-> > > Is this a new bug, or has this always been this way?
-> > 
-> > It has been this way since v4.2, with commit 5235552273e6
-> > ("tty/vt/keyboard: define LED triggers for VT LED states"). Before it,
-> > kbd_start() injected the VT state into the keyboard being started only.
-> > That commit routed it through the kbd-* LED triggers, which set the LEDs
-> > of every keyboard. It has been reported to distributions, for example
-> > Ubuntu LP #1845214 (2019), but I found no upstream report.
-> 
-> That is not correct. In console mode there is no per-keyboard led state,
-> they are all synchronized to the VT state (on switch or when explicitly
-> set). This was working (modulo bugs) way before the transition to using
-> LED subsystem and LED triggers.
-> 
-> > 
-> > > How does this work properly under x.org?  Odds are someone would have
-> > > seen this by now here, right?  What is different to cause this?
-> > 
-> > It doesn't work under X.org either; the test below covers both this and
-> > the latest kernel. The X server, like the Wayland compositors, writes a
-> > keyboard's LEDs only when its own lock state changes, so nothing puts
-> > them back. The Ubuntu reporter above saw it under both Xorg and a
-> > Wayland greeter.
-> > 
-> > It goes mostly unnoticed because it needs two things at once: a lock
-> > state in the session that differs from the VT's (NumLock is off on the
-> > VT by default, and most sessions leave it off), and a keyboard being
-> > connected or ungrabbed while it is on. Then the LED is just wrong until
-> > the next toggle, which looks like flaky hardware. On our production PCs
-> > it happens all the time: NumLock is on in the session, a remote desktop
-> > tool creates a uinput keyboard per connection, and the barcode scanner
-> > application grabs and releases the scanner.
-> 
-> Since Wayland or X want to manage the state of LEDs themselves they need
-> to manage the whole state and fully restore it when taking the control
-> back.
-> 
-> The behavior is not a bug, it is a design decision for the VT console.
+On Wed, Dec 16, 2026 at 9:17=E2=80=AFAM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> On Wed, Dec 16, 2026 at 09:01:33AM -0700, James Hilliard wrote:
+> > > Yeah, frankly I'm just ignoring these as it seems like nothing is bei=
+ng
+> > > tested locally and they are using us for a CI service for some reason=
+.
+> >
+> > I have been testing with local sashiko runs as well, but it doesn't
+> > seem to always match up well with the public version running on the
+> > list, that could be due to different model configurations though.
+>
+> Perhaps, also due to not good enough testing?
 
-What we might need however is to suppress setting LED state when in
-K_OFF mode so we do not disturb other parties.
+There are currently a very large amount of correctness issues that
+sashiko and other tools flag in this subsystem, fixing them all at the
+same time is obviously not feasible.
 
-Thanks.
+I can easily find more bugs that need fixing, the hard part is finding
+a good boundary for scoping fixes so that they are reviewable and
+so that they don't trigger Sashiko for pre-existing issues that should
+be addressed separately.
 
--- 
-Dmitry
+> > > Perhaps a LLM gone rogue?
+> >
+> > You asked me to combine many of the patches into a single series which
+> > seems to have made the sashiko bot more prone to picking up additional
+> > pre-existing issues in surrounding code. I had kept patches split up be=
+fore
+> > to narrow the scope of the issues sashiko picks up.
+>
+> Putting things in a series shouldn't have messed with sashiko, as the
+> underlying issue is still there.
+
+I looked into how Sashiko handles this. While it reviews each patch
+individually, it uses the state of the tree before the entire series
+as its baseline for determining whether an issue is pre-existing. So
+in practice it actually does mess with sashiko in a very significant way
+that's somewhat non-obvious.
+
+Sashiko has some rules to try and prevent flagging pre-existing
+issues but AFAIU when I put patches in a series Sashiko then effectively
+widens the scope of the regression analysis for each individual patch to
+effectively everything the entire series, even when the patches are not
+particularly related. This may not seem like it should be a big difference
+but in practice it is as Sashiko is so good at identifying bugs.
+
+This widening of the scope is particularly problematic here due to there
+being many pre-existing issues in this subsystem and also many existing
+issues even in other subsystems(i.e DMA subsystem) that then get
+flagged when the regression analysis for each patch is actually being
+done against the changes in the entire series.
+
+> The point is you are "churning" out patches faster than we can review
+> them, which implies that you are not actually testing them and they are
+> being created by a llm, not a person :(
+
+Avoiding this is exactly why I was isolating patches as much as possible
+and not putting many of them in a series originally. It's significantly mor=
+e
+difficult to avoid Sashiko related churn when unrelated bug fixes are put
+into a series due to how Sashiko works. It also greatly increases the
+quantity of patches on the mailing list since I'm then re-spinning an entir=
+e
+series even if I'm just fixing one issue in one specific patch.
+
+I actually was the one who added support to Sashiko for b4 dependency
+resolution to make it easier to keep unrelated bug fixes more narrowly
+scoped while still allowing for stacking of further changes that touch code
+which has pre-existing bugs on top of smaller isolated independent fixes.
+
+I don't know why you wanted me to combine the patches here into a series
+when they didn't conflict and were addressing different correctness bugs.
+
+I had carefully designed my original fix scoping and patch splits to isolat=
+e
+fixes and make them easier to review, combining them all like you asked
+kind of broke a lot of that.
+
+>
+> Take some time off, relax, there's no rush here.
+>
+> thanks,
+>
+> greg k-h
