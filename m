@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389684;
-	b=m4QNSlBQWH4w4nnhkuz1RxRpnm5zYRFK82ax0KlxWpCrOggczjTsL8CO1+zOrmCvKev/
-	 1npe4CHx591i6hqHu80CELHPDNeIMRfw2aIh6kO+HKfAmV3918qpcegXNeSfIwWsc1qZO
-	 s2MVIy6VNvH5LVkuaFFbypvUar1ovWamTFALsz8/32pLniqSqr+UliyjTwEhIrW8fwtt7
-	 V/Iuo6g6pTYdo8oiJhHVCBLqlRODs9tj+x6RpnsesP/lZha21PSdkiF+y56LBzmry8u/h
-	 EiAA+33tWo+ChZB60D1GPM4WDBf9TUndJDA2QTgPUua+de9dPPUJcInj/7+pyYe56kg==
+	t=1797389704;
+	b=CShLz8cSdxaHbXE3xdBhfk9GM8AkZhyEiGKxYaVBM1wbBuEs2NL9f9/D+pWY7Z776K+H
+	 6bz+FGg/XSFxByDJl6WXr806qqfSsMCOgjusDch0HJnUBnE8SYLXMEBuaZ0jjQgpyhkQ0
+	 TC2a0eczleUSCXqURl2Iscd8t6lFtq8KtSs7EpdCte/1vTqhmxhdJ9Cg0SACtm0r/kCUr
+	 z6MRLXwmpK87egDa4qc3vPcn6frdq51HIzez65OzB5JDa6qONDlRzeYb2AippHJwkcnJS
+	 LWch/v/iUUPVtOVj57Lwq1oocnjr9YmFR7RXbLIrd/A9QNvFTOF4QZkIm+wn95cxJWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389704;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lBqsfOg71Fzzb7hnrX7OU4K0q2rjx4S/KYGsRQhamkU=;
-	b=eLwJEcnXans3wKNqFxLuoKVgZ6hFuERHhzSp5ilZSNATvI7pkWQWw5M7Dos1SjN6KYwg
-	 j5Qq7e7CPY97p9Tc6o8eEU2Eq8L/ISf5e01bU4OxmBJUjdFiojy5ynFxq5kNM26wRq92I
-	 iByPf9abI3l2aaIy3kfkLpXQOi3H3XsiejNMyXKQ2Pm9tse6WgyLg5bTABmebX2cLMSw+
-	 c1QbOPL7voU9DRX1xyamYmKuk6DhdoXkNZPvmdnS2/19EyVALqHQiIWSutpybiRJ59xco
-	 vr38Oz91ILp04Nk0MdPoBsZFiWC9ZrWJlzbCILK0sVh05dZ9vlbcG5zpTA4jur6mbyw==
+	bh=9vYeZN8fvMO8uNTxu2yGrBAcMxBQGInwTqLe8JoC8Hw=;
+	b=WUHqSgqCygS4O3IDeA14R95YJUAT6YUztaqCs4IBruLw9OhsY4f4Hky67ihLLcNhQhGq
+	 qrXrDLlFTjfDYRpypQvxgpNG1wh1dRyCReyiJm65EIzk4j0XOVAZlt6eR0whSY69b2xzf
+	 fBiVG2DtSLDbxs/ADuYqilL4sbqsIECWs6+sClwmFj7qwOlt7Em3zfQGJQdIa+NmWtFbM
+	 +BH04ulkCyFbe/lEAomGziRKL/PhcwXHEUgF7HqGp884SJsu0IY+jkXV1pgLltk+oLpll
+	 TC2ISt43SDwttBIzdztnGVPIMpaojqus+jKHNdIIHJhBOexNTI1e1D1r5lrduaUQDAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDsANLSK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcxtikqT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03361606A33C
-	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 02:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55309606A681
+	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 02:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDsANLSK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79A291F00936;
-	Wed, 16 Dec 2026 02:54:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcxtikqT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FD691F00936;
+	Wed, 16 Dec 2026 02:55:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797389683;
-	bh=lBqsfOg71Fzzb7hnrX7OU4K0q2rjx4S/KYGsRQhamkU=;
+	s=k20260515; t=1797389704;
+	bh=9vYeZN8fvMO8uNTxu2yGrBAcMxBQGInwTqLe8JoC8Hw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lDsANLSK/h05OY+KdgpGM9wmbkG7ioIraxpudareoYdprWCbYcP9BvzftFkJveyXK
-	 mtZnaZ6hD1duoFBvwkE+mOr9HdkxNs20fIpC1rhGsXH3s537mK6RSY648nszD+CaYl
-	 m8DA7MRQwz6kh4lt5Y6rS6SVmlMV2a3TslJ83i1J6ui/sI4BvxlQ/THYOcP88M5Q4H
-	 wh/GqO9s8g8YKoK7rfDGO5xdxPqmo5b8D7vw32oDyfqMEEsiBpz/06POH71HMH+hi9
-	 C2YkPxgONtLi/mjs7m46U7an6fl0q/HswvfY2leK2DbtBBaM7e3TpiyVLANGY5cODG
-	 A/YPn2wUIdZLA==
-Message-ID: <sashiko-outbox-271917@kernel.org>
+	b=LcxtikqTYEDANQNR4MXnsXE0QK3FyIF8PrKSzr5tt2VTYeYjDzaRy5fuK3g8KJfFG
+	 E9j2795gSi4ePIzjwyLruvDwTP+Lsj3gAoz0iCUbyelPYa4L4239/znSAYbZHMWPbO
+	 Y5zrKhx9oogTXa12CBSfE9SoWfxK/8dBjMTpCGfMqc45t2/j13sVMUEVNhsMJFshpm
+	 QEVEhH23ejqvkZ1gEMf4nJVo8MdhT9WNFWJCEij9NEcZP3mZrMAzapgB0I7uesYiq1
+	 c8M0oAiU8rFg7awhB3u2CwpV/uf702sfOV4npyfsKlHi1uGKer8YlDOfphiBOgP4vB
+	 l7KZZgqOT55tw==
+Message-ID: <sashiko-outbox-271918@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 15/16] serial: 8250: serialize live RS-485 changes
- with transmission
+Subject: Re: [PATCH v2 11/16] serial: 8250: prevent DMA callbacks from
+ restarting a closing port
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v2-15-db317bdfd2f9@gmail.com>
+In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v2-11-db317bdfd2f9@gmail.com>
 References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
- <20261215-submit-serial-8250-fixes-v1-v2-15-db317bdfd2f9@gmail.com>
+ <20261215-submit-serial-8250-fixes-v1-v2-11-db317bdfd2f9@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,78 +61,81 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 02:54:43 +0000
+Date: Wed, 16 Dec 2026 02:55:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] serial: TIOCSRS485 rejects sleeping RS-485 GPIOs on 8250
-  console ports
+- [Medium] serial: 8250: stale RX delivery on shutdown termination or
+  flush error
 --
 
-commit 3798c9253ffdfb989be536d1b465ee0f5d7dbe91
+commit e584e86e37c8998831fdea755fc058f7c990a8ac
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: 8250: serialize live RS-485 changes with transmission
+serial: 8250: prevent DMA callbacks from restarting a closing port
 
-This commit rejects live RS-485 configuration changes while transmission is
-active on 8250 ports and defers RS-485 GPIO updates until after the driver
-accepts the configuration.
+This commit adds a shutting_down flag to struct uart_8250_dma, sets it
+under the port lock during shutdown, and checks it in the DMA completion
+and submission paths to stop callbacks from restarting a closing port.
 
-> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
-_core.c
-> index 0b588273f9471..86dcb66e64adf 100644
-> --- a/drivers/tty/serial/serial_core.c
-> +++ b/drivers/tty/serial/serial_core.c
+> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
+/8250_dma.c
+> index 05f07f42140d8..ad0cab1ddc362 100644
+> --- a/drivers/tty/serial/8250/8250_dma.c
+> +++ b/drivers/tty/serial/8250/8250_dma.c
 
 [ ... ]
 
-> @@ -1518,27 +1528,63 @@ static int uart_set_rs485_config(struct tty_struc=
-t *tty, struct uart_port *port,
->  	if (ret)
->  		return ret;
->  	uart_sanitize_serial_rs485(port, &rs485);
-> -	uart_set_rs485_termination(port, &rs485);
-> -	uart_set_rs485_rx_during_tx(port, &rs485);
-> +
-> +	/* A busy rejection cannot undo a GPIO transition during TX. */
-> +	defer_gpios =3D port->quirks & UPQ_RS485_GPIO_AFTER_CONFIG;
-> +	if (!defer_gpios)
-> +		uart_set_rs485_gpios(port, &rs485);
+> @@ -55,6 +59,11 @@ static void __dma_rx_complete(struct uart_8250_port *p)
+>  	if (dma_status =3D=3D DMA_IN_PROGRESS)
+>  		return;
 > =20
->  	scoped_guard(uart_port_lock_irqsave, port) {
-> +		if (defer_gpios && (rs485.flags & SER_RS485_ENABLED)) {
-> +			u32 changed =3D port->rs485.flags ^ rs485.flags;
+> +	/* Only an explicit flush can consume a paused transfer at shutdown. */
+> +	if (dma->shutting_down && dma_status !=3D DMA_COMPLETE &&
+> +	    !(flush && dma_status =3D=3D DMA_PAUSED))
+> +		return;
 > +
-> +			/* Disabling RS-485 leaves the pins at their old levels. */
-> +			if (!(port->rs485.flags & SER_RS485_ENABLED))
-> +				changed =3D SER_RS485_TERMINATE_BUS | SER_RS485_RX_DURING_TX;
-> +
-> +			set_term =3D port->rs485_term_gpio && (changed & SER_RS485_TERMINATE_=
-BUS);
-> +			set_rx =3D port->rs485_rx_during_tx_gpio &&
-> +				 (changed & SER_RS485_RX_DURING_TX);
-> +			gpio_sleep =3D (set_term && gpiod_cansleep(port->rs485_term_gpio)) ||
-> +				     (set_rx && gpiod_cansleep(port->rs485_rx_during_tx_gpio));
-> +
-> +			/* Console writes bypass the start_tx() fence. */
-> +			if (gpio_sleep && uart_console(port))
-> +				return -EOPNOTSUPP;
-> +		}
+>  	count =3D dma->rx_size - state.residue;
+> =20
+>  	copied =3D tty_insert_flip_string(tty_port, dma->rx_buf, count);
 
 [Severity: Medium]
-Can returning -EOPNOTSUPP here break existing TIOCSRS485 callers on 8250
-console ports with a sleeping RS-485 GPIO?
+Can this push up to dma->rx_size stale bytes from dma->rx_buf into the
+TTY flip buffer during shutdown?
 
-serial8250_apply_quirks() sets UPQ_RS485_GPIO_AFTER_CONFIG on all 8250
-ports with software RS-485 and an RS-485 GPIO, including consoles.  When
-enabling RS-485 from a disabled state, changed includes both GPIO flags,
-so TIOCSRS485 fails even if neither flag is requested.
+Unlike omap_8250_shutdown(), serial8250_do_shutdown() leaves RX DMA
+active and dma->rx_running set across serial8250_release_dma(). On DMA
+providers whose device_terminate_all() marks aborted cookies complete
+(such as dw_dma and pl330), a delayed dma_rx_complete() can race:
 
-Previously this succeeded because the GPIOs were updated outside port->lock.
-uart_rs485_config() also still applies sleeping GPIOs on console ports at
-boot and resume, leaving an asymmetric interface where disabling RS-485
-succeeds but re-enabling the same configuration returns -EOPNOTSUPP.
+CPU0                            CPU1
+serial8250_do_shutdown()
+  dma->shutting_down =3D true
+  serial8250_release_dma()
+    dmaengine_terminate_sync()
+      dwc_terminate_all()
+        dma_cookie_complete()
+                                dma_rx_complete()
+                                  lock(&port->lock)
+                                  __dma_rx_complete(p, false)
+                                    dmaengine_tx_status() -> DMA_COMPLETE
+                                    tty_insert_flip_string(..., rx_size)
+                                      <-- pushes stale rx_buf data
+    dma->rx_running =3D 0
+
+Because the terminated cookie reports DMA_COMPLETE with zero residue, the
+new guard passes and pushes the entire dma->rx_buf into the TTY flip
+buffer, corrupting userspace RX data across suspend and resume.
+
+Also, if serial8250_rx_dma_flush() runs after dma->shutting_down is set
+and dmaengine_tx_status() returns DMA_ERROR, the early return skips
+clearing dma->rx_running before dmaengine_terminate_async() terminates
+the channel, leaving the same stale-completion window open.
+
+Flushing RX DMA and clearing dma->rx_running under port->lock in
+serial8250_do_shutdown(), and clearing dma->rx_running before returning
+on error during an explicit flush, would close both paths.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-ser=
-ial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com?part=3D15
+ial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com?part=3D11
