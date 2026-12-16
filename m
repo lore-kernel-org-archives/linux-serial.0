@@ -1,51 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409671;
-	b=uFBVheAk8yf/zgYF9SP4e+C7N4wdZPAC3W1N5kyhHdQK85U0rPJWlLd6QCbS2eZB47mx
-	 I3Kprllww3RWf+83AZ/byGLFvDZRtCeETexa3byfaTgKXL4SYddApAWRPiZmTPPUEcKMJ
-	 X17E+YGtTmNRcsb6aNy5by9Cpe1BJ/jU1oScDL0do7a3PgAf8y+R13y+SL09fFfUAou6+
-	 Q37CzbyuHkm1cmE8wP094qyPypbsvhn4tUUBqicQYGsuFf56laUu8nFNiRhQNxMv0UD4c
-	 MRbl84r5QPbqDM0URWp64sfV91IqvN9ByePrtvMzQmjZ9meocnu7YLV2USTn0AnUcwQ==
+	t=1797409673;
+	b=d4f0e9LURjHi6jih5adosFXpfwij4ypZ44C7L7hfBIwvjLKVvGvK/pKNTzGq4h2asoOU
+	 hLuUXYttsvAWaD1Jy6CNbjm+sI0zohltUA6N1wZClsQ8WigJrWj+ipboGO/vu3g3o49Fa
+	 WE830FZ/uF/12IAWkruMFa46gF9qVDoMBE6UgWUbY3ARHD2b6m1s8RiL90QfnRDr4FU5X
+	 n7mlG5YqmTuUatYwTrv69A40FL7ILbd4Lz4Cv7Pivp2uMhyM3036Pu30tZ+B/LOLAQjga
+	 H9g2k+X63eCheR0T8PNjyY1RMHZ4xv+sh9O7yyQQf3MYk9MYUjHECvupHN4rG5badDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409673;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/wEx+nZC1H0i9Y4/89nlVogjGR7xCiootPcJru2Rz6s=;
-	b=klyFds91l+U5JuZQru4t4NUsfLzIegU1VaD3cSwqt/SX2xHcHl2p5XF0b0ri+IQxIYTl
-	 gHDPM/q570ch83tchVja1eYa8eYZMWPo4uL0KfmvvurpRzyrT5JuFmROuo/PH76aT2r5F
-	 EinxFSAW8VwaCvkbNNWtbPlAoE2ODciLKa+INIxXlJrwZRNFbu7aEf6jkj/G3rLwWcFo0
-	 izLgWfxKEiL7Xom9lj9hiYYcuNscxzvwzy5U2P2ruU/0rjCc9O8i9nG1jKwdhcaOUpIOZ
-	 0xob+kWMaAVh1VGTK0JO/uhbk85e/dfffDkLaG0BiyZ+ZzIUX9WZRi/hSFdxQK4Ig5w==
+	bh=HTMfeamvFOW4PFiDwJrRPml2jOTEOBFV7x9A4abdfZY=;
+	b=WJ9zI/SXu74DAkppId3XqY6wfeLpOvGmsDofC1diDrp5oE4RGOZyRXWEOpQzkBIkLe/N
+	 vuCPBOvA3b+FRIhgPLCXlXOBJZJXqUyDhlyOC1Ps5ZL01VlfWtbdDNKxnGzp3IuRkjs8s
+	 xmM+StMz8Uds2iwWM3j7SSQPuERkFN9ljpCCNmvG1rUohNtGwWuVBDHcQA/89rqIYgoYI
+	 5+ySwoyBforsOlqmXJN49wUINr5fIq2rCj0d/+VZL/Yk3UO5dXoiwIld76mnUA3KbZy0w
+	 AQaO4EpmPuJ1Y6pQuohOPNCZVAyCg4mTP1CJ5HbdiwF2I43zw4wbn43OiIFCjKdewPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GRM5/1B9";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxOzNgU7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC447606A321
-	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 08:27:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354D3606A321;
+	Wed, 16 Dec 2026 08:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRM5/1B9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A37241F01565;
-	Wed, 16 Dec 2026 08:27:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oxOzNgU7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA77E1F01566;
+	Wed, 16 Dec 2026 08:27:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409670;
-	bh=/wEx+nZC1H0i9Y4/89nlVogjGR7xCiootPcJru2Rz6s=;
+	s=k20260515; t=1797409672;
+	bh=HTMfeamvFOW4PFiDwJrRPml2jOTEOBFV7x9A4abdfZY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GRM5/1B9dsBcdfMeO6yaxhC2exPtzTkKteDvFqp5XINC0JlGVgHaec4WWQ+OwPTeJ
-	 4mXMKOSMxGMzotoUHwbPw/qEES33sYUTmUqXM+1XtbpusERsOjOovFHqP1ANmU38ua
-	 h9+jLwLmDtpqD7VbZpNSJTOUuQn4fguRegpkREHnaSFjP+LYVDqut+iSuyZXOxkZLm
-	 yHK9FIM6hOh+ajVL37Vk7A7tKYz4iQ36YTMQxDgNcEk12FEffu7xVJ/uPUVzqIbhZL
-	 GfVYgGH2WqMxM81xC0h+ub22L0FGLat5+6DnTGdFezpbdeaBVwO/XSTJd+qeZaDvQh
-	 1jiHz5/79XEEQ==
+	b=oxOzNgU7Dk3vKMVEu3pL2gk/9o0x5EHa5qbM62I2Q+DB+9a8pNzIR5G/lXEvw4RF0
+	 gaYwjfKPf91L3Zuup8acVrnMM78lCOfKqh10lB+Y79qCvBKwpwBBuIWwNNP669Ydtj
+	 0FOZNjm+D0m7ElbVvt+FE3PGt/2y9n3D5Got2fdlFwUahpN69VIugDaAOKqdsZT6Zj
+	 vsU1HDiCnuV3XtwS+Xvx+EnL6ASTkGpKVtS5wuP0GisfTnkr3YnLLzQOhE4QVUxXo9
+	 Ul/thHWvp1cxCraXniYtU/l8ZjAVBLZ7w2T06GdFwra1BrWU/Gh0SH+jnlJRuQCF4k
+	 DPjWXOhmTv9Mw==
 From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: linux-serial@vger.kernel.org,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: [PATCH 18/19] serial: txx9: use guard()s
-Date: Wed, 16 Dec 2026 09:27:20 +0100
-Message-ID: <dbd58f459e3f1e1389394d51a8b3e7a61dde3cc6.1797409533.git.jirislaby@kernel.org>
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	linux-s390@vger.kernel.org
+Subject: [PATCH 19/19] s390/fs3270: Use guard()s
+Date: Wed, 16 Dec 2026 09:27:21 +0100
+Message-ID: <63e44a948cf16cea092bd3046bfd94be825c56d5.1797409533.git.jirislaby@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797409533.git.jirislaby@kernel.org>
 References: <cover.1797409533.git.jirislaby@kernel.org>
@@ -60,107 +66,169 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use guard(mutex) for serial_txx9_mutex in serial_txx9_register_port()
-and serial_txx9_unregister_port().
+Use guard(mutex) for fs3270_mutex in fs3270_ioctl() and fs3270_open(),
+and scoped_cond_guard(tty_current) for the controlling tty lookup in
+fs3270_open(). This simplifies the code by dropping the explicit
+unlocks, the out label with its gotos, the rc bookkeeping in
+fs3270_ioctl() and the explicit tty_kref_put() calls.
 
-In serial_txx9_register_port(), this lets the function return -ENOSPC
-directly when no free slot is found. The rest of the function then no
-longer needs the "if (i < UART_NR)" block and the preinitialized ret, so
-it is de-indented. An error from uart_add_one_port() (which returns
-either 0 or a negative errno) is returned directly too.
+The mutex was held until the end of both functions already, so the
+locked region does not change. Neither do the return values.
 
 Assisted-by: LLM
 Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
 ---
- drivers/tty/serial/serial_txx9.c | 45 +++++++++++++++++---------------
- 1 file changed, 24 insertions(+), 21 deletions(-)
+Cc: linux-s390@vger.kernel.org
+---
+ drivers/s390/char/fs3270.c | 60 +++++++++++++++++---------------------
+ 1 file changed, 27 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/tty/serial/serial_txx9.c b/drivers/tty/serial/serial_txx9.c
-index 5b574ed276b2..ca7695663b49 100644
---- a/drivers/tty/serial/serial_txx9.c
-+++ b/drivers/tty/serial/serial_txx9.c
-@@ -960,9 +960,9 @@ static int serial_txx9_register_port(struct uart_port *port)
- {
- 	int i;
- 	struct uart_port *uart;
--	int ret = -ENOSPC;
+diff --git a/drivers/s390/char/fs3270.c b/drivers/s390/char/fs3270.c
+index 25f0a85d92fa..a173f825abd3 100644
+--- a/drivers/s390/char/fs3270.c
++++ b/drivers/s390/char/fs3270.c
+@@ -324,14 +324,14 @@ static long fs3270_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+ 	char __user *argp;
+ 	struct fs3270 *fp;
+ 	struct raw3270_iocb iocb;
+-	int rc;
  
--	mutex_lock(&serial_txx9_mutex);
-+	guard(mutex)(&serial_txx9_mutex);
+ 	fp = filp->private_data;
+ 	if (!fp)
+ 		return -ENODEV;
+ 	argp = (char __user *)arg;
+-	rc = 0;
+-	mutex_lock(&fs3270_mutex);
 +
- 	for (i = 0; i < UART_NR; i++) {
- 		uart = &serial_txx9_ports[i];
- 		/*
-@@ -975,6 +975,7 @@ static int serial_txx9_register_port(struct uart_port *port)
- 			break;
- 		}
++	guard(mutex)(&fs3270_mutex);
++
+ 	switch (cmd) {
+ 	case TUBICMD:
+ 		fp->read_command = arg;
+@@ -340,11 +340,9 @@ static long fs3270_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+ 		fp->write_command = arg;
+ 		break;
+ 	case TUBGETI:
+-		rc = put_user(fp->read_command, argp);
+-		break;
++		return put_user(fp->read_command, argp);
+ 	case TUBGETO:
+-		rc = put_user(fp->write_command, argp);
+-		break;
++		return put_user(fp->write_command, argp);
+ 	case TUBGETMOD:
+ 		iocb.model = fp->view.model;
+ 		iocb.line_cnt = fp->view.rows;
+@@ -353,14 +351,13 @@ static long fs3270_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+ 		iocb.re_cnt = 20;
+ 		iocb.map = 0;
+ 		if (copy_to_user(argp, &iocb, sizeof(struct raw3270_iocb)))
+-			rc = -EFAULT;
++			return -EFAULT;
+ 		break;
+ 	default:
+-		rc = -ENOTTY;
+-		break;
++		return -ENOTTY;
  	}
+-	mutex_unlock(&fs3270_mutex);
+-	return rc;
 +
- 	if (i == UART_NR) {
- 		/* Find unused port */
- 		for (i = 0; i < UART_NR; i++) {
-@@ -982,24 +983,26 @@ static int serial_txx9_register_port(struct uart_port *port)
- 			if (!(uart->iobase || uart->mapbase))
- 				break;
++	return 0;
+ }
+ 
+ /*
+@@ -423,36 +420,35 @@ static int fs3270_open(struct inode *inode, struct file *filp)
+ {
+ 	struct fs3270 *fp;
+ 	struct idal_buffer *ib;
+-	int minor, rc = 0;
++	int minor, rc;
+ 
+ 	if (imajor(file_inode(filp)) != IBM_FS3270_MAJOR)
+ 		return -ENODEV;
+ 	minor = iminor(file_inode(filp));
+ 	/* Check for minor 0 multiplexer. */
+ 	if (minor == 0) {
+-		struct tty_struct *tty = get_current_tty();
++		scoped_cond_guard(tty_current, return -ENODEV) {
++			struct tty_struct *tty = scoped_current_tty();
+ 
+-		if (!tty || tty->driver->major != IBM_TTY3270_MAJOR) {
+-			tty_kref_put(tty);
+-			return -ENODEV;
++			if (tty->driver->major != IBM_TTY3270_MAJOR)
++				return -ENODEV;
++
++			minor = tty->index;
  		}
-+
-+		if (i == UART_NR)
-+			return -ENOSPC;
+-		minor = tty->index;
+-		tty_kref_put(tty);
  	}
--	if (i < UART_NR) {
--		uart->iobase = port->iobase;
--		uart->membase = port->membase;
--		uart->irq      = port->irq;
--		uart->uartclk  = port->uartclk;
--		uart->iotype   = port->iotype;
--		uart->flags    = port->flags
--			| UPF_BOOT_AUTOCONF | UPF_FIXED_PORT;
--		uart->mapbase  = port->mapbase;
--		if (port->dev)
--			uart->dev = port->dev;
--		ret = uart_add_one_port(&serial_txx9_reg, uart);
--		if (ret == 0)
--			ret = uart->line;
+-	mutex_lock(&fs3270_mutex);
++
++	guard(mutex)(&fs3270_mutex);
++
+ 	/* Check if some other program is already using fullscreen mode. */
+ 	fp = (struct fs3270 *)raw3270_find_view(&fs3270_fn, minor);
+ 	if (!IS_ERR(fp)) {
+ 		raw3270_put_view(&fp->view);
+-		rc = -EBUSY;
+-		goto out;
++		return -EBUSY;
+ 	}
+ 	/* Allocate fullscreen view structure. */
+ 	fp = fs3270_alloc_view();
+-	if (IS_ERR(fp)) {
+-		rc = PTR_ERR(fp);
+-		goto out;
 -	}
--	mutex_unlock(&serial_txx9_mutex);
--	return ret;
++	if (IS_ERR(fp))
++		return PTR_ERR(fp);
+ 
+ 	init_waitqueue_head(&fp->wait);
+ 	fp->fs_pid = get_pid(task_pid(current));
+@@ -460,7 +456,7 @@ static int fs3270_open(struct inode *inode, struct file *filp)
+ 			      RAW3270_VIEW_LOCK_BH);
+ 	if (rc) {
+ 		fs3270_free_view(&fp->view);
+-		goto out;
++		return rc;
+ 	}
+ 
+ 	/* Allocate idal-buffer. */
+@@ -468,8 +464,7 @@ static int fs3270_open(struct inode *inode, struct file *filp)
+ 	if (IS_ERR(ib)) {
+ 		raw3270_put_view(&fp->view);
+ 		raw3270_del_view(&fp->view);
+-		rc = PTR_ERR(ib);
+-		goto out;
++		return PTR_ERR(ib);
+ 	}
+ 	fp->rdbuf = ib;
+ 
+@@ -477,13 +472,12 @@ static int fs3270_open(struct inode *inode, struct file *filp)
+ 	if (rc) {
+ 		raw3270_put_view(&fp->view);
+ 		raw3270_del_view(&fp->view);
+-		goto out;
++		return rc;
+ 	}
+ 	stream_open(inode, filp);
+ 	filp->private_data = fp;
+-out:
+-	mutex_unlock(&fs3270_mutex);
+-	return rc;
 +
-+	uart->iobase = port->iobase;
-+	uart->membase = port->membase;
-+	uart->irq      = port->irq;
-+	uart->uartclk  = port->uartclk;
-+	uart->iotype   = port->iotype;
-+	uart->flags    = port->flags | UPF_BOOT_AUTOCONF | UPF_FIXED_PORT;
-+	uart->mapbase  = port->mapbase;
-+	if (port->dev)
-+		uart->dev = port->dev;
-+
-+	int ret = uart_add_one_port(&serial_txx9_reg, uart);
-+	if (ret < 0)
-+		return ret;
-+
-+	return uart->line;
++	return 0;
  }
  
- /**
-@@ -1013,7 +1016,8 @@ static void serial_txx9_unregister_port(int line)
- {
- 	struct uart_port *uart = &serial_txx9_ports[line];
- 
--	mutex_lock(&serial_txx9_mutex);
-+	guard(mutex)(&serial_txx9_mutex);
-+
- 	if (uart->iobase || uart->mapbase)
- 		uart_remove_one_port(&serial_txx9_reg, uart);
- 	uart->flags = 0;
-@@ -1022,7 +1026,6 @@ static void serial_txx9_unregister_port(int line)
- 	uart->mapbase = 0;
- 	uart->membase = NULL;
- 	uart->dev = NULL;
--	mutex_unlock(&serial_txx9_mutex);
- }
- 
- #ifdef CONFIG_PM
+ /*
 -- 
 2.56.1
 
