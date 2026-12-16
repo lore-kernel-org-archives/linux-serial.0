@@ -1,57 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409500;
-	b=GUEEXCG/4PiSCwKxfRXeRTkVaGYkG/Nbpa5bJlMt8gMnwsXt7kR01vrXVaF/Ep14/RTJ
-	 5hNJuRv6L8kdEOE63PiYnWeLT3QWG+ZKtO8zjt7rQWlPpdDk0u4r78/Xh9Mnhi+zZZrlJ
-	 lbEDpzY0dgtlJ9M3X9uoh9FE+erL8tMqK4s/nOggz06ckWYJ7JGRzoqsl9abr0fHj6nAi
-	 7qeRkTu4fuvSyT/GdsCndvJfwRppdwdtCb54ArF2fo4vqrPATNHlZTcNqp6FLJCrgNV9L
-	 hrqKfLhQckgF1b6kozAFehrMcEihHD4o9W1qyaKbZ9AZfIb6Oh6XOX81YHlPt+FlyVw==
+	t=1797409644;
+	b=w5/My/aHu79ljMr25akZ49qIgeG4W9I63KIEAks8bdX/KwNkFqT+VG4O3tb8d5XLsSqt
+	 u5pPTpq7RAy+nnz76WwyFiFBZmGNFoAn51+xMfoPwyhT6fWH2WHdONwMdIXhfQwnBhgoK
+	 6j5xL3SY+Lj03kVDfwvKpn3rUPUBdxEctEYebmb+VVuIML4Y/yZRs7oAY0Fh0kCvwn2Bo
+	 G+5YXQxQgmYo3B8gaoDIkkNk2MW3xRZjwQSlHkGzdUElsCkMxDgxtyhSzXdu6pvYxnlSL
+	 AUkFQCldxehLSvXCsLGMZn3Kw1KZHDwBWKUcYgOCvbRqrh9njwZCZYI0iO2e1YLSu9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409500;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PitsOeTBT8a8nbGT99HK6KljpTQicubf6rahNPGGG0s=;
-	b=oZD7c70qpeB1PB5Xz+R0vU/1uv8D+X7nt7AWrgpjZK2q2mqTnZMRbtAuyMP3CGkPZ4y/
-	 57v/nbfWK9kEGekyFkAa6zXY2ctSktHoQysjJZiSfHEtqbZmd9uUDSMDNrT/eewZXSYyQ
-	 iPl0EfNQ0U4tlkzMNT7nd6ApOIhFarmXjNaBKOMOeM2nnMq8TpLKr8iaJdb04rV7iZJ1H
-	 VD/d4ksL9r9HwwaBanLYTwzbbdf5QSID8VRKFBQhS+WizO01KXfRnMp5YwDgpUTrk11xX
-	 rgBMqFt9ixxgq+V9+/SpEwuWhfBPgOmvIUlvOapR9ShJ+hzDJbh0auNolzc8ZaCeVjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409644;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cixtosMd07f5+3DY2ggTg0hYnlM1Kv0EZ9KhhOfDIqc=;
+	b=EXyavoxHY2eBvG9KifeoVKLD36EDP2nLKmOXKZISRyE6Iw32Rg1Q5hMpp/kJFpaeWKL4
+	 OsQiF6fk5ABJsnSRyLb3+MBYCdmIaaQ33vKKRgtGcVMQRF/CM8chwdvPGnJbbOenhv7XQ
+	 BgKmas7Vh9rgfqkjMmr8EFIXeRkiwa6fNYwpBJ8RgY4bxxq7nGGuD7x/dEN1RZDQA8Wjt
+	 qWagE4wZLRwZQxgkPFTBwcvux1xLDKqjPzCIm3WH2Zh0bGvZKxUt2p14a7as9IgDglDgN
+	 QSWLOblg1jt1ol6seh2ioGNpwb/AvADt+lP9ebV+kCfeCo+1ubj6NB14WVEk3GIjs7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEGWZbwl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwgkRoR5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85FD5606A31F;
-	Wed, 16 Dec 2026 08:25:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92703606A31F
+	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 08:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DEGWZbwl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 072811F00936;
-	Wed, 16 Dec 2026 08:24:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwgkRoR5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BD3E1F00936;
+	Wed, 16 Dec 2026 08:27:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409500;
-	bh=PitsOeTBT8a8nbGT99HK6KljpTQicubf6rahNPGGG0s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DEGWZbwldsW8K3uqlzeGmTJLDKGwyH9MKm9KaFkJEsTt4UyfFmAj0DbKDNSZLoRga
-	 yxvW3Ky6z8MYi4IUUsGBkDvi7vIH5j8RKwRI/AjtjovkKHR5wcc11S2L7jAImaSNt1
-	 DdIKNglgVw56X8UnkN8wGBbQ0dzigEal38Dffb3r1f6oA47FaPur8J6KPDa3bgH28H
-	 V7KfWen5FsJjyCTYOT/nc5M1rDlg8E7AQib7T626lPx286w4fVB3aU6xP2ybBfcxQw
-	 e4OuoVj4JVvWs6bxCf/+/CV757s1yoHf5qKyTuguk+II3GrXhHfDA2HIYicY9VEjgB
-	 aztv/o8x50/Nw==
-Message-ID: <sashiko-outbox-272498@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 2/9] serial: serialize asynchronous write wakeups
- with the port lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-2-24b663105f8d@gmail.com>
-References: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
- <20261215-submit-serial-8250-dma-cancel-v1-v17-2-24b663105f8d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797409644;
+	bh=cixtosMd07f5+3DY2ggTg0hYnlM1Kv0EZ9KhhOfDIqc=;
+	h=From:To:Cc:Subject:Date;
+	b=jwgkRoR5KTEr5BIxYyKfM77CaD3ks9UNkbRKU591DfvjU6Mc3PAc6Of1U2A0WjH2L
+	 xpIaozmojcdo6sI/kklv25gE98Om1E9qTufRy2rlGwFUs57MfhqANwbUP3Xj+t/DKI
+	 mEDixBqKH9lBeERHyYu/GTA8ZtFkCr4lbCT9PPI2V2GvCJfC0pno8MUackvwqVXmLu
+	 CB5Iz9jwWdaHilXYF7FByOBPxEr/PtImuzsgsp0ZjhiYDJeEw61+eluLWpH+ulSI4o
+	 6xni9FHznXdjNUq6wr4L9i5LQzKflrJuQ4Q0kcfzBzzTDlTm3Iao5spyvhYRIeg+uz
+	 bSs1igcGfJIBQ==
+From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+To: gregkh@linuxfoundation.org
+Cc: linux-serial@vger.kernel.org,
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Subject: [PATCH 00/19] tty: use guard()s
+Date: Wed, 16 Dec 2026 09:27:02 +0100
+Message-ID: <cover.1797409533.git.jirislaby@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -61,106 +56,80 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:24:59 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] serial: atmel: atmel_tasklet_tx_func() masks hard IRQs across
-  DMA setup
-- [Medium] serial: jsm: cls_parse_isr() unconditionally locks port and
-  reads MSR under lock
---
+This series converts most of the remaining explicit lock/unlock pairs in
+the tty core and a couple of serial drivers to guard()s and
+scoped_guard()s.
 
-commit 0c533038426c0eade7aaafd7394e738c59c24477
-Author: James Hilliard <james.hilliard1@gmail.com>
+The first patch introduces a tty_current conditional class. It wraps
+get_current_tty() and puts the tty reference when going out of scope.
+Together with scoped_current_tty(), it mirrors the existing tty_port_tty
+guard and scoped_tty(). The guarded block is simply skipped when the
+current task has no controlling tty, so the explicit NULL checks and
+tty_kref_put() calls can be dropped. It is used later in tty_io,
+tty_jobctrl and fs3270, and also in apparmor and selinux (patches 3 and
+4), which take files_lock of the controlling tty.
 
-serial: serialize asynchronous write wakeups with the port lock
+The rest are conversions of mutexes, spinlocks, RCU and tty_lock() to
+guards. This allows dropping the flags variables, the unlock labels and
+the duplicated unlock paths, and returning directly from the error
+paths. A couple of functions are simplified along the way (e.g.
+__tty_fasync(), or the rxtrig helpers in 8250 are folded into their
+callers).
 
-This commit acquires the UART port lock around asynchronous
-uart_write_wakeup() calls, modem status notifications, and transmit helpers
-across several serial drivers, while keeping sleeping and long-running work
-outside the lock where needed.
+The locked regions are kept unchanged (except for a harmless read of
+state->uart_port in patch 14, see there). In particular, everything that
+used to run without a lock held (sleeping calls in hvc_close(), waking
+up in vt_event_post(), no_tty() in the LSMs, work queueing in
+tty_buffer, ...) still runs without the lock. No functional change is
+intended.
 
-> diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel=
-_serial.c
-> index 3888e59cfda91..b671d2b99de1e 100644
-> --- a/drivers/tty/serial/atmel_serial.c
-> +++ b/drivers/tty/serial/atmel_serial.c
+The LSM patches (3 and 4) and the s390 one (19) depend on patch 1, so
+the whole series should preferably go through the tty tree with
+appropriate acks.
 
-[ ... ]
+Jiri Slaby (SUSE) (19):
+  tty: introduce tty_current guard
+  tty: serdev: use guard()s in ttyport_open()
+  apparmor: use guard()s in revalidate_tty()
+  selinux: use guard()s in flush_unauthorized_files()
+  tty: audit: use guard()s
+  tty: hvc: use guard()s
+  tty: tty_buffer: use guard()s
+  tty: tty_io: use guard()s
+  tty: tty_io: use guard() in tty_kopen()
+  tty: tty_io: simplify __tty_fasync()
+  tty: tty_jobctrl: use guard()s
+  tty: tty_ldisc: use guard()s
+  tty: vt_ioctl: use guard()s
+  serial: 8250: use guard()s in do_serial8250_{get,set}_rxtrig()
+  serial: 8250_pci1xxxx: use guard()s
+  serial: kgdboc: use guard()s
+  serial: lantiq: use guard()s
+  serial: txx9: use guard()s
+  s390/fs3270: Use guard()s
 
-> @@ -1712,10 +1727,9 @@ static void atmel_tasklet_tx_func(struct tasklet_s=
-truct *t)
->  							  tasklet_tx);
->  	struct uart_port *port =3D &atmel_port->uart;
-> =20
-> -	/* The interrupt handler does not take the lock */
-> -	uart_port_lock(port);
-> +	guard(uart_port_lock_irqsave)(port);
-> +
->  	atmel_port->schedule_tx(port);
-> -	uart_port_unlock(port);
->  }
+ drivers/s390/char/fs3270.c              |  60 ++++----
+ drivers/tty/hvc/hvc_console.c           | 186 ++++++++++--------------
+ drivers/tty/serdev/serdev-ttyport.c     |  36 ++---
+ drivers/tty/serial/8250/8250_pci1xxxx.c |  26 ++--
+ drivers/tty/serial/8250/8250_port.c     |  31 +---
+ drivers/tty/serial/kgdboc.c             |  29 ++--
+ drivers/tty/serial/lantiq.c             | 134 ++++++++---------
+ drivers/tty/serial/serial_txx9.c        |  45 +++---
+ drivers/tty/tty_audit.c                 |   7 +-
+ drivers/tty/tty_buffer.c                |  25 ++--
+ drivers/tty/tty_io.c                    | 133 ++++++++---------
+ drivers/tty/tty_jobctrl.c               | 183 ++++++++++-------------
+ drivers/tty/tty_ldisc.c                 |  35 ++---
+ drivers/tty/vt/vt_ioctl.c               |  50 +++----
+ include/linux/tty.h                     |  12 ++
+ security/apparmor/file.c                |  19 ++-
+ security/selinux/hooks.c                |  43 +++---
+ 17 files changed, 457 insertions(+), 597 deletions(-)
 
-[Severity: Medium]
-Does holding uart_port_lock_irqsave() across atmel_port->schedule_tx() mask
-hard interrupts for too long on DMA and PDC transmit paths?
+-- 
+2.56.1
 
-Unlike atmel_tasklet_rx_func(), which drops the outer lock to keep RX DMA
-and cache maintenance interruptible, atmel_tasklet_tx_func() now runs
-atmel_tx_dma() and atmel_tx_pdc() with local hard interrupts disabled.  On
-bulk transmits, that covers dmaengine_prep_slave_sg() (slab and dma_pool
-allocations in at_hdmac or channel-lock acquisition in at_xdmac),
-dma_sync_single_range_for_device() over up to UART_XMIT_SIZE bytes, and DMA
-submission.
-
-On single-core AT91/SAMA5 SoCs this regresses worst-case hard-IRQ latency on
-every bulk TX transfer and risks RX FIFO overruns on other active UARTs.
-
-[ ... ]
-
-> diff --git a/drivers/tty/serial/jsm/jsm_cls.c b/drivers/tty/serial/jsm/js=
-m_cls.c
-> index 6e40792f92cff..e8e90181504bb 100644
-> --- a/drivers/tty/serial/jsm/jsm_cls.c
-> +++ b/drivers/tty/serial/jsm/jsm_cls.c
-> @@ -571,7 +571,8 @@ static inline void cls_parse_isr(struct jsm_board *br=
-d, uint port)
->  			spin_lock_irqsave(&ch->ch_lock, flags);
->  			ch->ch_flags |=3D (CH_TX_FIFO_EMPTY | CH_TX_FIFO_LWM);
->  			spin_unlock_irqrestore(&ch->ch_lock, flags);
-> -			cls_copy_data_from_queue_to_uart(ch);
-> +			scoped_guard(uart_port_lock, &ch->uart_port)
-> +				cls_copy_data_from_queue_to_uart(ch);
->  		}
-> =20
->  		/*
-> @@ -581,7 +582,8 @@ static inline void cls_parse_isr(struct jsm_board *br=
-d, uint port)
->  		 */
-> =20
->  		/* Parse any modem signal changes */
-> -		cls_parse_modem(ch, readb(&ch->ch_cls_uart->msr));
-> +		scoped_guard(uart_port_lock, &ch->uart_port)
-> +			cls_parse_modem(ch, readb(&ch->ch_cls_uart->msr));
->  	}
->  }
-
-[Severity: Medium]
-Can cls_parse_isr() read ch->ch_cls_uart->msr outside ch->uart_port.lock
-and skip taking the lock when no modem status signals changed?
-
-Right now every RX and TX interrupt iteration acquires ch->uart_port.lock
-and performs the PCI MMIO readb(&ch->ch_cls_uart->msr) under it, and TX
-interrupts acquire and release ch->uart_port.lock twice per loop iteration.
-Because cls_intr() holds board-wide brd->bd_intr_lock across all ports on
-the card, the extra port-lock contention and MMIO latency under the lock
-stall servicing of other ports on the same board.
-
-Reading MSR first and only taking ch->uart_port.lock when modem status bits
-changed, as done in sb1250-duart.c and atmel_serial.c, would avoid both
-costs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-ser=
-ial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com?part=3D2
