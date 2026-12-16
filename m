@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406430;
-	b=kIBrjMIroM4l+v6IWXLWZcvSqMBFjjBhrK2Oy5n5K1T8FATMTvhwtXg+UmRJ9oLnnywE
-	 IJasUTi7UPFnIhaoBadjdDpQh46DGRv+SZJ4FpN1PsCkTtemsKkHTqYRUvzAQ0n0F2hNL
-	 BIaKLYEnLVMjBoOTUY3lu4zgq0WbQYjwZpez9zTn2AGxD981x49YNPOcJI0ECURnQnP7a
-	 kiLIGtEbx6nxhKfRSTHFSHLpZQb3e4KcuGLK5N1VwC9OyAOf0q5Hnoh7IsmpLkDIanWj0
-	 iUqrWh6LQfmirFiq0Uu1ymfNsYajhJ4ejDZ4ZTG4y9LU7FhG7HCCcgaoMMsyShLuQcQ==
+	t=1797406500;
+	b=CQYPjtWyymu1C4lK87kCoznZfedJkTZkkQa3J2ZpNiZvxYGp2jeMj4A6gpc2+U3hXELb
+	 dE0qKNk/trIhb63smC2rYuMRGoyFppoX6U/rClp34hmK0tEBHMaf/vdnyTRfSsnHQcaeN
+	 jf2SMnun0QUC+D8kDdMgiRPJraS3TIFJLfXVIlIhFzatQenKrEeMvI/R02e9r2LY1n02B
+	 pswC4bUFbA/R1dbkQmJBEB9K12CMKYPIWuQ4XjTR+UwuKyI2SGPJeio3oqoLySqOTJdCB
+	 ZTskwIoBAEwE7D1FYPUTVgPS/U33JAsxxmYjkQZJYdqbvG5/Gb1y0io3u26rW/+Hw4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406500;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WGbKG38FsiLh4cLKC4W2s1PNLfy97rDr5j2Ow/gfL1M=;
-	b=UWqTHEqKDddcp4qk7tkt2a9ZmlKA8uCaz+vXZcX+56tzlkfy9rZS/UlhWIB9qqFhoCWI
-	 t8Jukw/I6LYJ+Z4ZBrffToG+RHde+8s2s5wVM44oQxf+cBzFgGtEDXia+/Tx9jgw1+D8k
-	 wBT2yepsNgt4OHcb3vaxIouTU47PrtWXYR3qHg3qg3W6we7hRtc5yxnIFXUBdRCFY/bYO
-	 wnusqiPQ1O+oxlG0J2hAIsDcxchVAddoRHSgGsdorAvqDIlECJwPYEbqQu+Vw3gVzcqkE
-	 ru6ocPm82AVEFMeHHW0oKRHovmhRUwrshTNMQt3yFNgU53F34mcFBaBXFZIl5L3BO9Q==
+	bh=/R/f+fqZ8SqWme+/mabyTuXulJHUEj0ibwudIQTmi0Y=;
+	b=HfboGRlUGKKYDlt4GDexNBbRtoLGADqU4Eoe9YJLkEt5qKj4L2z5K6sXEPx30u3EjGs0
+	 DKdLcb6XakmWY6SK7EWNabtE81fIrjhpjMIsQ1iOdztFXdmLha8wsShS1a7FZyYuN/p7q
+	 rjkb2nopyxt4p8jDwrutbxgjtzPYG7XG/j1alvcODttsNS47TeuJ6Pce/TgWomG7aAAn1
+	 LixrsGJFSSjjnva42IaT1Cvsgv/MIVL1VHNIqsfhI7PP0D1ABuLnpHt7w8QBYCmxZAXAQ
+	 NDkt98deG0zg7BIOl0+P7xdzrEDyLboMmEP6ek1jibJWFcrQh5OsLbfh9T0tzYmbMRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lj7TqKXs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bRgKd1Mz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C52E606A31D
-	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 07:33:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991D6606A31D
+	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 07:35:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lj7TqKXs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B67471F00936;
-	Wed, 16 Dec 2026 07:33:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bRgKd1Mz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60D6C1F00936;
+	Wed, 16 Dec 2026 07:35:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406429;
-	bh=WGbKG38FsiLh4cLKC4W2s1PNLfy97rDr5j2Ow/gfL1M=;
+	s=k20260515; t=1797406500;
+	bh=/R/f+fqZ8SqWme+/mabyTuXulJHUEj0ibwudIQTmi0Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lj7TqKXs7oJnWlTQClDxgm9m25mBZ63Q/PzMZ0CSVOnxcHujmjNdUmYw+fbPDGG7Q
-	 Ry6BtfQSOXzvx20iQNLCUtc8A/Cln8+orw84R92+0LzihNNU8uBGg1f470MPB25YBd
-	 i2E8tfxWoPRcXRd5Q6dbSivxaqh8/aTmwaV5bE7XrLKRBgbC43OwitWl6SHXmDS5mS
-	 Aw6WEjP21kNc38dIxZeTsvgYVgnAvoRwSU+BVbfDSBFmi45zmK6LVxHSyKo1MO0vB0
-	 CGWfdaNq7aimuGCUlcUjx22BGU67mWspy+ZItOy4CWCr1TsSuQXXHYwNITH0zJ6KiZ
-	 jSNXQ6/3IfmyQ==
-Message-ID: <sashiko-outbox-272382@kernel.org>
+	b=bRgKd1MzZqWRoeM/pYexrdnBhbCY3/L+c6dWgYt+dkINN4lWSqW+snwUq0jwfK0sg
+	 ghk7XSrwXUAzXE8FRgCXip0usxPjdMWtEQ82ERhu0bFHEFSFuptmOiMPGuQfwYd422
+	 +l0l+4Xp7WC4aBKTzUPrRtPqQpTpT/AEQo6W5l7ZyLSAcOu4ywd/Jmc3rp4VoS1I2H
+	 XRCykCeHaLKlcH/AT6Zd2q4T8dreSx4AHp8Rq3itjrrvI500zNdeW/b6cak0d0vIWI
+	 uIHz7cu2joHZ9o5blyW9wsnEUAweTSO3NYE+B+Se0SYwbR+aLPWqqOF35MYoWl/ipj
+	 4B5VRdhfA4ghA==
+Message-ID: <sashiko-outbox-272387@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/5] serial: max310x: hold TX data until the software
- RTS send phase
+Subject: Re: [PATCH v3 5/5] serial: max310x: do not mark queued data as
+ sending during a reconfigure
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tapio Reijonen" <tapio.reijonen@vaisala.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261216-max310x-tx-fixes-v3-3-a4fd07b5a38c@vaisala.com>
+In-Reply-To: <20261216-max310x-tx-fixes-v3-5-a4fd07b5a38c@vaisala.com>
 References: <20261216-max310x-tx-fixes-v3-0-a4fd07b5a38c@vaisala.com>
- <20261216-max310x-tx-fixes-v3-3-a4fd07b5a38c@vaisala.com>
+ <20261216-max310x-tx-fixes-v3-5-a4fd07b5a38c@vaisala.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,126 +61,158 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 07:33:49 +0000
+Date: Wed, 16 Dec 2026 07:34:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] serial: max310x: max310x_restart_tx() strands or exposes
-  MAX310X_TX_OFF
-- [Medium] serial: max310x: TOCTOU race in max310x_handle_tx()
-  send-phase guard
+- [Medium] serial: max310x: max310x_break_ctl() can strand
+  TX_WAIT_BEFORE_SEND
+- [Medium] serial: max310x: adopted TX_WAIT_BEFORE_SEND stranded on HW
+  RTS switch
+- [Medium] serial: max310x: TOCTOU race in max310x_adopt_hw_tx() can
+  drop RTS mid-TX
+- [Low] serial: max310x: unlocked queued check in max310x_adopt_hw_tx()
 --
 
-commit a7309e7213a2d91015626aa2ac7d3584c83faf69
+commit 7af1cfc1b98864ef20a1a6a54851e7e73fbb2865
 Author: Tapio Reijonen <tapio.reijonen@vaisala.com>
 
-serial: max310x: hold TX data until the software RTS send phase
+serial: max310x: do not mark queued data as sending during a reconfigure
 
-This commit guards max310x_handle_tx() so it returns early when software
-RTS is active outside MAX310X_TX_SEND, and extracts max310x_restart_tx()
-to restart queued transmissions at the end of both max310x_set_termios()
-and max310x_rs_proc().
+This commit changes max310x_adopt_hw_tx() to enter
+MAX310X_TX_WAIT_BEFORE_SEND instead of MAX310X_TX_SEND when data is only
+queued in xmit_fifo and not yet in the chip FIFO, and skips adoption when
+TX is stopped.  It also updates max310x_restart_tx() to schedule rts_work
+or tx_work when an adopted software-RTS envelope has no remaining data to
+send.
 
 > diff --git a/drivers/tty/serial/max310x.c b/drivers/tty/serial/max310x.c
-> index 171f88797ebf8..41fe3c5211273 100644
+> index d62ec3c3b4d11..81a364e36957b 100644
 > --- a/drivers/tty/serial/max310x.c
 > +++ b/drivers/tty/serial/max310x.c
-> @@ -926,6 +926,17 @@ static void max310x_handle_tx(struct uart_port *port)
->  	struct max310x_one *one =3D to_max310x_port(port);
->  	struct tty_port *tport =3D &port->state->port;
-> =20
-> +	/*
-> +	 * Outside the send phase of a software envelope RTS is down, still
-> +	 * in its setup delay, or about to drop: a late TX-empty interrupt
-> +	 * must not push an XON/XOFF character or data out now. start_tx()
-> +	 * opens an envelope and max310x_tmr_tx() reschedules us at
-> +	 * MAX310X_TX_SEND.
-> +	 */
-> +	if (READ_ONCE(one->sw_rts_during_tx) &&
-> +	    READ_ONCE(one->tx_state) !=3D MAX310X_TX_SEND)
-> +		return;
-> +
->  	if (unlikely(port->x_char)) {
->  		max310x_port_write(port, MAX310X_THR_REG, port->x_char);
->  		port->icount.tx++;
-
-[Severity: Medium]
-Can max310x_handle_tx() still push data to the chip during a before-send
-setup delay because this check runs once without holding port->lock or
-port->mutex?
-
-Neither max310x_set_termios() nor max310x_rs_proc() flushes tx_work before
-reconfiguring RTS or calling max310x_restart_tx(), and max310x_handle_tx()
-sleeps on the SPI/I2C read of MAX310X_TXFIFOLVL_REG before peeking the
-xmit_fifo and calling max310x_batch_write():
-
-CPU0 (tx_work)                    CPU1 (tcsetattr)
-max310x_handle_tx()
-  entry guard passes
-  max310x_port_read(TXFIFOLVL)
-    (sleeps on SPI/I2C)
-                                  max310x_set_termios()
-                                    max310x_set_rts_ctl_params()
-                                    chip_tx_empty =3D true
-                                    max310x_restart_tx(one, true)
-                                      tx_state =3D MAX310X_TX_WAIT_BEFORE_S=
-END
-  kfifo_out_peek()
-  max310x_batch_write()           <-- pushes data during setup delay
-
-Without re-checking the state or serializing against tx_work, the write
-reaches the wire before the before-send delay expires (or after RTS has
-dropped if max310x_set_rts_ctl_params() arms the after-send hold), clipping
-the start of the frame.
+> @@ -1197,18 +1197,23 @@ static void max310x_set_mctrl(struct uart_port *p=
+ort, unsigned int mctrl)
 
 [ ... ]
 
-> @@ -1316,6 +1327,28 @@ static void max310x_set_rts_ctl_params(struct max3=
-10x_one *one)
->  			    MAX310X_IRDA_RTSINVERT_BIT, irda);
->  }
+>  static bool max310x_adopt_hw_tx(struct max310x_one *one)
+>  {
+>  	struct uart_port *port =3D &one->port;
+> +	bool chip_busy =3D max310x_port_read(port, MAX310X_TXFIFOLVL_REG);
+> +	bool queued =3D !kfifo_is_empty(&port->state->port.xmit_fifo) &&
+> +		      !uart_tx_stopped(port);
 > =20
-> +/*
-> + * A reconfigure is applied: restart a transmission that it left queued,=
- on
-> + * the path that is now configured. A send state without chip data has
-> + * nothing in flight: restart it as a fresh envelope so the before-send =
-delay
-> + * is honoured. start_tx() can drop and retake the lock through the uart=
-_port
-> + * API - callers must take it with uart_port_lock*(), not a spinlock gua=
-rd.
-> + */
-> +static void max310x_restart_tx(struct max310x_one *one, bool chip_tx_emp=
-ty)
-> +{
-> +	struct uart_port *port =3D &one->port;
-> +
-> +	lockdep_assert_held(&port->lock);
-> +
-> +	if (!port->x_char && (kfifo_is_empty(&port->state->port.xmit_fifo) ||
-> +			      uart_tx_stopped(port)))
-> +		return;
-> +
-> +	if (chip_tx_empty && READ_ONCE(one->tx_state) =3D=3D MAX310X_TX_SEND)
-> +		WRITE_ONCE(one->tx_state, MAX310X_TX_OFF);
-> +	max310x_start_tx(port);
-> +}
+> -	if (!max310x_port_read(port, MAX310X_TXFIFOLVL_REG) &&
+> -	    kfifo_is_empty(&port->state->port.xmit_fifo))
+> +	if (!chip_busy && !queued)
+>  		return false;
 
 [Severity: Medium]
-Does clearing one->tx_state to MAX310X_TX_OFF here strand the state machine
-or expose a transient idle state to rts_work?
+Can max310x_adopt_hw_tx() return false while max310x_handle_tx() is
+pushing bytes into the chip TX FIFO?
 
-When max310x_set_termios() calls max310x_restart_tx() while a prior
-TIOCSRS485 still has one->rs485_pending set, max310x_start_tx() returns
-early and leaves one->tx_state at MAX310X_TX_OFF.  A running rts_work or
-max310x_rs_proc() can then drop RTS while the last byte is shifting out.
+max310x_handle_tx() runs on tx_work without port->mutex and writes the
+chip FIFO before advancing xmit_fifo, without re-checking
+uart_tx_stopped() inside its loop.  Reading MAX310X_TXFIFOLVL_REG before
+checking xmit_fifo and uart_tx_stopped() creates a TOCTOU window:
 
-Even when rs485_pending is clear, writing MAX310X_TX_OFF before
-max310x_start_tx() moves to MAX310X_TX_WAIT_BEFORE_SEND opens a window
-where a lockless max310x_rts_work_proc() reader can see MAX310X_TX_OFF and
-deassert RTS mid-envelope.
+CPU0 (reconfigure)                CPU1 (tx_work)
+max310x_set_rts_ctl_params()      max310x_handle_tx()
+  max310x_adopt_hw_tx()             checks xmit_fifo / uart_tx_stopped
+    read TXFIFOLVL_REG -> 0         peeks bytes into one->tx_buf
+                                    max310x_batch_write() -> chip FIFO
+                                    uart_xmit_advance() -> kfifo empty
+    queued -> false, return false
+  max310x_rts_ctl(..., false)     <-- drops RTS mid-TX
+  disable MODE1.TRNSCVCTRL
+
+The same outcome happens if a flow-control stop sets uart_tx_stopped()
+after max310x_handle_tx() passes its initial check.  In either case,
+max310x_set_rts_ctl_params() deasserts RTS and disables auto-RTS while
+the bytes are still shifting out, truncating the RS-485 frame.
+
+>  	scoped_guard(spinlock_irqsave, &port->lock) {
+>  		if (one->tx_teardown)
+>  			return false;
+>  		if (READ_ONCE(one->tx_state) !=3D MAX310X_TX_OFF)
+>  			return true;
+> -		WRITE_ONCE(one->tx_state, MAX310X_TX_SEND);
+> +		WRITE_ONCE(one->tx_state, chip_busy ?
+> +			   MAX310X_TX_SEND : MAX310X_TX_WAIT_BEFORE_SEND);
+>  		one->cancel_tx_delay_tmr =3D false;
+>  	}
+
+[Severity: Low]
+Should queued be evaluated under port->lock instead of before the
+scoped_guard()?
+
+Reading xmit_fifo and uart_tx_stopped(port) unlocked is a data race with
+concurrent updates under port->lock.  If uart_flush_buffer() or a TX
+stop runs before port->lock is taken, max310x_adopt_hw_tx() still adopts
+into MAX310X_TX_WAIT_BEFORE_SEND and asserts RTS for an empty envelope.
+
+[Severity: Medium]
+Can max310x_break_ctl() strand tx_state in MAX310X_TX_WAIT_BEFORE_SEND
+with RTS stuck asserted?
+
+max310x_adopt_hw_tx() now enters MAX310X_TX_WAIT_BEFORE_SEND without
+scheduling rts_work or arming tx_delay_tmr, relying on the caller to
+invoke max310x_restart_tx().  Unlike max310x_set_termios() and
+max310x_rs_proc(), max310x_break_ctl() calls max310x_set_rts_ctl_params()
+when ending a break without calling max310x_restart_tx().
+
+If bytes are queued in xmit_fifo via uart_put_char() during a break on an
+idle software-timed RS-485 port, max310x_set_rts_ctl_params() adopts them
+into MAX310X_TX_WAIT_BEFORE_SEND, asserts RTS, and calls
+max310x_delayed_stop_tx(), which returns early outside MAX310X_TX_SEND.
+
+If the queue is flushed or TX is stopped before start_tx() runs, nothing
+unwinds the state and RTS stays asserted on the half-duplex bus until a
+later start_tx() or port close.
+
+[ ... ]
+
+> @@ -1351,8 +1357,19 @@ static void max310x_restart_tx(struct max310x_one =
+*one, bool chip_tx_empty)
+>  	lockdep_assert_held(&port->lock);
+> =20
+>  	if (!port->x_char && (kfifo_is_empty(&port->state->port.xmit_fifo) ||
+> -			      uart_tx_stopped(port)))
+> +			      uart_tx_stopped(port))) {
+> +		/*
+> +		 * An adopted envelope lost its data to a flush or a stop,
+> +		 * and nothing else ends it: let it run out.
+> +		 */
+> +		if (!READ_ONCE(one->sw_rts_during_tx))
+> +			return;
+> +		if (READ_ONCE(one->tx_state) =3D=3D MAX310X_TX_WAIT_BEFORE_SEND)
+> +			schedule_work(&one->rts_work);
+> +		else if (READ_ONCE(one->tx_state) =3D=3D MAX310X_TX_SEND)
+> +			schedule_work(&one->tx_work);
+>  		return;
+> +	}
+> =20
+>  	if (chip_tx_empty && READ_ONCE(one->tx_state) =3D=3D MAX310X_TX_SEND)
+>  		WRITE_ONCE(one->tx_state, MAX310X_TX_OFF);
+
+[Severity: Medium]
+Can switching back to hardware auto-RTS strand an adopted
+MAX310X_TX_WAIT_BEFORE_SEND state here?
+
+Suppose a TIOCSRS485 selecting software RTS sets rs485_pending and a
+write() queues data (max310x_start_tx() returns early).  If
+max310x_set_termios() runs before rs_work, it adopts the queued data
+into MAX310X_TX_WAIT_BEFORE_SEND while rs485_pending still blocks TX.
+
+If a second TIOCSRS485 switches back to hardware auto-RTS before rs_work
+runs, max310x_rs_proc() clears sw_rts_during_tx and calls
+max310x_restart_tx().  With sw_rts_during_tx false, neither branch nor
+max310x_delayed_stop_tx() clears MAX310X_TX_WAIT_BEFORE_SEND.
+
+tx_state then stays stranded in MAX310X_TX_WAIT_BEFORE_SEND with no
+worker or timer running; a later switch back to software RTS sees
+tx_state !=3D MAX310X_TX_OFF and spuriously asserts RTS on an idle bus.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-max310x-tx=
--fixes-v3-0-a4fd07b5a38c@vaisala.com?part=3D3
+-fixes-v3-0-a4fd07b5a38c@vaisala.com?part=3D5
