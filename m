@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409647;
-	b=lhOn3GEhPlQb+AG3De7yfA0JpaGtKUYqopsqWtYIbqFUplzNwxKBm8zO2I2d7oPzrWEk
-	 S9DpMMCaA17Opb3cjdwEwXzdsTkVryhp/UsWguUqGV1sJOuFVW/Hy2B/JY72bbN/TTtPS
-	 xOphxAbeDT0VkLOkJJZMbKTrTZ1FqaoTu17ptkYTV34RSM9t/vEkahpXk+GfXxEnTA+HS
-	 miqrsWSxQSBU3K5g1Gslgg5nc/1tiOsgkeqoe9puqqoM6aJfdr7J7NVNxq7oPm9vu3wtv
-	 4ravONhJO+l+z3iNiSwe1hJBoVXIakEkm1IqtUnxnP19J9IbpUhYhw/r2T8I32POpdQ==
+	t=1797409649;
+	b=xWO01HmA6VQnGNKfatB9RNwXCJ9aHC+ogysKScp0sg/2e/8rWlIReRNWU7X6fvvJk8r6
+	 LbAHWww/qo+XsXbQjnCSTau7LWhZkHr2xiUsVE+LVO0VY9f9LoT5H9MAM9oKfk85bwCim
+	 DIgF5Ci6DyFS+7xxbOuhyIgHVxD4hAJdbpJiJlqsOXTX0mR8s5liTd6Kifjfo3Nd0SLRo
+	 csa1fNcob50iw8vgCNcvTKhqxgf0lQhx2AC1/+Gyneo+uYQAUAUlhgFbMRUlnsDOv+m6A
+	 iF2qVU8FLbw81IPIEiGCzRXQ+X3O68qc9YG7zwW8l5VdedrBPDtoyqdb4PXl09sAEHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409649;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Em3sCqkoapUvBqXUj5nKtlSWaV0ltVBJhR1HE6iDr10=;
-	b=EvXHZVc+oRfUrhq9gaZ2YVWh0oj9xXf3i/aHu8rrDXxtTxrQuT05XKlc+DYslp7W4Auy
-	 c1HvJUTJr0UC9uGRXPIPUPxgtXRhtR4BOx9UYevERCmaO+Ai4xohJ0kZjoI762mIesidk
-	 BA9kU5o2ihfUzHy2GphNE75ODE/Z3NmSbMKAJSql4iH/RcqRCzqyAs4IJVjpKoSNIglwK
-	 9a/+jnmYgIcsnO050pn39I39pUTEAFl/KislGzkq2SVjqnA0r79NVH2UKHihftsxIpalg
-	 3HZg6hkFbj+YClQcj0F/Lf5Rw2gh7Ba4BPcy1jSKuGJ5VgJQMtQCUeHDp/y0mhO79ug==
+	bh=e7qOhhjYh8r8Lro87NtBWR7wI7TGQQ8C5Je0XRSjOt0=;
+	b=2ZYM2LBA4eSCtODPg8rEo45TFWWkytJWNAa2gEl6Op+Hk08IiEbIIFFfZc8gSi7rkY8F
+	 MiUwroxTZPVH90PcpiPzFaCXdq6TXREqd4nlmbgR7PsC47eLpZrh1rmrl/lB2nZsw3Een
+	 YkftsBsPf2mykZ9f8c5qc+m78hJrQzdHOwcIUQUbKm5Ei5ofRDdkd0rx+4KYlJXMYrstC
+	 gz6wDSe/HO9b52AyjImO0K53wiKkaQj7uKnuTyR55/zNhpEb4KJc1WPezpICVxuXExne1
+	 WY1qML6RsBiGnUMqsprKqJtEtXYvdmJXDot8w6AsAUMjwOwtLdA0C2rspdp4LN8wsXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5PI9RWJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOTEvXAO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F42606A31F
-	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 08:27:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7806606A31F;
+	Wed, 16 Dec 2026 08:27:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5PI9RWJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E639D1F01562;
-	Wed, 16 Dec 2026 08:27:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOTEvXAO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 626CE1F00936;
+	Wed, 16 Dec 2026 08:27:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409647;
-	bh=Em3sCqkoapUvBqXUj5nKtlSWaV0ltVBJhR1HE6iDr10=;
+	s=k20260515; t=1797409649;
+	bh=e7qOhhjYh8r8Lro87NtBWR7wI7TGQQ8C5Je0XRSjOt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M5PI9RWJDAbM5az3ozpgDKqN/ajhoZJlaQZ0+7IHdz/xZqWhzhMnkVHiHgk5PKt7j
-	 PpVNpifz9HCNH3K5Ta8P/hOsf6GKShqeoiPEljEh05idnkdt3aN1QHcE1akHHLuXB8
-	 imXvsTPyAmzqnqeXzGFvQM5nc6Jwbl23caKXgNIM34AuwLsyZWb2NjatQIDZW3ddzc
-	 mLkdTTNSK3TBKkFKHm6Nl17gXGbBKGMDM2OBUdEUsMQAmDOtVBNs6OI+4jMjxsNtim
-	 K9Juc52CT3on1mciCRGspikFhdAAW3WQatRQUp9MYcS0v4goQ5nDk2UDIiEyV5ACps
-	 nMtxrPSvA6X8A==
+	b=lOTEvXAOO+Llghk/KNJxPdmanDy0MHVC1+5TG7M/skL3TqxuzpeumkHbxjNF/dDKQ
+	 sUs1S1+F89dt3QYm5fYbKV2rWd+bfkrHEmw8a5wfp7A8UwhCb9wQDjJFlokJSpjAzX
+	 YAHo8IqJwpM3wliz70eC0Mkf1IHZgTPL2TFxWuA7CSpbjhMtK+O3PjIbcLt4M/hyNf
+	 WlmfXA2mIY++y/eUs9TQM7KOi0+4Ro1rgdiZyWr16kQqKZww5myCwY+q/f+FfIcMeu
+	 CJSx5oVMFvZWCPCqD4clsMThfEv2rVZKEv+9REqd/BcUZPU710sYSS1rE3cwjZn8Ft
+	 o/F9uJu0rebWw==
 From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: linux-serial@vger.kernel.org,
 	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>
-Subject: [PATCH 02/19] tty: serdev: use guard()s in ttyport_open()
-Date: Wed, 16 Dec 2026 09:27:04 +0100
-Message-ID: <53b7f072c1cef11c970e20a962728ea69badbd34.1797409533.git.jirislaby@kernel.org>
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 03/19] apparmor: use guard()s in revalidate_tty()
+Date: Wed, 16 Dec 2026 09:27:05 +0100
+Message-ID: <55475c07c812a94343d14a04ea45d642db1d7a10.1797409533.git.jirislaby@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797409533.git.jirislaby@kernel.org>
 References: <cover.1797409533.git.jirislaby@kernel.org>
@@ -61,86 +67,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since tty_kopen_finish() was introduced, the error paths of
-ttyport_open() no longer have to unlock the tty. The gotos are therefore
-needed only to unlock serport->lock.
+Use scoped_guard(tty_current) and guard(spinlock) in revalidate_tty()
+instead of get_current_tty()/tty_kref_put() and explicit
+spin_lock()/spin_unlock(). This simplifies the code by dropping the
+explicit NULL check, unlock and put, and turns the nested !list_empty()
+block into an early break.
 
-So switch to guard() for serport->lock and to scoped_guard() for
-serport->receive_lock (as ttyport_close() already does), return directly
-from the error paths, and do the tty release on tty_kopen_finish()
-failure inline. No functional change intended.
-
-The result is now much easier to follow.
+no_tty() is still called only after both the lock and the tty reference
+are dropped. drop_tty is converted to bool while at it.
 
 Assisted-by: LLM
 Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
-Cc: Markus Probst <markus.probst@posteo.de>
+Cc: John Johansen <john.johansen@canonical.com>
+Cc: Georgia Garcia <georgia.garcia@canonical.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: apparmor@lists.ubuntu.com
 ---
- drivers/tty/serdev/serdev-ttyport.c | 36 ++++++++++-------------------
- 1 file changed, 12 insertions(+), 24 deletions(-)
+Cc: linux-security-module@vger.kernel.org
+---
+ security/apparmor/file.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/tty/serdev/serdev-ttyport.c b/drivers/tty/serdev/serdev-ttyport.c
-index 69fe922f2e22..7b37860ed4dc 100644
---- a/drivers/tty/serdev/serdev-ttyport.c
-+++ b/drivers/tty/serdev/serdev-ttyport.c
-@@ -111,23 +111,22 @@ static int ttyport_open(struct serdev_controller *ctrl)
- 	if (!serport->tty_drv->ops->open || !serport->tty_drv->ops->close)
- 		return -ENODEV;
+diff --git a/security/apparmor/file.c b/security/apparmor/file.c
+index baca370ddfc0..2f22e82e7d64 100644
+--- a/security/apparmor/file.c
++++ b/security/apparmor/file.c
+@@ -679,15 +679,16 @@ int aa_file_perm(const char *op, const struct cred *subj_cred,
  
--	mutex_lock(&serport->lock);
-+	guard(mutex)(&serport->lock);
+ static void revalidate_tty(const struct cred *subj_cred, struct aa_label *label)
+ {
+-	struct tty_struct *tty;
+-	int drop_tty = 0;
++	bool drop_tty = false;
  
--	if (test_bit(SERPORT_ACTIVE, &serport->flags)) {
--		ret = -EALREADY;
--		goto err_flags_unlock;
--	}
-+	if (test_bit(SERPORT_ACTIVE, &serport->flags))
-+		return -EALREADY;
+-	tty = get_current_tty();
+-	if (!tty)
+-		return;
++	scoped_guard(tty_current) {
++		struct tty_struct *tty = scoped_current_tty();
++
++		guard(spinlock)(&tty->files_lock);
++
++		if (list_empty(&tty->tty_files))
++			break;
  
- 	tty = tty_init_dev(serport->tty_drv, serport->tty_idx);
--	if (IS_ERR(tty)) {
--		ret = PTR_ERR(tty);
--		goto err_flags_unlock;
--	}
-+	if (IS_ERR(tty))
-+		return PTR_ERR(tty);
- 	serport->tty = tty;
+-	spin_lock(&tty->files_lock);
+-	if (!list_empty(&tty->tty_files)) {
+ 		struct tty_file_private *file_priv;
+ 		struct file *file;
+ 		/* TODO: Revalidate access to controlling tty. */
+@@ -697,10 +698,8 @@ static void revalidate_tty(const struct cred *subj_cred, struct aa_label *label)
  
- 	ret = tty_kopen_finish(tty);
--	if (ret)
--		goto err_release;
-+	if (ret) {
-+		tty_release_struct(tty, serport->tty_idx);
-+		serport->tty = NULL;
-+		return ret;
-+	}
+ 		if (aa_file_perm(OP_INHERIT, subj_cred, label, file,
+ 				 MAY_READ | MAY_WRITE, IN_ATOMIC))
+-			drop_tty = 1;
++			drop_tty = true;
+ 	}
+-	spin_unlock(&tty->files_lock);
+-	tty_kref_put(tty);
  
- 	/* Bring the UART into a known 8 bits no parity hw fc state */
- 	ktermios = tty->termios;
-@@ -142,21 +141,10 @@ static int ttyport_open(struct serdev_controller *ctrl)
- 	ktermios.c_cflag |= CLOCAL;
- 	tty_set_termios(tty, &ktermios);
- 
--	mutex_lock(&serport->receive_lock);
--	set_bit(SERPORT_ACTIVE, &serport->flags);
--	mutex_unlock(&serport->receive_lock);
--
--	mutex_unlock(&serport->lock);
-+	scoped_guard(mutex, &serport->receive_lock)
-+		set_bit(SERPORT_ACTIVE, &serport->flags);
- 
- 	return 0;
--
--err_release:
--	tty_release_struct(tty, serport->tty_idx);
--	serport->tty = NULL;
--err_flags_unlock:
--	mutex_unlock(&serport->lock);
--
--	return ret;
- }
- 
- static bool ttyport_close(struct serdev_controller *ctrl)
+ 	if (drop_tty)
+ 		no_tty();
 -- 
 2.56.1
 
