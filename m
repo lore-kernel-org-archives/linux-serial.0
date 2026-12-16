@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409657;
-	b=dcpkYcBLguJYKYcIAITlhDsh7xl86g1N/P0K82wQeOnZXHl79mCZWMIahMaRO3l8EqhW
-	 YHmEa83eJnPC4y6LPIpgKA2EYDfOW6V7ABe15LgwxK+e/mo3H5EWBjelNXtEZsBikK2d3
-	 hnt1+fUsF/Wt/wRvHAgDPjaOxrsYt+VAW1sCSoIZYhmNGEwfsRWikoPjNAlYEJTH4qmQh
-	 mjUJ6i0qu2fDKlWkoh/TmT5SWF5MESr0Va6K+0O+SQKdhMkxIAAKFwC45NDMhYRMlPmEH
-	 6+z1ijWp1LMU9GWfrNqVwCM5OXyh6pMh7euxWyLVqWQdrurLRoXIaqi/BGPb7K1hdLg==
+	t=1797409658;
+	b=Pam3eCAHb2LtffSAO/DH0ZuEAXFSzdtRuyhF0t2fCeGsxVj5rZ34ljN+0fCxJx+XueuA
+	 tntySNKCxbnc2QYFvCtYB1dldlbmXi+TcXudQFMhVCdq25Fh1VQQkM2KqfgXEGJwzWBe/
+	 QHAH0r17f0b3IUEz8bBpCgSuQ5JnhiB6ZuxamDUiXtGrlZl1+VywmK74ENA9PFvmMQvX8
+	 Xl8uJC/ZK1lrN1CFuMNaaRBftv/zZI6KDq1V/1xLHxC4WrXkwpREVOO8h5Xqm0iOOWBw2
+	 RfzAcfbmU1qJCEjwsWC/s6OF1uBiaHpEY7tKLiMgf+/fQPK1fIlkzGCXR8KS/aXSZRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409658;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PcRGnKGb6t6ex8I4rljw9hxZdrYcnGyt2VjclgAAuCA=;
-	b=Ts/n+Ji8SujgWyx3iGzoVzrSGon5zz2FAvAUdOIp6LbxVdwSeHb7v9JSCb2AhmZyRmRi
-	 9D8AtnbtMUANTlQmaQXuv2l78XqrBcg6uwofuGJN3+bOnqGpVi/bVdBiZbueLrmsoqj93
-	 4ldXwlaNY5clvPeE9MH38Qe3Z6bv8JVZLd+HMmDUuInezbIpJUfyuCAgUpkEh1A/1HycY
-	 ejMNuLUePX1HcF+z2QbaIXppgqF6nNy8jBG4EUOFovDj3GR9JcOQYeNu/M1NWp+TX+uQz
-	 ZKCe9Dh63ZraRFSzCAFNAk0JVgysKRuz8F6pKijK2qFL50zdo6yOHGuYdo2wR+zORiA==
+	bh=zA55bJ8gT7iSthnn0DxwrYx0G/FWKKb0cbsabAFhLb8=;
+	b=HFooJjX9ZI4kL+Sprmxu5IDb9PSWdGtU7MT8WcWmr0HldlClP85Xvq8uNCEVqhOXyZcj
+	 VJyPwjs1spw7Rw69ahbK8ZxJl4T08RwBqOMP1n616tqzf1n3iypWXHY85A+Pdp/A1HXwm
+	 tYxu6vQfFc+H2N9Wn1+vE1qLbwTYaoG+N6cpXItPEqe9jSGRHXVFU/s9kqTxOKj+vOvse
+	 tqnhA8jxvrltlwWOMtCSlxVnU3VMOae2wHO2JBXSCZdk/CPjeO05JXw9BraAVxRHJiNOF
+	 np2C7s8WGc4yaF2mIRbVrLyuRrfEcbflf4pTiYn0hdmsC9A9EaEqBgI9EjfoGZbeGsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+prMP0X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOct0Z66;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2971606A683
-	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 08:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C97606A326
+	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 08:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+prMP0X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5D7C1F00936;
-	Wed, 16 Dec 2026 08:27:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOct0Z66
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 385D51F00936;
+	Wed, 16 Dec 2026 08:27:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409656;
-	bh=PcRGnKGb6t6ex8I4rljw9hxZdrYcnGyt2VjclgAAuCA=;
+	s=k20260515; t=1797409658;
+	bh=zA55bJ8gT7iSthnn0DxwrYx0G/FWKKb0cbsabAFhLb8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R+prMP0XKZ+K7kMo9ovQKdA2QSYRZAXr3RDAVtKWa5Ey2HvktrJzX5XoTcB4ppGQB
-	 HrhNu+KCFaZ80k4EFYNULNYOlTGUAuXGuQaj3OeILYJmD6evM035U1kyZKSvoXMtCj
-	 nfUkHIAHh1bOQD8cv89O8N358BQVZFyo2bVq/ZGJD1HeEeY2UTJ/6f2K+nU3tAnD0s
-	 tO8mQoP6VxNx0xoivTDKYVX1E6xW2O7JlHuEUADr0Eip68Z1JxkTdF2GZ7EDjp/4Yu
-	 PAWQYWzMNc+U9ptbevnDtrQI0d7a6xqmrC/CM55E3RQRvq85AqzE+D84wHcJ3i/scY
-	 3m/6ahHBYrfKQ==
+	b=EOct0Z66hpu/jQSl1qaj/fozEnXBkvmPQvJmokv4RvRLCHEQz86VovsE9+oSp9/nt
+	 mKb9xtcjtvu6eCiPYX828/S68aVJnd/h2wZRBfFPeaN0xJN8Bq+RzwLzVh1pNO2Dmr
+	 g39pz5REnIcFodY+Ii18tFGBGlIT+OqYDkTlba5Bz/JeBohsc7fWXIhsrihDeX8m27
+	 8VnHMEkwt00wDo5Uh1fT6e+at0Pviiqo5Tup1Q1/dNzB4tI/lDe8X/yBo49yPgPnsG
+	 3UrsbfS45/tbZm3c5XNLRMRc7TmqLM/WrYfrFnlktx031iTSVfi962p4cqvS7PqU/e
+	 B06fgu1/iR0/g==
 From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: linux-serial@vger.kernel.org,
 	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: [PATCH 08/19] tty: tty_io: use guard()s
-Date: Wed, 16 Dec 2026 09:27:10 +0100
-Message-ID: <3a8aa92d6ff28f414d1cf4bfdab36d04fdbd213f.1797409533.git.jirislaby@kernel.org>
+Subject: [PATCH 09/19] tty: tty_io: use guard() in tty_kopen()
+Date: Wed, 16 Dec 2026 09:27:11 +0100
+Message-ID: <86f269b6cd270a94e5060fb82cc76e6258aae579.1797409533.git.jirislaby@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797409533.git.jirislaby@kernel.org>
 References: <cover.1797409533.git.jirislaby@kernel.org>
@@ -60,186 +60,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Convert the explicit lock/unlock pairs of files_lock, redirect_lock,
-tty->ctrl.lock and tty_mutex to guard() and scoped_guard(). And use the
-tty_current class in tty_vhangup_self() instead of an open-coded
-get_current_tty()/tty_kref_put() pair.
+Use scoped_guard() for tty_mutex in tty_kopen(). This drops the explicit
+unlocks and the out label. The error paths now break out of the guarded
+block instead of jumping to the label.
 
-The locked regions are unchanged. guard() is used only where the unlock
-was the last statement of the function.
+tty_driver_kref_put() is still called without tty_mutex held, as
+before. And the early return on a failed driver lookup still does not
+put the driver, as there is no reference to put in that case.
 
 Assisted-by: LLM
 Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 ---
- drivers/tty/tty_io.c | 80 +++++++++++++++++++-------------------------
- 1 file changed, 34 insertions(+), 46 deletions(-)
+ drivers/tty/tty_io.c | 44 ++++++++++++++++++++++----------------------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 5cb8083dd188..2c4b665f86ff 100644
+index 2c4b665f86ff..3e5fa4646f88 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -200,9 +200,8 @@ void tty_add_file(struct tty_struct *tty, struct file *file)
- 	priv->tty = tty;
- 	priv->file = file;
- 
--	spin_lock(&tty->files_lock);
-+	guard(spinlock)(&tty->files_lock);
- 	list_add(&priv->list, &tty->tty_files);
--	spin_unlock(&tty->files_lock);
- }
- 
- /**
-@@ -226,9 +225,8 @@ static void tty_del_file(struct file *file)
- 	struct tty_file_private *priv = file->private_data;
- 	struct tty_struct *tty = priv->tty;
- 
--	spin_lock(&tty->files_lock);
--	list_del(&priv->list);
--	spin_unlock(&tty->files_lock);
-+	scoped_guard(spinlock, &tty->files_lock)
-+		list_del(&priv->list);
- 	tty_free_file(file);
- }
- 
-@@ -622,15 +620,15 @@ static void __tty_hangup(struct tty_struct *tty, int exit_session)
- 
- 	wake_up_interruptible(&tty->break_wait);
- 
--	spin_lock_irq(&tty->ctrl.lock);
--	clear_bit(TTY_THROTTLED, &tty->flags);
--	clear_bit(TTY_DO_WRITE_WAKEUP, &tty->flags);
--	put_pid(tty->ctrl.session);
--	put_pid(tty->ctrl.pgrp);
--	tty->ctrl.session = NULL;
--	tty->ctrl.pgrp = NULL;
--	tty->ctrl.pktstatus = 0;
--	spin_unlock_irq(&tty->ctrl.lock);
-+	scoped_guard(spinlock_irq, &tty->ctrl.lock) {
-+		clear_bit(TTY_THROTTLED, &tty->flags);
-+		clear_bit(TTY_DO_WRITE_WAKEUP, &tty->flags);
-+		put_pid(tty->ctrl.session);
-+		put_pid(tty->ctrl.pgrp);
-+		tty->ctrl.session = NULL;
-+		tty->ctrl.pgrp = NULL;
-+		tty->ctrl.pktstatus = 0;
-+	}
- 
- 	/*
- 	 * If one of the devices matches a console pointer, we
-@@ -702,13 +700,8 @@ EXPORT_SYMBOL(tty_vhangup);
-  */
- void tty_vhangup_self(void)
+@@ -1962,33 +1962,33 @@ static struct tty_struct *tty_kopen(dev_t device, int shared)
  {
--	struct tty_struct *tty;
--
--	tty = get_current_tty();
--	if (tty) {
--		tty_vhangup(tty);
--		tty_kref_put(tty);
+ 	struct tty_struct *tty;
+ 	struct tty_driver *driver;
+-	int index = -1;
+ 
+-	mutex_lock(&tty_mutex);
+-	driver = tty_lookup_driver(device, NULL, &index);
+-	if (IS_ERR(driver)) {
+-		mutex_unlock(&tty_mutex);
+-		return ERR_CAST(driver);
 -	}
-+	scoped_guard(tty_current)
-+		tty_vhangup(scoped_current_tty());
- }
++	scoped_guard(mutex, &tty_mutex) {
++		int index = -1;
  
- /**
-@@ -1081,10 +1074,9 @@ ssize_t redirected_tty_write(struct kiocb *iocb, struct iov_iter *iter)
- {
- 	struct file *p = NULL;
+-	/* check whether we're reopening an existing tty */
+-	tty = tty_driver_lookup_tty(driver, NULL, index);
+-	if (IS_ERR(tty) || shared)
+-		goto out;
++		driver = tty_lookup_driver(device, NULL, &index);
++		if (IS_ERR(driver))
++			return ERR_CAST(driver);
  
--	spin_lock(&redirect_lock);
--	if (redirect)
--		p = get_file(redirect);
--	spin_unlock(&redirect_lock);
-+	scoped_guard(spinlock, &redirect_lock)
-+		if (redirect)
-+			p = get_file(redirect);
- 
- 	/*
- 	 * We know the redirected tty is just another tty, we can
-@@ -1499,9 +1491,8 @@ static void release_one_tty(struct work_struct *work)
- 	tty_driver_kref_put(driver);
- 	module_put(owner);
- 
--	spin_lock(&tty->files_lock);
--	list_del_init(&tty->tty_files);
--	spin_unlock(&tty->files_lock);
-+	scoped_guard(spinlock, &tty->files_lock)
-+		list_del_init(&tty->tty_files);
- 
- 	put_pid(tty->ctrl.pgrp);
- 	put_pid(tty->ctrl.session);
-@@ -1633,10 +1624,9 @@ void tty_kclose(struct tty_struct *tty)
- 	 * The release_tty function takes care of the details of clearing
- 	 * the slots and preserving the termios structure.
- 	 */
--	mutex_lock(&tty_mutex);
-+	guard(mutex)(&tty_mutex);
- 	tty_port_set_kopened(tty->port, 0);
- 	release_tty(tty, tty->index);
--	mutex_unlock(&tty_mutex);
- }
- EXPORT_SYMBOL_GPL(tty_kclose);
- 
-@@ -1717,9 +1707,8 @@ void tty_release_struct(struct tty_struct *tty, int idx)
- 	 * The release_tty function takes care of the details of clearing
- 	 * the slots and preserving the termios structure.
- 	 */
--	mutex_lock(&tty_mutex);
-+	guard(mutex)(&tty_mutex);
- 	release_tty(tty, idx);
--	mutex_unlock(&tty_mutex);
- }
- EXPORT_SYMBOL_GPL(tty_release_struct);
- 
-@@ -2234,7 +2223,6 @@ static __poll_t tty_poll(struct file *filp, poll_table *wait)
- static int __tty_fasync(int fd, struct file *filp, int on)
- {
- 	struct tty_struct *tty = file_tty(filp);
--	unsigned long flags;
- 	int retval = 0;
- 
- 	if (tty_paranoia_check(tty, file_inode(filp), "tty_fasync"))
-@@ -2254,16 +2242,16 @@ static int __tty_fasync(int fd, struct file *filp, int on)
- 		enum pid_type type;
- 		struct pid *pid;
- 
--		spin_lock_irqsave(&tty->ctrl.lock, flags);
--		if (tty->ctrl.pgrp) {
--			pid = tty->ctrl.pgrp;
--			type = PIDTYPE_PGID;
--		} else {
--			pid = task_pid(current);
--			type = PIDTYPE_TGID;
-+		scoped_guard(spinlock_irqsave, &tty->ctrl.lock) {
-+			if (tty->ctrl.pgrp) {
-+				pid = tty->ctrl.pgrp;
-+				type = PIDTYPE_PGID;
-+			} else {
-+				pid = task_pid(current);
-+				type = PIDTYPE_TGID;
-+			}
-+			get_pid(pid);
- 		}
--		get_pid(pid);
--		spin_unlock_irqrestore(&tty->ctrl.lock, flags);
- 		__f_setown(filp, pid, type, 0);
- 		put_pid(pid);
- 		retval = 0;
-@@ -2411,10 +2399,10 @@ static int tioccons(struct file *file)
- 	if (file->f_op->write_iter == redirected_tty_write) {
- 		struct file *f;
- 
--		spin_lock(&redirect_lock);
--		f = redirect;
--		redirect = NULL;
--		spin_unlock(&redirect_lock);
-+		scoped_guard(spinlock, &redirect_lock) {
-+			f = redirect;
-+			redirect = NULL;
+-	if (tty) {
+-		/* drop kref from tty_driver_lookup_tty() */
+-		tty_kref_put(tty);
+-		tty = ERR_PTR(-EBUSY);
+-	} else { /* tty_init_dev returns tty with the tty_lock held */
+-		tty = tty_init_dev(driver, index);
+-		if (IS_ERR(tty))
+-			goto out;
+-		tty_port_set_kopened(tty->port, 1);
++		/* check whether we're reopening an existing tty */
++		tty = tty_driver_lookup_tty(driver, NULL, index);
++		if (IS_ERR(tty) || shared)
++			break;
++
++		if (tty) {
++			/* drop kref from tty_driver_lookup_tty() */
++			tty_kref_put(tty);
++			tty = ERR_PTR(-EBUSY);
++		} else { /* tty_init_dev returns tty with the tty_lock held */
++			tty = tty_init_dev(driver, index);
++			if (IS_ERR(tty))
++				break;
++			tty_port_set_kopened(tty->port, 1);
 +		}
- 		if (f)
- 			fput(f);
- 		return 0;
+ 	}
+-out:
+-	mutex_unlock(&tty_mutex);
++
+ 	tty_driver_kref_put(driver);
++
+ 	return tty;
+ }
+ 
 -- 
 2.56.1
 
