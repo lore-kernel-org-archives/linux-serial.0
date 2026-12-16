@@ -1,62 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422981;
-	b=p3fsp/gZBQW6rvpg9A5dVVbbnEdeU/hXhxYE45KbdclGc/BAZ7bg/8Zmz//bO6GFpdN1
-	 7pOcxKsyx2rg9j0aKh6Q5Rsy7BuclDZoJY+RuxGsGCfkhWDqyXviuQlQtKI7aOya2C2Vs
-	 h41QP0AdhW7ahmgQou77rmopysSWIZwPrf4yG3EdFP3KlCvdXGUR2eSomCtyZfo7YrBdz
-	 UrOlHVlZQWFiAgPhBt++Nlx9/uFSTrRKqTGwA8dpfVMay4cYaqDassl8ilbaC/7AmK2+c
-	 sCLOp9ifN1Qr5S5KVEoNGjrTuEQqPX1C9jk4HrqRsrjMw73m0P6vih4ho+khZuey4mg==
+	t=1797425562;
+	b=grtHSRP75vJ4VYKjSkrAis+zbbhPaKzOFXXcz6eaHWTlwnuTuyoEQWcJgYsywCnTVMLv
+	 calKktsekflTG2pEstEnNiqXbqskAMZrU7iUjXqCFX+W7BNTnz9KS8vwiuvCV3UHqxjZ6
+	 wbtHrXzl0saNtgcXOrbbnCyzKV6WdnP+vH/3B8ZIMvE1ZK7mQJuveDra9hwpKKj1JCdMX
+	 8Qf6/OPe+78tVzlwlwNlm3cdNdjmBto5eVGw/JrAJEWuDGVO4ypY84ZG6WXEx61APXwS5
+	 Ty9G4+1LdtVMTfyovOWjiZxLarOybekhF1TboiMqO4bjViRGF/dsu+4VqfGt3/3IOzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422981;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bKiTAdss/J2Qk0uJVbH9Huo4c/Oml29ia7h+wV64O/8=;
-	b=EfIdjCID93/swPYjNp6BKgfRWInNlc9B9Wo2NZQashaoO0wNQ/w2LPgZycOK5GYANr99
-	 0MVO6NQfhzOf0CDB/AapYaaDgHhyIm/hB0lQ4prVUva4EvzQ3tvcd75bSatfOq2Pe294v
-	 /4pN8AtnyrU7lZUMrPjm2XRyzs5/zjQfL/hqIOHrWWiRx/6Cvix9mLo4JQrG2bN3ehiO/
-	 +BfyowO5Y065w8GvTKq5G38A4uboW1K6wfk3JErlDsqUDhHxzIW5se5X8altfdw1kw/3R
-	 y9ZMxKzEjOVOdU4OqteOJ7LGyhGx0FXDNAVG6JuHc7NeuAEEn7zQ3nuDPLHQG5u8aXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425562;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xkFNfqgjdiJ4OAUAa3TvSk7USYYYdYgeP1OjKiCKzFY=;
+	b=fYIV0TgdSbAkRkNM9igYna283tT5LcYnvGKtvFdShjFJ4lpjavCEOl/VwAuSTGI7fa6f
+	 kKAmLVT1F3CGUrqk2yzOAodDrOXyHNBzBZ4vN32/nQ1vEEAFua0oW1BaG7VF2yKkzuEjH
+	 TFQ9dBHKEYMHZLMMNCZIJbJwtIj3/HNXgl2mbihJxuPyI440Jh3yf3p/eFHKcqiExvFki
+	 yIxhnUBQTP6hvPsnYYpgz4ResSTpaElyjRHjw84NtlUO0MsUnz3+FbqjHkDqjlmSTE0UJ
+	 FShuc38vu7v21KbkJ8YDll7iJLBvxWJ/87GtR5TsrF8VIuUgY4WXaM1WR0PEC4jvQuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oo25y3R4;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nDLGNR/r";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE13606A321;
-	Wed, 16 Dec 2026 12:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE13606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D43606A321;
+	Wed, 16 Dec 2026 12:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oo25y3R4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=bK
-	iTAdss/J2Qk0uJVbH9Huo4c/Oml29ia7h+wV64O/8=; b=oo25y3R4ofoSCzZIM7
-	kx1tP6ZKvmM/L3rETWBcqk+ckQ7SErsSWTsGXnNE5vFASPu/slrVJzlO9Fn4QCX8
-	zKfU9G69J84BOmLjcwF4itUSR7nsqo3XaZig+Hxr2NKXDWSfyRQF4WXC8Qez9nUl
-	ihe4OB90B89gF/6Qv77Iu2qMw=
-Received: from atx2 (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDnpDs7fyJrSwQ5MQ--.48211S2;
-	Wed, 16 Dec 2026 20:08:37 +0800 (CST)
-From: Xionggui Chen <evers_chen@163.com>
-To: jason.wessel@windriver.com,
-	danielt@kernel.org,
-	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org
-Cc: dianders@chromium.org,
-	kgdb-bugreport@lists.sourceforge.net,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	chenxionggui@lanxincomputing.com,
-	evers_chen@163.com
-Subject: [BUG] kgdboc: Intermittent GDB connection failures with nokgdbroundup
-Date: Wed, 16 Dec 2026 20:08:25 +0800
-Message-ID: <20261216120825.1396323-1-evers_chen@163.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDLGNR/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80C1A1F00936;
+	Wed, 16 Dec 2026 12:52:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797425562;
+	bh=xkFNfqgjdiJ4OAUAa3TvSk7USYYYdYgeP1OjKiCKzFY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nDLGNR/rRxUY6ew9rKDOPmrFKXkgYscZbjJiNw+XOWxYa733X15C1VjCElXP8wmqw
+	 TwcMHNoPwe7ZTlRp9LGsJf2iYcMw2ozS0PAsrykbkAlltv4MjT+Cliu3Lh976eD+YB
+	 2T6vA7VKtbTCXtj/htHfS8lYBAwRJvHJRUPjAYdc=
+Date: Wed, 16 Dec 2026 11:03:54 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
+	Raul E Rangel <rrangel@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ferry Toth <ftoth@exalondelft.nl>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Tony Lindgren <tony@atomide.com>,
+	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	John Keeping <jkeeping@inmusicbrands.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
+ DMA handling
+Message-ID: <2026121609-stinging-audio-9594@gregkh>
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -66,81 +73,49 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDnpDs7fyJrSwQ5MQ--.48211S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF47Aw4xXw1UCFW5XFW5ZFb_yoW8tFy5pF
-	Z3Kr4Iyr1DJr4rXFy2kw4qgFZ8JFy8JFW7tF1DWFWFvas8CFW8u3s5tFy0qay7GrWvqa1S
-	qFs0qr1rAF15AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pio5l5UUUUU=
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7AVUXmsif0VVEQAA3U
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayJPtwzHK0gRStfQ@ashevche-desk.local>
 
-Hi KGDB and serial maintainers,
+On Wed, Dec 16, 2026 at 10:45:43AM +0200, Andy Shevchenko wrote:
+> On Tue, Dec 15, 2026 at 07:26:37PM -0700, James Hilliard wrote:
+> > This series combines eight previously posted 8250 submissions and
+> > applies directly to tty-next.
+> > 
+> > Patches 1-5 prevent a reused port from calling the previous driver's
+> > divisor or RX trigger handlers and fix baud rate changes on busy
+> > DesignWare UARTs.
+> > 
+> > Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
+> > account for dropped input and fall back to PIO if DMA setup fails.
+> > 
+> > Patches 9-10 program the Renesas RZ/N1 UART with the length of the
+> > current DMA block, including when the transmit buffer wraps.
+> > 
+> > Patch 11 accounts for completed transfers and stops DMA callbacks
+> > from restarting a closing port. Patch 12 lets serial core shut down
+> > OMAP ports on removal so shutdown cannot race the first open.
+> > 
+> > Patches 13-15 keep software RS-485 direction changes in sync with
+> > the transmitter across timer expiry, DMA flushes and live changes
+> > to the port configuration.
+> > 
+> > Patch 16 blocks late TX starts during shutdown, honors the RS-485
+> > post-send delay and releases the transmit runtime PM reference.
+> 
+> It's already like 20 versions of this series and still counting...
+> You need to do something on your side to make sure one of them is
+> kinda stable. Before doing that there is no sense even look into
+> them.
+> 
+> FWIW, last 5+ version of the series I just dropped from my mailbox
+> without even looking into them (and yes, I was right to expect more
+> to come).
 
-I see intermittent GDB connection failures on unmodified Linux
-7.4-rc1 (6628e7d4c6b2) when ttyS0 is shared by the console and
-kgdboc. With nokgdbroundup, the outcome appears to depend on which
-CPU handles the UART interrupt relative to the CPU entering KGDB.
+Yeah, frankly I'm just ignoring these as it seems like nothing is being
+tested locally and they are using us for a CI service for some reason.
+Perhaps a LLM gone rogue?
 
-Environment
------------
+{sigh}
 
-QEMU 10.2.1, virt,aia=aplic-imsic, TCG, four RV64 CPUs, GDB 17.1.
-CONFIG_SMP, CONFIG_KGDB, CONFIG_KGDB_KDB, CONFIG_KGDB_SERIAL_CONSOLE
-and CONFIG_SERIAL_8250_CONSOLE are enabled. The host connects to the
-guest's 8250 UART through a Unix socket.
-
-Reproduction
-------------
-
-1. Boot with console=ttyS0 kgdboc=ttyS0,115200 nokgdbroundup.
-2. Find the ttyS0 IRQ in /proc/interrupts. In the guest, with IRQ
-   set to that number, run:
-
-       echo 0 > /proc/irq/$IRQ/smp_affinity_list
-       cat /proc/irq/$IRQ/effective_affinity_list
-       taskset 2 sh -c 'echo g > /proc/sysrq-trigger'
-
-3. Disconnect the serial client and attach GDB to the same UART:
-
-       set architecture riscv:rv64
-       set remotetimeout 3
-       set debug remote on
-       target remote /path/to/guest-serial.sock
-       p/x $pc
-       detach
-
-4. Repeat with the IRQ on CPU1 and taskset mask 1 (CPU0).
-   For controls, use the same CPU for both, or omit nokgdbroundup.
-
-Results
--------
-
-Four fresh boots per configuration, including the initial run.
-A pass required a clean handshake, a successful PC read, detach
-and a responsive guest shell.
-
-    Roundup   IRQ CPU   SysRq CPU   Failures / boots
-    disabled     0         1           3/4
-    disabled     1         0           4/4
-    disabled     0         0           0/4
-    disabled     1         1           0/4
-    enabled      0         1           0/4
-    enabled      1         0           0/4
-
-Some failing sessions showed unexpected characters during RSP
-negotiation. Examples include a bad checksum and a timeout followed
-by a register reply length mismatch (expected 264, got 288 bytes).
-
-The comment above kgdb_do_roundup warns of interference from other
-CPUs. The exact cause of the packet corruption is unconfirmed.
-These tests deliberately disabled roundup or used normal roundup.
-They did not simulate a CPU failing to respond to a roundup request.
-
-Is this an expected limitation of nokgdbroundup? Would it help to
-document the shared-console behavior and CPU affinity workaround,
-or should kgdboc provide exclusive access to the receive path while
-polling?
-
-Thanks,
-Xionggui Chen
-
+greg k-h
