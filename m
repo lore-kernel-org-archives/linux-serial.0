@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409272;
-	b=vaHfDhN6YEHugeuK349IgA0VGRKsgmAkoEjVeAdc764UgvqtTDnVK3eKjY+3YYnJm9rV
-	 tL5TlDBEyB/VyzvcdpO7rPfFN7pZrE3vJi4BZeEKxYRdtQMITqHw+igeNF/21bO9Dl4xu
-	 q+LfNUyTov62jSCRAhuycMiKzBepl/pS4rz1jYy04NOub+UQU5JU0drZFdDtYr0kOPKBg
-	 3qk2FPuTOibcC1wMacifyWELAHE0YSS+juHVv++V4kvHxzBYoX2+xtOJcr6ur0GIfptgj
-	 byRLBmOYrTnmPA5RDI72lydaFWXB/H+Npfaw7SV/zXHKQJRKPBytKeYualFM32fSrpA==
+	t=1797409469;
+	b=sCEm7DIipAZ4Ojx+RSncyKyJVn890wSJicm4Y/95aBgn/4WC4KU8wTeCinDkUYX0tnRv
+	 +68L3dq/5LnBlqbCV8KAgiyLIIaldlfDrFKRnDx62Ofck8h6LRHcfpEpPkDVGz7FCGlq6
+	 9Sg+61qhS6WYqkdXAA/GdU6QO1AymXQjRPpwMfBKeztM7R7EYWlgkcINwVD+/HPat6Ct3
+	 +GKcAFdpvRuIRfmGQKg4XpvT500FSH+RQpwqNkDgHps9NiGSQkQ6cI3nR+IQaOKxmBmdH
+	 XdO1OQVRVWoVqHcut/uyifmitu1+M7oQKNHtUzsWpPkEUAvfXcozlgsWzVv3jFhKapg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409469;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NCZYidoX+Bwra247ZqBtTYra1cSewrEwSYGwyjfwN9M=;
-	b=tRXtxPDgF0BL7FFAxLp7XRJQglTP+HUMS34uoYUIjMCjcDTEGUhTRVYErqmeFkeP17iT
-	 Op7mGKTrfWionrqA8uR3d5an3hZjAEPNnUc8tJwBYP5PBT3sgONQOcmTmVSYgAHCLt5mG
-	 AyYaX6YU1Od7xrTofgpwcsVKspPlJujUNDojm+K+l7rHD3g6I0j8oJ3FVmrhH/ttMEWv3
-	 EJpwE60232ixWymQ+phVhaGySU26pedW7UUfSgw60EPrHG9ao8kTI24FYckDk0ADphJyy
-	 jb/ZV4YQ5xP7NorlzYlIvKEzOi3OxCFMDx9NCtuVaVYKHXyfx/VgL2rjoNUfp49krkg==
+	bh=5M1k+kH0GHz/EB/jcYlC8hDYcXKorlNbUik/nNp9BHk=;
+	b=NhdEjXTg+lxU/ZRqDMr/aHmEhHPblovTuXXcjleS3eCNcCuyM+LleVTpkXKEo6GX/I7D
+	 XsDYA2qQOczBS0mN4M+2xEPmUXGeDmDS012c5U4gUL4lqBdwn1Y9wbqzY1Vrfamw/O4pD
+	 Nrl9vgUMnoGKgVZZr0NSYOKiLRK6AIkvE+U3dBzVWszTdG2pZjH6z1SKlas7gWzbujC6X
+	 Rzg+fiEBbosLmoCRlgxVAXEpOaLW9q41MpDE6TuyXUpKPfIOCYuqKdq/CeqrcXw1sC6NC
+	 mCuZnfyog8UYUW0eyiFXEQ4IS320EqNno6yIb/Q108tFbebDmlfkCfq4f51oGQlfrpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Js2F19ud;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGEzKJYO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C60606A31F;
-	Wed, 16 Dec 2026 08:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 566BE606A31F;
+	Wed, 16 Dec 2026 08:24:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Js2F19ud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4321F00936;
-	Wed, 16 Dec 2026 08:21:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGEzKJYO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7AA01F01562;
+	Wed, 16 Dec 2026 08:24:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409271;
-	bh=NCZYidoX+Bwra247ZqBtTYra1cSewrEwSYGwyjfwN9M=;
+	s=k20260515; t=1797409469;
+	bh=5M1k+kH0GHz/EB/jcYlC8hDYcXKorlNbUik/nNp9BHk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Js2F19udQ+2MH6azgeLL5NM8u+ik2DhiqrdqEsq0w498MSVnj32hkseLEdvz+HaRU
-	 jS/RDWmIf3jMUFXpcVVWIZyUmLgMZxLkGiSW15bSuuoc+l8d/gTHa+4TqYnvydf5WP
-	 rYOclkhAxLy8GPq/I/kD+mD9j9ya6m8cF0NS96dX4zx9rSOk350vHEKc3b6sByHp9D
-	 k4AqdVwqvnsAXp50pefv0pLMID//3N0Z8yexDtsPnl90byqeexKE6GR2fbAbXwl6gu
-	 y30ujMfvmGVdXV5Y8fuETKbJLAXqkT1QHO+IfkJBhSshvWAaPexWbOCQa1PQok87C5
-	 q3hs3lTvNAVEQ==
-Message-ID: <sashiko-outbox-272482@kernel.org>
+	b=UGEzKJYOUHI8xaK9WPSReuiHU3iDh9XjEdpXQx+r+xB4qqOxvP7RT+BfMSKEPJUxY
+	 qaNrscA+sj/T7sZl6tPnBNE0xXBLxLIUFR+j6EBL+2ARiOSRc8fg70z+AORxa9cqtG
+	 NMcE6tHdT+o64gq0RhqNlg/lUZvPlL+Kxatbc2YSAw5OGnx8RdwBUTPT4cRemewp1O
+	 /m4P3Jhdce4TUW9C9s4lfZ29g26lHEJhPRr0gHR36SkTS0PsSPLDGXDktmkqD12N9K
+	 tK4ab0K2cV+6uPZGbY4IlD/ZIpD65yGfbVVYTDM6pCaHIwBHbx1NhzSj7UUhCwgcPr
+	 9YOSlqjliTqLQ==
+Message-ID: <sashiko-outbox-272496@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 5/9] serial: core: allow drivers to reserve flushed
- transmit storage
+Subject: Re: [PATCH v17 6/9] serial: 8250: drain canceled TX DMA before
+ reusing its buffer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-5-24b663105f8d@gmail.com>
+In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-6-24b663105f8d@gmail.com>
 References: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
- <20261215-submit-serial-8250-dma-cancel-v1-v17-5-24b663105f8d@gmail.com>
+ <20261215-submit-serial-8250-dma-cancel-v1-v17-6-24b663105f8d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,79 +61,67 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:21:11 +0000
+Date: Wed, 16 Dec 2026 08:24:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] serial: core: spurious runtime PM wakeups in
-  uart_handle_cts_change()
+- [Medium] serial: 8250: full-buffer DMA sync moved inside IRQ-off port
+  lock
 --
 
-commit bb58f66f1a0b31535e714db69600dc0d3fc4cc63
+commit afc6a47205c1ac663da17da72616f55eda7a48b8
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: core: allow drivers to reserve flushed transmit storage
+serial: 8250: drain canceled TX DMA before reusing its buffer
 
-This commit adds uart_xmit_block() and uart_xmit_unblock() so serial
-drivers can reserve flushed transmit FIFO storage until asynchronous DMA
-transfers retire, while serial core tracks port TX readiness separately
-and gates writes, wakeups, and TX starts accordingly.
+This commit reserves the flushed TX FIFO through serial core and uses the
+flush worker on all DMA ports to synchronize canceled TX DMA before reusing
+the buffer.  It also syncs only occupied scatterlist ranges on submission
+and moves the completion sync inside the port lock.
 
-> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
-_core.c
-> index 86dcb66e64adf..b626b65a3cee0 100644
-> --- a/drivers/tty/serial/serial_core.c
-> +++ b/drivers/tty/serial/serial_core.c
-
-[ ... ]
-
-> @@ -168,6 +238,18 @@ static void __uart_start(struct uart_state *state)
->  	uart_port_start_tx(port);
->  }
+> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
+/8250_dma.c
+> index d031848f23ea7..18c7f53eba655 100644
+> --- a/drivers/tty/serial/8250/8250_dma.c
+> +++ b/drivers/tty/serial/8250/8250_dma.c
+> @@ -13,27 +13,48 @@
 > =20
-> +static void uart_restart_tx(struct uart_state *state)
-> +{
-> +	struct uart_port *port =3D state->uart_port;
-> +
-> +	if (!port || port->flags & UPF_DEAD)
-> +		return;
-> +
-> +	/* A pending XON/XOFF may restart TX even if the FIFO is stopped. */
-> +	if (port->x_char || !uart_tx_stopped(port))
-> +		uart_port_start_tx(port);
-> +}
-> +
-
-[ ... ]
-
-> @@ -3623,7 +3718,7 @@ void uart_handle_cts_change(struct uart_port *uport=
-, bool active)
->  		if (uport->hw_stopped) {
->  			if (active) {
->  				uport->hw_stopped =3D false;
-> -				uport->ops->start_tx(uport);
-> +				uart_restart_tx(uport->state);
->  				uart_write_wakeup(uport);
->  			}
->  		} else {
+>  void serial8250_tx_dma_callback(void *param)
+>  {
+> -	struct uart_8250_port	*p =3D param;
+> -	struct uart_8250_dma	*dma =3D p->dma;
+> -
+> -	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_=
+addr,
+> -				UART_XMIT_SIZE, DMA_TO_DEVICE);
+> +	struct uart_8250_port *p =3D param;
+> +	struct uart_8250_dma *dma =3D p->dma;
+> =20
+>  	guard(uart_port_lock_irqsave)(&p->port);
+> =20
+> -	if (dma->tx_terminating)
+> +	if (dma->tx_terminating || !dma->tx_running)
+>  		return;
+> =20
+> +	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_=
+addr,
+> +				UART_XMIT_SIZE, DMA_TO_DEVICE);
 
 [Severity: Medium]
-Can this trigger spurious runtime PM resumes when CTS goes active on an
-idle port?
+Does moving this full 4 KiB UART_XMIT_SIZE dma_sync_single_for_cpu() inside
+uart_port_lock_irqsave() extend IRQ-disabled hold time of p->port.lock on
+every TX DMA completion?
 
-Neither uart_handle_cts_change() nor uart_restart_tx() checks whether
-x_char is set or xmit_fifo is non-empty before calling
-uart_port_start_tx(), unlike uart_startup().  Previously, ops->start_tx()
-let drivers such as 8250 return early on an empty FIFO without PM calls.
+On non-coherent platforms (such as non-coherent IOMMU devices, PowerPC, or
+PA-RISC), dma_sync_single_for_cpu() walks IOMMU page tables or flushes the
+full 4 KiB D-cache range even for DMA_TO_DEVICE.  Holding p->port.lock with
+IRQs disabled across that work delays RX interrupts and risks RX overruns.
 
-When CTS rises on an idle port using software-assisted CTS flow control
-(such as via mctrl_gpio_irq_handle()), uart_port_start_tx() now runs
-pm_runtime_get() and pm_runtime_put_autosuspend() in hardirq context
-under uport->lock, waking the port or resetting its autosuspend timer.
-
-Checking uport->x_char || !kfifo_is_empty(&uport->state->port.xmit_fifo)
-before calling uart_port_start_tx() would avoid this.
+Since serial8250_tx_dma_sync_buffer() now syncs only the occupied ranges on
+submission, and uart_xmit_advance() has not yet moved xmit_fifo on the
+normal !dma->tx_flushed path, could this sync only the transferred
+dma->tx_size bytes with dma_sync_single_range_for_cpu()?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-ser=
-ial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com?part=3D5
+ial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com?part=3D6
