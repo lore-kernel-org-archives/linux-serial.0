@@ -1,50 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406505;
-	b=CmDVPCOEJS5z2ngzDwZVBmJSlEkR1qwI9ZWTSd7QkdB0kZdDd5lyGZvGMPEYwPpna87u
-	 V+NkjTr1dPCxWgVVqe4HjVYHPBJPP6IR3W1G5EmzyewbqcfHhFdxpWF4ige4dMK+ePwLL
-	 gEVxQb08P/YGCpR7Ux9mEtmS75hFmDq1A/2FtNwaLm9KP3McVpeLJUfAgbaw24NUSpTKW
-	 4J/s/dG71C8zb9Jf1VK0yrVlUzEAB0FpPIY2rvaMCQCQLQX82pcht56bZ/vtpWDgFop0I
-	 XDtlggACA6MwDkIBNfIpxBS/UtaTlSPpx6K+xGitPWUsHQWQh4QRrH8PVHH8n1lmEPw==
+	t=1797406507;
+	b=k3IZBI3dxyN4PzYJLUg9AG26sw5GwCAf3bgLvDnW7xFw0VDj3HzFFxbZ/AH36G649cE7
+	 gBkaFb/dcluJdIRTLjC++by9mmJHCeU7cs9vPOlgiRKCbWeQ/SKLJnMPajcAOxhJ/VXnA
+	 DB5XoqsbN9nWAMkdnwQ2aoBu0wxagRrV46XGzLAWJMrmuGU1kzJGm0B1qFxUE4bTvjE2u
+	 +JeP2G1lGaPt+/tUCLeq8WWhE8/1UqqvEBeaZbX9Md3VZ+iV+AdWel8pfzKd7x6G6mWx2
+	 kdJ+4xmTYR1FFiRHtOf1EkNPJfecjSmcWNhoI/a79opp6i+GTK++tfkNFQNY7GRBB+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406505;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qLg2wJ0+U9t6ZXl3NQ6rXcyBkO95vvLyj+CCQ1fFud4=;
-	b=XyGjaiptwWIUj0KFNkV+Z6GGSep09ZYDIWWPswZd3XF3c4WesyyGWGHceoI9HzB9MhqO
-	 Fu/tRp/kMIwUH3MoAy+zcNZQsEzHrcZVnJu2EElzznkIZN7g6a0GVqbVTTUeZo3LYMPhc
-	 LH6wr0nS/bYvAtmck5s3IwHfbMxxh4TK4KE4kRbXPqMQXFG6X/Hg8pUMmhIG3LhIJT0Xg
-	 +tblx0lHOXbEQz1jV09/z7qWiuwE5BdgAdR75q2hnu2pUT2WhirC0MUAkjwRPxxDtlDNq
-	 kUzilH/EO/x1RAXUljgye1CxnLHa8OhgD4bk7sQ+ILD++KOyPSGXqHgdQBoKSEeSesw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406507;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8sXkiz4Anybjc1mUOJuW39E2y4JMObMdKDJuToMHn5U=;
+	b=DT7i7ObrJuhJ0ryV25f3JUp5CK5SQvqABvNB2hgpLi0j99kD3yyjR/gmC6kNOha60MPo
+	 qWlHZbmzaDEuvCKl+t72r+QBqhn1dmtoHozIj3BVeQoYOeyJm9dSAw8gUYYkaaf+v3fXT
+	 CR7tJPeH25y9sG48+I+Wj3mqGnzGmt7O74P4AM9NI+Retq/xtqcVlHLYB3+BCi9Yy1f98
+	 5EA2vxEqa/3JoioeilWj0clDLgXY+8c/Hqx5NtGxdacgMyTiX4bbCQERi5Cq6U3V+zcYw
+	 2ZC4yIhT4x3TBZ1/LPYz4XYAeiUg2Jnx6fvc1nyl/WSSiWlb/IE1pyOYlo4J7bWPZ9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UOSeZQ+2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlk9BFg8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CC0606A31D;
-	Wed, 16 Dec 2026 07:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C261606A31D
+	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 07:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UOSeZQ+2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7914A1F00936;
-	Wed, 16 Dec 2026 07:35:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797406505;
-	bh=qLg2wJ0+U9t6ZXl3NQ6rXcyBkO95vvLyj+CCQ1fFud4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UOSeZQ+2xu3ZXTqrVe1vEeA48inc4ZvHe1AT0HhXijMwf8zuE0Aw1iAx/XSKmTCu7
-	 dpzKFeSjlCM95eqOS586HM/D0S5mrwls1qLC3PoRzl7tlYtBdfiCnqzh6cfHWdOB15
-	 lVe9UZrIXEHNIjV3pGslclEpJiN5imNhCwDkYKV4=
-Date: Wed, 16 Dec 2026 08:33:26 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: kernel test robot <lkp@intel.com>
-Cc: Jens Axboe <axboe@kernel.dk>, oe-kbuild-all@lists.linux.dev,
-	linux-serial@vger.kernel.org
-Subject: Re: [tty:tty-testing 66/71] drivers/tty/n_hdlc.c:544:21: error:
- 'file' undeclared
-Message-ID: <2026121612-italics-colonial-8e39@gregkh>
-References: <20261215145420.JNOhxbB4-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlk9BFg8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24E131F01565;
+	Wed, 16 Dec 2026 07:35:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797406507;
+	bh=8sXkiz4Anybjc1mUOJuW39E2y4JMObMdKDJuToMHn5U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nlk9BFg8u8Yi18aF8ivkBQ2oXjEDunX4aYrUTCi/8SdzvcNeTBD9AAw2xAsapB0qp
+	 MxYO7qMYrYmUgYhHtASUDvT+nl76GFzQT/f33RglwJlrva1YSFHFNkj0SzteigYqO5
+	 8Lnl8FE30TGNuIf18TlFWh/OkC89PUNFzbupm3NoEqXk2Bg3rNXfx/rtnzsgLpX/NW
+	 BqHpsl7UyepnR1ax9MIX4xIw5ewMm0I9aS1yAv3hypN+S2zStFyajcIxQSVmkN2bp1
+	 YwDz53gMu3cAsDw4ZPOAXB2V4fQx+vAr53gGbTkkVJlypaUnWMSvWg+o+NxIg0ETpI
+	 GsMgSeCZIDd9A==
+Message-ID: <sashiko-outbox-272388@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 0/5] serial: max310x: transmit path fixes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tapio Reijonen" <tapio.reijonen@vaisala.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261216-max310x-tx-fixes-v3-0-a4fd07b5a38c@vaisala.com>
+References: <20261216-max310x-tx-fixes-v3-0-a4fd07b5a38c@vaisala.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -54,34 +59,18 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215145420.JNOhxbB4-lkp@intel.com>
+Date: Wed, 16 Dec 2026 07:35:06 +0000
 
-On Tue, Dec 15, 2026 at 03:03:53PM +0100, kernel test robot wrote:
-> Hi Jens,
-> 
-> FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
-> 
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-testing
-> head:   8d0b3aabe3bd59d4ae740b8f8f3687cf2564aa48
-> commit: ad3ec6df4b89359fd0b6577f6eaae6a4a12b8ed2 [66/71] tty: pass the kiocb to the line discipline read and write ops
-> config: sparc-randconfig-2200-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215145420.JNOhxbB4-lkp@intel.com/config)
-> compiler: sparc64-linux-gcc (GCC) 8.5.0
-> smatch: v0.5.0-9187-g5189e3fb
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215145420.JNOhxbB4-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261215145420.JNOhxbB4-lkp@intel.com/
-> 
-> All errors (new ones prefixed by >>):
-> 
->    drivers/tty/n_hdlc.c: In function 'n_hdlc_tty_write':
-> >> drivers/tty/n_hdlc.c:544:21: error: 'file' undeclared (first use in this function)
->       if (tty_hung_up_p(file)) {
->                         ^~~~
->    drivers/tty/n_hdlc.c:544:21: note: each undeclared identifier is reported only once for each function it appears in
+Sashiko has finished reviewing this 5-patch series:
 
-Yeah, this is a real breakage, let me go fix it up...
+- Patches 1, 2, and 4: no issues found.
+- Patch 3 ("serial: max310x: hold TX data until the software RTS..."): 2
+  potential issues (2 Medium)
+- Patch 5 ("serial: max310x: do not mark queued data as sending..."): 4
+  potential issues (3 Medium, 1 Low)
+
+Detailed reviews have been sent as separate replies to patches 3 and 5.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-max310x-tx=
+-fixes-v3-0-a4fd07b5a38c@vaisala.com
