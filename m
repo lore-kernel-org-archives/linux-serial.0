@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409651;
-	b=NUjpJ1GC+7g7GapuySiU8dvV2A//Ck6c6EtlAMBHfQWXkPkDn3KSuPxj5kUqJn0Gpuom
-	 NfplI8/Ta+7VDhAJom5EH+yFdQvj1UvdUglf61G5oJ1OHGYPyJQILgX4bTOYtHZAX9cZs
-	 0M3Mf/RYvBHaqTEnWstuwYEHBPTVpiEFOPuOC/u9n1K4fW3GC0lZXs/zOTLaYnQVy0O5c
-	 pBkGodzDKPZkwAgB+63h1+Q1jCdGXwMEIGyegknwGVIPyJt/JVoYzJ1bxIifyrNlvgaPT
-	 1ljSSlJ9uiVmLXJF9Koz6+7l10ZBHEjClLxsdkGdvUoJ928oj8PpwRMidzA/eQ4Z/7A==
+	t=1797409652;
+	b=c9wKmTjziYZAeZumiYYcIe+kPMB4GaAWmsq4TONBcrDiKHFzPvzJjPb5kJ86FaQKnfsz
+	 NZHX1rvCBxha4e4k5RMY7BSk0HIBksZa2oJmtuNRmVbXQE0bduaytc7JdLZ/gOBkUZA/9
+	 GWlEKamuRD7Fw0VD03ICh5qBKtovl9mMbG4mSQBYHCwM5u2+ZXAMJNA+Jcy0RmsB9+ozN
+	 fVMnGMiL4ICY1L1QxBlDNdOCg4KsYoDd4rE2hzk6+THPDb6cf2rdkJ8Chew66TgWgGe36
+	 i5LTdEtLJewQZ1g49REruDOwLwx5rVCwJddudH/bbsWQ5IvhYRJXsXrRc0ki2CKAKqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=swzWQ+fGVldIN6vKZGdcXkNRDAtWIfYQFLJHOwZQAf0=;
-	b=HQl07jR3IKmhrPWeAIZnI/CCEjpBSzkx2OYHBNHcXFjZHoLoj/+uik7/FAIUd4ueph9M
-	 wKgy8IBu/64ddPuhHFBK3VChZZv9YfS1mry6TlJ0iPZqG4iDr04fyfCpSwF4If8dv8fi8
-	 0Z25htEkZg5qp/j78PcPkYix+/U6a1p4pvtbZfwTFo6OKxa6vzblQ3yoFHSXEmR7fA27u
-	 ilyDVgL03jEkmpPWHH3Mr/o4Ng0cJ70ytj1sGNlE/vBvbzgKlaMzoAeoPxARY51ckkDnW
-	 qenOp3KTwXwU03udpcylMpLHC7pjtpTyra+mvTjD4LM+gHObLjffnKYSlD9okKbeOww==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=NlNiolTE79hJbnSlRl/ynP4ZAUs9XB7Fo/ycNbXGVIY=;
+	b=4bCAfRvLBk8y+CMBjPzi7SQRIXhMlXcMCFAvsLOiDVb9c6BFajFQ5xb/yfFT7b2YIUaX
+	 qbDbF4tbXwJ1Z5B4gj8RJ0l0yBnDPslU6TszhmZbllE/lDDPO/scOPYkVQtvid0QCciLH
+	 aPKvA16A0l2Cb8D/0Bnj4lgLruoZylbu5wyzdp/paffYLjJt2mOPnlQFfXEdUZsOus1+0
+	 ILPc3bS8Jluke0V1+oKiRYO1S4g7vbyxqFHXB28PX4mRTV2g/1iaABvVTGLAC8Cp7E+6F
+	 2G17QpjlHwpSSG+/TbYJuaMqqv8txI9WHdogl/1po9CqL0uLtimsPoBNCVOE0nOucZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFeWa05h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaceWtpf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDA5606A326;
-	Wed, 16 Dec 2026 08:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCFA2606A320
+	for <linux-serial@vger.kernel.org>; Wed, 16 Dec 2026 08:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFeWa05h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04601F01565;
-	Wed, 16 Dec 2026 08:27:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaceWtpf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE6201F0156C;
+	Wed, 16 Dec 2026 08:27:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409651;
-	bh=swzWQ+fGVldIN6vKZGdcXkNRDAtWIfYQFLJHOwZQAf0=;
+	s=k20260515; t=1797409652;
+	bh=NlNiolTE79hJbnSlRl/ynP4ZAUs9XB7Fo/ycNbXGVIY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MFeWa05hqDgmcM4Pg5ZxtamC9ZiQAawYBUNYt/9SVgHXlOMYr4sSOv0/xKFkrclHj
-	 hTN/X+ZzGvPii3CqClHMk9zFm+NIYz0vX4q4jKyGdmM7Xya/IZAXft6zHvt8DtlaO+
-	 3LGhdvzU5RHyHAMAwxJJVyb1xsLHAC1Npkk6iIfmeygzWpu6o7GHln76hEa/nAnn6r
-	 GQ+T3V1pzEcDACcsdw9J8mcRooJOT2EvEFfLC5BteV7rn2P+zzJXRELu9Ed6kyXyHe
-	 C5J0FCdO4S5lGbGfy3VvxPPe/TzJOwFJwEqBoIfNnc6Yiqk9bG6IIhQR+ai6Z4piE/
-	 7Z/GotFtYA8Tw==
+	b=OaceWtpfCWCbXdjGGxLNaABwjwHC3VQ0Sgjzmi30Ve0PZIzKg4qGXwMHLzCnH7Jnc
+	 ChXgqhno/viY7O6mWBCPymgU8A8vvrCOE6SHFOxmsI5JCeCg8nS5PnYtWmteeJ1kkC
+	 ciSRH5vO+MVbVfV1chFPqlp7lJDnT6L9sNRUC4VMEQeUZ4YFFZrDEKq4A2Xg0Q56Gm
+	 jzbKhdSgV5ch8qarUdcz7cqL65EOkeKlZ6nx1D51id89euncsoG/FlhEKX3Bs28L/2
+	 XOYE+EdJP3N6gpCsSmNCdh5HbhkRebY0DlslJQYXCTx7vfnmxGN2vKz1rRJbW8maje
+	 H97oSp4PaK6Jg==
 From: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: linux-serial@vger.kernel.org,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	selinux@vger.kernel.org
-Subject: [PATCH 04/19] selinux: use guard()s in flush_unauthorized_files()
-Date: Wed, 16 Dec 2026 09:27:06 +0100
-Message-ID: <80b46b5ea00ce2037d77b40ee2e355d3247caf0c.1797409533.git.jirislaby@kernel.org>
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Subject: [PATCH 05/19] tty: audit: use guard()s
+Date: Wed, 16 Dec 2026 09:27:07 +0100
+Message-ID: <cd2fad7b6aa54f9a4476006db55e7e3a64e76f8a.1797409533.git.jirislaby@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1797409533.git.jirislaby@kernel.org>
 References: <cover.1797409533.git.jirislaby@kernel.org>
@@ -63,87 +58,50 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use scoped_guard(tty_current) and guard(spinlock) in
-flush_unauthorized_files() instead of get_current_tty()/tty_kref_put()
-and explicit spin_lock()/spin_unlock(). This simplifies the code by
-dropping the explicit unlock and put and one level of indentation, as
-the !list_empty() block becomes an early break.
-
-no_tty() is still called only after both the lock and the tty reference
-are dropped. drop_tty is converted to bool and the comment is
-reformatted to the usual kernel style while at it.
+Use guard(mutex) for buf->mutex in tty_audit_push() and
+tty_audit_add_data(). This drops the explicit mutex_unlock() calls. The
+locked regions are unchanged, as the unlock was the last statement of
+its scope in both cases.
 
 Assisted-by: LLM
 Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: "Ondrej Mosnáček" <omosnacek@gmail.com>
 ---
-Cc: selinux@vger.kernel.org
----
- security/selinux/hooks.c | 43 ++++++++++++++++++++--------------------
- 1 file changed, 22 insertions(+), 21 deletions(-)
+ drivers/tty/tty_audit.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index eb948a11a743..3262301b5a74 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -2542,30 +2542,31 @@ static inline void flush_unauthorized_files(const struct cred *cred,
- 					    struct files_struct *files)
- {
- 	struct file *file, *devnull = NULL;
--	struct tty_struct *tty;
--	int drop_tty = 0;
-+	bool drop_tty = false;
- 	unsigned n;
+diff --git a/drivers/tty/tty_audit.c b/drivers/tty/tty_audit.c
+index d014af6ab060..71705627f32a 100644
+--- a/drivers/tty/tty_audit.c
++++ b/drivers/tty/tty_audit.c
+@@ -162,9 +162,8 @@ int tty_audit_push(void)
  
--	tty = get_current_tty();
--	if (tty) {
--		spin_lock(&tty->files_lock);
--		if (!list_empty(&tty->tty_files)) {
--			struct tty_file_private *file_priv;
--
--			/* Revalidate access to controlling tty.
--			   Use file_path_has_perm on the tty path directly
--			   rather than using file_has_perm, as this particular
--			   open file may belong to another process and we are
--			   only interested in the inode-based check here. */
--			file_priv = list_first_entry(&tty->tty_files,
--						struct tty_file_private, list);
--			file = file_priv->file;
--			if (file_path_has_perm(cred, file, FILE__READ | FILE__WRITE))
--				drop_tty = 1;
--		}
--		spin_unlock(&tty->files_lock);
--		tty_kref_put(tty);
-+	scoped_guard(tty_current) {
-+		struct tty_struct *tty = scoped_current_tty();
-+
-+		guard(spinlock)(&tty->files_lock);
-+
-+		if (list_empty(&tty->tty_files))
-+			break;
-+
-+		struct tty_file_private *file_priv;
-+
-+		/*
-+		 * Revalidate access to controlling tty.
-+		 * Use file_path_has_perm on the tty path directly rather than using
-+		 * file_has_perm, as this particular open file may belong to another process
-+		 * and we are only interested in the inode-based check here.
-+		 */
-+		file_priv = list_first_entry(&tty->tty_files, struct tty_file_private, list);
-+		file = file_priv->file;
-+		if (file_path_has_perm(cred, file, FILE__READ | FILE__WRITE))
-+			drop_tty = true;
+ 	buf = tty_audit_buf_ref();
+ 	if (!IS_ERR_OR_NULL(buf)) {
+-		mutex_lock(&buf->mutex);
++		guard(mutex)(&buf->mutex);
+ 		tty_audit_buf_push(buf);
+-		mutex_unlock(&buf->mutex);
  	}
+ 	return 0;
+ }
+@@ -227,7 +226,8 @@ void tty_audit_add_data(const struct tty_struct *tty, const void *data,
+ 	if (IS_ERR_OR_NULL(buf))
+ 		return;
+ 
+-	mutex_lock(&buf->mutex);
++	guard(mutex)(&buf->mutex);
 +
- 	/* Reset controlling tty. */
- 	if (drop_tty)
- 		no_tty();
+ 	dev = MKDEV(tty->driver->major, tty->driver->minor_start) + tty->index;
+ 	if (buf->dev != dev || buf->icanon != icanon) {
+ 		tty_audit_buf_push(buf);
+@@ -247,5 +247,4 @@ void tty_audit_add_data(const struct tty_struct *tty, const void *data,
+ 		if (buf->valid == TTY_AUDIT_BUF_SIZE)
+ 			tty_audit_buf_push(buf);
+ 	} while (size != 0);
+-	mutex_unlock(&buf->mutex);
+ }
 -- 
 2.56.1
 
