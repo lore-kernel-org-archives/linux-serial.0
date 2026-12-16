@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409124;
-	b=2k0mHvjOiPB3hvQB9W01eYHWfL5o/acVUZ0hByb6+UaPTQ7OHRCQzJf8uyVsR9R61d0K
-	 4tLIqPcD794yzkIIPkc0gs5jxWUHZ0E1XHQ26khHBeJ+90jIYakWSW1d/GYr3SObo+J4n
-	 5bRIL8oRdrkcEB0YCLn3VrOfILrMoVtzHsNpDkS3gz7lfvOCP/VYPwiTR1zhImrUuM/mN
-	 QFSXNQx2cXVMjFu2p2Q++9X22JrVAJboGeCa9aOigtuKx/Gbo08ZaImfQwTAM0ZNJpLI0
-	 MvgYPGI4q/Ue9/A7R3InACJrE/tjzwAUa05Cw+eQl59Fb6Z+gH25mi0c+ajRkBoSrRw==
+	t=1797409215;
+	b=S7WroZAV/eN8aZlfcnbmnGAW2ve4hNpJ26yOdNya77L3vCFCjXTQgCIqR40jP5kxTuc7
+	 RlADWxIf3GBl6hK/LnhPRXlOcekWDMHvAfz7vZIIvjwXwyWKN5CV8UEQhTZTlZMeQhwvg
+	 +T793IM6TInfEoNS+YIIbu+88kKGTJcqczLLTNRPuQ2oc/0WKbpJR6jyWxnSpRw9+L1q6
+	 iaK9HjC77LgYsijnXZQcLvg4qvi3ykYVZ0aCzYKDCPsQPNMXB4PKiqRf/L+jED90Un+5O
+	 fhXSQys3uKKb6WafVqR/2rAgOZz9rjxxzsOKmH7qVnrpxWuLr9JUwmyeL7FnfevWVvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409215;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mlyfoWeC7a1qDsxHgmCEd5daGV2XIyHMlJ5EevXAXHU=;
-	b=OJyF1b0Bucxf1mvOZrv1oLZarSdMIdJhBDCTfA/EgE7fC1UgjO1Ge15ePDhQq/5Wik++
-	 qJgrb6gY4fWHS5sRYG6sr6Q9dMFQmf+9R5X34rGR4o2YQxROcY6Yzv3jQd9j8DLqyPl3t
-	 rl8rbkUQcqSY+n/kI4QxPGg6LaGHlpByEDispfLwmGqEx+kWlOuvgIJxlsuqqDukOIRP7
-	 JDGeGEDqjVgJ2BnPQaYYFpdlEZiRV+crketUgLuk8Bka80K0fr0I4IqCVn7UgC/iQavjd
-	 WxyCekutXkCp+u02emx1Mmc+Hlrpss9thFJfuzRvb6+7ezWkHohgEder3V++s3UPvfg==
+	bh=zCEoR6otFlOQxHfsMPsURfDB3U/gQ8Lsb+kYIHdlA5o=;
+	b=WY2e6F1wmD7zPlsj26pRhxVWwoJcTGIFsAPOxhS49zXwfa0IBMXWYFOQXsnDKCNlZ/NH
+	 qNCfWgO8Xao8/kGukIiPtbBhKCuKHRx7imZsjplxyuHwU+ZlR2d++YNqArE35vyr3bWwo
+	 vf5Y5hArtKxsrxLbET9eUh5xcdHanO7JqZtudmZmTXnOGnF1tGk2nn6tXeWYD8kTDr5HZ
+	 uPOXgHazoYcYD7o641mv4yUD7fyNe8WEh2pOV0O9c9p2J0QNi9cgVwNQlWoqHHWJkS7Pg
+	 WXpIudBL4rnyc7FddDA9yXSC8y1fCI/B9+wNK9VSKrygwlXjpvey2lGMM/6QcVwJ2oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WQW/HlZW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0JeQLnk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F60C606A31F;
-	Wed, 16 Dec 2026 08:18:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46817606A31F;
+	Wed, 16 Dec 2026 08:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQW/HlZW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A468B1F00936;
-	Wed, 16 Dec 2026 08:18:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0JeQLnk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B24F21F00936;
+	Wed, 16 Dec 2026 08:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409123;
-	bh=mlyfoWeC7a1qDsxHgmCEd5daGV2XIyHMlJ5EevXAXHU=;
+	s=k20260515; t=1797409214;
+	bh=zCEoR6otFlOQxHfsMPsURfDB3U/gQ8Lsb+kYIHdlA5o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WQW/HlZWnL8D+OjN+jDcHFVxPfvH+vdAu5Bed+lpolmfHe2aEPvA5Nh29SFr/oQCe
-	 cI7c/APxMGPSbzKE9gQ3VBXvjS3yJqfAv2KSRU/S5+rccS/Qby+iOUSVoze2UFaH5q
-	 /ADlibVn0ig4LpZ5foLujq2HAL7+xikeGylEpPEJ5c+nXuzGkXNsiWx6/SANyjr4Ff
-	 iUxi1VwEExc1zZNB7kh5XFYUN95WISy05C8CQAxbc1k/pa0xW5hLOoeEtPwRARkkHf
-	 0UnoyhKt7DCud2KMhySjE+0up52eQfBMOUqXC7GY/+1XoC7rvqG29UrOdpwxtdz4gd
-	 j9uTQg5Gb011w==
-Message-ID: <sashiko-outbox-272474@kernel.org>
+	b=L0JeQLnkRcVaU+4FmmIMR9cTPr/UYdx+aPqRFETs2sO04+/sEZSNYrdK7V/vm8sOs
+	 FP3Ve2O5NmYUgHfQ5ZQwnVDt28/fziT4vm3polf8Hn6TsUlZDdp/24FeHh2JXNYA4z
+	 yOHFOIVr3uYJn7hguo4h8q2tImPgi0qTjFxwiDwrbTQS1m2mvw2VRtb/vsPdXzo8VF
+	 yI+WnHmHsvp9sKE8MNMcYk/decyerzbRgIdmnsocHRmxavmGyyarTeZyX9S6h2Ekvp
+	 OWVEdeT53qd87wodmTbltCZXXIzfnF0jsS0yHOtx5b3NeU45RYJ+YWLhkBB3zmWBZO
+	 KLZBSFTGFl/4w==
+Message-ID: <sashiko-outbox-272480@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 4/9] serial: 8250_omap: quiesce DMA IRQ handling
- before shutdown
+Subject: Re: [PATCH v17 3/9] serial: 8250_omap: serialize RX DMA completion
+ and flushing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-4-24b663105f8d@gmail.com>
+In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-3-24b663105f8d@gmail.com>
 References: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
- <20261215-submit-serial-8250-dma-cancel-v1-v17-4-24b663105f8d@gmail.com>
+ <20261215-submit-serial-8250-dma-cancel-v1-v17-3-24b663105f8d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,53 +61,119 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:18:43 +0000
+Date: Wed, 16 Dec 2026 08:20:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] serial: 8250_omap: Fixes trailer cites fef4f600319e instead of
-  c26389f998a8
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] serial: 8250_omap: omap8250_runtime_suspend() holds port lock
+  across reset
+- [Medium] serial: 8250_omap: omap8250_retry_autosuspend() resets
+  last_busy on retry
 --
 
-commit 875a35ec66332888203d71984cb595b6d9f723ff
+commit 47e4ddf61b3f1b1337fdb03998c20f9c7d0a48af
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-> serial: 8250_omap: quiesce DMA IRQ handling before shutdown
->
-> A pending UART interrupt can restart RX DMA after the final flush or
-> restore TIMEOUT_BEHAVE after shutdown has cleared EFR2. Draining the IRQ
-> before releasing DMA resources does not undo those register writes.
->
-> Check the existing DMA shutdown gate under the port lock in the IRQ
-> handler so a queued interrupt cannot restart receive processing after
-> the final flush.
->
-> Clear EFR2 after draining the IRQ so an in-flight handler cannot restore
-> TIMEOUT_BEHAVE after shutdown has cleared it. This also waits for the PIO
-> timeout workaround, which updates EFR2 outside the port lock.
->
-> Fixes: fef4f600319e ("serial: 8250: omap: Fix life cycle issues for inter=
-rupt handlers")
-> Closes: https://lore.kernel.org/r/sashiko-outbox-206203@kernel.org/
-> Reviewed-by: Raul E Rangel <rrangel@chromium.org>
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+serial: 8250_omap: serialize RX DMA completion and flushing
 
-[Severity: Low]
-Does the Fixes tag point to the right commit?  fef4f600319e ("serial: 8250:
-omap: Fix life cycle issues for interrupt handlers") moved IRQ registration
-to probe and switched shutdown to disable_irq_nosync(), without touching
-omap_8250_dma_handle_irq() or UART_OMAP_EFR2.
+This commit replaces the private rx_dma_lock with the UART port lock
+across RX DMA completion, submission, and flushing, and adds a delayed
+work retry when runtime suspend cannot acquire the port lock.
 
-The premature UART_OMAP_EFR2 clear and K3 RX DMA handling were introduced
-in c26389f998a8 ("serial: 8250: 8250_omap: Add DMA support for UARTs on K3
-SoCs"), and the older non-EFR2 DMA shutdown race dates back to 9e91597f2423
-("serial: 8250_omap: provide complete custom startup & shutdown callbacks").
+> diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/825=
+0/8250_omap.c
+> index 7a1cbdb58e924..818524da0d7cb 100644
+> --- a/drivers/tty/serial/8250/8250_omap.c
+> +++ b/drivers/tty/serial/8250/8250_omap.c
 
-Should this instead cite:
+[ ... ]
 
-  Fixes: c26389f998a8 ("serial: 8250: 8250_omap: Add DMA support for UARTs =
-on K3 SoCs")
+> @@ -630,6 +630,14 @@ static void omap8250_uart_qos_work(struct work_struc=
+t *work)
+>  	cpu_latency_qos_update_request(&priv->pm_qos_request, priv->latency);
+>  }
+> =20
+> +static void omap8250_retry_autosuspend(struct work_struct *work)
+> +{
+> +	struct omap8250_priv *priv;
+> +
+> +	priv =3D container_of(to_delayed_work(work), struct omap8250_priv, susp=
+end_retry_work);
+> +	pm_runtime_autosuspend(priv->uport->port.dev);
+> +}
+
+[Severity: Medium]
+Does calling pm_runtime_autosuspend() here push out power gating by an
+extra autosuspend delay on positive-delay UARTs?
+
+pm_runtime_autosuspend() calls pm_runtime_mark_last_busy() before
+__pm_runtime_suspend(dev, RPM_AUTO), so when autosuspend_delay is positive
+the 1-jiffy retry does not suspend the UART and instead arms another full
+autosuspend_delay timer.
+
+In addition, suspend_retry_work is never cancelled on subsequent resume or
+successful suspend, so a queued retry can still fire later and reset
+last_busy after contention has cleared.
+
+Using pm_runtime_idle() here (since omap8250_dev_pm_ops has no
+runtime_idle callback, it calls rpm_suspend() with RPM_AUTO without
+updating last_busy), or updating last_busy inline before returning -EBUSY
+when autosuspend_delay is positive, would avoid the extra wakeup and delay.
+
+[ ... ]
+
+> @@ -1775,13 +1773,22 @@ static int omap8250_runtime_suspend(struct device=
+ *dev)
+>  {
+>  	struct omap8250_priv *priv =3D dev_get_drvdata(dev);
+>  	struct uart_8250_port *up =3D priv->uport;
+> +	bool flush_rx =3D up && up->dma && up->dma->rxchan;
+> +	unsigned long flags;
+> +	int ret =3D 0;
+> +
+> +	/* A port-lock holder may be waiting for this PM transition. */
+> +	if (flush_rx && !uart_port_trylock_irqsave(&up->port, &flags)) {
+> +		/* With zero autosuspend delay, -EBUSY alone does not arm a retry. */
+> +		if (pm_runtime_enabled(dev))
+> +			queue_delayed_work(system_freezable_wq, &priv->suspend_retry_work, 1);
+> +		return -EBUSY;
+> +	}
+> =20
+>  	if (priv->habit & UART_ERRATA_CLOCK_DISABLE) {
+> -		int ret;
+> -
+>  		ret =3D omap8250_soft_reset(dev);
+>  		if (ret)
+> -			return ret;
+> +			goto out_unlock;
+> =20
+>  		if (up) {
+>  			/* Restore to UART mode after reset (for wakeup) */
+> @@ -1791,8 +1798,13 @@ static int omap8250_runtime_suspend(struct device =
+*dev)
+>  		}
+>  	}
+> =20
+> -	if (up && up->dma && up->dma->rxchan)
+> +	if (flush_rx)
+>  		omap_8250_rx_dma_flush(up);
+> +out_unlock:
+> +	if (flush_rx)
+> +		uart_port_unlock_irqrestore(&up->port, flags);
+
+[Severity: Medium]
+Does acquiring up->port.lock before the UART_ERRATA_CLOCK_DISABLE block
+regress IRQ-off latency on DMA-enabled UARTs?
+
+On SoCs that combine RX DMA with UART_ERRATA_CLOCK_DISABLE (such as AM335x
+and OMAP4), omap8250_soft_reset() busy-waits up to 100 us with udelay(1)
+and calls dev_err() on timeout, and omap_8250_mdr1_errataset() adds
+another 2 us udelay() on affected revisions.
+
+This reset previously ran with interrupts enabled and without the port
+lock, so holding up->port.lock with IRQs disabled across it stalls local
+hardirqs and concurrent port-lock users during autosuspend.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-ser=
-ial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com?part=3D4
+ial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com?part=3D3
