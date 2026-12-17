@@ -1,69 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520297;
-	b=LZVwrsh8KxL+TzZcZT3PahLBqFdOc4T++evh8wNsyGCP98cLrBugv95+Xa9LhLyrRYhV
-	 ozPNBjjvLBCTvttLTGFqn85gX9TdMPc7xMJVmlNe2uyiJo7Qu/G8t7fIsIxv1kyWSBoc3
-	 OJh9aUGohX2W/FY8j+IoBI4jn504Xpbuo1gnl8jU8ZwUPhXbe61cwJh6s0kLm669dNtcY
-	 NahfXarKKXnOm5ne2st9LmUG8jNyMxOeCf14KQlF5xyyt/jPf3V9Q8B4FcrMArUzN/ZxC
-	 l59ABQG7181iwig20chn/bX9nYUEnXT3/qtWCePQcIDV3d15qSfQpYlmmKlaKUb3dSg==
+	t=1797520814;
+	b=FIqYQPpsFAJNmu4m3pmd6TcOKBuG4IZ1tIbA39D9dvRHA2zykzp958YzIc+4KrVX/LBk
+	 vyQ+pD8sKR3TCZ8BcFYI/jfMJy3Qj0sHr6IgL4u/+QyTUOc/dV4W8q9EhT9QOppOLTA9+
+	 7g0IPGHBhJC3C9n6ibqU2J6XWTWjiA3folDwUAKcoVKpIHyoVw7TDB2OdflXwSD4ii1ps
+	 OU/aVRoxULdqssHC1eOucvXvVkUPCa7YJviSb5xVCErAy3jtjR8SvOWcyHNpgHlU99mV/
+	 ir/cZmu3fx7OIYyfnxhU0Xyb2AdX26YR5cokEimASfXVyYIz2R5vh3UCyshnA3vqwoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520297;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kePjmNJMvwgp9BaOZYPtSAM5QlGMFW1PruOTSrmQCyw=;
-	b=jXX3EseOjU8mnE0m0wvNvdPco3Qe6NJcmmuvrnaBAqs8VuTNoG6Di26mN4cZwW0msHjH
-	 FrSrhf71PFeg6Dn/NU/VOFo4F/IjA3CsY7k/YojZ0U/7pl+YWZi8UHlMGnEfw0k+5+zUV
-	 CyjR7x33xze2BS+fGyx9w3Uu8ZzjxWJQ54yO+qvj8fjbp3wxjatl/4VFAOpojL5bLZQbn
-	 oDavDJPVA44ESQrPByMqNUa4gU8SsRC54AaCxKsU3vIyl4QlnWkkFLM37pq/vK/Wxykp8
-	 M3BfGKpM9wtx1kupiIfjwKDkUKJc7x52Ic3V9OFOF2tduot+ep1LA+yV9LzGRBv31Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520814;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5NWFsKuIh9bsfDrx1Gzp1Rlfua05zVUgC0U743/exiQ=;
+	b=DHJiqC7ZLeLz0BrydeZvK3Dy+NmUMKW4mUD7RYe5uUBptDmDJsCVCpSvlmPHVh9exu8k
+	 zq5pQ5hZs7/l+dl0G501vmXaojA/vkVGu9XjCixa4QI7TQpi4Hqv7FhiGzR0L+0bEzfIS
+	 DN06fCBRImmbsh+aUFUBQepov8VcM1ZltHsDvWv8kndfCJe/98hN02wyy5FJVF0VKcMDY
+	 /vqk7u/QaFXYFR0MUo/IWazkPjnSGEN4c15xj2mGHT5OpWDhTMikeEHTLwRq3TKYfypj5
+	 p+3tHmooUO6WLU7bxkAekiKs1YakaSPaNi9y7bXvGO/NL7/X6pNo9S493Xqop1pwOAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joKSnZav;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCZRkMC+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBCC606A31D;
-	Thu, 17 Dec 2026 15:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BBCC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F05B606A329
+	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 15:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joKSnZav
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797520297; x=1829056297;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=kePjmNJMvwgp9BaOZYPtSAM5QlGMFW1PruOTSrmQCyw=;
-  b=joKSnZavYuGBpPcbVCmpYvofprTyCW/my7eMOnR8FqIXiLbes6S426mu
-   HFzllb6N8i4ux6ggwnrW+kx6zT0lA04fHFc1hEppRYL4TZ+wv4VKj+ue6
-   +mGm7NAt7rMCBNCyAGLRvGdD+fxFz57zmXD/tzdp9D/gITGuZY+QWzGZF
-   Ldi+668fz5d0/87DbyqNJjly7CIGwny7+buQcxH8sdGaUr1E7/FrAysKS
-   4GucdWMJRX03rlM3VA4U7Z6KWTmS5o+IXNQrDuRX7gis5Ppju8fXAQWpf
-   mhhKyxLIu/dRZ2Z7CcvvBGPhX7F5xqhBN14PJZsorsAWGYJYK4rarJL19
-   Q==;
-X-CSE-ConnectionGUID: NKJ7NoOKRSupVnlkH6cjoA==
-X-CSE-MsgGUID: B0Cz0vaCSJ+a3LTEq3irog==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6571675"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6571675"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 07:11:36 -0800
-X-CSE-ConnectionGUID: lhGkpQORSzahqdbq1HWkeg==
-X-CSE-MsgGUID: juonjYd2SM6Ap5DGxwEcOg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18231908"
-Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.110.135]) ([10.125.110.135])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 07:11:35 -0800
-Message-ID: <d971476f-55a8-4135-9e31-89cf4d284ba9@intel.com>
-Date: Thu, 17 Dec 2026 07:11:29 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCZRkMC+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469611F000D9;
+	Thu, 17 Dec 2026 15:20:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797520814;
+	bh=5NWFsKuIh9bsfDrx1Gzp1Rlfua05zVUgC0U743/exiQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lCZRkMC+wZiZTvlbTru3z12o7zRYIMMJM42quIvJ9Pp4wR06vkJAyqi5mPvPXQHSe
+	 cakklcK/UparM34oaSD4+d/+H6DptZZOH3kJwhlZFh2c8MlRp1dMUgGBMgUhQRVEBv
+	 H94iBmMs9jJYRQRLO1RsXclFb+uYHzc7gzDHpLfvYQd06z+qe+R6uwdEfWeHkyI4Dt
+	 FPOExdpnYjQIJT5Pyw8phVlZr5PXVhub7xfalRVni5gZX8sKJlq1NnIZq+WpQtokQh
+	 0LhszwCv4MvkDQufHKFlQSjd2ucI2r9QjomAQ2DcSQgLUzxOSxrTWFbxjznxupB1qu
+	 YeiH9tUrN4OZw==
+Message-ID: <sashiko-outbox-275549@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] serial: qcom-geni: allow the console on any serial
+ alias
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Emanuele Ghidoli" <ghidoliemanuele@gmail.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261217145925.1129184-1-ghidoliemanuele@gmail.com>
+References: <20261217145925.1129184-1-ghidoliemanuele@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -73,86 +60,102 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 7/7] x86/dts: Add MaxLinear MxL25641-HDK-6 board
-To: Daniel Golle <daniel@makrotopia.org>, Thomas Gleixner <tglx@kernel.org>,
- Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- Rahul Tanwar <rtanwar@maxlinear.com>, John Crispin <john@phrozen.org>,
- Songjun Wu <songjun.wu@linux.intel.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-serial@vger.kernel.org
-Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-References: <cover.1797469863.git.daniel@makrotopia.org>
- <dc415c474bff756e1814429949d0fe990e2a71a1.1797469863.git.daniel@makrotopia.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <dc415c474bff756e1814429949d0fe990e2a71a1.1797469863.git.daniel@makrotopia.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 15:20:13 +0000
 
-On 12/16/26 17:47, Daniel Golle wrote:
-> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: qcom-geni: unlocked live console setup and lock
+  reinit on multi-port
+--
 
-The x86 bits are looking fine-ish to me. Having:
+commit ed42dcd4489f45cf85c19087a6dac36cd8195cc3
+Author: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>
 
-	arch/x86/boot/dts/maxlinear/
+serial: qcom-geni: allow the console on any serial alias
 
-also seems consistent with other architectures.
+This commit replaces the single static console port with an array indexed
+by the device tree serial alias, allowing the debug console on any alias
+and enabling multiple debug UARTs to probe.  It also changes
+qcom_geni_console_setup() to check uport->type =3D=3D PORT_UNKNOWN instead =
+of
+!uport->membase.
 
-One nit, though. This needs to be :
+Link: https://docs.toradex.com/116801-aquila_family_specification.pdf [1]
 
-	// SPDX-License-Identifier: (GPL-2.0-only)
+> diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/q=
+com_geni_serial.c
+> index 123d1395c7ce3..9ea623385bb99 100644
+> --- a/drivers/tty/serial/qcom_geni_serial.c
+> +++ b/drivers/tty/serial/qcom_geni_serial.c
+> @@ -84,7 +84,11 @@
+>  #define UART_OVERSAMPLING		32
+>  #define STALE_TIMEOUT			16
+>  #define DEFAULT_BITS_PER_CHAR		10
+> +#ifdef CONFIG_SERIAL_QCOM_GENI_CONSOLE
+> +#define GENI_UART_CONS_PORTS		CONFIG_SERIAL_QCOM_GENI_UART_PORTS
+> +#else
+>  #define GENI_UART_CONS_PORTS		1
+> +#endif
+>  #define DEF_FIFO_DEPTH_WORDS		16
+>  #define DEF_TX_WM			2
+>  #define DEF_FIFO_WIDTH_BITS		32
 
-You can distribute it however you want, but if you want it distributed
-in the kernel, in arch/x86, I prefer a single license.
+[ ... ]
+
+> @@ -1616,7 +1621,7 @@ static int qcom_geni_console_setup(struct console *=
+co, char *options)
+> =20
+>  	uport =3D &port->uport;
+> =20
+> -	if (unlikely(!uport->membase))
+> +	if (unlikely(uport->type =3D=3D PORT_UNKNOWN))
+>  		return -ENXIO;
+> =20
+>  	ret =3D pm_runtime_resume_and_get(uport->dev);
+
+[Severity: Medium]
+Can probing a second debug UART re-initialize uport->lock and reconfigure a
+live console port without holding its locks?
+
+With GENI_UART_CONS_PORTS now greater than 1, multiple debug UARTs can probe
+on qcom_geni_console_driver while sharing the single cons_ops console.  If
+Port A (matching cons_ops.index) is already open and active, and cons_ops
+was unregistered via sysfs console_store(), uportA->type remains PORT_MSM
+and uportA->console_reinit stays 0.
+
+When Port B later probes, uart_configure_port() sees cons_ops is not
+registered and calls register_console(&cons_ops) while holding Port B's
+port.mutex rather than Port A's:
+
+CPU0 (Port A active)         CPU1 (Port B probe)
+qcom_geni_serial_isr()       qcom_geni_serial_probe()
+  uart_port_lock(uportA)       uart_add_one_port()
+                                 ...
+                                 register_console(&cons_ops)
+                                   qcom_geni_console_setup()
+                                     uart_set_options(uportA, ...)
+                                       uart_port_spin_lock_init(uportA)
+                                         <-- re-inits held lock
+                                       qcom_geni_serial_set_termios()
+                                         <-- unlocked register writes
+  uart_port_unlock(uportA)
+
+Because qcom_geni_console_setup() only checks uport->type =3D=3D PORT_UNKNO=
+WN,
+it proceeds onto live Port A and reaches uart_set_options():
+
+drivers/tty/serial/serial_core.c:uart_set_options() {
+    ...
+	if (!uart_console_registered_locked(port) && !port->console_reinit)
+		uart_port_spin_lock_init(port);
+    ...
+}
+
+This re-initializes uportA->lock while it may be held by active TTY traffic
+or qcom_geni_serial_isr(), risking spinlock corruption or deadlock, and
+races hardware and clock reconfiguration in qcom_geni_serial_set_termios()
+against Port A's ongoing operations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217145925.1129=
+184-1-ghidoliemanuele@gmail.com?part=3D1
