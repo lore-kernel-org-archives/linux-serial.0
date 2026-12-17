@@ -1,102 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797496654;
-	b=NeWA7yZSv+Y1v1YbSegFnjw50MjsqvSY+HHpAthUrTB4v5s3cRfPlv24kNonSH+HHhNO
-	 y1ZiRy1nj0G3ssARnhVq3RdkwltShmGEAKnxEXsBx4xifSZLcMI2gyWI9ic+q2I3ZWu5Y
-	 oOGvlJs8G/ZdxnPNbI7BbS3Hw8EWq5NOwM0VNxo8z0LwHzgOaWhq1Hrq97hZpGdZviRZG
-	 iw5Nin70sqga+x08jQkZ9QUAdMoxgt1k8g/jz25PU8dOKFtx0no47zTum73ldyGrGWH8k
-	 lOHJ7OaB3CPzfh3nEzP363Yl+hksuc0lOwE9OTty9mmDuEdZvcGxqBDvH/P75odR5ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496654;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797496834;
+	b=tkOoeAZHvWS6S+ul0sz7fCfg3djroK1D3rW30eDfPoxRsNH2FeF8JtlG/wpifu1J4bQ3
+	 zQlVl3/rRVW/tTfTdNuYEHx86ZsBLWNUU3vHMaI8jJJ8101OrPsWNkywgbyM4qXVDtV22
+	 /EQPJodZqoqCk5vgfdjR84MiKkMqzPe+VeGKOHBq6U2a2uAlmRpbv49INqIyZtZFl12Rr
+	 clvE8wkfaOjMczGzvzLVohsdd3iBoyneqxAeUPH7eLlzoieudpDVT/TU8YwMIqNjZOi/i
+	 bUXu2n12SYKRO6bI2bKXw7PjaT5QhUrBWDeDn/+4/lPrgv2TWyxH8ykNmNO5i1mYLrQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496834;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8HMzU82KNcBUmhg/9zLoXj7VfSuwHQBTWE/2Of/IBvE=;
-	b=KE+Q7UNrOHdDxrEZPlxULx2NUaZ6uLNH5+Xvuhenq9N7jIwSfqE5Yl4MPHkuSzSCzn0v
-	 2QOJp1X2Oux4FxfZlQXFZBKvqNsykpTeWdj8RvQXVUy81APFjZyjygaBwe5a8kxg1GbiR
-	 ahCqCpVB1Wds9mMDDxfYXTbGtkOAfXE3OAqL3ZLwSooxspXD4yrsadYNP7E3XmfxqGlSG
-	 kApnVecwL/3MrAOBoEV4/RZ7ZFC6lAndbk2U0iHOEYe4Y56A/uDnhLJbUaob7QXj5DRRJ
-	 0hFXT6+LfBbZ2SzlSUEoO2Xtyo118Olo7dsFW7QnsditM9AcWn1xRRJS9zrkjEUKwUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Lx1v1hl0kDdo6i8Zgxh58x1t/OGa9GH7avaueM6anjM=;
+	b=2ZFU1eLfNus9I/x+fgUBc5zD4Iy4V1VTo32WINhIH9PG4mIs2s1BJyLSU2SS7fJtvVNJ
+	 siXXiuLdeSrc00vnlEiawngNDWimr4o8qK00j4w6Edv4aSzD1gDLT4EsreuVKkPYRdzNm
+	 QoVJTPfF4SMmvun9hf8LTZqNAyTikqFJbNlBC9JkMKudQ0mQGA8lJ4E3WjGMLE7grP6/B
+	 CyI5Abu5XBOHjakkyF7IH866WbEDeXER3BrLhn6rTjYiOlbrzVhFlGOuQQdWEN6BBt/oa
+	 esMrjk3vXk5xxlZkGOs22sQgMpwC+TmeV2PVmHmWEdPvz7/2M26N8nUrMwJtkOTzECg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JavjzIBw;
-	arc=fail smtp.remote-ip=209.85.222.51
-Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ol/t2YWN";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A98606A6A9
-	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 08:37:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24A98606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2534860A2600
+	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 08:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2534860A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JavjzIBw
-Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-980c4258105so234718241.2
-        for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 00:37:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797496653; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ui8kCQix5o2+LOzrwZO/lZXfCO1S6BdpLHpR9NqHRczgLR+dPVL+YKanN2byC5onkt
-         FdLHfrX2POVYFVoNBYUM0cNJQbaqYswYpqsczRAelidifHZyEwAL4NPv0K6WrcUL4eMh
-         GGl2IHLzsh8n6gNQK3JW+dbszrTCqGM8rDy61/DCe/6bWvnVlSvqGLG/65xPnb+QgWlE
-         ARr0UtbWJ+Y30EhqKaagFuXrwiG16ZGOx/hnqbp+kMjI4zLzQ5NqFTr55BdTC3nywtaR
-         OPmfHeqBYgxAjAsapYmySM6oGL7yBMzndnG0Q3jIbzE7aVhzjMIKKdyyY8IZBjzpSw8f
-         SUQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8HMzU82KNcBUmhg/9zLoXj7VfSuwHQBTWE/2Of/IBvE=;
-        fh=8C9MYazGQVubecCih0Znod2q9AN7UieSJjykDSAc7pI=;
-        b=pvliL3Fe8ZLWWU6ciIQRHMIzvuMFNuRQDhtTQU9rOHcmjoECZ8/kjTznIRQmPDjRlT
-         36Trpgo4mwjiLptTDybi0COc1vKwJsuUooKCc+W7z2t+KbQGOwRVVlTVA4wV2lQ5wZJb
-         Q38MdnKr5nULLph4QKMN2OYAqAYv4g7bGXCcFUqOCnFDC4mb7tX/Qxlh+SU5KmDWmxXp
-         kET8Jit1eOBkN2hLGv60uCZWwEGEcZGyroPObYQDfbXdRr9GEkLpXkefQXYhtz/DpEdq
-         v0kiD1xniQLsuHpcbh8tiqlszAL8uKv6Yow3Kp7mbHngT7UJaAYkziOgjLYDca6ufEV7
-         YP3w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ol/t2YWN
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd81927addso3879185e9.2
+        for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 00:40:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797496653; x=1798101453; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8HMzU82KNcBUmhg/9zLoXj7VfSuwHQBTWE/2Of/IBvE=;
-        b=JavjzIBwLBkh4KR/mvrt+0ScC6WwUCZ5LJc5/vJEPdMVpdx7qs2Qmc7RJQui0hv/pW
-         stFaNAp6wjKWPNeC3/ufaB20JvCkovdwsIBqUBIasiqRXaRo/JFfIrqVEIZCAj8vRK5Q
-         iNLH+wZVGKHrrybRgqY4oo0z83FyqbFrGSTvJgjRccLXstlgUBsyQJem8zDN0J0dsypP
-         uWOwLYfJ8guWXHGrTo+NfTv8iiWC3ImMJOduIN1+iVzHRD2Ozn8O4mlUCwefONsjFkrK
-         3DR4TdCWA0nfvdTWeueJb2OvGkCSJHgMjBy8efbg4fkDJZfps94nTNd2hoHQhQ7nhvxI
-         IiJQ==
+        d=gmail.com; s=20260707; t=1797496830; x=1798101630; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lx1v1hl0kDdo6i8Zgxh58x1t/OGa9GH7avaueM6anjM=;
+        b=ol/t2YWNtcZoqoWssRKriuczvKcnzuUVcPjXal/rRsdxm1IxxVdpZbmf7kzrf/LyV4
+         rGRF33NRVPfYezdSXdaV1snerkvtus9MGEP/KX7bbHWaUpFAHozjzJn3poBmiMy8oGUr
+         gcEtTYKHetSTBA0LXDlyqsE2uR7MfH8a4xuXUtEwls9W9sM9MFJahwMsaovJoqs2r/fZ
+         p1yNV3LEetm7D+bx7zq5COhNuazzVMTmF1wJwp+k+kA6CUFouGnVf8XeO0JVCD7wWPAK
+         wWLyxWYlvyKRXZVg5o64Pczxg/W6dp830WMOVv5EpW7I9K/qx8sbEDuVi5ZoT3wK/tWl
+         tSjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797496653; x=1798101453;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8HMzU82KNcBUmhg/9zLoXj7VfSuwHQBTWE/2Of/IBvE=;
-        b=sRO+UwdifemY7aOFKHUdUXnbZrfsJVMW7ixpX/8COZgY0UBZgJmTRPiwEOAaXK7uWN
-         95pcSg56IkB4f5JLo4mSU+ix2dD1M98y2O0ou+g+YcGKMStdh+rnjUoX4K4y/rk5A9u4
-         Rn13HjGzhqDeAPdC+snnN5Ec4H3r4gicSnWv9zoTRMeY2En/2h7G/kVUaWkDVA61n2Pm
-         diIf7JzaRbAPQqYhNyfhFwFLVhs6sFlOroEuMExC3TR7SMaTPhcX8Qo6pfiSJqCucTBx
-         d38fLEiITf2hbARfh4AKrU1TlfjYwbaMqCzBtavDZZjdLPrnbfvWJjl8fhWwydD87EuN
-         onlQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4Zefoh/MYi2aWw56ATRtRef8vQooyQBV0CRB5jE/8AGO5e3IRq66Ues8xLgs/IwWUWn7rcKFyAJUrW7A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4Wlf3NGEOCjq+Y4yS6msoyFEfRS0gPk12SPO3LIr9+nd9x4hF
-	StbJHi9N6Zhq84qj65yYxpEbHznU4oqhlQz7G9UOCZRdys92qEO253iaGlcqY5jC7wQmsltWlex
-	1Jh53RWh8+UfQnixWG3Z7Og764RwslfM=
-X-Gm-Gg: AZFdTZc7iahvChkvVsJvkQa719e2MtTwSNJP62C0nhBLLSqkaIHyDwXaRjksUH/wCzF
-	VrBa0zDD5FT8np9IFmf+HGb0NAlDK4Pl85m6DK2Ujw8w0ZO9NAwrP1iYf4jd4APmFJj3AISPXux
-	6yfHKlyQOCo1oTHuyIPXNYjVoZFHDPMpPa+PZ6qpHaozG72pUNLWzeTut3rGi6V+Zh6BgmnwYYI
-	O5kYfODHdI7BIr9H8uhd+nWmoQR90upYgi3cXNYDS5sk3xuYf6fvhqMbaWumAkupGm5IXaUHfQq
-	y4Cb0TMUtvhv3DL0jE/FicA7fH6ZQgpOC4tV5b/9NJqe2mvxEmdCQ/pDAgMQi3IW9LfEJZqhSuQ
-	BwLEup073qcS6RKSi22LYplqEAQClbS2fPAiVqj81bzRpl1lY6lv+yBFY5vHSLONHtm5GqWE2hk
-	J6ogWY7WW5/FqiOOJdCZHk00fQGVV3C7HtLchYRboN4KtUhGs2mcdpMJy21VLTG7ouocV9eXZHv
-	TQ5kepjBhKFtgikQrtR4crJuIYb1hbzhX+ZE7POdNT1cqGzf3xBvRlijENf/LHSsXLj7O0yJA==
-X-Received: by 2002:a05:6102:2926:b0:7cc:94e0:ad23 with SMTP id
- ada2fe7eead31-7dd6c50bc2dmr346882137.31.1797496652975; Thu, 17 Dec 2026
- 00:37:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797496830; x=1798101630;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lx1v1hl0kDdo6i8Zgxh58x1t/OGa9GH7avaueM6anjM=;
+        b=TN4SrX2jbGocAQiUWqCRlL2zVox2pAIUWDj974yBcSdEeq8kHIK0s7oivcK5B2iZYE
+         Vkg+JYXlrYzEGHL8Yb5CaaYRT0rk97RQiReyM8Uq7bJhDhx67RkiEFr2VWFHojzHZYZi
+         2Kze0zUlo7M/5TkTOmCR9piMSvZLQ5EQzO9sNz3RJ86CANFWkRbD6NbShZXshM8PzQT8
+         dJloG0CQ3NLgSo/7WmJKSIzVrNXX17+5q5QHizsmfSPsFBpPfe7sjSUHKUHt6U2CVpt7
+         ySQd5e/pR9JqqgC/0vKvbV1Yi0coBhI+k4E+H70iG9EjZaUUkaA9Z7ZV8tqy5y64EThu
+         RHrQ==
+X-Forwarded-Encrypted: i=1; AL+hErHX0eM2kQs5CtyVde4Ow5BOxUGRM7uhpHLxH0AQNQ2jHqi2wSjwsV5Sc+vyIoe1hbPlo5ap7H5rJ79RKf0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEg0rBSRrVEeUX3oy+sLSGCipJ3LTnhS1WhzSvZDpJ6f2MH/7nF
+	MvkW9tNwJEDEkYFm+8a40U8qfSFWuPDpTTHfH0QPbRs9/t7sj5d4tRdm
+X-Gm-Gg: AZFdTZfOoU/mnHu9arnblM1gNUY2GPVWxDZSP8o/IPjGE15nUVsWGDPg6a0PVeaXnx0
+	POb6VHfC9DQwW2rnE3HUl1ZZUHuyCLxlADDOrldaoOKR0tC6OG5WSb33nAhriroj++D/L8grqBB
+	1s7Vf2hXv2rLLnOCEeQvTaHWfz9sb5VifA18KrE2k/NBuvJcbAKNBLN3VwdnfihDOhYUkjlDACw
+	y/XsQqEtgG8z3bVDWxDx7e9z8/NTBQaacKxE6W7c32MD8gya6ThyKsycJgGcK6mWsazscbPTxUn
+	/i/qDXw9UbgaqNzgK/9Uo4vhVZfk0yvpL/2U3zGPxMvMHSmAjCVxznmaIhsRL/DSXpchvHmuu+9
+	PXEFGc3Q3iC6aHm+KSZEUlJAU3l3LAkSuOdoUTY9b50TPJQgMmApPE48BlEZnwGyi+lW0UdOHTg
+	U9hhbGu7DbB4ErlAs5bdhoHx7U9tD/ypjo8So6aKxKEuiFE+tPmn4GJx+e4jBKkiPH8W1jW/SoV
+	i7hstDc2BFsFl63RdkT15jwLGUZL1HHcp8EG83PRy1n8WpmhlakFVnzxe+ji0s/vLNjS7Ux5fUd
+	uFEtQRp6ccU6OsTS06P4T9EW9xG88rV18BlUFV/wmXF4jPYEA3Ab8VcoV+zZdlFafGsppd4Y9w=
+	=
+X-Received: by 2002:a05:600c:4f0f:b0:4bd:92fa:2589 with SMTP id 5b1f17b1804b1-4bd9df4daa8mr20584175e9.3.1797496830221;
+        Thu, 17 Dec 2026 00:40:30 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm189737125e9.0.2026.12.17.00.40.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 00:40:29 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH 2/3] serial: 8250_dw: add Allwinner D1 CPR value
+Date: Thu, 17 Dec 2026 09:40:22 +0100
+Message-ID: <20261217084023.1714215-3-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
+References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -106,180 +116,81 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
- <ayJPtwzHK0gRStfQ@ashevche-desk.local> <2026121609-stinging-audio-9594@gregkh>
- <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
- <2026121630-duct-subduing-f71a@gregkh> <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
- <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
-In-Reply-To: <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 17 Dec 2026 01:37:22 -0700
-X-Gm-Features: Aa3M54rGrZi6TgV6-Z2l_XPD6OkGPQKvoUhgm854_DErVjG9TeRqzEWaj-twZkE
-Message-ID: <CADvTj4oYyH2kHOKiDNFtNBL_fmWDo8rgNy+YBH3a61YugSrpqg@mail.gmail.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and DMA handling
-To: Fei Shao <fshao@chromium.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Jiri Slaby <jirislaby@kernel.org>, 
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jisheng Zhang <jszhang@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>, 
-	Raul E Rangel <rrangel@chromium.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>, "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, 
-	Vinod Koul <vkoul@kernel.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	Ferry Toth <ftoth@exalondelft.nl>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, John Keeping <jkeeping@inmusicbrands.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 12:51=E2=80=AFAM Fei Shao <fshao@chromium.org> wrot=
-e:
->
-> On Thu, Dec 17, 2026 at 1:32=E2=80=AFAM James Hilliard
-> <james.hilliard1@gmail.com> wrote:
-> >
-> > On Wed, Dec 16, 2026 at 9:17=E2=80=AFAM Greg Kroah-Hartman
-> > <gregkh@linuxfoundation.org> wrote:
-> > >
-> > > On Wed, Dec 16, 2026 at 09:01:33AM -0700, James Hilliard wrote:
-> > > > > Yeah, frankly I'm just ignoring these as it seems like nothing is=
- being
-> > > > > tested locally and they are using us for a CI service for some re=
-ason.
-> > > >
-> > > > I have been testing with local sashiko runs as well, but it doesn't
-> > > > seem to always match up well with the public version running on the
-> > > > list, that could be due to different model configurations though.
-> > >
-> > > Perhaps, also due to not good enough testing?
-> >
-> > There are currently a very large amount of correctness issues that
-> > sashiko and other tools flag in this subsystem, fixing them all at the
-> > same time is obviously not feasible.
-> >
-> > I can easily find more bugs that need fixing, the hard part is finding
-> > a good boundary for scoping fixes so that they are reviewable and
-> > so that they don't trigger Sashiko for pre-existing issues that should
-> > be addressed separately.
-> >
-> > > > > Perhaps a LLM gone rogue?
-> > > >
-> > > > You asked me to combine many of the patches into a single series wh=
-ich
-> > > > seems to have made the sashiko bot more prone to picking up additio=
-nal
-> > > > pre-existing issues in surrounding code. I had kept patches split u=
-p before
-> > > > to narrow the scope of the issues sashiko picks up.
-> > >
-> > > Putting things in a series shouldn't have messed with sashiko, as the
-> > > underlying issue is still there.
-> >
-> > I looked into how Sashiko handles this. While it reviews each patch
-> > individually, it uses the state of the tree before the entire series
-> > as its baseline for determining whether an issue is pre-existing. So
-> > in practice it actually does mess with sashiko in a very significant wa=
-y
-> > that's somewhat non-obvious.
-> >
-> > Sashiko has some rules to try and prevent flagging pre-existing
-> > issues but AFAIU when I put patches in a series Sashiko then effectivel=
-y
-> > widens the scope of the regression analysis for each individual patch t=
-o
-> > effectively everything the entire series, even when the patches are not
-> > particularly related. This may not seem like it should be a big differe=
-nce
-> > but in practice it is as Sashiko is so good at identifying bugs.
-> >
-> > This widening of the scope is particularly problematic here due to ther=
-e
-> > being many pre-existing issues in this subsystem and also many existing
-> > issues even in other subsystems(i.e DMA subsystem) that then get
-> > flagged when the regression analysis for each patch is actually being
-> > done against the changes in the entire series.
-> >
-> > > The point is you are "churning" out patches faster than we can review
-> > > them, which implies that you are not actually testing them and they a=
-re
-> > > being created by a llm, not a person :(
-> >
-> > Avoiding this is exactly why I was isolating patches as much as possibl=
-e
-> > and not putting many of them in a series originally. It's significantly=
- more
-> > difficult to avoid Sashiko related churn when unrelated bug fixes are p=
-ut
-> > into a series due to how Sashiko works. It also greatly increases the
-> > quantity of patches on the mailing list since I'm then re-spinning an e=
-ntire
-> > series even if I'm just fixing one issue in one specific patch.
-> >
-> > I actually was the one who added support to Sashiko for b4 dependency
-> > resolution to make it easier to keep unrelated bug fixes more narrowly
-> > scoped while still allowing for stacking of further changes that touch =
-code
-> > which has pre-existing bugs on top of smaller isolated independent fixe=
-s.
-> >
-> > I don't know why you wanted me to combine the patches here into a serie=
-s
-> > when they didn't conflict and were addressing different correctness bug=
-s.
-> >
-> > I had carefully designed my original fix scoping and patch splits to is=
-olate
-> > fixes and make them easier to review, combining them all like you asked
-> > kind of broke a lot of that.
->
-> Just my 2 cents.
->
-> I don't think it's a binary choice between "sending 10+ individual
-> patches" and "grouping them all into a single series". Scattered small
-> patches are harder to track, while larger series are harder to review.
+The UARTs of the Allwinner D1, D1s, T113 and R528 do not implement the
+CPR register: it reads 0. The port type is then not fixed, so
+autoconfig() runs and detects a 16550A with a 16 byte FIFO.
 
-I mean, I was already using a mixed approach, maybe it was a bit
-unusual so it got confusing?
+Give a fixed CPR value for these UARTs. From the T113-S3 manual and
+from register reads on a T113-S3:
 
-What I did was when organizing the bug fixes I split out an initial pass of
-non-conflicting fully independent fixes. That way these initial independent
-fixes don't need b4 dependency references or stacking in a series with
-each other.
+- UART0 has a 64 byte FIFO, UART1 to UART5 have 256 bytes. One value
+  covers all of them, so use 64.
+- The AFCE and SIRE bits of MCR and the PTIME bit of IER are writable.
+- USR, TFL and RFL are there.
+- There are no shadow registers.
 
-Then for more complex changes I used patch series with b4 dependency
-references to stack larger series of fixes on top of the more isolated
-individual fixes where stacking or specific ordering is required.
+The FIFO sizes were read from TFL, with the TX FIFO filled in loopback
+mode at a low baud rate, on all UARTs but UART3.
 
-> There can be a balance, for example by grouping them into 3-4 smaller
-> series where the patches are more closely related, and sending one
-> series every few days (or even once a week) to avoid flooding people's
-> inboxes. That also gives some time to fully test each series on real
-> hardware in between, so maintainers can be more confident the changes
-> won't break existing devices.
+Only UART1, UART2 and UART3 have RTS/CTS pins and auto flow control.
+The other UARTs have no flow control pins, so the AFCE bit is unused
+there.
 
-I thought testing is usually easier if the changes are more isolated from
-each other and independent. I didn't want to imply a dependency or
-ordering between patches when none existed. Like isn't it best to avoid
-confounding variables?
+The port is now a 16550A with a 64 byte FIFO, auto flow control and
+IrDA SIR, and autoconfig() no longer runs for it at boot. So the port
+also keeps UART_CAP_NOTEMT, which autoconfig() used to clear: RS485
+with a GPIO DE line now drops DE at the end of a frame. The generic
+fix for that is in [1].
 
-> Humans are not LLMs and have smaller context windows and less time.
+With the FIFO size known at probe, the driver also sets up DMA for
+these UARTs, as their nodes have the dmas property. The burst is 16.
+The console still doesn't use DMA.
 
-That's one reason I was trying to keep fixes more isolated.
+Measured and tested on a T113-S3 board only.
 
-I find more isolated fixes easier to review in general, although there are
-many cases where a series makes more sense due to dependencies.
+Link: https://lore.kernel.org/r/20261216200927.3603489-1-angelo.compagnucci@gmail.com [1]
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+ drivers/tty/serial/8250/8250_dw.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-> What we can do is help maintainers review and apply patches more
-> efficiently. Making their lives easier also means your patches are
-> more likely to be accepted sooner, which is a win-win.
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index 38130521534fb..5795ff0cfaf9b 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -894,6 +894,22 @@ static const struct dw8250_platform_data dw8250_octeon_3860_data = {
+ 	.quirks = DW_UART_QUIRK_OCTEON,
+ };
+ 
++/*
++ * CPR is not implemented. UART0 has a 64 byte FIFO, the other UARTs
++ * 256 bytes: use 64 for all of them.
++ */
++static const struct dw8250_platform_data dw8250_allwinner_d1_data = {
++	.usr_reg = DW_UART_USR,
++	.cpr_value = FIELD_PREP_CONST(DW_UART_CPR_ABP_DATA_WIDTH, 2) |
++		     DW_UART_CPR_AFCE_MODE |
++		     DW_UART_CPR_THRE_MODE |
++		     DW_UART_CPR_SIR_MODE |
++		     DW_UART_CPR_ADDITIONAL_FEATURES |
++		     DW_UART_CPR_FIFO_STAT |
++		     DW_UART_CPR_FIFO_MODE_FROM_SIZE(64),
++	.quirks = DW_UART_QUIRK_CPR_VALUE,
++};
++
+ static const struct dw8250_platform_data dw8250_armada_38x_data = {
+ 	.usr_reg = DW_UART_USR,
+ 	.quirks = DW_UART_QUIRK_ARMADA_38X,
+@@ -951,6 +967,7 @@ static const struct dw8250_platform_data dw8250_tda54 = {
+ 
+ static const struct of_device_id dw8250_of_match[] = {
+ 	{ .compatible = "snps,dw-apb-uart", .data = &dw8250_dw_apb },
++	{ .compatible = "allwinner,sun20i-d1-uart", .data = &dw8250_allwinner_d1_data },
+ 	{ .compatible = "ambarella,cv75-uart", .data = &dw8250_ambarella_cv75_data },
+ 	{ .compatible = "cavium,octeon-3860-uart", .data = &dw8250_octeon_3860_data },
+ 	{ .compatible = "marvell,armada-38x-uart", .data = &dw8250_armada_38x_data },
+-- 
+2.53.0
 
-I'm just really confused why isolating independent fixes isn't the easiest
-to review for maintainers. It kind of sounds to me like there's a patch
-management tooling limitation for some maintainers that I'm maybe not
-aware of that makes handling isolated patches more difficult?
-
->
-> Regards,
-> Fei
