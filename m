@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797540016;
-	b=BO3OIkDJfWu3Fc2BwXaj82u3flz/DyqX6+KZ+MR1wJkhSmktT6QiNpgEhpfbpd1/FUXr
-	 vcJ3ok7yclwTOB1hlCj67WHi2S7fuF7QFbQcezM2wSN7gFD1J+5bHSp7J6sg39K+51Gl5
-	 EaneKRJsQhsT4+L7opm1h14N+J2FFS1zxTqKO64ygKlnj7MlGIWp1pbqs6PbUr3tvjm2W
-	 gCd/tyeY+YHnNItW3M5XmA4yTkI99NcX9l/SUW4xcdsVIx5qjoWrK8dQanRfHznE8dWhG
-	 4vBfze7pMfXh8OMKkvUA6lTw7ii6S4dOqenF8mhGgJdKbZ2rixvwjo6q4tNhsL/OpPA==
+	t=1797540988;
+	b=GHUdOrz/d8MDYQIfbdFGot2A0vbpCYBRnxPZzGbazoeK+jS9WQMEqn0H0UCrYottcC9d
+	 AjchvOcFPtJE7fDQ2NtjeOZUjCE1YF34+wM0YenBhFLVB2ScOqYGT9l8QyXLEFuJj24Zx
+	 SP6KwUL1HXE3SIglKIj5Uu98CJ3r6Ov2EQFmBNPSf7wy11hKFgHJXt/xQSdmnT98CzDcH
+	 muZyaeZXGkIHUR5s14PReKku/vQJF8dZWvC9DVqVkRRxGJsn8vX+MNidInVytYmzyNaSC
+	 q+2tzj/5Eqn7yzHLlc+m/IrbBe7TZhasSt3rvtcM0VP554wJkdyfo2tYgn7+zFU2jeQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2kuu0C61k59pRCtI0i4jVLDjosgChY1JBnVz6x2Vc24=;
-	b=yR0fjUEPmz38qW1l5IB4m5LUs24AaJEXesVbrDXIpdnwlM25pNvCbiZx4T8vGKReZs6r
-	 LY5q+hlqW+mDlL+xIkPdcm0rV0k08i0ttXj/BRDoFvrPg83DYqGAXp2NSBWuBGfAS/Vht
-	 f6BPaJnLdWu0sZ1w9OgS6DGqbQodBsVgl/PHZDI1FomBjRyaYuQ/07zcK/G7frNayEks9
-	 VJBW4MnE9SItfIIC6ljSdIlDtytadWtceh083FYDWwjdB9NF/sinqB7dKL8ijy5aVC/zs
-	 0b//GdRWsEMLYXdpW9RR3T1UCShMqFCGQE4flM8MC76mv5uuQJhZsdQF9f7BjTo9j5w==
+	bh=GFNQbhn6xwgsnY/iYAKKlV7hsxnU6PPOgyRfa9xrLdg=;
+	b=XEpCLGjKPeUytI4ZNhqNOWx9wsxssos+lO55GGb047HSuIDLPEizDXd4fB2QUpzgb1NC
+	 O1I/mH0unZODG/i/g3ZFfeed5bdXfwuFyaF2Hu/U0TimLo7SgkiLU/4nOOr414q0bJuf8
+	 36toEV2aNCEUZjAhobsGcMN2vk/iIsdVRnchga+jjd4+HOmoECU2+BR0X0ftE0g6hV5w1
+	 pILFM9vKmg8wPz8MXlaMpmyqnEzHkouY2Gr+vLn7ayCZEJLM9RMEph9gZvHxsjRc9bkTD
+	 CGolO3otl2i1hujAyxQmdd4S+sxibNvICs/jRa7bxfgwk8kD4ATLOy+s8PAxhh0Jtww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rI7yBAP2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.175
-Received: from mail-vk1-f175.google.com (mail-vk1-f175.google.com [209.85.221.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GiVR3SFw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488C7606A32C
-	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 20:40:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 488C7606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACE6606A31D
+	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 20:56:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EACE6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rI7yBAP2
-Received: by mail-vk1-f175.google.com with SMTP id 71dfb90a1353d-5f03ccb1e11so350126e0c.0
-        for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 12:40:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797540015; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GiVR3SFw
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-680b9ae988fso1212485d50.2
+        for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 12:56:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797540987; cv=none;
         d=google.com; s=arc-20260327;
-        b=Kqn5R8wg05cJSi/1OIO0d8nzvC9mrHxOMbvB8pFWaaslefTqlFT1R6HSvx+T7uhqJZ
-         Hc+RAmmtENrWVHefKfSxyMvw0TqqtRQxbzunxV4SrE97FZiwJfbZugxLu2l6cpqV5lrX
-         eBkkYuIqWoMEPqKzI73jc7l9EecHuMfhoV/fghu6TKpCOPrkGhO5Hp8Pzj8bC5vTy5UU
-         RL558vYtrmdNWO5x+e5Tjho792hu2b5xVs1DHaGfXQ+MwpuxugUNUdRoiHCG1DAP1lzR
-         whkvt6OCTUBfp0OS+hezfqLMFKk+HDBAm6As4G6qt6pgcejkEYz2ZCXZVHjo9WCErnyn
-         lS7Q==
+        b=Zh08t5fZ81xi6Ad/ASLyqcTm5+/sdfszkVsC68eF7tYZwhKaMd9aWXW/b127EHhgxp
+         BEt6/sL+Kiyj3SWGq8w0YZI0YO/+lVEtRAs9vR7kA6BgWi1tmHxq5OzfkR1Y/jr+qD/h
+         VwF+nsfFKYm+1tYluqimtRHG+Q2ridaln6POyFEcu8fBojo4aotvvd1zCSkMpll+4M9o
+         FUtDntCdDGCis5CsIpKNJuIwm67LiAi0Qr149E7inBbsJ9fijThkTiIC7ndfK2px/M7t
+         tfH8v4KvBqdQEPvZoYnREyaCkdihAWVo8K4SOS5q40Q6+DSzfgtRlRLS5bxi4vIvXgnZ
+         Cwug==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=2kuu0C61k59pRCtI0i4jVLDjosgChY1JBnVz6x2Vc24=;
-        fh=Hzjj7d2Y2qLWId06nmAKKQyRDurga2d5XodXmDncieo=;
-        b=Zig+kwR3Gz4wlCjKGqNMI56biWD79aNM5AbUPN8XTmDF2Na6oAa/Hycwp17Zk0I0iw
-         Ik1x+XZXUwBg3f8t39JM/iDttWZnqP3W45k2ZXc0OWERLdEsSe7K+BZIMHDtxvXRCbn6
-         7/7J9VeJoTzrv/GT/RGo9L2Zc375k9qDkmvTKGPl4VLShlr3Uo44vqdQucp2y5bnVe/r
-         WXDhVBvgpDsP6d767TlcVirMylVx5xyJa8s325AQK6oaH/bLeYEl+5Z3rHfO/jrfIwP3
-         PYTH9fAU2xCL9llgN0qRYbgzAALBbyMSjUQu2XiyKnglRGJ2+3UwC4U31qjE290HddEK
-         Vugg==;
+        bh=GFNQbhn6xwgsnY/iYAKKlV7hsxnU6PPOgyRfa9xrLdg=;
+        fh=JJcI78UdYCzCacm+WezwyE2pVKEkS7ICWBb/I3wjIKo=;
+        b=NJOS8sCZtVhQCHQivZMNO5GI+BTHAV/Ii7IaVk4UPOhCl1tkHO3hQOQhVvi3W3ScuZ
+         Hu+P4D3QhKbo1JSSZ/zvoKb1TLOyCr8eiKnPWFVJ3rF8QyosFjxyQyKIMKBnSiWWSHMU
+         T6v2PSjqrUEg1CQLGryeAbYTNzEp1qKHapq2NpJbvkAIPqLOTmY3tOPb0BYSbnz9XhGR
+         /7awG/G91p51YD2K/xj6Gd+aCaqBNJj4o9clnJ2tti23Urrdr2Tk82hjDfn0XRPoQURd
+         HwaRLqDNlBpgpPcmUVxc6uWv1xvRIzTYH2jUUXWTX6f+MJkXKwMaW3HRI6GvvKAgFrJI
+         6XSw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797540015; x=1798144815; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797540987; x=1798145787; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2kuu0C61k59pRCtI0i4jVLDjosgChY1JBnVz6x2Vc24=;
-        b=rI7yBAP2gmBXkBUjrr6X+wOGtRtIz/GyyHvl4EIAT2ryK6GwUs30xJY+pTL721I/J1
-         PPKfBRhtMnpSS5TU+Tq8cBRKKqW753OXEuLaNgn0UqGeDaLlnj3cE6ioO0dcnCNyI9cL
-         FGkLUzaFBErT5KvPx36KJK8vvfQEP/d7aS3XWby536FCpXyxI3GLu9wxPzZwTHWh9Rwb
-         KMq8qBpGyRL2rw4tdY0lNc+f3K01phdrqSKhAkM5K+c2v1LUF7SiBrNv3O01MQdEcfuU
-         blhffzIbJY6U5WO4ZoOgoO5hcraSbTCA1NuOzSSXaIxJilHZl/ytBCndbN+WQo5uCZOP
-         qI1Q==
+        bh=GFNQbhn6xwgsnY/iYAKKlV7hsxnU6PPOgyRfa9xrLdg=;
+        b=GiVR3SFw8wcVlRGQDNlFrmR4+DzDj88zYGU2i4p0KLilW/nCiDyHVQMkeR65yl/sjr
+         4VYU+Yf6Ct0D2kVcG0TU4vhdTg4pfwYYBtqY5doTh4tHQj1+QppC9rDj3tX+F4GQ3Heg
+         3MfdKCiUc3/1az2u880k+f68xA7D7K7ST7Y2JBcXryngD8zd5tl0/V0o46XX7JQq+2Y3
+         XzxiQIFbmKfupT00XYC37UWr1Vor7SIuV4PgEOfHIKi0t1xY1QdNCkCV5E/D+ibHUSxv
+         URf/OK3M7JYu8JQaJPP88hhZVU9T6v8WCYAq2nXqowOP+8eAccPWhkKmQq8BHOFQYlMm
+         xmJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540015; x=1798144815;
+        d=1e100.net; s=20260707; t=1797540987; x=1798145787;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2kuu0C61k59pRCtI0i4jVLDjosgChY1JBnVz6x2Vc24=;
-        b=L3Ae2qEUInYRgwVkjbEAKydemkJxtSjM2UwqviwqMK4bnw8c6y32fg5e2aL9nbFcrb
-         CAm0CCK+LNnbIx+37R31+W91xZ4GkwCy8tzVF3m9aVa/MFxXXwiqK1SGA/I9uTso3qQi
-         YUjUPDgnJQc8n2xFDsDi39qS5IPoObdWoIdhAy08UYVRjbPxMspY0OPX6+RU5A0tSh1O
-         eg8KvKZ2u0JEqXOmrY/EdZBhAs/2muE3Lqi8lMjSsKK+Na0cieqXUjRJfv4iyqv1cnaB
-         GonNIjeSCSazOm/lkatx33JlwTv0CC9mLopUa1CzdiCdKNwjc1D92SAkcVVg3z2bpF3U
-         SwRg==
-X-Forwarded-Encrypted: i=1; AL+hErEW6VAFv2OCPA59NPlSd4blhy5BbhUgFzFDEyYs6whCJCctCwlz7/sfAMVkYXsRrWzBBtSu/u6tiCNbOCA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdwPjjFOvxu9j4SbowCQ+YXnmLWK4SmiQzQuXzisppWRxyH0iG
-	HO4+715kih6tHg8fvTL+WyIxWPjhLYnGNTPqbcfINbmw0gI05QYXtwNIEc4PVjtHiDmATlFYoHw
-	WEDwzFloZbOOA98Vkwzw6WNaFRf9XB9E=
-X-Gm-Gg: AZFdTZe+RfQxXEhWUACiEKKjyavzz6YXq+Rj6lNAf4qBWooUbc9H77c4//pw0JABqSF
-	Pm6RB6XV51GvD4Ia7rxKSa/I+pUNrHRmMN/arEMJqqNIDWYvHdoVw48T3HWsER1rZmdD+ORkAYe
-	B16AMLobmahOJFppruozsxpkzM7qYEKNbudwTOzyhX+ZSTwYb4k1KtqqHJ8LUCGjdGellTV8V0N
-	1SJiq2xzvo7luyT6LHNv4kyyuOTe2v/pCoZ/m5bp0Ha2iD0edLRCm+Q6Cx5X0uZ4qk2kIWSOcnM
-	O+bASplqi1XBGCN6Z0gGoWnh91AnXS3GYNdfBhYFHA/LiQhdB/pR4rXdyzHyJ5vlnuJ28P5RaQo
-	WulW9Osa17o49ok3wsn3+b9juajfj2AqSOLZXh1trk7h/0qdIxoZ6phIUVkrbPhl1S8dJkVpxm6
-	87sUKwPu++mJmfCqjrsbbuZuN+H1KzbhkuV5KXUmA+bPODECinVhsMTA+etBmj35G16U/auG3ws
-	B4yee4vUQvfOYS0MzxudFLu3mRXMfBthZFyAEBuYS7tY0nw2vc4
-X-Received: by 2002:a05:6122:ec6:b0:5f0:3a96:d156 with SMTP id
- 71dfb90a1353d-5f1bfb65087mr1768925e0c.7.1797540015202; Thu, 17 Dec 2026
- 12:40:15 -0800 (PST)
+        bh=GFNQbhn6xwgsnY/iYAKKlV7hsxnU6PPOgyRfa9xrLdg=;
+        b=ddh6lnfiWTiASzJplxLHSDPwhkCaTmVDfcgixMsMpLo7Oy9nxCJQU0crykoolW0CQh
+         fquv3Rs11a0P3WJPSiU+jDouphxszoFd4Nfz/LiH/j0kZcum/Zs5xiYhNJ/CQNhXOrk9
+         bAU/mNLvy6T8G5kHydsvhQbJdE6wR5a0OwmNhkUOhO3z2jC0aZSYCY0uFgzfeTbSuOVo
+         jIraUsy5Gy7EBDtvG0bK42qGtq9EAn5EGzjH9sN13MhRqPPK1CzARnPRgdhGi6czvSlf
+         p1m7xbCRoPdLqxMrXNiS6TXM6luWZhbgX1aVf/eEuYM0cvfSrDCq7/spxy5GZxwosjcS
+         MpOQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3kq+B1VxS8p78Xb4XMV9BGj39CUPH4KWwnUB/mAXz8ApCwNWiJ5p9rykzLk7FrurqCZp3bK67Na3KqzI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9rNPT7LBLA70pdUkdje/iiCRQSltqkj9XeXmI0D9YktlFSr66
+	O09C79oyhLoTbhNFChe5lL4rjXUm1b5FamFxV9vDEdKx0wpceP6JgEdwJI33LE0jMvZcE8L45cf
+	sYPvh+xHbrwu+1QY6xRsjKOOC608UaU6iFBNdrWg=
+X-Gm-Gg: AZFdTZcp6sH4n23cgonEMZJjiPSFhmbWKstJD9XW48+9FaFsswqhQJL5wCmgdo14iJE
+	cMXu/Z4RnLoPVDDd4JkftlX6HZI3TmBjU6kQ9LzyR0RuQEBI9jrytdypdNuSq06JNhKPQQO5Yi0
+	oG0Ed5OhLUK2zrlfJTim5S3PSSuz9+Udz+URcpv9J5UlkQpWj27HLoax9fNCEOVdIRQVMQFe/Cd
+	+DVuIX/b0We/gL9SwKZ3Kc6LxZYdhWhM3XVhyhtVVNhi+tAqz9ARe9xjMncDaC7hygWSGvw3AGl
+	lU7odMHY2kZYpQRly3DMXpVc6Ul5/b/dx4+EXz/svnk3MltlVJIs2k8nV+nYHCS42vKJjA7rz/p
+	dP2bDZgUvZt0gQtXj8cjLYWzc9pard0g50Va+bJFTp41GGQzYN2OyzB2B6szaM5Rg2xLlV9yPS+
+	LnhT3FrRsw0FkIsm6+EtvxZ/2HN4nn/ZMe0TDAKYCn02Zn9VIJ09QNfztLPAIUswivBNOfPnd84
+	GsXFO0K
+X-Received: by 2002:a05:690c:e29b:10b0:8b4:f326:c4de with SMTP id
+ 00721157ae682-8b7d8a1ff40mr8063777b3.87.1797540987021; Thu, 17 Dec 2026
+ 12:56:27 -0800 (PST)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -106,150 +106,128 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com>
- <20261217-submit-h616-uart-fifo-v1-v15-6-61903c94db4a@gmail.com> <CAGb2v67wHb7FO5Vdg+G0o7N=HLtPY5+5A6w_G==1CB8b71Djqw@mail.gmail.com>
-In-Reply-To: <CAGb2v67wHb7FO5Vdg+G0o7N=HLtPY5+5A6w_G==1CB8b71Djqw@mail.gmail.com>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 17 Dec 2026 13:40:04 -0700
-X-Gm-Features: Aa3M54phfNFWBdfQhZ4X7ymQM-5pPDc6gHV4E4AexVKvKHhanjjp4myNbJTHT_g
-Message-ID: <CADvTj4qM=XGUOaAdNqZFAY1dpPbkZk9K=79MMLBE2Qa7E5uhSw@mail.gmail.com>
-Subject: Re: [PATCH v15 06/12] dt-bindings: serial: snps-dw-apb-uart: add
- Allwinner H616
-To: wens@kernel.org
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>, Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <cover.1797409533.git.jirislaby@kernel.org> <80b46b5ea00ce2037d77b40ee2e355d3247caf0c.1797409533.git.jirislaby@kernel.org>
+In-Reply-To: <80b46b5ea00ce2037d77b40ee2e355d3247caf0c.1797409533.git.jirislaby@kernel.org>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Thu, 17 Dec 2026 15:56:15 -0500
+X-Gm-Features: Aa3M54rTZPw0InfuBh9eM-zOZbK3J6NYzuG1b0hY3IVMqsiRHkpe6VrdSznIziY
+Message-ID: <CAEjxPJ6j-tCHoqa-4CH4hvT-ruWn4KJHTtHtJLZdHnXHm6WzVA@mail.gmail.com>
+Subject: Re: [PATCH 04/19] selinux: use guard()s in flush_unauthorized_files()
+To: "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Cc: gregkh@linuxfoundation.org, linux-serial@vger.kernel.org, 
+	Paul Moore <paul@paul-moore.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	selinux@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 12:29=E2=80=AFPM Chen-Yu Tsai <wens@kernel.org> wro=
-te:
+On Wed, Dec 16, 2026 at 3:27=E2=80=AFAM Jiri Slaby (SUSE) <jirislaby@kernel=
+.org> wrote:
 >
-> Hi,
+> Use scoped_guard(tty_current) and guard(spinlock) in
+> flush_unauthorized_files() instead of get_current_tty()/tty_kref_put()
+> and explicit spin_lock()/spin_unlock(). This simplifies the code by
+> dropping the explicit unlock and put and one level of indentation, as
+> the !list_empty() block becomes an early break.
 >
-> On Fri, Dec 18, 2026 at 2:58=E2=80=AFAM James Hilliard
-> <james.hilliard1@gmail.com> wrote:
-> >
-> > The H616 UART has 256-byte transmit and receive FIFOs, but its DesignWa=
-re
-> > component parameter register does not report the FIFO depth. Its option=
-al
-> > register layout also differs from the generic DesignWare integration.
+> no_tty() is still called only after both the lock and the tty reference
+> are dropped. drop_tty is converted to bool and the comment is
+> reformatted to the usual kernel style while at it.
 >
-> I had my coding agent go through all the datasheets I have and also did
-> some testing on the boards I have. It seems that the H6's and H616's
-> UARTs are the same. So this generation should start with H6:
->
->
->   "allwinner,sun50i-h6-uart", "snps,dw-apb-uart"
->
->   "allwinner,sun50i-h616-uart", "allwinner,sun50i-h6-uart", "snps,dw-apb-=
-uart"
->
-> I mostly mapped out the basics for all the SoCs for sunxi using the
-> datasheets. I'd prefer if we have a bit more time to do all the SoCs
-> together, and not have to have awkward ordering (in terms of the history
-> of sunxi SoCs).
+> Assisted-by: LLM
 
-I was keeping most separate just to avoid too much churn when
-working on this series, looks like it's merged now so I can try and
-prepare a followup adding the rest of the SoCs.
+checkpatch.pl didn't like the above.
 
-Should the driver itself have SoC specific matches for all compatibles
-or just ones that need different compatibles due to needing different
-size FIFO's for SoC's without FCC based FIFO sizes?
+> Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 
+Would have been easier to read with the entire series sent to us, not
+just the SELinux one.
+A couple of nits below, but otherwise:
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> Cc: "Ondrej Mosn=C3=A1=C4=8Dek" <omosnacek@gmail.com>
+> ---
+> Cc: selinux@vger.kernel.org
+> ---
+>  security/selinux/hooks.c | 43 ++++++++++++++++++++--------------------
+>  1 file changed, 22 insertions(+), 21 deletions(-)
 >
-> Here's what the diff would look like based on the current information I
-> have:
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index eb948a11a743..3262301b5a74 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -2542,30 +2542,31 @@ static inline void flush_unauthorized_files(const=
+ struct cred *cred,
+>                                             struct files_struct *files)
+>  {
+>         struct file *file, *devnull =3D NULL;
+> -       struct tty_struct *tty;
+> -       int drop_tty =3D 0;
+> +       bool drop_tty =3D false;
+>         unsigned n;
 >
-> diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.ya=
-ml
-> b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> @@ -51,6 +51,30 @@ properties:
->    compatible:
->      oneOf:
->        - items:
-> +          - const: allwinner,sun5i-a13-uart
-> +          - const: allwinner,sun4i-a10-uart
-> +          - const: snps,dw-apb-uart
-> +      - items:
-> +          - enum:
-> +              - allwinner,sun7i-a20-uart
-> +              - allwinner,sun8i-a23-uart
-> +              - allwinner,sun8i-a83t-uart
-> +              - allwinner,sun8i-h3-uart
-> +              - allwinner,sun8i-r40-uart
-> +              - allwinner,sun8i-v3s-uart
-> +              - allwinner,sun9i-a80-uart
-> +              - allwinner,sun50i-a64-uart
-> +          - const: allwinner,sun6i-a31-uart
-> +          - const: snps,dw-apb-uart
-> +      - items:
-> +          - const: allwinner,sun50i-h616-uart
-> +          - const: allwinner,sun50i-h6-uart
-> +          - const: snps,dw-apb-uart
-> +      - items:
-> +          - const: allwinner,sun60i-a733-uart
-> +          - const: allwinner,sun55i-a523-uart
-> +          - const: snps,dw-apb-uart
-> +      - items:
->            - const: renesas,r9a06g032-uart
->            - const: renesas,rzn1-uart
->            - const: snps,dw-apb-uart
-> @@ -59,6 +83,13 @@ properties:
->            - const: renesas,rzn1-uart
->        - items:
->            - enum:
-> +              - allwinner,suniv-f1c100s-uart
-> +              - allwinner,sun4i-a10-uart
-> +              - allwinner,sun6i-a31-uart
-> +              - allwinner,sun20i-d1-uart
-> +              - allwinner,sun50i-a100-uart
-> +              - allwinner,sun50i-h6-uart
-> +              - allwinner,sun55i-a523-uart
->                - allwinner,sun60i-a733-uart
->                - ambarella,cv75-uart
->                - anlogic,dr1v90-uart
-> <------- cut ------>
+> -       tty =3D get_current_tty();
+> -       if (tty) {
+> -               spin_lock(&tty->files_lock);
+> -               if (!list_empty(&tty->tty_files)) {
+> -                       struct tty_file_private *file_priv;
+> -
+> -                       /* Revalidate access to controlling tty.
+> -                          Use file_path_has_perm on the tty path directl=
+y
+> -                          rather than using file_has_perm, as this parti=
+cular
+> -                          open file may belong to another process and we=
+ are
+> -                          only interested in the inode-based check here.=
+ */
+> -                       file_priv =3D list_first_entry(&tty->tty_files,
+> -                                               struct tty_file_private, =
+list);
+> -                       file =3D file_priv->file;
+> -                       if (file_path_has_perm(cred, file, FILE__READ | F=
+ILE__WRITE))
+> -                               drop_tty =3D 1;
+> -               }
+> -               spin_unlock(&tty->files_lock);
+> -               tty_kref_put(tty);
+> +       scoped_guard(tty_current) {
+> +               struct tty_struct *tty =3D scoped_current_tty();
+> +
+> +               guard(spinlock)(&tty->files_lock);
+> +
+> +               if (list_empty(&tty->tty_files))
+> +                       break;
+> +
+> +               struct tty_file_private *file_priv;
+
+nit: Not sure why this isn't up with the tty declaration.
+
+> +
+> +               /*
+> +                * Revalidate access to controlling tty.
+> +                * Use file_path_has_perm on the tty path directly rather=
+ than using
+> +                * file_has_perm, as this particular open file may belong=
+ to another process
+> +                * and we are only interested in the inode-based check he=
+re.
+> +                */
+> +               file_priv =3D list_first_entry(&tty->tty_files, struct tt=
+y_file_private, list);
+
+nit: This line and two of the comment lines go over 80 columns.
+
+> +               file =3D file_priv->file;
+> +               if (file_path_has_perm(cred, file, FILE__READ | FILE__WRI=
+TE))
+> +                       drop_tty =3D true;
+>         }
+> +
+>         /* Reset controlling tty. */
+>         if (drop_tty)
+>                 no_tty();
+> --
+> 2.56.1
 >
->
->
-> > Add a specific compatible to identify this fixed configuration, retaini=
-ng
-> > snps,dw-apb-uart as a fallback.
-> >
-> > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> > ---
-> >  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
-> >  1 file changed, 1 insertion(+)
-> >
-> > diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.=
-yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> > index f380cb0237a9..35555f3bd309 100644
-> > --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> > +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> > @@ -59,6 +59,7 @@ properties:
-> >            - const: renesas,rzn1-uart
-> >        - items:
-> >            - enum:
-> > +              - allwinner,sun50i-h616-uart
-> >                - ambarella,cv75-uart
-> >                - anlogic,dr1v90-uart
-> >                - brcm,bcm11351-dw-apb-uart
-> >
-> > --
-> > 2.53.0
-> >
-> >
