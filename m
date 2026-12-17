@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533924;
-	b=Pacf6r9E0b8zDmo6hRnR2FOO9KsjGUqPw3Wx6si4gBcwJhF9tKwDVwVmTA5uKJkeNv3k
-	 kRJfyE8xQMrhxn3fprCtUw6EgNB8RDfAggFN0iVu83PKcvsnY0BHLGgUqRIi+2kG0nerK
-	 TqxbXw3DWr5yFRKRMQauZOTWI8QPeVkCv135biXkzBg5j3JLbfektzzUvZ6ka7/6v6sO/
-	 GezvcIKmmKspoKiQIodvvR0yTvJfngCHk0MvcdW7R/owdDFL35VZc0rEA2HLM8+XWkdue
-	 FpyWTJ1aiUT1S5ZuUHUQ41KfEOC5wnTUEbptPX8r7Ur5dhWfI/Z/a10Vyp+7zRt6jvQ==
+	t=1797533926;
+	b=jh2Tee0nRfICOz0byOIPbMhkVyF68ekI7n3Clu71y0xV3+ocUuMpWUNgStKe80Btof54
+	 EkrSXkiurGWG6ZEYQs5lVXVcbGP07m3tgLpf0qAO66lQWikgMb2cne3IsnE8uVfhZESlK
+	 AzR+sBhx9sE19IjUXk3loVDvLMf80EvDXIkulvCmK4NP89ytwPLIbB4BwsQ3ubS1mYxq7
+	 QEYnHfS+h/5mV6hITVHtGi3PQkN/gGNLCnGJiCH5iKXUjTdlSD8CLmqJOcS6/dgxhim2I
+	 YLKuNf6GgkUAE3l3ojJksRE34XjmX0OaBqJGLmykfJ0nu/UZhTK9ULm8Ru+eSuS1Lcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533926;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=2oyXcbCkzNXY05IVOfvsHhF9kXKDc2Hx3JTUGS+NTNc=;
-	b=CGoQyAoIh+1Kdxkk956P7nEWsi14Hu51ewhUZjfR+VlGKY8mncsLPBHufZSqGN651MgF
-	 ijf+H20C1UDdr5oBkpXlq2gYfHgno2hIg+CU6zRdwYgMdsmRC1MXTHTgA+UcOLFDfAlHZ
-	 cirgwMOEPEFL3620ZIxLRAN2y9gosg2yvHxvqeTQ8jWVI3+GViARJ2y/I9Fia/ZERucHC
-	 xNmW/9bF9NWmW8YPCkv2VGQ+RP8m8j1c63CrJrQtk63aJdVr+uFIsPxQ9xmPn80Rx584b
-	 n7Mx2+Y6osDIsdee0k4hPVz7+51Azd1XMGva8nfUJH7ec+cpzUcieOa3IP6EMb2O0Jg==
+	bh=pBgiRByqTwpNhrMIlMsvasf6ZzlnJhO5uL8Xb4PQ+/4=;
+	b=rEOWV9Za4qOYQwnChaM+/zLYF6A9kDC0gb4+Xg/Y3Ex+idyTJxQ19YVyUjRU+vP59Y0e
+	 n3KegNQynVnMZd/lsTMTa4hOH0PcHom34uJwzIBzaPOzYGCZztqK7YXSXczGRmtXA1Uzt
+	 x9HZnbh0IyAPDj0y826XlsJlW1r+pU7z83RTUeHyGuLKe+SG5B/27YcO4YC8AXDa8dmrZ
+	 cS37ZHNOuztrhL6V1JChghDmMT+QyxsZp8N4GzShAXRKxPE83YRda0cIuaHqBHkzEGxgz
+	 4muNKrrziBQdvQTFH9AsgaVfVwNepHWIk/HELmjrYytOklfCQlw/OPjtFeJDS/isHqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGDZRH99;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6JaMqrG;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D558606A31D
-	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 18:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D558606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C377B606A33B
+	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 18:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C377B606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TGDZRH99
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-86473d9d91eso510219a34.3
-        for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 10:58:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L6JaMqrG
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8479f46ecd8so431282a34.0
+        for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 10:58:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797533922; x=1798138722; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797533925; x=1798138725; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2oyXcbCkzNXY05IVOfvsHhF9kXKDc2Hx3JTUGS+NTNc=;
-        b=TGDZRH99UvPz72cN683OcbsGBDrVRws+wAp79MwAsSrvALJ6Z9WfxJCXvrDOf0CD+U
-         /BBx5BasAz8Y1OUxRhczVDrKpJs/xAgchkD80aPz36ebyJASEqpOznWGrwk7LZnr4dWS
-         KCxUWZUglpbvBjW9WcVg00AY3srjYWPka+lHjhcaeuYDwMPKfRyXuQRe0RhkdIlbkkf+
-         5425fhv8ntjQvtvJAMPNdUUnKkcEC/dy4SEF026e+0DJtsrdPRv3KuSKEV3dDFUC9qWr
-         y339Y4xzpzCGK8WrXigheS+VPtQjJoEcgCV323aUg1CVE6QbBPWcAIb8K0v2YzakalKS
-         7aHA==
+        bh=pBgiRByqTwpNhrMIlMsvasf6ZzlnJhO5uL8Xb4PQ+/4=;
+        b=L6JaMqrGxe43z+/U7xY5olMPd9jkWGi4lDMTVGZqvfKjUZiJ7uiXH1LgbEBVJGE3Op
+         Dp8BvIy1m63ylSbwg4aklRP0RFSSK5h+F3id8358ZwAEh4I68rAlAtfDxqJrBseziKFa
+         mA7Umbcn9nLsona9zn0RFsvyg9VOXVXZzYSLGcp4cXRGNQLj9Jp8NholjyUHUbOjtc+m
+         4kUyXkb08xaaVthBZlOczslA+R0vrVE/WzDuqU8VXefwA4mEsr48tOHWgmTrSlKXFQDt
+         Zciy4ZjRml73JAkQ77yeWzY6Z/a/Or1SoszBPssJSMNkhomiZiQKo73FeOboJlAGXUGK
+         z3sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533922; x=1798138722;
+        d=1e100.net; s=20260707; t=1797533925; x=1798138725;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2oyXcbCkzNXY05IVOfvsHhF9kXKDc2Hx3JTUGS+NTNc=;
-        b=z3Hh0Rx12ahDpcx9FhxE9tbO3R1A2ONK8uRDKHwRGCUXqNEBozM3S7mcAnP926dVUl
-         m9ZDDXwNZmSOyDw7VN8em2DLbkFDjsOipJNg8gVPZbZyMEZUCJ3DGsNrxRtrji5birm9
-         JYw4TDHdUlJHASdKepp6WyL/CmqA4sE+/U+hX2AVrSQftC/SODiUMzzBSiVhJHyBBWdD
-         86DMbCarP21fgKuSjoRDeMi8wUHBzpViDm/FKZbJ/hkOjX5E/pwmyB1z7N2W01uflME8
-         s0spdmRE8y6T32WtiPhEBy7ro6slUWi7OigxZgBKaanyBI57dA1B+43sv7c6uGqmwNV+
-         TU7g==
-X-Forwarded-Encrypted: i=1; AL+hErGdNiUqfOKxHEiJKCbjqVZvyGYgoJpR1Is0b4nyTAjf1IHh6ozQEroj2pauxnypJQSQfWEcPQ+/g3Pmclk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBzJvGn657OY2pnSwYZCT9Q2ve+kvIHZa4NcJ/V70qOu4bD21L
-	45zbPukXR5RxYDiFT6wxfoGJ1sBSd0AfxQ12PKuQtweNdPciqIqEQSd8
-X-Gm-Gg: AZFdTZfjmXwNsPRfPmz2mnkhGd11NK8nMS+5UmY1vAdqlTBXgv8MRK7ADit7tXJlv9b
-	6q0949/103vwgYqzbp95M6uGYIkYfjqiPrSZAHxTDQmIOSnOytXYOW0ldXnfPJIeKdp8gYqsESs
-	K3v2cHwLfLh9ucG+53z9xYj/ajzxyvT5o16milrIPO9cz5CASkE6cHQuD5QgMK8pKtmE5CmHLhR
-	YeVwFt3calQmFD4cmp7tVsHahWSfPz9rfgXhSdOMv2MeutOA3lz5CQ5xlx0OsBRr1x4SJbwR33S
-	Er5u0azj+Jw6QInCOKFd0YUUK/FC8M+6gNavz8k4CVPRpn00cN91WHOoGC7dSNs4AxhL97rG1GK
-	t0oQnXF9PYwo+kcrxzsn7LDZtqNvddmydQDsF8GProXMVap1opZYSui46PLKVzB4iWyciQWUigr
-	khZTBt4DCxG0bwebGlsuEzyuRfepvtcS3bwESnjNjwdXUVi1CdRLwOF9eCIY2liptatseltUOW8
-	Pla9U6+GaMyq+WvYhAM9ffnrN9QR4fZhizuPZhOLhzs039swVcGur2wAMlf7geLX7ohSnZfzgJE
-	M4QbiGA6KJYtNoiH/Wul3+6+QkzgZShgIAi9iJT6a/s6CYhUzKtzvdtRhRVM43cia1gAIASOUd5
-	/XAMSp5UJSRVRUZHBmCS/b46wcnEEvfptfaJqNuoOLQC6CVdrJpX+s4GyOVqSQi4HJJD5d2asZy
-	uF0EVI+IzPTmBI/WS/e1AU26HawZ6kEPDoSvhqArJDR/tZpO+AeXL1/F5CTQZ6UENBs2g+1gSDQ
-	Tw=
-X-Received: by 2002:a05:6830:681c:b0:861:5b84:4fab with SMTP id 46e09a7af769-866304ac26fmr2046813a34.27.1797533922521;
-        Thu, 17 Dec 2026 10:58:42 -0800 (PST)
+        bh=pBgiRByqTwpNhrMIlMsvasf6ZzlnJhO5uL8Xb4PQ+/4=;
+        b=IWwFd8/hZkstr1+WUatFi5mkl0KosT368JCEXsCF9qtigWOfkCdy1xfKoQTVasrX3y
+         83AJRFAONu8c1l0/KzeI+iCK1sD2YXKripFh7knhCA4svtyBm37JJcSueXTCRlS0rXKJ
+         ClSGuArGHnuzzObUMMGbt6IuFkD+IVoklCWBf4/CEMNCFc2m+ovgfhWjlD0aPyAixx+i
+         qmN8p99z4UXNvQtBOUskb0kj0XtZWpZp58juPZhX+qm5u7aJ8KYS9QArJHVq9kAg4RT+
+         Ggqf+SAMF6wo32jcvA/dsoxEEyVZ/X+WToikgKpVWxuD/uBQAZTYA2qFr20NKnsysiYf
+         T8tA==
+X-Forwarded-Encrypted: i=1; AL+hErFY0d9zJ5UIpjFMs8IAVYNMxBUMDPYhD9U0je2T55CQKcvK2J0wC5z83Pxz0SafSq6MqvxowduvVHMMuhE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjbB0XGaloFeI4PYd/xt2Pj2pO/oJb6uQ39I7y9Pl6/GA5Swhl
+	C4AzHmS6eW8dQSqaZhVWmW00H2zh8E/RDEDlqLZBU6uKFFYLbiuaWhGo
+X-Gm-Gg: AZFdTZdSTI4PpGftlwVoWJipySQ/BaQoda2X1ZmpTWG1NBy2bUc4Aphz2QnJtQa81pX
+	5rYQDmpLuKZuEnDI7xafCHamzny+ibKl/yIy5YWsQQ6ktn7zTyyIAxNjlwbQQkXc9ff/Dum/pzw
+	zGBOrbPs97ouV/H8NbRwl/F/NYONKArE2FTAzooJbdfS4aza7TGHyxtbdbx9NcUBt7EZyUObuZG
+	+UE+USKkH3bLSCwy9IZylzn/kEGSMNcoZeManlK6abdRKO1Fafh6GgpkPKtJbs3I0KfLl4PoeHm
+	E4xTr7HsXKZA4OmUopPEGML5BbWslKmAWY38QMBDXhG/XVW9E2upp7UvK5AsDS/945wE6y1DPyx
+	DaV2eLAIVGaaXH83eYGBY24czM4NwZdNhGUZY9JBfgUHvwnA/8g1zGLiekolx4XANhC9TOQ3z9U
+	kmBpsScLsiNXQketmaUb5c+onw/aC7ZhRzOJ/i5YydKT07MDgnvv3WHR669vC+X7IOufBq9rOiD
+	ScNuHe9FZ/6y9zeif8589TLAAbJkoQ+pDnX4Pu2uxbm5RGJop6qsoK+O00QjxU4qTNIbvHrX9mk
+	0eVNwpNY7cyXPmftfPGnWPZFquIiZ22euEx2Lxt6txBNZa8dsIKlfH85F28irNyfhUwzibJ7CCl
+	mZwCvtbTpLh23ZdtJscLcZiasnajTrbAonvfKuNSjRQ+NSCPxPkzrq6ee68H+ubxudcPVCyXmzd
+	nDvzJprWkkGTzDQXfXncng/+ASGW+/NH7DVQPdqwA1lYzRrAgt2C5ISa9xFSQrTuhCdbrNXkM1I
+	tpHmiZNNe8WDqjS4czWWfhL
+X-Received: by 2002:a05:6830:44a6:b0:865:c53f:2d1e with SMTP id 46e09a7af769-866304ab077mr2150345a34.26.1797533924667;
+        Thu, 17 Dec 2026 10:58:44 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865920d84f2sm9286480a34.2.2026.12.17.10.58.41
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865920d84f2sm9286480a34.2.2026.12.17.10.58.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:58:42 -0800 (PST)
+        Thu, 17 Dec 2026 10:58:44 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 17 Dec 2026 11:58:33 -0700
-Subject: [PATCH v15 02/12] serial: 8250: widen RX trigger byte counts to 16
- bits
+Date: Thu, 17 Dec 2026 11:58:35 -0700
+Subject: [PATCH v15 04/12] serial: 8250: expose RX trigger controls for
+ custom callbacks
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -97,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-submit-h616-uart-fifo-v1-v15-2-61903c94db4a@gmail.com>
+Message-Id: <20261217-submit-h616-uart-fifo-v1-v15-4-61903c94db4a@gmail.com>
 References: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com>
 In-Reply-To: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com>
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
@@ -117,108 +117,72 @@ Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-DesignWare UARTs can have 2048-byte FIFOs, with receive thresholds as
-large as 2046 bytes. The byte-sized threshold tables, setter argument and
-sysfs parser cannot represent these values.
+The rx_trig_bytes attribute dispatches to a port's get_rxtrig and
+set_rxtrig callbacks when present, but the attribute group is registered
+only when the port type has a static receive-trigger table.
 
-Use u16 for the threshold tables and byte counts throughout the 8250
-conversion and sysfs paths, including the uart_port callback interface.
-Keep the FCR encoding byte-sized and preserve the existing threshold
-selection.
+Allow a port that supplies both callbacks to expose the attribute without
+a static table. This lets integrations such as Octeon provide their
+FIFO-relative thresholds through callbacks while retaining their existing
+port type. Require both callbacks because the attribute is read/write;
+ports with a static table continue to use the existing fallback handlers.
+
+Only select the group after identifying the port. The serial core can
+still register a tty for an unknown port after the driver releases its
+resources. Clear the group when reusing a slot or restoring an ISA port
+so a skipped or failed probe cannot inherit the previous port's group.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250.h        |  2 +-
- drivers/tty/serial/8250/8250_mxpcie.c |  2 +-
- drivers/tty/serial/8250/8250_port.c   | 10 +++++-----
- include/linux/serial_core.h           |  2 +-
- 4 files changed, 8 insertions(+), 8 deletions(-)
+ drivers/tty/serial/8250/8250_core.c | 2 ++
+ drivers/tty/serial/8250/8250_port.c | 6 ++++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 6225027ed7b4..1f4f66321d41 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -69,7 +69,7 @@ struct serial8250_config {
- 	unsigned short	fifo_size;
- 	unsigned short	tx_loadsz;
- 	unsigned char	fcr;
--	unsigned char	rxtrig_bytes[UART_FCR_R_TRIG_MAX_STATE];
-+	u16		rxtrig_bytes[UART_FCR_R_TRIG_MAX_STATE];
- 	unsigned int	flags;
- };
- 
-diff --git a/drivers/tty/serial/8250/8250_mxpcie.c b/drivers/tty/serial/8250/8250_mxpcie.c
-index 3be75d2da1e0..3b2c3e7b034e 100644
---- a/drivers/tty/serial/8250/8250_mxpcie.c
-+++ b/drivers/tty/serial/8250/8250_mxpcie.c
-@@ -258,7 +258,7 @@ static int mxpcie8250_get_rxtrig(struct uart_port *port)
- 	return serial_port_in(port, MOXA_PUART_RTL);
- }
- 
--static int mxpcie8250_set_rxtrig(struct uart_port *port, unsigned char bytes)
-+static int mxpcie8250_set_rxtrig(struct uart_port *port, u16 bytes)
- {
- 	struct mxpcie8250 *priv = dev_get_drvdata(port->dev);
- 
+diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
+index 2b221cfed8e0..f2a400e9ede3 100644
+--- a/drivers/tty/serial/8250/8250_core.c
++++ b/drivers/tty/serial/8250/8250_core.c
+@@ -835,6 +835,7 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
+ 	uart->port.set_divisor = up->port.set_divisor;
+ 	uart->port.get_rxtrig = up->port.get_rxtrig;
+ 	uart->port.set_rxtrig = up->port.set_rxtrig;
++	uart->port.attr_group = NULL;
+ 	if (up->port.startup)
+ 		uart->port.startup = up->port.startup;
+ 	if (up->port.shutdown)
+@@ -961,6 +962,7 @@ void serial8250_unregister_port(struct uart_8250_port *uart)
+ 	/* The fallback port must use the generic RX trigger handlers. */
+ 	uart->port.get_rxtrig = NULL;
+ 	uart->port.set_rxtrig = NULL;
++	uart->port.attr_group = NULL;
+ 	if (serial8250_isa_devs) {
+ 		uart->port.flags &= ~UPF_BOOT_AUTOCONF;
+ 		uart->port.type = PORT_UNKNOWN;
 diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 3bb4cbfef3f9..92710e1ae7b2 100644
+index 791100b3001c..5647ea54d585 100644
 --- a/drivers/tty/serial/8250/8250_port.c
 +++ b/drivers/tty/serial/8250/8250_port.c
-@@ -2993,14 +2993,14 @@ static int serial8250_request_port(struct uart_port *port)
- static int fcr_get_rxtrig_bytes(struct uart_8250_port *up)
+@@ -3120,7 +3120,8 @@ static void register_dev_spec_attr_grp(struct uart_8250_port *up)
  {
  	const struct serial8250_config *conf_type = &uart_config[up->port.type];
--	unsigned char bytes;
-+	u16 bytes;
  
- 	bytes = conf_type->rxtrig_bytes[UART_FCR_R_TRIG_BITS(up->fcr)];
- 
- 	return bytes ? bytes : -EOPNOTSUPP;
+-	if (conf_type->rxtrig_bytes[0])
++	if (conf_type->rxtrig_bytes[0] ||
++	    (up->port.get_rxtrig && up->port.set_rxtrig))
+ 		up->port.attr_group = &serial8250_dev_attr_group;
  }
  
--static int bytes_to_fcr_rxtrig(struct uart_8250_port *up, unsigned char bytes)
-+static int bytes_to_fcr_rxtrig(struct uart_8250_port *up, u16 bytes)
- {
- 	const struct serial8250_config *conf_type = &uart_config[up->port.type];
- 	int i;
-@@ -3050,7 +3050,7 @@ static ssize_t rx_trig_bytes_show(struct device *dev,
- 	return sysfs_emit(buf, "%d\n", rxtrig_bytes);
+@@ -3152,8 +3153,9 @@ static void serial8250_config_port(struct uart_port *port, int flags)
+ 
+ 	if (port->type == PORT_UNKNOWN)
+ 		serial8250_release_std_resource(up);
++	else
++		register_dev_spec_attr_grp(up);
+ 
+-	register_dev_spec_attr_grp(up);
+ 	up->fcr = uart_config[up->port.type].fcr;
  }
  
--static int do_serial8250_set_rxtrig(struct tty_port *port, unsigned char bytes)
-+static int do_serial8250_set_rxtrig(struct tty_port *port, u16 bytes)
- {
- 	struct uart_state *state = container_of(port, struct uart_state, port);
- 	struct uart_port *uport = state->uart_port;
-@@ -3080,13 +3080,13 @@ static ssize_t rx_trig_bytes_store(struct device *dev,
- 	struct tty_port *port = dev_get_drvdata(dev);
- 	struct uart_state *state = container_of(port, struct uart_state, port);
- 	struct uart_port *uport = state->uart_port;
--	unsigned char bytes;
-+	u16 bytes;
- 	int ret;
- 
- 	if (!count)
- 		return -EINVAL;
- 
--	ret = kstrtou8(buf, 10, &bytes);
-+	ret = kstrtou16(buf, 10, &bytes);
- 	if (ret < 0)
- 		return ret;
- 
-diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
-index 59e008a4406b..f2bce9591125 100644
---- a/include/linux/serial_core.h
-+++ b/include/linux/serial_core.h
-@@ -460,7 +460,7 @@ struct uart_port {
- 					       unsigned int quot,
- 					       unsigned int quot_frac);
- 	int			(*get_rxtrig)(struct uart_port *port);
--	int			(*set_rxtrig)(struct uart_port *port, unsigned char bytes);
-+	int			(*set_rxtrig)(struct uart_port *port, u16 bytes);
- 	int			(*startup)(struct uart_port *port);
- 	void			(*shutdown)(struct uart_port *port);
- 	void			(*throttle)(struct uart_port *port);
 
 -- 
 2.53.0
