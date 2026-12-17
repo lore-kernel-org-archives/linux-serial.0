@@ -1,47 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797473526;
-	b=PJnXRBR0Dh1A+NEigP0vTAOi9KyG/ovFeQXrtonPKn6PFC8uvBDaFcHgJf7VCBUmFYlB
-	 1mwlXA4sHFHgaRoLISmJG2zblrX+Ol5EU53hxiuE1SfCZLCmWqn1amGDUWQHQw4RJWr2U
-	 QNC0JTz/RuGma7kUhqfh8jhb8btvmrY1OHTOsVsrEgZaNqWfmdRMi6eyPcoWCqrovcbom
-	 lyNl3cL7Divc+zLaLvn+7u2ptO2oPcT0heEGS8jbT5PBnRGLRKMjbcvH1CgXcgWd7TZTI
-	 dpVMwIdGZWq/vdaOv3V9ZK+jId/ddbbombsyPKe7NiyYNG2nAczjm3IQts3A8bC/CJg==
+	t=1797474332;
+	b=BI0ge8QuLQpjf6sA8M6inRmjcgEGvjRmU67XP7UP7cXWr9/pfZWwxNPf9IhRSNirdiBv
+	 BTvCjIcSPekFvtWKYxKD2hmm5k48OhFcIJNQ6C60VSRYwS6LtU1OoWNxgFFOodisV9WLH
+	 t5cl+1/flEPb1S0sDnoKFdBlT242fROFpD1XJfp32PZc18eCpPOrZwDs8urtC42DNCrk3
+	 KwUvD/xvD0EjlwEVSjtU8SKrs7nL2YOSyVtrtIWGzjupWDOI9Bshg2yWGQDpVm9xkmCo0
+	 qJY0QuEarKKPbUxnOW8rvr1r4ctUXuQqFdsY3qcE45M+rCmokOnt21+GDuR/fOTQl3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797473526;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=fItgOFWGm/8vgEiMw6Knqz44rTc+rfkv92nx9FUuObU=;
-	b=F2lGXEOMImf8udlHKw6J5ciAXI5WRwWeOTaAxrmqElnp84lu0/u0U+bCFkWKr7gL8eli
-	 ZiTx6PGqbbV0RiURVRWXQ9Ow/ABMCIHOkw6p1djnEsc2yseJxqQCbhA8UpW6ydazyl338
-	 JJmmy1IaLkwbXKatNRcsG3E9MsssUUBLJuampZ9c+P5bNDutXos8bvfuqRRkvJn+MxCSu
-	 ZGSDt+LS2hIwDpvJQwgla0UXUYD4Rc7JU5yOsGFt+q3qIwLm0fZV8LzbYuo20nRLHmUNo
-	 f1YjiQCVs4sjL40b2KvWQModPZS90KYnsRk1TUDInm9Dv2GWavcapIpwbN9ugDvx5dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797474332;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wCyrGRaUtcx4xGPnAB8IoT8tGXv/rzmFPqQZ0E3/1tM=;
+	b=QUbn/850pt55p5qDmpbo4uX6NBjJseqm4GYQknJ2A4gSLStkJ03kjdrL8hVEWyIjfu7A
+	 7QS/FxIJYMtzucF1hWFBKYcMi1GMrmNKFqV1fY7+33lGgOnlwnqDFjeygVkctNwhI9LXq
+	 5r4QC4zeIA36PM3HBmuCpNl/ejTi0I9PG6TlR3PmAPExwdkiHDa1pAJdk9mnQfFlzw+3D
+	 H6q5t5fUUvReh/YPECPQ83RE2iRxlBe+DoU21dG7YbuC+Q2Kuu0XAkb+b26ONvitzO5Yo
+	 KhBHWAdlylKVvXqjUVy+hN3ZsEq1iR6OcJxNOU1xF8aK8b7XFqmeSZqy90+DyhnQfyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Vjr/RUSe";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36BCC606A31D;
-	Thu, 17 Dec 2026 02:12:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36BCC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vjr/RUSe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=fItgOFWGm/8vgEiMw6Knqz44rTc+rfkv92nx9FUuObU=;
-	b=Vjr/RUSeKrmXKQUP4b4E4q3TbwfeNtUJ9W2PogpGLMm9sWksRr2E1AWyuTBR7m
-	hC61k1eg0Mq/q3Lc6UVGIm49G80xLOfn4zV9xM5JByPf1nSKbSA2MhAeyWcVOZW0
-	bmeSkzeOnIAMODBnDg1tR4FB05AkjUxLxE3n7JV8CjNUE=
-Message-ID: <db423def-2a0c-4acf-a48a-6e1f6a74c663@163.com>
-Date: Thu, 17 Dec 2026 10:10:57 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D5C606A31D;
+	Thu, 17 Dec 2026 02:25:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D5C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xdzaT-000000000GC-2H0d;
+	Thu, 17 Dec 2026 02:25:29 +0000
+Date: Thu, 17 Dec 2026 02:25:27 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, linux-serial@vger.kernel.org,
+	robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v3 7/7] x86/dts: Add MaxLinear MxL25641-HDK-6 board
+Message-ID: <ayNIF1PdpykrS44p@makrotopia.org>
+References: <cover.1797469863.git.daniel@makrotopia.org>
+ <dc415c474bff756e1814429949d0fe990e2a71a1.1797469863.git.daniel@makrotopia.org>
+ <sashiko-outbox-274338@kernel.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -51,74 +54,17 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] kgdboc: Intermittent GDB connection failures with
- nokgdbroundup
-To: Daniel Thompson <daniel@riscstar.com>,
- Greg KH <gregkh@linuxfoundation.org>
-Cc: jason.wessel@windriver.com, danielt@kernel.org, jirislaby@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
- linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-riscv@lists.infradead.org, chenxionggui@lanxincomputing.com
-References: <20261216120825.1396323-1-evers_chen@163.com>
- <2026121620-gallery-stoppage-0cf0@gregkh> <ayKWIW18A2bZ9zjz@aspen.lan>
-Content-Language: en-US
-From: cxg <evers_chen@163.com>
-In-Reply-To: <ayKWIW18A2bZ9zjz@aspen.lan>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wAXBDaxRCNrQnMJPg--.20463S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1xWw1fGr4UJrWrZr4UXFb_yoW8WrW8pr
-	4DtF90yFZ7J3Z3G3sFyw15WrWrA398Cw4j9rn8Ga4rZFna9F4Ig3WSga1YgFyUJr1FvF10
-	9r4jqF95CF1qva7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UIZXrUUUUU=
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7BLg6msjRLK6swAA3D
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-274338@kernel.org>
 
-Hi Greg, Daniel,
+On Thu, Dec 17, 2026 at 01:58:30AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] x86/dts: cgu node cannot probe with clk-lgm
+>   syscon_node_to_regmap()
 
-Thanks for the clarification.
+As mentioned in the cover letter, the fix for that has been merged via
+another tree and has arrived on linux-next:
 
-With the default CPU roundup enabled, sharing ttyS0 between
-the console and kgdboc worked in all my tests on Linux
-7.4-rc1.
-
-With nokgdbroundup, I observed failures in 7 out of 8 runs
-when the UART IRQ and KGDB ran on different CPUs, while all
-8 runs with both on the same CPU passed.
-
-I have not tested earlier kernel versions, so I cannot say
-whether this is a regression.
-
-Your explanation is consistent with my observations.
-
-Would it be useful to submit a documentation patch to clarify
-that a dedicated serial port should be used for kgdboc when
-nokgdbroundup is enabled?
-
-Thanks,
-Xionggui
-
-On 12/16/26 21:46, Daniel Thompson wrote:
-> On Wed, Dec 16, 2026 at 01:49:12PM +0100, Greg KH wrote:
->> On Wed, Dec 16, 2026 at 08:08:25PM +0800, Xionggui Chen wrote:
->>> Hi KGDB and serial maintainers,
->>>
->>> I see intermittent GDB connection failures on unmodified Linux
->>> 7.4-rc1 (6628e7d4c6b2) when ttyS0 is shared by the console and
->>> kgdboc. With nokgdbroundup, the outcome appears to depend on which
->>> CPU handles the UART interrupt relative to the CPU entering KGDB.
->> Has this ever worked?  Sharing a tty is generally never a good idea, and
->> usually never works.
-> Agreed.
->
-> In the roundup case then the console and kgdb can often coexist
-> (assuming the specific UART driver is designed to let them) because,
-> once all the CPUs are halted, then kgdb is the only component
-> interacting with the FIFOs until we resume execution.
->
-> Whenever that changes (and with nokgdbroundup it will) then you will
-> need a dedicated serial port for kgdb.
->
->
-> Daniel.
-
+https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/?id=978632bef98818346c802bc75109b40a183c5c24
