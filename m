@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532937;
-	b=1VgWpkNQy5y84Ipp7q133Fxpd2+EtmSgKNBvHTbq/RLHsciueyoE5yc8AYf3FtfPqmtb
-	 2uqrtPOByanuE/FIGM5bOSOaEc98Ysfnn2Rw4+i/GMaEhlS1p1hLogzEXt6ldf4CO08aB
-	 tsVlvT5cXNZ3Q3WN43ykv3hcsTYDWQA2PlCKZmljx7V6keprGeCv67V52ybr5jB1YUZp6
-	 wV/F0BBAcG1MFMH8VWoyV5bBoAeGE917e7xq4Kgw947WRIu5V0S+FqthjqR1B64htXhZM
-	 2sygii0WsgrMNVn/QSYRN2cKWnubzUPAoNEFn02GG3hPS+4BUmYYXkztO1mR+w6sDww==
+	t=1797532963;
+	b=v9Pw8iVg1hbkMP5IhuTXRMb/iuvL+OuZ8SBJDNfxuDVBOLga9ueNDwh0ehlMELkYVknu
+	 DNPjC/rQaGn2AVA4BL6Zpd3yyOme+QZsPp8m01e2QAyUa5yblPU+J7Gks9rHhijItl4ww
+	 AN8u/vvZfSJDwAhogteGFczIWK/WmIrRa+tJBmbgETOnkeuae1+7a0fB+y0soluAUlT8m
+	 gfO4ONlJi4vLNswNSSW9ZDy3l5viJHtgjO1YJXTq1FJfx6cD0Oik2GDywsvsz3k3mWMQY
+	 41rFjuTVinssXoKWXcqIYfos+GcrVXOO0hvRKCarM4139ibak9qxXkYnFbd0X8WcJ4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532937;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hHLf3ed4x1BYegM6NG2Yd7rsFhqJjYEwYIICXwyOHbY=;
-	b=aZJ75v+/fIBdrLRwVTnfoBN41UDFxR8a2B6Lc+tcCi5prYvDw4Cf2klEnnupYswfPCX/
-	 B3rCBmbNvVuXDdRPIckj9my3omIX20EG2KP5ndKc2rUD47BHWoVHtAJHriVvmRu7aBpne
-	 y3ZQZEVphglXNK4WPsP+Q3RQVim7mbpAmTOvJ+KMViGKwaHIjhErehf9zLcJK4ClUL7IS
-	 rnIVRHxRspsvNDpkxzGL2R2WD2APW90dWBV5h5zIu5hPqwcPQCWvmkbYSdhLcJEpZZ0jN
-	 FqmIhpHNLwUB/1ZEmANCBofM3GyIusW/vZlccqcz2Vpzu0hjkzR3Et6Jb1JgWJsE6cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532963;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=CjiVLGaWTsbHmQeZWDBbWpqEiQeAiCByT8I4LhwBSkk=;
+	b=jiaPXusSQpQVK3QZJju41QP2bQ/fUVyI48rHDRQBecwrumwDAZai+ZWbPrO64MJ6Ir9M
+	 yTmCPZNx8owDiU4Ni7rdi0QqPd6QL957JLsA6aRDX8Vln17aX89cWxooma7AFVYNrNJke
+	 KSOFSfLgETNhCG8gQuVjkjyg0c2Gh5dh1uiMgcuup3BflaSFerBotom+nhfr5uIh6Ja6O
+	 muL0P7QylqGfkkpC/0Rhhz+1rSlSgoQUnNTaJydCLHymkr1NNC5knuR5AnJ1+Zf8jhd9O
+	 VAt0g+1F+iMkrjponyrJcB570QI95dO5P81I3SqUOtpuzf9dBJgTg0BaCOiTbzlLfGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhg0wQoc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dLzpp67Q;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kRrzHb6H;
+	arc=none smtp.remote-ip=103.168.172.139
+Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2444F606A31D
-	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 18:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E627606A329
+	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 18:42:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E627606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhg0wQoc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E060C1F000D9;
-	Thu, 17 Dec 2026 18:42:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532937;
-	bh=hHLf3ed4x1BYegM6NG2Yd7rsFhqJjYEwYIICXwyOHbY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hhg0wQocg0HnIS612H+KIZ3P/m4jrphkQE1jxLE40RW2u6t+sWSNB6gwxfNW9hrmI
-	 9C7hmxoPX1TNRO9d1kJ/muY7Xk4rL9RGCTH2iedsQNbjZ7OC8f9CJ4xHJNJ2GPu33E
-	 owqzgiW3vP6pcdCjKJSHJJi9/zta0yeSwNcCI6IolKiTVSU1Bqnbmifm5KWIS4zP5x
-	 z8JMezCkloKwwKQZgsz/KertN5Cizb34T4eueDT8//cyTWkjV+H7zHvTR8WyDqPquY
-	 cPsYOZabvwZZAIEbSEju9WlKnYGboU9Sbwm1xdehN6lgM6rXTjiZEN2CWRFxG6vOOo
-	 tYf2H8Qgaruig==
-Message-ID: <sashiko-outbox-275942@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/4] serial: 8250: serialize live RS-485 changes with
- transmission
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261217-submit-serial-8250-fixes-v1-v3-3-a80192238cd4@gmail.com>
-References: <20261217-submit-serial-8250-fixes-v1-v3-0-a80192238cd4@gmail.com>
- <20261217-submit-serial-8250-fixes-v1-v3-3-a80192238cd4@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dLzpp67Q;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kRrzHb6H
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 7FBC61380A38
+	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 13:42:42 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 13:42:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797532955;
+	 x=1797536555; bh=CjiVLGaWTsbHmQeZWDBbWpqEiQeAiCByT8I4LhwBSkk=; b=
+	dLzpp67QA9IFqTPmuq/p9wboVg6tWvjabJ5VBm2tXUdppfzh9IsbLwDl3HU4YVi2
+	sStnxMJYlcm9C4SHJXVVuxOUfqcjkXq/OxwRiT85LkKErS+l0fvtbwx6yDZtmaON
+	KiFcGnu2Va5h5+XnElc718IOQxNLQ3SpJm3SmY63brV+QgNw7fl09aK7+qN5TL0v
+	Sg+74S7fN7MW2Cxnv8AxhnnMOVDDF6an7C/Hh/stfwJzxE9P37NIfOMpo33mMmfE
+	x0U+xcp+PZ7QVkCdd8sGAJwYnWO0TvfTwllhhWDGaNmoqdzN7Jgjx4Od0vJn5/yr
+	CPqX8mCFb/tdlEwZ3Zym1g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797532955; x=
+	1797536555; bh=CjiVLGaWTsbHmQeZWDBbWpqEiQeAiCByT8I4LhwBSkk=; b=k
+	RrzHb6HgsQYoLw3n03/cHJDJJJqHe11K6wpVics0fdR8PecF/GcCKfjvDmNKT8AG
+	RK/HSwYDZmC+6PA2/4MMMSFroPDEw0r6tX0456llqk/oGDWjXpnohpk+UUTrUW9z
+	+hRFTV86ehsGvfBgXDDYzc6mTNwiX+6RaZYgHBgv4/qOh2gstQ4kIO1YwWS5FioW
+	mWN0wAvS1SzaO7eyVOqDDNkQUPzLmeUzkfgzboQm1dI2gOjfEJGNR+lpkTqhOOSi
+	LKYivoRcgtD564xvZ0aotZbsXrfrjx/ZKsfYXiA01YH1g0/96UJ+JReeu75N0hng
+	OFE5vVGXxTToMqxqGeF1w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797532955; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:Cld5UozfanVmmV9WHDkCfOSXdVvSWhJ/0d8dkHYTTwM/i2b
+	S3xXNpM4aR3mHvIgJUzN1WULsOpkvmHy2z2wN+5aXNVJz4RgtVS6WR4+vYOps3E8
+	w0bJ67AH73fzhK4MnLejMkKm6qlz9zjjddMhob/gFO5DdGS52MOkHVxm3fvRcBYY
+	BCRQy+xw3d72ssbsXwz/KPtB3OJt5kwnKWQTsxo4Sm7setOwd2IOqErD4oSF34/A
+	ZT4ljllHbq/UJ3fF6NehWeRbw8bGB8q4m7I8G7UUgNgejYb5dJptEEmv4JuCt0pB
+	lmp1z8ZVqqHTmHxpTd72+QNaDLSdhtOPJcIb/lw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Ou2Qn9dU9hFMeMT4fE5ZiV73nvu5AR/WdKrBxcl3Ud8=:EMfR8z55fDBz3gqklPj2iAgi2XfEPfrODvKMxXVD0qE=;
+X-ME-Sender: <xms:GC0kaw8WxStv6n_C9LAasud7dDZdv4QL1A6DTkBcSXWiRfNQkJpX3A>
+    <xme:GC0kaziyHujJusZlp1zjZDwzEj0DdSC8A-Koyty4OarUpadnUuEuI337rh6zEyeQ7
+    vvAoeKossMPOs4KFZJzJ-WikWOBLB9VL58L5HHaH_ZLeNITRFHfgLU>
+X-ME-Proxy-Cause: dmFkZTGZasUghRluUwq1iEq6jYUj+9iwdjMJXiHS6JOnczZdpJxQwnWzPR7XM6zj/HuBOF
+    oN1mGeWxsvJkXV1sEn08cKq+miU1yme2zXyyIejdxwc0ywqvWb+5+vNEpdGf6SyWAOb/AC
+    c67boz9jhU2Z7cArqN5yLHgso68OWmEbMZRQVvPoyog/VG7Udd36AxYimqHFq9+EfSn441
+    kTZKDF1nj8VquNkH2+o54vvz3iM1rkntvEPDqGRcDZ9ChFeLw09U8AWslIbkEWprjGCwOg
+    9kgUUMBEjwoJpGt2nbwYsUvfkcfsBHWznwwxgSFhMHrYQb0OTZfQapfbcyquAT3Gr1FdFy
+    8/pGDQ/+UAXUjNUonWS3tMrS3+d9wncK4ewnpJXHnaV1ftEsG2K+9T7C1WIpgJU8TRtoa2
+    bSHV/eqGihSsGIqsTqlEDkCTj+/wbzvhwqXIZ5QxMQzeS57C/kDFk9BNso02NyxqXLxKgd
+    rVxenTbQvVgzZHeA7MPq38s5I5jo2cKi09C7lMOoFpCaPN4bSsFCSylulsV/el577G0KrN
+    F1B/FsWI1UZFXIZEuGr2zu33W8ufPl14Vv+Tm19Fpt0w9EotIcxeyVw7YFjuA39oLc0fA6
+    7FQ0jW5YZ2wfrUaUhqn7NfneKH7iLPP1eLT+YCW3lINl1ZuHm94/8QOZ/ANQ
+X-ME-Proxy: <xmx:Gi0kawO1mTdnh9OZi0dZFdJJYzNI2QpAjlpr0cB1zydQ5878qlLyTg>
+    <xmx:Gi0kazVEt36dRJ6_eHR3Pt9RD4GudYuLn1KP5C99-xwlZbKpmagYWA>
+    <xmx:Gi0ka7s557QRxxkLAyClWx2rse3TmT25MKTIo3Mow5efvxW9f-oTtw>
+    <xmx:Gi0ka22r6q2tY036Ff7-ybcJ2RY2kszPhwgGFWhVq--MGguYq9P0VA>
+    <xmx:Gy0ka3Xn7ik-P-LovGcm-iPxz1Zjra09l36WbUcZGCcF31Jfq3bimMj9>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 1CF3CF8009C; Thu, 17 Dec 2026 13:42:32 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -61,172 +115,96 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 18:42:16 +0000
+X-ThreadId: APN8NE9fMq4R
+Date: Thu, 17 Dec 2026 19:42:11 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby (SUSE)" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Message-Id: <e1c10d98-2828-4fee-a48b-51984023c4b9@app.fastmail.com>
+In-Reply-To: <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
+References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+ <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
+Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] serial: 8250: serial8250_em485_tx_busy() disagrees with
-  serial8250_tx_empty()
-- [Medium] serial: 8250: TX DMA flush slow path applied to all
-  rs485_start_tx ports
-- [Low] serial: core: failed RS-485 disable ioctl unconditionally resets
-  GPIOs
+Hi Biju,
+
+On Sat, Dec 5, 2026, at 17:56, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> Document the serial communication interface (RSCI) found on the Renesas
+> RZ/T2N (R9A07G076) SoC.
+
+Thanks for your patch!
+
+> The RSCI IP on RZ/T2N is similar to that on RZ/T2H (R9A09G077), but its
+> serial clock (SCK) is not a fixed bus clock. It is fed by a CPG mux that
+
+s/SCK/PCLKSCIn/
+
+> selects between the PLL1/PLL4 dividers and an external clock input. Since
+
+The RZ/T2H serial clock is also fed by a mux, but that mux lacks the
+external clock input (SCIEXTCLK), and only selects among PLL1/PLL4
+dividers (4 dividers instead of 3).  On both SoCs, the mux is part of
+the CPG, i.e. external to the SCI.
+
+> the clock topology and the resulting clock handling differ from RZ/T2H,
+> add a separate compatible instead of reusing the RZ/T2H one.
+
+Comparing the SCI chapters of RZ/T2N and RZ/T2H, I see no
+differences in the SCI block itself.  Hence I think you should list
+renesas,r9a09g077-rsci as a fallback...
+
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+
+> index 85ebb3056066..4fc9a7b0a9e8 100644
+> --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+> +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+> @@ -14,6 +14,7 @@ properties:
+>    compatible:
+>      oneOf:
+>        - enum:
+> +          - renesas,r9a07g076-rsci # RZ/T2N
+
+... hence  this compatible value should be added to the RZ/N2H and
+RZ/T2H block below...
+
+>            - renesas,r9a08g046-rsci # RZ/G3L
+>            - renesas,r9a09g047-rsci # RZ/G3E
+>            - renesas,r9a09g077-rsci # RZ/T2H
+
+
+> @@ -102,7 +103,9 @@ allOf:
+>        properties:
+>          compatible:
+>            contains:
+> -            const: renesas,r9a09g077-rsci
+> +            enum:
+> +              - renesas,r9a07g076-rsci
+> +              - renesas,r9a09g077-rsci
+
+... and this part can be dropped.
+
+>      then:
+>        properties:
+>          interrupts:
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
 --
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-commit b36272b671e31837c327bb9c74348f4a223e3281
-Author: James Hilliard <james.hilliard1@gmail.com>
-
-serial: 8250: serialize live RS-485 changes with transmission
-
-This commit rejects live RS-485 configuration changes on 8250 ports while
-transmission is active and defers RS-485 GPIO updates until after the driver
-accepts the configuration.  It also widens the asynchronous TX DMA flush
-synchronization path to all ports with rs485_start_tx.
-
-> diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/825=
-0.h
-> index 97e25a2195410..d91b3a59221e2 100644
-> --- a/drivers/tty/serial/8250/8250.h
-> +++ b/drivers/tty/serial/8250/8250.h
-
-[ ... ]
-
-> @@ -483,6 +487,33 @@ static inline void serial8250_tx_dma_pause(struct ua=
-rt_8250_port *p) { }
->  static inline void serial8250_tx_dma_resume(struct uart_8250_port *p) { }
->  #endif
-> =20
-> +static inline bool serial8250_em485_tx_busy(struct uart_8250_port *p)
-> +{
-> +	struct uart_port *port =3D &p->port;
-> +	int pm_ref =3D -EINVAL;
-> +	bool busy;
-> +
-> +	lockdep_assert_held_once(&port->lock);
-> +
-> +	if ((p->em485 && (!p->em485->tx_stopped || p->em485->active_timer)) ||
-> +	    serial8250_tx_dma_running(p) || (p->ier & UART_IER_THRI))
-> +		return true;
-
-[Severity: Medium]
-Can serial8250_em485_tx_busy() cause TIOCSRS485 to return -EBUSY right after
-tcdrain() succeeds?
-
-tcdrain() relies on serial8250_tx_empty(), which only checks
-!serial8250_tx_dma_running(up) and uart_lsr_tx_empty(serial_lsr_in(up)).  It
-does not check em485->tx_stopped, em485->active_timer, or UART_IER_THRI.
-
-When RS-485 is active with delay_rts_after_send > 0, LSR reports empty and
-tcdrain() returns 0 while stop_tx_timer is still running.  An immediate
-TIOCSRS485 then fails with -EBUSY in serial8250_em485_config() or
-omap8250_rs485_config(), breaking write() -> tcdrain() -> TIOCSRS485.
-
-[ ... ]
-
-> diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
-/8250_dma.c
-> index b007860205ebf..88426b5a91332 100644
-> --- a/drivers/tty/serial/8250/8250_dma.c
-> +++ b/drivers/tty/serial/8250/8250_dma.c
-
-[ ... ]
-
-> @@ -187,14 +188,16 @@ void serial8250_tx_dma_flush(struct uart_8250_port =
-*p)
->  	 * We can't use `dmaengine_terminate_sync` because `uart_flush_buffer` =
-is
->  	 * holding the uart port spinlock.
->  	 */
-> -	if (p->em485 && !dma->shutting_down) {
-> +	if (p->rs485_start_tx && !dma->shutting_down) {
->  		/* A paused channel cannot write THR while DLAB selects DLL. */
->  		paused =3D !dmaengine_pause(dma->txchan);
-> =20
->  		/*
->  		 * Cancellation can suppress the callback that requests the
->  		 * final TX interrupt. Don't change direction or submit more
-> -		 * data until DMA can no longer refill the FIFO.
-> +		 * data until DMA can no longer refill the FIFO. TIOCSRS485
-> +		 * can enable emulation after the flush even on a port
-> +		 * without RS-485 GPIOs.
->  		 */
->  		ret =3D dmaengine_terminate_async(dma->txchan);
->  		if (ret) {
-
-[Severity: Medium]
-Does widening this condition from p->em485 to p->rs485_start_tx put every
-non-RS-485 DMA flush on the workqueue synchronization slow path?
-
-omap8250_probe() and dw8250_setup_port() populate rs485_start_tx at probe
-time regardless of whether RS-485 is ever enabled.  Every active TX DMA
-flush on those RS-232/serdev ports now pauses DMA under port->lock, sets
-dma->tx_terminating, and schedules tx_flush_work for dmaengine_synchronize(=
-).
-
-Until that work completes, subsequent TX DMA submissions stall and
-serial8250_tx_empty() reports busy.  On DMA engines without pause support,
-serial8250_do_set_termios() also drops port->lock to wait on flush_work().
-
-Synchronizing lazily in the TIOCSRS485 path would avoid this latency
-regression on non-RS-485 ports.
-
-[ ... ]
-
-> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
-_core.c
-> index 0b588273f9471..f224c8d288c32 100644
-> --- a/drivers/tty/serial/serial_core.c
-> +++ b/drivers/tty/serial/serial_core.c
-
-[ ... ]
-
-> @@ -1518,27 +1528,69 @@ static int uart_set_rs485_config(struct tty_struc=
-t *tty, struct uart_port *port,
->  	if (ret)
->  		return ret;
->  	uart_sanitize_serial_rs485(port, &rs485);
-> -	uart_set_rs485_termination(port, &rs485);
-> -	uart_set_rs485_rx_during_tx(port, &rs485);
-> +
-> +	/* A busy rejection cannot undo a GPIO transition during TX. */
-> +	defer_gpios =3D port->quirks & UPQ_RS485_GPIO_AFTER_CONFIG;
-> +	/*
-> +	 * Atomic console output bypasses the TX-start fence. Preserve the
-> +	 * previous GPIO ordering when a console GPIO can sleep.
-> +	 */
-> +	if (defer_gpios && uart_console(port) &&
-> +	    ((port->rs485_term_gpio && gpiod_cansleep(port->rs485_term_gpio)) ||
-> +	     (port->rs485_rx_during_tx_gpio &&
-> +	      gpiod_cansleep(port->rs485_rx_during_tx_gpio))))
-> +		defer_gpios =3D false;
-> +	if (!defer_gpios)
-> +		uart_set_rs485_gpios(port, &rs485);
-
-[ ... ]
-
-> -	if (ret) {
-> +	if (ret && !defer_gpios) {
->  		/* restore old GPIO settings */
->  		gpiod_set_value_cansleep(port->rs485_term_gpio,
->  			!!(port->rs485.flags & SER_RS485_TERMINATE_BUS));
->  		gpiod_set_value_cansleep(port->rs485_rx_during_tx_gpio,
->  			!!(port->rs485.flags & SER_RS485_RX_DURING_TX));
-> -		return ret;
->  	}
-
-[Severity: Low]
-Will a rejected TIOCSRS485 disable ioctl unexpectedly drive the RS-485 GPIOs
-low when defer_gpios is false?
-
-uart_set_rs485_gpios() skips the pins when SER_RS485_ENABLED is clear, and a
-prior disable zeroes port->rs485.flags while leaving the pins at their old
-levels.  On an 8250 console with sleeping GPIOs, defer_gpios is cleared and
-a redundant disable during active TX fails with -EBUSY.
-
-The error path then writes both GPIOs from port->rs485.flags (0), driving
-untouched pins low mid-transmission.  Guarding the restore with
-(rs485.flags & SER_RS485_ENABLED) would match uart_set_rs485_gpios().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-submit-ser=
-ial-8250-fixes-v1-v3-0-a80192238cd4@gmail.com?part=3D3
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
