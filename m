@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498957;
-	b=KWRRpU/WzL9KT8s+LGt+PWc/HcheUAilyGHUamRua4WSxPq+XhN78JFD7ZTNIFaJ4xk6
-	 p15UulGbpkPLTwEDDnCqLmSOGZs1l7bV692Cexael0KjO6avxdgvC6xh43qa6B9g11SvA
-	 psTzOyD9+Fe/eyv5kMh92WPgVeKXZdmaCkARp4FufCY17LUSNGMC1EzCMeXCE7wU2kLeP
-	 S/4wAtcVeHxogi0C1C2zDN5KPVUMn2qxo3v9ep9Gri/JVH1gMlRRI7o0kPiqCC7DIg/nz
-	 zeNiNOcS7pGL0gAR3onv7mYzjpWaXv1valzlZAQQdMHNVoOW56jCImsIr3eBATX73Dw==
+	t=1797499508;
+	b=xiP42cEgkMsq2jl+/ldF1SzdyJFCZH2arW5b7RgzrleDsd0avGycPR8kAZJp/LdB4dVX
+	 +6ShdcyUDtXPutH4tnQI71R2M31lzgL8k7OqeHogvyFOZe/Y49eOavBMhZ1db4zCfcEvd
+	 wwkG8zvwzM5AGOd3TcCR8q3vDjQ+F9kBAS/P3VR3Mxb7FE21nDvtW/LX87t411rTM1zrx
+	 nBwlfSFX5anQDgWAqWPD1XuE1gw6H2fF5rmVSWi43S1C0ta8ttUaHv/GVE6VB20fvnsDq
+	 zS2tklq4B3UdwyqLwvO83Z5EgPJxJ+YU/KvIzJHXHyT3xb5f5nteFP0bmTPk3FMce1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498957;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jJTfj6Cmsg6xJXyY0R6SOtbWPSI/1upslN659KAqhD8=;
-	b=gnyqWNWlhD58BXftdh4JSmUUMPMzyDFTTfrTmAF5UG1x41LDmHyJ+xOziFxSyw0mRhX9
-	 JkTOQMukjZygFuleTEc/fEYmMxa+b8bKXBdlqIbSU3AGskLb+TPIFEdH5VELsUubedVhV
-	 dbzyZYfoAu98vruXtxhq0XuenlADuZeBGStea6Lj62dqKQ1azYpBfqBx8yjd+hraeCHpK
-	 3FPVh4mSGaRSTLbRIJXg7ZlQbKfUCUn1qGXYIcyjoqAv8dSBt5uCpfYdD3rdnqiFL8vw7
-	 z9xGqL/We9CQMnv9FbQlZa/+Q0J8fdLlSdUwojgEBErCbTmo0nm6wK8ZQRd+peG0N7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499508;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mVCURronl2sNyeC3Wsi88efnOc42JiH3+z7L5HxkVa0=;
+	b=D87iXgt7xfbHhiv/DBBZPunuqZpgPfjmsPLB1CWDHz9hPSOQRMrgLuo+PW0f05etL+sV
+	 otC3e1Wvuy0kuMwkhqAfGJdNgbbKMtexwmCRDqySmr3FN+ZAsld+qu6psuEevbQp2tBr1
+	 qzKzULs9DEOLuInivSCHmna82lX7SCF9de3WlRVTACXspIFzB6CG0vGxcbFQpwmV9pii5
+	 HeDBupD6666yJ2B2r3QhhwM9+bKiCK6hGwKWNXg2dG1PfyLncR94gOGqbT5JubjhO6NNb
+	 glnvQUVG6F3hqtItkpbCt6kcEXK5t1pj5PRQjVLxtMoLFWCza+Zym8dN/iLWwLap6eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d9WteniC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKkHYHjG;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC590606A32C;
-	Thu, 17 Dec 2026 09:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE691606A6AC
+	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 09:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE691606A6AC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d9WteniC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38421F00936;
-	Thu, 17 Dec 2026 09:15:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797498957;
-	bh=jJTfj6Cmsg6xJXyY0R6SOtbWPSI/1upslN659KAqhD8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d9WteniCPqVRCoCO93/MF8ngnODsD8NXv++PA3b6X7Ct2rgosGAkEqFj9CX1HAnqk
-	 otFk//Mg/UE5kBWuBeEA+ZDy1/JCu9c73BJyDQOEE2lTmq44afMaOlfOjroqf56J7a
-	 ph1uc9DuUZQvtVEpI3U//eyXBYvWsgSPO2Qfv/mI=
-Date: Thu, 17 Dec 2026 10:15:10 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKkHYHjG
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc28257948so4012525e9.3
+        for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 01:25:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797499506; x=1798104306; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mVCURronl2sNyeC3Wsi88efnOc42JiH3+z7L5HxkVa0=;
+        b=BKkHYHjGGFGmdrj1r4sO1nVXBFtR/sJKY1RaN1i1mSdO75n7/38mHHPAVvmXayWo9t
+         hjK49LfHiQO8AEsv2Tsy6f2RSsfMF+XBpvLtTc1gu3WStYgef9q6EJDJ4bbZEGIB5DDa
+         EoXzfy+SI6Ndi8Pp45fVuU8tiZmNSeaPPOTkpQzpQOSWWHJ6S6jFUIq3UCiUORlxaCkb
+         0UWIjKNzaCep3hnFuFN+dANuRHLnJaMoqgEi/cJNNA4/F/Ol1rBwm78F+zMtOGFmpWfs
+         AFKgH+TZzUrh0yEDkyioHmdRz1eGoyTYqRLATtLgCOU4vXTKzgki0O9BHHBTCH4nDQFH
+         FQDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797499506; x=1798104306;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mVCURronl2sNyeC3Wsi88efnOc42JiH3+z7L5HxkVa0=;
+        b=JLbvLcBoFtLDE/+0KUTUN4FfjmOxEHMUfQRf85uvnVYw9INwUYagDoqk7u6yIZqVHS
+         H8lzG93NaPwIyc3vIRkuWxE2Y+Rdami9JSNDLj8r/0ZEmPyVCLxrypUeP75nV3+VBECf
+         PfV91lpn0mSNHuqDesJjWK8srve2tdNV1WaN2ed0PObC5Ld4akQK+mr9lbB7UFSB6e5W
+         pi3GLwE8EvQDi0I+UwyedzZwrW9IJz4FRzE8REqi0uQlt9xFz+szndeR+2Ty0tttWqzZ
+         QrQ6lkf018CXx1up/ZjqfGgYyxTEPt7qb2ZIJ8GULbgIB2r2RZZXH+FQXR6RJB/5p2gC
+         r3/A==
+X-Forwarded-Encrypted: i=1; AL+hErEB50x+go/MJLkSCybyJFqxdufJ7kkpHtVZDTYUPta7rMNKfEuMUis8soPXgKOyngEkIWFI4A9OxbiSL+g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQfI0+b3ApE18W2INME7gEoJjFO36p2loeLzsPOjdQ/ZdxjpNa
+	Iapsd2MODs3lRviq6GpzQ9KdumCNWsgJzttHQHGGl6a9V3bG2EXZYTZl
+X-Gm-Gg: AZFdTZeH6NnbSzULuuZ+Y95c4dXQQpFP+Xgi2twV7PwUDLvko3sBButg3Sqp5xQErhx
+	AKTd9zejIcXRShxpSeSUkKwrcMzu7bZI4sHYo0Vxw7hnaiXSsUoUyVXo01RMeGHvb0kiMydf8rX
+	orAvXYbWqe5HWWiWE+3vkq4BiW52GxPEgyDdWkS+E7hVw1awfimGdLtGj3locfkVPSdZV0uRMWw
+	MEWMD/aEqEIaZT/bFggiVvztIWRUScNRd7OkucksRGfLGigerf6iwysnFB0RE7xUs7YjnoisYku
+	BhgqIp6xqK1EvF81FlJtM9Q9z3VwSIhkblBef710eQF+axgbApFWmebLBo9m5N8M17I3ADdf2UC
+	ibrwAc0278jUt6GitwIX2HqNWcWF+wCAJDZ2hfrox2LlTJWi+W2Lbd5QSk9ijsPCNVnFLzv+xTC
+	YL44dcG/bIsux8Fb0iBFZZa8Mpvkym857jLqfI4sIGA4sc/GyLVInOTgsr69T83OH52qNhE9fXF
+	Qx+p9Vg1yaTn6lubXZ9VG6KPLrtO3JLocCeShC/0AfZ7e6XchGkZE/c+TE2n7XKPVI/OPLZ5wII
+	Xxw8Ug0v9Ym9eLT3u8vqb1jCSLh1QuDuWcWqgjgRTFMmTTFBHaUwo593to8+xMdgVVyhNGOR
+X-Received: by 2002:a05:600c:6749:b0:4bc:33bf:4a0 with SMTP id 5b1f17b1804b1-4bd9df4e1dcmr21719595e9.2.1797499506041;
+        Thu, 17 Dec 2026 01:25:06 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm100320425e9.3.2026.12.17.01.25.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:25:05 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Fei Shao <fshao@chromium.org>,
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
-	Raul E Rangel <rrangel@chromium.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
-	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Ferry Toth <ftoth@exalondelft.nl>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Tony Lindgren <tony@atomide.com>,
-	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	John Keeping <jkeeping@inmusicbrands.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
- DMA handling
-Message-ID: <2026121756-handgun-mardi-c91d@gregkh>
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
- <ayJPtwzHK0gRStfQ@ashevche-desk.local>
- <2026121609-stinging-audio-9594@gregkh>
- <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
- <2026121630-duct-subduing-f71a@gregkh>
- <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
- <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
- <CADvTj4oYyH2kHOKiDNFtNBL_fmWDo8rgNy+YBH3a61YugSrpqg@mail.gmail.com>
- <2026121720-blitz-tipoff-3424@gregkh>
- <CADvTj4p5+dZs77-145BczZiqF+Wx1_2omsn_mPC-wMeGFncFWg@mail.gmail.com>
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: Re: [PATCH 3/3] riscv: dts: allwinner: d1s-t113: Add UART compatible
+Date: Thu, 17 Dec 2026 10:25:03 +0100
+Message-ID: <20261217092503.2199825-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
+References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com> <20261217084023.1714215-4-angelo.compagnucci@gmail.com> <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -83,36 +116,19 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CADvTj4p5+dZs77-145BczZiqF+Wx1_2omsn_mPC-wMeGFncFWg@mail.gmail.com>
 
-On Thu, Dec 17, 2026 at 02:06:48AM -0700, James Hilliard wrote:
-> On Thu, Dec 17, 2026 at 1:50 AM Greg Kroah-Hartman
-> <gregkh@linuxfoundation.org> wrote:
-> >
-> > On Thu, Dec 17, 2026 at 01:37:22AM -0700, James Hilliard wrote:
-> > > I'm just really confused why isolating independent fixes isn't the easiest
-> > > to review for maintainers. It kind of sounds to me like there's a patch
-> > > management tooling limitation for some maintainers that I'm maybe not
-> > > aware of that makes handling isolated patches more difficult?
-> >
-> > The "limitation" is you throwing tens of patches at reviewers without
-> > giving anyone a chance to actually review them.  And not helping out in
-> > reducing the load of the other patches being sent us.  Again, slow down,
-> > there is no rush here, we are all overworked and this constant churn
-> > just makes it worse.
-> 
-> I'm just confused why you want some of the independent patches put
-> in a series since doing that creates a lot more churn which I was trying
-> to minimize.
+On Thu, Dec 17, 2026 at 10:03 AM James Hilliard
+<james.hilliard1@gmail.com> wrote:
+> This seems like it might overlap with what this series of mine does?:
+> https://lore.kernel.org/all/20261215-submit-h616-uart-fifo-v1-v14-10-5236b215cfdb@gmail.com/T/
 
-When staring at a raft of patches to review, like I showed you, with no
-obvious "which is in what order", it's hard to handle.
+Yes, it does. Patch 2 gives the D1 a fixed configuration, like your
+H616 patch, but without the RX trigger work.
 
-Try it yourself, take a dump of the list right now, and attempt to go
-through and do reviews please.  I think you will start to feel my
-pain...
+The D1/T113 UARTs also have the FCC register at 0xf0. On a T113-S3 it
+reads 64 on UART0 and 256 on UART1 to UART5, so the D1 could use your
+A523 setup as it is, with only a new compatible.
 
-greg "drowning in patches" k-h
+Would you like to add the D1 to your series, or should I send it on top
+of your series?
