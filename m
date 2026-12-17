@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797498420;
-	b=3YWRx21VjXdDaDkcYWFUi2zdTQFjgPIolIDIykMMJEu4/MpvSV9s31OCZilg/AZGX5QZ
-	 Uqhebxx0p59AE6PhU32SnnvrHJVJU5PwqE8OrCoP5nhJPIABeXVa9ZlU4rjjTHSmT44w5
-	 tCt1F26HCBjaxK0clImUmwXXHtGEShpuF+XyjclUBFPe6QDEDC1GwuURN+xaGbz8FGTZD
-	 i7xl+UVuS/TmxpnPQ8OUcl8czOUoW/KnnKgrBl1sVFASCKP8mM/4Bu07Y7qOAr69leZxW
-	 DUFK7aOqicAxFfurU0+rd7A/KpQntahGDhuo+O+qxtlYmqR2lwvGU9V8yp+RGvR4sAA==
+	t=1797498542;
+	b=BPRScRyWPXZZ8/iEtdu/WF2cogYyl1/x3x7hOiJAaztUDy9fMyu78bF7B9IItHcMz8vT
+	 1d/XbwJop09K11lmSzp6CLKBDAMnGzf3reP5HFaZiREfIqZxaEcTRldQOd+zP7B72Yeji
+	 TGZuxqYi1NZgYzmnzzIrejZ7XM7rcVWKYH97sPQLw8JjYdyOSrANGsUhQopZUCo1gugO/
+	 AngQdiXzubJNY90Ja57+X1t+4GpzUeSMuJREtga5DAaL7zKaRtF9ek1azIDop/8k8VbHM
+	 aZuGalicdNdBfBr1u/s8IVf8+GPYB+f4jRJLQMViceYdTn78i3e2q5mlYXxVwBvKKTA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=seHoHlBoz5vmY+eLM3j6R7o9Einf/OUhFKeBO9dG5WA=;
-	b=cIstBlOXZvX3eIJqKPxHfuKI1q4QhmLCYj9xTX1vyal1VKpNcAZNmXDx6nWiFlj9A+PD
-	 CnO6nrREm3y3dOWi3flOthaysTGuMwefzUOohiTReE5ScFzRCj0JsBO4+of8fJkqbFY6f
-	 CcVTRS9ubM0g8cwToGQiF+yvxJCYfP4zC5rx0678IkeYe961gGjSN4OpqUsT+ejpcCkpy
-	 SU2Kt+t2OpE2M2hYPi3z9YCkKEdsRaiLKFh6+N2W68YAtZNv8knjEdkcvnQ6nuXcek9JL
-	 rRXdbp3cLQbZDjyDtCf7Tg5cCbVPk2b3PYUoJyRBaxr624SRidPqYnDga/nrxOqPH+g==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=21ogcpTsvoI4dI+ff538MRUZ4KD6gfsjT5uvXHvxvzk=;
+	b=lIm0LypFcf5MR5Z87Nv5JQsjxq2rlYMC2dVmuTz8IQx3hr9k2SOHFOYZDMUeN7YX+EQj
+	 8rLygYVPRId0FS+KKof1RH2eyaFlcFmDhQUhK+BhzR1Qb35QIxw1TvYOxGVmb97+Bp/j9
+	 yQ+sOTsQi8taMt01mxWfvXZng91uxKjz8oS58wEtxqdo4Ug8vQVVV2aXCfi2GjZjlSb9Q
+	 deidvfKZIz0XKW+cJV+JmHVLY+fNaPTRsYZMyujpMMj6Hsrs65iC1OJ7IL6WPUconjtsl
+	 qHGP52Gt+Y/DtOT6qdXbHMZj6Fz5T2F9EKGiBGwf+fPDizM4PBeal47+63lYLCsucFA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IXemoKz3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
+	dmarc=none header.from=hifiphile.com;
+	spf=pass smtp.mailfrom=hifiphile.com;
+	dkim=pass header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=lrfEBraY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59033606A31D
-	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 09:07:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59033606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F877606A32D
+	for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 09:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F877606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hifiphile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hifiphile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IXemoKz3
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5c9e7731b34so284349e0c.2
-        for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 01:07:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797498419; cv=none;
+	dkim=pass (2048-bit key) header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=lrfEBraY
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so330037e87.3
+        for <linux-serial@vger.kernel.org>; Thu, 17 Dec 2026 01:09:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797498540; cv=none;
         d=google.com; s=arc-20260327;
-        b=FjzvUIDu6IHkdMgl1K1L+hkSX200LN3LqyfZNmOTzOuOCXZ1mlhj8fTIclPgZYdP0t
-         vaZlXB0Oom62XJ+LcewhUdEPZJTrTS4TiV2jccq8zTcRDLRrxceyM23DLv6ZQotRjQk5
-         7fbgyWQsjtZe+yT93a1u1njZOqikWojkE3cOZ/n/ihLKifenUqmJi4ncbfxl1tC4j24S
-         eVDpE2/1DKhfsipijxeiCS/8SiEAqWYs2jjEa5Aa3rtI0lZXFrav7aMA2ahG5IO7+t14
-         /T2AXElzrDaYdaULjMwq9Yo9FuHzuvc/mNCE5yW9UyssxzJXl/3BVnF9bPtNCic1v5tK
-         1Q+Q==
+        b=FwbdtX01M4kaxqK/AzQUFW90ZVXomQ1athy0LBY5HeL/Ik5FECza/g8pFBRL8pYVN4
+         GFKR/8sqgLUBNzwWiTVoM3g/M0ZEFsBScxv8YuYJps/uoHiesChMWhWJD3Q1QSrdhUkd
+         7Xnz7WeaXtNjY0RY8CinkVB14qXpQEdWLUK7kCZB4w8bc1B8EBfPQUV76usyspbu6IW8
+         QVEeeUxCnkpKsARK3ykj8fkWvo519ZWZ+4s4DgA6pAme9yoRDiY9F9PEtBKwIMfq0DzQ
+         TZp8epRkIhdKiiJGIgvd0+CTFQKfX4PLIOzCvnBLr1Vx+SRD3PD/JfoB0LSGk5QwGXcX
+         yw4g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=seHoHlBoz5vmY+eLM3j6R7o9Einf/OUhFKeBO9dG5WA=;
-        fh=23NzeawzRkb9edUc+JUADdzoL7Q/LQju+tw1tjM2FqE=;
-        b=pUjqzR2+ssWE8sN4MVor19MrZQACxOeAJOHKFepNmYeDipAJ67ow2qA9rLRRcgypDg
-         NotKvgTjqCOzqGZhYzkBkn8RE6kws+JPMo/tQfGl0Z6Vooo6mjwDyzVDwijdGQElTGgM
-         BMY3UlItpd/MJUd3Kno3lDfYWLug2uxvY92iqJ/mqIzNp0+VyWuGcMqWWJzEA2zcpPv9
-         DFGufzZq8a1QYCE5CgBRx/tCYrpT6eWVC7vHxZbwyVNhwsTaHTR1N2MUW194EsUpQUpv
-         Sy5nvaskb1WHlJukAqydkocbPlVhlvH6n03XrtrCRIe/xsWJYXKYKO3HUN1ipB+w3/rs
-         LA7A==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=21ogcpTsvoI4dI+ff538MRUZ4KD6gfsjT5uvXHvxvzk=;
+        fh=lOCmZbH8wby+29/J6lKzJSr6HIAXEsPrguzW9kq20X4=;
+        b=CnltS6rn+tAqNnTEzNLlw0kHu433wCDfWD8+SQW6Z3LWelYDTiswIcp2PXYhQZeYzY
+         Nuh+Cx4G7WsMu1DrwBNxF4QacsCArCAaOAqJ05TUibzxpPWgG2IqX9WV82y9pAu0x1H3
+         rq13nZKHbIxznP1410EvFcHli50UB4UQ16p+Ebp+TIkrAJsUC7uBvFXVwpcsNd6gsYbI
+         dn/84W2zIcYSNUemfadJVkKRkhJBebgK7Nq86poUgGktxtLKtcWMZEQHt900G1F4PuQx
+         DYlkYCNUtueQgTTe4Id62FLPz785oh78wNF/1nL/bWpiGGf4xOkCet4H4Poc6u+a2Ry/
+         M0vw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797498419; x=1798103219; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=seHoHlBoz5vmY+eLM3j6R7o9Einf/OUhFKeBO9dG5WA=;
-        b=IXemoKz36P8iqcAQNL4vG944hpctLlCwbCqNXUFCFdo9Tj4jMMfQRr8uNt9oiZN5Nk
-         WRRxNF0lt8B+Z4QzOIL0mNmCKwhNAJ3KMl+u9xld36nqXZRMHDi6nKIJcKv5wKSUA5d6
-         ols0+/bLCSDr508zBxb6/hKDl6bwkKoG5xqWY7Bo/sNZzgZrJ08gGssalGx8/m2goNP2
-         f2N98IkaJfZbugchniW2wbiRY73bmXfqpig/tEOHhU3hwAE8Z3E6uKBg7XdgQQ0MmXUq
-         dhcuH/+LGlcVXLYkt7FKj9ElviQh7vL4feMW7d4Lhjgdtjabr0AjlPwlULsurHlyb99P
-         2cSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797498419; x=1798103219;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=hifiphile.com; s=google; t=1797498540; x=1798103340; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=seHoHlBoz5vmY+eLM3j6R7o9Einf/OUhFKeBO9dG5WA=;
-        b=BzseTU1R1nzJhqh9SjSY/YsTFucXvitcLz6ey+AKvCmbHiOTh5QifJSMslXd3A5GDH
-         D586ErnAfmmYTFIwTL8CvuPcpQ3e49JDDGYc7YU5ZM+syCsyqLNij6pLXLENAniCkA3W
-         aO1M4GnM/QqEmSHlulaBIE5D8UYhjTYCsqk+6+2pfIDYlsRqqRf6mMNGC8PYTMHhhrak
-         4r1zifk+DnoDstOfJjrEbPrlWLljeO4u7wxAFXe6EC8aJyPf+KJ6wGA7Lw5F75BgusFV
-         Qh7GaBl0NQ2M6X5bkPj3hijR4hK/fhhl4chnbb6XHteBwn0pSTb0n7Np4DP3rVnjvVjA
-         dZEA==
-X-Forwarded-Encrypted: i=1; AL+hErEqUpMtYgE5wyDDh1cmNY3BbvcYVoRJovQ7ZbA66mfNyCIOQo/IlCOf8OkkSFyGkyc7OiUaTtnAoA5RkEQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRF5qGrhBCZJTf4xvp9WO1wjPwCEj4dHzxFB5NVAYFEICLrO7N
-	kNi1E8LMxGohZZTtUyXBRk6YQPDhya/35CKR8OxSlAINWqTV3YYz7pYOyVGp0jNqBErHTtabN5K
-	UPuEx4bSWGkQTrNcR2pEInh+sRbsCHQQ=
-X-Gm-Gg: AZFdTZcu7VKbxh/myVllH1ZfmoC7mnMNVMNIMqhRYSUmmTIhHk2Cq2EyXtIqbv6Uu/H
-	XoGQNmfv0frBKNfSm9f6HhP7RysByJXBvJINpm7kGo9MnMYdD52GjGKijVjKW5wOlO4eHemBmKb
-	GHYbWGmc04XuhB7lmz4jEAG56ZgfVzOr4UOUJt6mC8bNfVvW1otlxn/bA/8wycYYs5JpzP/Adwk
-	lctVnnnOv33JyY1GxNh/AQQc8FZV4cIvYbEeQhdJcM3jy0lolMETw2wUT/lGxrlF5rYmmSNzXhj
-	3UYxXI464bPH5zDQhclShI/e4nV9nK8zVLn5SPyz6FbkfkYj1fQ/TDh8eDaILH01boECSQVpKns
-	45Rp7cL3L7yYj2M8oI9P88fxiExFt1SyPacdz+3cLShd9l22gUK4W+cE0feziPyiK9f8yId2M6B
-	R40I/2Bv41WmHE2iDWHY8uD5oCO8w/WMPwAZLi+bxCVp0mJtrUUQEUS1Tt8ZvORrIKp9bvy2afS
-	jXKtlT8iJDjLWQq1O8xR7bLrTWDV16q5RZV6bTi/sWwgl5v3Kc6
-X-Received: by 2002:a05:6122:ec6:b0:5f0:145a:1b5d with SMTP id
- 71dfb90a1353d-5f1bfb7ff9cmr282994e0c.8.1797498419401; Thu, 17 Dec 2026
- 01:06:59 -0800 (PST)
+        bh=21ogcpTsvoI4dI+ff538MRUZ4KD6gfsjT5uvXHvxvzk=;
+        b=lrfEBraYiqlhEm0Be4Lz+OfEptuIGCBOm8LxUFjg/ReVpq9Dn9bbnKpXbl6GDwlbAo
+         io4uVhDXMYlY98dUoR8fh1V6b3A1B6T3Os39lJHAWknRI1bWzKwj40Eq0f7GlBclB1Ml
+         j/7TNTbcM/z2MeKBbzozapE3u1PqIAbunrB5L56OA0wtYlqtWiaE4CTASTJ85FCCERbU
+         +FVURMO8aeR1gC68OulzkYAKL2IbGW7C9db8vwMBA2CDS/EN7FZjtQKpFzd7riVCfYNR
+         rxPwMQ9WBM1dCj3/DF/3cthRPsM/mMlEtvziNsDCFVFJ9ETThFtBKEKCITyPkq0DXg/m
+         nhJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498540; x=1798103340;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=21ogcpTsvoI4dI+ff538MRUZ4KD6gfsjT5uvXHvxvzk=;
+        b=RDgRHTH3PzA20DHB1Alo2hqLMAs8wZvrpErQvKCC3tqa4Kr8FfIyiWaT6AykceNmta
+         iLRlDghJbZ8j6dl+xG702Q9b+O4qXjh3qH4tl5ZLHUcdxZ5DxiQjf3Pu25EUNK9IElBJ
+         FIKA9ljQtnkvi0jbdCnYM4I7rVSIP5BvXj+VvsEdhejp+QKhnQWKbbjqcYSud76g06zj
+         A5QL5CdliZFiRw9GsFYhPaUObcUJdox7JeF1yN6Vrveyf9J4J6E/nOw/wSfOsefz5G5r
+         Sg7Rq4MiZAWAvj2az1zh7DYTH7G7HIrGhNp6F5ut8X0DOIlu8cSEoE2dP8qVEg+nASUY
+         jNvA==
+X-Forwarded-Encrypted: i=1; AL+hErH1pHRvcHdIZMGjx0DZku1c9txEcjnuOmKEW2EaRMhJBidNysiMPBSKdRCBUahBxqe7ckS3JKtpP9t8vWM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS75kcCxPvez4N2Qja5j2aS1R+pynauCqH7ijdjAHAxJ1n9Jvs
+	NYCizNycxuMJmHkzq3qfLUiMWqj1rdCGYvju9bmZDn03PrkJMaQnH0OvcC+GCBWJtsHvz+uQILn
+	J9kUd/enlZEkAmPUt6iYrbHhKv4wbSR8mSWe3tYansw==
+X-Gm-Gg: AZFdTZeB6v90fUpfmZXwXnF5mLOmlT4ArNnsyWjvl+cPelFTDvYSkVLNySXaNnBwJQA
+	X4Y+1dHPannivHLT3VRt5ztGlYVS6yFn2wYwtQeuGTmAcXhjnEYN0k46LDdvVs36NaBao+9srQL
+	eE7F70GHqgdvxxmcRayv3QFDpcLoLWSyPdI/dZfopDe/Yqhs4crDI/aUKEQHBuoS/+QsOoJylGu
+	2p5NmIq8VUJT1tg+I/1TYVmiGYtmjTBsE4SQOWxfskOGMp2jGFgYflvmTO0YtRaOUDvfyVI4sGU
+	9RR0p1YD7EtKd9BoSs6eKcjFLghrJujL6SVbH6NB8QNPlg4uiZt5C+diLFNZlupRNOpi0SzWGLT
+	6LJ/AL3EN29E8DmNyhQ9EnQS00OSB2Y0d3m2pQDEhyx3aepf1plXiFvOhDg==
+X-Received: by 2002:a05:6512:32c9:b0:5bf:d6b6:888d with SMTP id
+ 2adb3069b0e04-5c55aef5a36mr326131e87.18.1797498540661; Thu, 17 Dec 2026
+ 01:09:00 -0800 (PST)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -106,54 +103,49 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
- <ayJPtwzHK0gRStfQ@ashevche-desk.local> <2026121609-stinging-audio-9594@gregkh>
- <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
- <2026121630-duct-subduing-f71a@gregkh> <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
- <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
- <CADvTj4oYyH2kHOKiDNFtNBL_fmWDo8rgNy+YBH3a61YugSrpqg@mail.gmail.com> <2026121720-blitz-tipoff-3424@gregkh>
-In-Reply-To: <2026121720-blitz-tipoff-3424@gregkh>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 17 Dec 2026 02:06:48 -0700
-X-Gm-Features: Aa3M54pnlQuRTpFObbtB6gahHjPFi6aaKkwO3GxHO-c58XB0_LehhZtJmXS3EGs
-Message-ID: <CADvTj4p5+dZs77-145BczZiqF+Wx1_2omsn_mPC-wMeGFncFWg@mail.gmail.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and DMA handling
+References: <2026121639-surrender-nimbly-dc51@gregkh> <20261216161551.1120431-1-admin@hifiphile.com>
+ <20261216161551.1120431-2-admin@hifiphile.com> <2026121645-exterior-gents-8e58@gregkh>
+In-Reply-To: <2026121645-exterior-gents-8e58@gregkh>
+From: Zixun LI <admin@hifiphile.com>
+Date: Thu, 17 Dec 2026 10:08:49 +0100
+X-Gm-Features: Aa3M54pj6oAuckr01HSKvwUEx0hmp7KEvsOaez7EG6B1X7T9O1Ta-dNbEKCUbek
+Message-ID: <CA+GyqeYW3caO32j5qRqyAsz4FvoDiFz=Hz+fTfJ3dGXhud_Eqg@mail.gmail.com>
+Subject: Re: [PATCH] vt: keyboard: only set the LEDs of the keyboard being started
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Fei Shao <fshao@chromium.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>, 
-	Raul E Rangel <rrangel@chromium.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>, "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, 
-	Vinod Koul <vkoul@kernel.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	Ferry Toth <ftoth@exalondelft.nl>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, John Keeping <jkeeping@inmusicbrands.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Samuel Thibault <samuel.thibault@ens-lyon.org>, Lee Jones <lee@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>, linux-serial@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 1:50=E2=80=AFAM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
+On Wed, Dec 16, 2026 at 05:25:03PM +0100, Greg Kroah-Hartman wrote:
+> On Wed, Dec 16, 2026 at 05:15:51PM +0100, Zixun LI wrote:
+> > Fixes: 5235552273e6 ("tty/vt/keyboard: define LED triggers for VT LED states")
 >
-> On Thu, Dec 17, 2026 at 01:37:22AM -0700, James Hilliard wrote:
-> > I'm just really confused why isolating independent fixes isn't the easi=
-est
-> > to review for maintainers. It kind of sounds to me like there's a patch
-> > management tooling limitation for some maintainers that I'm maybe not
-> > aware of that makes handling isolated patches more difficult?
->
-> The "limitation" is you throwing tens of patches at reviewers without
-> giving anyone a chance to actually review them.  And not helping out in
-> reducing the load of the other patches being sent us.  Again, slow down,
-> there is no rush here, we are all overworked and this constant churn
-> just makes it worse.
+> A 10 year old issue, isn't really a regression :)
 
-I'm just confused why you want some of the independent patches put
-in a series since doing that creates a lot more churn which I was trying
-to minimize.
+I agree.
 
+> > + rcu_read_lock();
 >
-> greg k-h
+> Why this lock?
+>
+> > + for (i = 0; i < ARRAY_SIZE(kbd_led_triggers); i++) {
+> > + trigger = &kbd_led_triggers[i];
+> > +
+> > + list_for_each_entry_rcu(led_cdev, &trigger->trigger.led_cdevs,
+> > + trig_list) {
+>
+> why rcu?  For an LED?  Are you sure?
+
+I admit VT keyboard is not my strength.
+
+It copied how led_trigger_event() walks a trigger's LEDs, as
+trig->led_cdevs is an RCU list.
+
+Dmitry explained that setting every keyboard is the VT's design, I'll
+test his patch based on K_OFF mode.
+
+thanks,
+Zixun
