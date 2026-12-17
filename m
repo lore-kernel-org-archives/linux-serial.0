@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797497620;
-	b=ODT84Ne65Am5NFeJsHDvv5mMlt7z6wmMj22dWRAJbR68xr6yogHIECYhTJPJ/Vpe5HIm
-	 8cv/zU3pxwG/m+6Ipt2yQeeAkaM8NKQX5epZdwEPTQIkFgTEhgPoeE/1SlxoWPIkniJv9
-	 e0iCR+R0wDcJVXHc8YUAKBCCFq0RgMOxHlM8IBU7NerKzZLMgKHNGqLTOihivCWZvnBco
-	 u0q1QpgOsYp178KqDBqCc88vkErdxrtDSXWxMHDMpbBgatR8C8rsmnTGDcBIcfXsScScU
-	 LspwIevsLRh6K2Uw9GNu7fTCmN3wGruBxUgmpAk3MZueBZu2vBXxX4MPnnHcvBYNu5Q==
+	t=1797497989;
+	b=SJ5OIDGYdYR0J1oQpjN2iUW7uo/1tL6PfZ8wrTV5zHkqAHiF3X297PGe1nvDU7T6D61F
+	 WxMMqc8OfkTKcoFC7I33LiH3p2BWwKPqF9Pq0dfHylQuIZpYnvuwAjob5LD7Gtyho+ZTQ
+	 toldGOQHvneVQWlVhS9XxP+Vww60GWvSkK/duyPSMkssLGeq5bK6h4z7yYGAywXY/J289
+	 A4bOaqUfP2FRvFzfJQTpibn2ntRKGqfz2WPGDF5z+BM9Lm4oV+c3nvFOjvs8F5aL8TEGH
+	 N/sQecnke35A6it25oIU4i6DkE/W3KN4IJZot0g51+QDxisOlIuA1YLNB0E8ZNlSrKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797497620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497989;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=bDflmCyadcFPWLUkEan3cIdmFil+ixLmcMQmo+sxX/k=;
-	b=UEAUdihDLNvMThkTsoxa2U6TG2X/2EqksP8BQIHChKVTb2W4IpzVUOS3XkGH/aiGEA9+
-	 2nFUGuQiBNQwTxEFoFFp1ySSd2mnoV9LM9O6O/w+WtWQnJ3cgqxSwHRmzMKvA672uRVBL
-	 M+bzazKbOUYt9X7RI8rmZkONpsvFTwh9MWbthwrYuE/OHaIB3018hycBG4+BJEnTU6RPp
-	 jr74ZoVzDZJ+tZjxJCWR6AM5zXti7LnWN7ofE8cP4Ha4mEeHb9KgITaocudwAwtZAXfr5
-	 kXE7qNZpBSN2U/9bn0Ynjajv3pjqVJZnKGcFUXd3vz/YVvhbP58+d9KSACz5bzJFZgw==
+	bh=T3cB6H7j0wm8/KQAqlydC4+vf1jv8ZpK1sUiqeQa4FI=;
+	b=4GCICknpJgLskPvGD4fB8pvtbwIjjzOzhhIXmXOBzqCct03G28Kv7Tid9/xGR/mg636q
+	 AuNaIOybifxPOJUzVsd9T+j/q9V6SUEz7P1M9YqX1stlfTQ3ZNP/WOfR3QWo5ZnLqAR5i
+	 C15n1mt7WekF90xRgZTW53Uh6eWwYeFekV8wspuAhLQZOjrwiUHtcze1yRRkxJdxFPBGv
+	 wUOLZMYNuFFYrJzGHKSeF9IrUVfRO5SwEdK9RBsKEiTZHCsXrvR2TB/r+gdE7ohQcJY83
+	 0hcwWh85bLKyfRPBOlnyI0qVVeNGtRTg9b8JwTObsJZDfVqSWyWpI5q+wocZ7gQvGQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INZAUkNC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9rixyMh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF62606A680;
-	Thu, 17 Dec 2026 08:53:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89060606A680;
+	Thu, 17 Dec 2026 08:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INZAUkNC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9FA41F01566;
-	Thu, 17 Dec 2026 08:53:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9rixyMh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4DC1F00936;
+	Thu, 17 Dec 2026 08:59:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797497620;
-	bh=bDflmCyadcFPWLUkEan3cIdmFil+ixLmcMQmo+sxX/k=;
+	s=k20260515; t=1797497989;
+	bh=T3cB6H7j0wm8/KQAqlydC4+vf1jv8ZpK1sUiqeQa4FI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=INZAUkNCvYyllYCdFS1Ix6slzcd0adTKQ2MdVsmOPmTLDQFaC4lsHXj2oQ/Bl0C4E
-	 8r7Kob1mpl4xOsn/mZ5TCvpRF97lEY1hMXgZoUBag1O6zBjQ8jFktrZILhfmghB/PF
-	 FsSzxQxBEBVTxHZWjtE0xCyaQnqZn3OaJiae0jM2LB8+BpPKwctu/PCWBauKGKlX71
-	 pBuFj3o88RHVIvyJRXKGCBSZ6FdGprLhFd+3axjNRd/AWTmi7kiCt5EC9k6NnGx4nf
-	 SNhLCnfYyaNtsDoEp1FCGjxCsQXZNEmndfT7IFTirVOaiP0hnSvot3/D+jWjT0DRw6
-	 GgdbGDoh9PpdQ==
-Message-ID: <sashiko-outbox-274830@kernel.org>
+	b=Q9rixyMhsCE9CYEJKb8D0fwcbG5Mh5P3h8Yyjbmon10ztOtkgDSW6Mwx/LRLcHk1p
+	 BcVGj2Gy2eiqqo29hxGNHH/EHMxJngqBeolVOtGsukyoqszwAbhmY/FwR1lDZVxTiC
+	 5rawifuYB4fTZrD3gi5lHFdnxeNbnX3VojUJfDZd+lsc4YeriThbDm1/iZzS00FAcH
+	 yWM0MbQI+21HTYFv4Vi6trPkKh8FYWvDAjSZKgOBtiLQDeKe+CBBMzI/88FucCkAdX
+	 RWwj+ZvLwFVNERzOa0El/mYGjwlrjqARkmMAHn5rDLCpxHqvoWbhUp8ldOGAeM6VKS
+	 xGvWYVbYXZUFQ==
+Message-ID: <sashiko-outbox-274839@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] serial: 8250_dw: add Allwinner D1 CPR value
+Subject: Re: [PATCH 3/3] riscv: dts: allwinner: d1s-t113: Add UART
+ compatible
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
 Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217084023.1714215-3-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261217084023.1714215-4-angelo.compagnucci@gmail.com>
 References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
- <20261217084023.1714215-3-angelo.compagnucci@gmail.com>
+ <20261217084023.1714215-4-angelo.compagnucci@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -60,99 +61,61 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:53:39 +0000
+Date: Thu, 17 Dec 2026 08:59:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] serial: 8250_dw: RX DMA data loss and stall on D1 via
-  sun6i_dma_tx_status()
-- [High] serial: 8250_dw: UAF and NULL deref on close/unbind via
-  sun6i-dma
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] riscv: dts: allwinner: enabling UART DMA causes silent RX data
+  loss
 --
 
-commit 660fee5f4b98aa2275ef08e7a87536af2e5d4150
+commit b553f1883d3536ab114dfecaf8b5f0c309ffa214
 Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-serial: 8250_dw: add Allwinner D1 CPR value
+riscv: dts: allwinner: d1s-t113: Add UART compatible
 
-This commit adds platform data with a fixed CPR value and a 64-byte FIFO
-size for Allwinner D1, D1s, T113, and R528 UARTs, and binds it to the
-allwinner,sun20i-d1-uart compatible.
+This commit adds the "allwinner,sun20i-d1-uart" compatible string ahead
+of "snps,dw-apb-uart" on uart0 through uart5 in sunxi-d1s-t113.dtsi so
+8250_dw configures their 64-byte FIFO, auto flow control, and DMA.
 
-Link: https://lore.kernel.org/r/20261216200927.3603489-1-angelo.compagnucci=
-@gmail.com
-
-> diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/=
-8250_dw.c
-> index 38130521534fb..5795ff0cfaf9b 100644
-> --- a/drivers/tty/serial/8250/8250_dw.c
-> +++ b/drivers/tty/serial/8250/8250_dw.c
-> @@ -894,6 +894,22 @@ static const struct dw8250_platform_data dw8250_octe=
-on_3860_data =3D {
->  	.quirks =3D DW_UART_QUIRK_OCTEON,
->  };
+> diff --git a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi b/arch/ris=
+cv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+> index 13b1e57166040..ab023fd1b26f8 100644
+> --- a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+> +++ b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+> @@ -321,7 +321,7 @@ wdt: watchdog@20500a0 {
+>  		};
 > =20
-> +/*
-> + * CPR is not implemented. UART0 has a 64 byte FIFO, the other UARTs
-> + * 256 bytes: use 64 for all of them.
-> + */
-> +static const struct dw8250_platform_data dw8250_allwinner_d1_data =3D {
-> +	.usr_reg =3D DW_UART_USR,
-> +	.cpr_value =3D FIELD_PREP_CONST(DW_UART_CPR_ABP_DATA_WIDTH, 2) |
-> +		     DW_UART_CPR_AFCE_MODE |
-> +		     DW_UART_CPR_THRE_MODE |
-> +		     DW_UART_CPR_SIR_MODE |
-> +		     DW_UART_CPR_ADDITIONAL_FEATURES |
-> +		     DW_UART_CPR_FIFO_STAT |
-> +		     DW_UART_CPR_FIFO_MODE_FROM_SIZE(64),
-> +	.quirks =3D DW_UART_QUIRK_CPR_VALUE,
-> +};
+>  		uart0: serial@2500000 {
+> -			compatible =3D "snps,dw-apb-uart";
+> +			compatible =3D "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+>  			reg =3D <0x2500000 0x400>;
+>  			reg-io-width =3D <4>;
+>  			reg-shift =3D <2>;
 
 [Severity: High]
-Can enabling DMA here cause silent RX data loss and wedge RX DMA on
-non-console ports?
+Can enabling DMA on uart0 through uart5 cause silent RX data loss with
+sun6i-dma?
 
-With p->fifosize now non-zero, dw8250_probe() hooks up DMA on D1/T113
-UARTs, which are backed by sun6i-dma.  When an RX transfer shorter than
-PAGE_SIZE triggers UART_IIR_RX_TIMEOUT, serial8250_rx_dma_flush() calls
-dmaengine_pause(), __dma_rx_complete(), and dmaengine_terminate_async().
+With "allwinner,sun20i-d1-uart", dw8250_setup_port() sets p->fifosize to
+64, causing dw8250_probe() to attach up->dma.  When a non-console UART
+such as uart1 receives a transfer shorter than PAGE_SIZE and hits
+UART_IIR_RX_TIMEOUT, handle_rx_dma() calls serial8250_rx_dma_flush().
 
-sun6i_dma_pause() does not record a paused state, so
-sun6i_dma_tx_status() returns DMA_IN_PROGRESS instead of DMA_PAUSED for
-the paused transfer.
+serial8250_rx_dma_flush() calls dmaengine_pause(), __dma_rx_complete(),
+and dmaengine_terminate_async().  However, sun6i_dma_pause() does not
+record paused state, so sun6i_dma_tx_status() returns DMA_IN_PROGRESS
+instead of DMA_PAUSED.
 
-__dma_rx_complete() then returns early without pushing dma->rx_buf to
-the TTY flip buffer or clearing dma->rx_running, and
-dmaengine_terminate_async() drops the buffered bytes.  dma->rx_running
-remains stuck at 1 until the port is closed and reopened.
+Seeing DMA_IN_PROGRESS, __dma_rx_complete() returns early without
+pushing dma->rx_buf to the TTY layer or clearing dma->rx_running, and
+dmaengine_terminate_async() discards the transfer.  DMA-received bytes
+are silently dropped, and dma->rx_running stays stuck at 1 until reopen.
 
-[Severity: High]
-Can closing or unbinding a DMA-enabled UART race with sun6i-dma
-completion callbacks and trigger a NULL pointer dereference or
-use-after-free?
-
-sun6i_dma_probe() does not set sdc->slave.device_synchronize, and
-vchan_free_chan_resources() does not call tasklet_kill().  On close or
-unbind, serial8250_release_dma() calls dmaengine_terminate_sync(), which
-does not wait for an in-flight vchan_complete() tasklet:
-
-CPU0                                CPU1
-                                    sun6i_dma_interrupt()
-                                      vchan_cookie_complete()
-serial8250_release_dma()
-  dmaengine_terminate_sync(rxchan)
-    /* device_synchronize is NULL */
-  dma_free_coherent(..., rx_buf, ...)
-  dma_release_channel(rxchan)
-  dma->rxchan =3D NULL
-                                    vchan_complete()
-                                      dma_rx_complete()
-                                        dma->rxchan  <-- NULL deref
-
-Depending on timing, dma_rx_complete() or __dma_tx_complete() can also
-use freed dma->rx_buf, unmapped dma->tx_addr, or devm-freed dw8250_data
-after unbind.
+drivers/dma/sun6i-dma.c should track the paused state and return
+DMA_PAUSED from sun6i_dma_tx_status() before 8250 DMA is enabled on
+these UARTs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217084023.1714=
-215-1-angelo.compagnucci@gmail.com?part=3D2
+215-1-angelo.compagnucci@gmail.com?part=3D3
