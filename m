@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471982;
-	b=XFgCQq7nDX/ro2zqYdFiN1MA3ox37KKWOt2UL/BveakzKdKCXGoVCZIpUbLuEa1WfU6g
-	 Nz7B4a5oxQ6kiZjv3+kU+XYvWNz9H/Im7ohYHbwwFqdRHc8k7/hpKCM7hrHj/67wm5fZB
-	 0KujnSvyNMI8pmQWvysFajkuoYrst22oMeDq00+2sZdU05G4G5/0uSUlSFnUqm9uAZz4L
-	 2MSkcgqLM3HF6eMJ2DzMcmVf8tKlakRXnP2/ikjyxmLnbibJ4p+tlRQE0vUxPPQVRDfmh
-	 mH1GZVwrK9SBb8ppYxR5k/NW/ZjuFW9DFOfx9ixkVAoEkGgAiFaVhygfCnsE08X1FzQ==
+	t=1797471990;
+	b=Rbs1koQjYqnDT9kS/xwE+oG8qmIj3KbhX0tpMnRNg5fpQ00nfnluUlACGYiWQFni7Zd7
+	 xAoHZE6DIFoRX3tlm4u3LwImrswFIkK+tkahfDRgDU9I/iIN1BIoDR90gYTrfvUZE9him
+	 TRVve0d1k+mfOnjmNzZCU511lT0aQStujks1n2Krc5c5JfdxtRwoN3y827ckkZhzQLOjc
+	 lsu2xobN8sI6TtwCnhe3PlOZIZpoy3vbV6KfxTB+a1GUxJO3VxGtaCb5FERO/EK7l+iIs
+	 drzmbGqSF+Me0wLZyUVaWSqKqtGDr3leKnXX6DWj6Hbv+pB/arn/rHADiS3eYwQ68Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471990;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XVYylrAS4KyF/eiguMmUTHLgECgcw7xaYwXkvpUSta0=;
-	b=Id56X0d6WQNljxFgxfdq/SMF8NxVcjEFksLZpvO5SWTOo8bQYV7fMXyqd0AhtCWLxsbT
-	 aaio3qSWwPOfUgIk6HQPXmE9DC273JLaJD4WyS26tDcUFZ1nbpHIHLSrpJCJAuGoLLIC6
-	 Catdm1JGZjoXM+0Ew9KVhOPJeND2XYwRxNDSiHSUGGM7kcQr5dZU++EueK1+eRAIlpoYX
-	 srdpta4N24WOlGVIoRnsl4Pz1nJH3QI+vfisSXDaoqR4Ig10pTUO8QFsSxhMybYuCzmyr
-	 BSDhq5qwqqOuswZ+ZU4VbBzmx7Qz8Tjq8T1A9mSooP5cncpZiiYU7rCWg4H1trnNQdw==
+	bh=0Gr3etQQ6tR9KWmAs7Z8Ic5BMEXOmU9cNVu8t34k8ts=;
+	b=fsIpX5cZgpsw/EBhHwbP9dfecfwj5Iv0HBqiRFn89RFhCkMCAHtqXxHMX84KMEPjNiGv
+	 vJxH2jlTFaCep0cyhynpWFSIhykIOkGl8TamqZbkuVf6V+ed/qspzjGJ9PBWzV+Nhthj4
+	 jM+kijcmENZL2gGVtFj0kNBUjsNDhzlyP+ZCuU2Wc0YpX4lic9PGCRlNVMTy67i/zHHBQ
+	 IFANmfYWnbHfnpe6XGjv/B3Xa0z2ILCahZGpI5zOfAM/q/j0hHBuo119x7bfFXBz76xhC
+	 VD314HR5hcGC6dSkRBDKJbhB5ugyqZ5MIPPBVBh9zp3wibj1vuGz14ZjBg/9aAFF5ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0441B606A334;
-	Thu, 17 Dec 2026 01:46:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0441B606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6ED606A320;
+	Thu, 17 Dec 2026 01:46:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E6ED606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xdyyX-000000008R7-1Y5X;
-	Thu, 17 Dec 2026 01:46:17 +0000
-Date: Thu, 17 Dec 2026 01:46:14 +0000
+	id 1xdyyf-000000008SR-31bf;
+	Thu, 17 Dec 2026 01:46:25 +0000
+Date: Thu, 17 Dec 2026 01:46:22 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	Rob Herring <robh@kernel.org>,
@@ -56,9 +56,9 @@ To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	linux-serial@vger.kernel.org
 Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v3 3/7] dt-bindings: timer: intel,ce4100-hpet: Add LGM
- compatible
-Message-ID: <ec03903550cccf9c41d7a82d38eb4253bacab623.1797469863.git.daniel@makrotopia.org>
+Subject: [PATCH v3 4/7] dt-bindings: interrupt-controller: Add LGM APIC
+ compatibles
+Message-ID: <021ad6a1c0a0e6821ea730dd17654c9edd53fbbd.1797469863.git.daniel@makrotopia.org>
 References: <cover.1797469863.git.daniel@makrotopia.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
@@ -73,31 +73,49 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1797469863.git.daniel@makrotopia.org>
 
-The MaxLinear (formerly Intel) Lightning Mountain SoCs have an HPET
-which is programmed like the one of the CE4100. Add a compatible for it,
-which falls back to intel,ce4100-hpet.
+The MaxLinear (formerly Intel) Lightning Mountain SoCs have an I/O APIC
+and local APICs which are programmed like the ones of the CE4100. Add
+compatibles for them, which fall back to the CE4100 ones.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
 v3: new patch (Conor Dooley)
 
- .../devicetree/bindings/timer/intel,ce4100-hpet.yaml        | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../bindings/interrupt-controller/intel,ce4100-ioapic.yaml  | 6 +++++-
+ .../bindings/interrupt-controller/intel,ce4100-lapic.yaml   | 6 +++++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
-index 38e5b93c0ed79..20fae199f4b6c 100644
---- a/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
-+++ b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
-@@ -16,7 +16,11 @@ description:
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-ioapic.yaml b/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-ioapic.yaml
+index a3ac818f067d6..4d6b2f96723dd 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-ioapic.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-ioapic.yaml
+@@ -29,7 +29,11 @@ description: |
  
  properties:
    compatible:
--    const: intel,ce4100-hpet
+-    const: intel,ce4100-ioapic
 +    oneOf:
 +      - items:
-+          - const: intel,lgm-hpet
-+          - const: intel,ce4100-hpet
-+      - const: intel,ce4100-hpet
++          - const: intel,lgm-ioapic
++          - const: intel,ce4100-ioapic
++      - const: intel,ce4100-ioapic
+ 
+   reg:
+     maxItems: 1
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-lapic.yaml b/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-lapic.yaml
+index 6b20a5fa8590d..45a0fb0075112 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-lapic.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-lapic.yaml
+@@ -29,7 +29,11 @@ description: |
+ 
+ properties:
+   compatible:
+-    const: intel,ce4100-lapic
++    oneOf:
++      - items:
++          - const: intel,lgm-lapic
++          - const: intel,ce4100-lapic
++      - const: intel,ce4100-lapic
  
    reg:
      maxItems: 1
