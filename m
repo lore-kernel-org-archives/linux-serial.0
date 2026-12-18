@@ -1,112 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587900;
-	b=xK8vEi1buT1ebbvHYwpg8Jw+LuhXUzkjfnsHXcnhenoWUTN6zwZ/nDpn4vnI+zuQAZmj
-	 0r/EKklXjy2I6UpSbcASg2YrGSePnr1pb1nEDYJ5apy6bBGDaF8C1AvuY3+rJplBxdm9i
-	 rGXTAJ2XcrM/daFOnJJn5y9aoGjHKuTyGNVbYjALk4OysJvnLRocwqLiGlZRr3hEvL/TM
-	 VNRnGFxHwfjsizF6svIKCHuCwVlsoODVKpqxvbszfa9UpfsbyRC4BhLteGabQG9IO/Qmu
-	 PO5gcFX6LEtHwjplZP0l/fxZ5SiDuPgoxhAVt2dyqCUap1xOaxGG+hyOlZI1O4BFKgw==
+	t=1797588656;
+	b=sIHexRC6KoimQqV1HUMXl4cSfFDz1Dx2UqCvhiwAxqR3RFKW02UUJD3yh6J4kaLrALFe
+	 kSm2bUnMylkaEK3SUldFn9GgGHdDhNBLk27gecd6ykGp1eq58g95mAXRf/osG9KVvlLI4
+	 CbeGU3IU5yEsKAgJkpy72nxDWI+S4TgO9cAspZ1D8b3ltDYG7EENVi+wu0/oRGQQViaZh
+	 0OSzQwYih5ftb1jK/uDM+75IU3gMPRBAiWWrK5wsP2Fg8Vos0q1+N8m4fCPop9H0wR7+N
+	 7wheNtVg4XZ5C6Y2NIDV2fmmYaRj/lFgsZaKrrn6dutOo6Eycd0tE7g9PFpqkyendOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587900;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=qAn1TO8bZdHbK7AanXBfFeUduhbDrmMx7Eo1cI0lH3k=;
-	b=gLOn25/WLh+SZyl/y4Ot2sj+Ju2e4RwyskZ6RY6Imea4gPt4vsb6luvm9toC3bv0w8SG
-	 Dq+wqRCL/Uf+F4byqZixaWYYA+GzGZ/2x6ReJ9fb0OrccoURv8Gy474tI3HZefV/sr3lo
-	 yqq30ob/cwxfbQkZwnSe2ZVLknVaEgDYMtLE80NyNFreslMbAu6C5xLNMb59+zgq5AdU8
-	 YLQ37b8jc3vIkGp77tNYQVFEe5SwO8Tx+KxWzHRxDwoWyTydh9HirLwJNIrLA0Av06mNA
-	 qO9qZez6R3zugt4O0ir+Yv2wXF1Dxf9GmWr1P3uq7LE5GoRbDvNpjQVFf5JimfUCTSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588656;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=b23+7FaDejSCl+yMonq+6zTUNU+d0M2Fj9y0HMrWpJM=;
+	b=hpnOHz7ggq3tNmJvyFcE4DsFJ6/GUcMHHdWOtmZRwH6FsWnAqYwRc+o+Ww69EhPLODKc
+	 qpNQyhrtV8CihEqaVdffaqKXTkSlt6sSkJTu8fcUpS9SIOjHm/tZYfApcepIGNMYgcWcp
+	 wt0Z4jhpRCvyv53KxzGl36tzLsEjrUJlrD+LEidSN+/1JJxJV2BOYNyAVvaiFnXB5zVMB
+	 XyhShezLgdxJFTAnli7phTn4acG0NNSM4E6zPFVLFQ9feBExBhj4sHOSpLW/JMIclpSCF
+	 lnQ8KpljRA6k95hb+cSf5MPvOetwFvP90a8dY69T0Cyk5zmsK/Xv1wbbGF6XC31yucg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L3JdlklZ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JKlHFSmb;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=UaFnCW6H;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ohqe2Ycl;
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8CB606A6A4
-	for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 09:58:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8CB606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D715A606A338
+	for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 10:10:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D715A606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L3JdlklZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JKlHFSmb
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q5Ag3189071
-	for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 09:58:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qAn1TO8bZdHbK7AanXBfFeUduhbDrmMx7Eo1cI0lH3k=; b=L3JdlklZx8/0aLb1
-	H2qgebgoZyP65b6yenspKJBXCu7Z+c8UvWl2wWRTtgpNGIv566f+JaTt5+vQD05m
-	Ttl7bXhhXMr86wf+Ayvtidr5rMpuhf85mW3LgzdQRCOBoCrTycrvFPFSJmTHxnwn
-	CQhwU4skQ+/ay9pV3uQqn3toSAQfvqVhvpmxl0cdaU1/ik2HGa2D8O6V45EO9GJ5
-	HJsI1kNuwo9Ezl4Kj2lRSzSv/JDuX0aMXOzrx6IZn8Ic+ajK4PZL8DdsMZaFcS5B
-	vTX4FtS6TPKo3EDGKYcdJ9O5OkRmPa+tXXdfuvFrCmPwtBRyXfto99VDbPp21yPz
-	LQeFrw==
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmm313mq4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 09:58:18 +0000 (GMT)
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9243e09e167so4984726d6.1
-        for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 01:58:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797587897; x=1798192697; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qAn1TO8bZdHbK7AanXBfFeUduhbDrmMx7Eo1cI0lH3k=;
-        b=JKlHFSmbbVSox3E/yPXeFxFVGvg0Ykk5qQegC5jLYYWZIdP7UhKAekWyugPS6n/IXb
-         jONxzleoEK410LPNLzTg7oGH335kvOtZalg2TZeWm014Tga1hOFwGHZl1m8j+uvjLYZE
-         q39JkSQOQDAkwZwfJB32tFi89zRixYsEUskHc8qLm2UMggzP/fxKhYi+0dL3ntvd1Yji
-         PUKAlmTJfcgLZFblft7571gcLvPE8kKB+dRJkwdlJKeGE3UMXOsL9u0a+8O8o4Pcs3Xn
-         sVU+nUF5And02uO5kvTVZeK9IgkfJnz5JN8kUUPnW5NwnAYKmtQsvJ9JC3aWS9VvJh8W
-         JbOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797587897; x=1798192697;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qAn1TO8bZdHbK7AanXBfFeUduhbDrmMx7Eo1cI0lH3k=;
-        b=PDoCVhoMMgQ1xcSOXHI9fAZd9n+XRAPiYde07f7Cud2iBYfRT26Kwd/mjDiQLcnmTx
-         EU5KO3KeBkH9/iygXeyODvRIVyQKnspdzx6DuVWe6DPcc/KiA6yTMEnx0YQpOLDiBCrf
-         O14FVuDYuHJRC1XU5MvdF/6QMlvUj89B4zHoWX4ekA3OJSFmlwdozrl7dspxqg8dRPGV
-         02hsHDmJj3HDpNQnPcKKkBkDerKNMwsmGoGfEiZjZ1Gr3o7fJh8t8pOILa66ovq2N0oi
-         Cy3n0MT2l436dh8gl4jjdjmLtC44XvP0RgLB8HcFfDA26JM3ajw3T99UpImVzNM0iF7Y
-         rqNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZPJIdRcRBUDCvydr+c+ZcKHWIjmCvbP0/1GuLb+LsmwbBDNbi+jVwlmPEHfniavvhrln0fVmZPsp2NWY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5CiUVRigg2SNhXtBf+lBEC8IfYekO+KlkHzEzmPajRkuS5mnZ
-	DqlopydI0Cv99s5zMj9vji3RAGkaD06IgSM60/ffp7iG4O33Su4oytbYPqboctqx9SmjR0PHDDl
-	wWyW5N2VPyYbimaDasM47+tBL2lrNCHh6I4zeRezWWyeP6ybpdGMPRtpYbAi1cd7XaVE=
-X-Gm-Gg: AZFdTZcNKXSqlIRCtpoErhwtZ2mRiPoJc6XdbYd0PLzqgUO+NugHx5yd3LN+DF4jfzf
-	P+0BZ9Fsyj/JpTkASSWsaMyyo9nW7loU8JQVLKWCjvBYfcIYzODpZtQvaPsPkkOsInaG/6OQXvI
-	NWV+wIvGJqCgmxGAmLbsxYQumHKRkBpEWMIIiIz2pvSC5gwhh6Id6PcCD9XtCuszS8R2XLamzzP
-	wKK2VhZnDfQfon6Sptlxt4ZHshmv37Jca5Nwjtlr3tCqeFdyDKr5gWSfzKYaxqkKoNGppbhq7rn
-	mTR0SqdkJrGMqMH8BMWTBWhfX//Q103LmrRReYPV0ep9rW5L6Z32N1ETdkFy55dIpbpMzMBXdaF
-	WVNza7o5+4/tfQp42DJ7h5WXhpD9nN6WyZMmKUoK52H/eFKevWWAA5R2Eqk3pH/Ofo/cHG9+x0h
-	f/b9jonA==
-X-Received: by 2002:a05:620a:2cc5:b0:94c:9c7d:3e3a with SMTP id af79cd13be357-94f129b15c5mr710884585a.4.1797587896866;
-        Fri, 18 Dec 2026 01:58:16 -0800 (PST)
-X-Received: by 2002:a05:620a:2cc5:b0:94c:9c7d:3e3a with SMTP id af79cd13be357-94f129b15c5mr710882385a.4.1797587896398;
-        Fri, 18 Dec 2026 01:58:16 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d7f8bsm3789796a12.31.2026.12.18.01.58.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:58:14 -0800 (PST)
-Message-ID: <b2225d02-e976-4584-93ee-cc30ea2efb41@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 10:58:12 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=UaFnCW6H;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ohqe2Ycl
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 2877A13008E2
+	for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 05:10:55 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 05:10:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797588645;
+	 x=1797592245; bh=b23+7FaDejSCl+yMonq+6zTUNU+d0M2Fj9y0HMrWpJM=; b=
+	UaFnCW6HwdXXHTOEhgeWiaNfGABCk/XLRLz/fEq7B9rtSPVY4d2el3eFQjP/e/3C
+	LYK+ijXrTvhm3HDIQavpY40+4tUezsa1ONTcXzS5ft54xG5NZ2SUr3xXqgvSpZSx
+	dB4L9O2dWREN/k8b5U1ibCd+O6ZSqUYrq4gQGoxqBMkRN7jA2hPKrOUs58gbSeeg
+	/MUlPr0Ydpmy9SpqYDwoxHqpH1WTjq+Pot+lXFHvLn7VTERRlIlHpUIibM7rq5VF
+	2ybQlbfTJl7JIigynqNWbKdKPTEA7gifaIdtuKqGzSpx6nh5ox20tNxP1cLzTpvE
+	qReY/X5FkYaViDoU8faaKw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797588645; x=
+	1797592245; bh=b23+7FaDejSCl+yMonq+6zTUNU+d0M2Fj9y0HMrWpJM=; b=o
+	hqe2YclH4rq2bMeRd4b4KAkwq/TsGQ8KraJvRETckrwpep6QxC2tTfYIYxfGqvVF
+	KPsx941PwbwheaY2cgbm92YHgLiAn8PTUqnYnP/02DWkwlweuWGSaXavShG8X8R5
+	AgAmYCkHko7Gr55fvOIW+dWZ1+SjeK6A6p6cndCYARZO7Sv4+TodcxsKK36pMK3O
+	31O/Xrlz6+buA5aLeKL760RLX4+wDkbeZ5d9H9PcmWMsJTB/H6snzEiQd+Voi7Gf
+	MHJp7lJkjsMcxM1MGUnFzFX4O0oq+BpyuCy66PQZjtb40k7axoZ1w/tR5UWef48t
+	d4oqRxzHBdzoQU+pqOU7w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797588645; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:H6V32HOJAtDBATpuckG8tvnA+QuXw/BbkpR2quodIrWTA7c
+	0ilnCrkkg3p7VReAGO/k+clAmazIENgclctMbMp/mR/9Vn3+1lakA8YAbsjE99nZ
+	pQ/2AKTjVk0+/Hr1YYj7Bu3pLBgJKSByYp2bR/XTY2nKmLanayTVsMT68Min99wx
+	BkMOtmdNwQtUBy0XcDME7CiPhWekRi5aKGgSeO6r1B1eLMtgKoEArzBumHuBqWiS
+	Sqrs8klN8kQClVV3jRrLisBIr9Q7cBEc5hb6V7gfYNWdf1vsLfGVaJD0roo0qYVf
+	VCrheA87/RUGkV1A6ggvmfjrUOl2LWuvo+vo18Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:oyxcLGQgjjcJ3cW4L3KkRdUxYMc47GpsnsXQdQvwevw=:K2YYBXshR8ItkgWyTlMTnGFKPt0dPw3nXNq+6t4kOGE=;
+X-ME-Sender: <xms:oAYla5JunBYEkU0wlzobtLD0GAcp2xrleI7i87kv9al2KYX5BJKtcQ>
+    <xme:oAYla_8TGZIosgUqmD4TRWGYgAuQOccX4mXFsIUqMm_MO5zxzCrWfFRqfnooeBtAK
+    WkcNbxW12ftJDDaQ3yQS46dso3Oo782LHSAGk951XHo8Nfx9dFcozpn>
+X-ME-Proxy-Cause: dmFkZTGOFTTqNwS6WF9etHlt011MZtKZY+ifOk9FoEvcsCHcGrwdcMJZL9FvVRHdi2JVid
+    S9etNe0SslrS3DPrI001YJ+uNvjrwV6c6R/FAXFoXbvG2km7Th+Fren5XmuRnbYMu7Mo4O
+    hoWhFm7ha4A+kjFBwxZwVzSLr5Lpo/cKrktc6FLuKk+MIeCR6TWEKIvP5ghfxPMIzEiZtO
+    moiHRQEU4C0rHmpqnFa+zYPuJ/gOch4CsaC3kSDUe1AcZzUuJKvesishSysCcMPmz65xG+
+    cIek9okh7ZH3yMjeG2yUxyZtJrmm80OIJPWvYcwAeHB10RgDp28w2fahk8ZH4Sa6emsWQm
+    P5gOkKyZNdo1zy76ZTeqKkpia/spEXxD6lpy3gQWhWOiSKVA35gaXf/7xzJ88XvuUfE7kp
+    1uf59fIrrkJw0UChSSLTyRK+H1hmZO3l+jJ+08AlokLLR02RlWeYIwoY8ayQm2ROCvZwq5
+    dpfgV0ZAW5a2iv66VPwCELHlILmQLiEURokq1XpLrl8oO3vUOPXdy5X+fSQjxb0YVTaA+u
+    r/OVAKSqkjoV3uwaMni5jttU/ruFlc2fryJUBdu5R2ss5zOT3pTjf99Gg9ok7YQexqn3fY
+    V6QQlBKu2ermkNwgAZlKIRP/YfGYiBdf3mIaknGKrYni8arjLi+BAMk5K/sw
+X-ME-Proxy: <xmx:owYla7LgvAw-JSCcjAsNDyWQ7hvQXauMajlonUOizMNFIcXqLsCJcQ>
+    <xmx:owYla7dh5Uv3S4kuWeqIiCM21cMozmUugWZgpjkgnbj0zbc5kFNaBA>
+    <xmx:owYla1WnHudjoBtR2mhvczhhVP4hzOxv27XYi6HyHOW9nXMKf2qZfA>
+    <xmx:owYlaxhcBDQhNssSrii0IGNnYiKW-mUKlD6LhQExdGQhtfI9fQWv2A>
+    <xmx:pAYlaxi1M2biCZkuO3dZKLAzpi8t2PmecuK9SqN4GZ9e4UqpAZrB6igx>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 9E169F8009E; Fri, 18 Dec 2026 05:10:40 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -116,73 +115,236 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/4] arm64: dts: qcom: shikra: Trigger the uart2 wakeup
- IRQ on a falling edge
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Jiri Slaby <jirislaby@kernel.org>,
-        Praveen Talari <praveen.talari@oss.qualcomm.com>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Bjorn Andersson
- <andersson@kernel.org>,
-        Linus Walleij <linusw@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Xueyao An <xueyao.an@oss.qualcomm.com>,
-        Komal Bajaj <komal.bajaj@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org,
-        devicetree@vger.kernel.org
-References: <20261217-rb2-bt-fix-v3-0-e7cffd2cbdb8@oss.qualcomm.com>
- <20261217-rb2-bt-fix-v3-4-e7cffd2cbdb8@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261217-rb2-bt-fix-v3-4-e7cffd2cbdb8@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: AINSJC1TdyeR
+Date: Fri, 18 Dec 2026 11:10:20 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Message-Id: <183e9999-f798-4e45-b1e9-66c2de694a4e@app.fastmail.com>
+In-Reply-To: <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
+Subject: Re: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX/aPH3TqqGzQk
- rMRDZLd9AszlYqWq9dTquy+pTgCT5Tnrf1Fs37l6uIT15RshRTg3OPHRgNmDJc9llYj4nDIOOue
- XYOjQRD3K17lpsJc7Z7hNMi0iUgqudw=
-X-Proofpoint-GUID: X8hySRNMnRY64GNCKdRjiY_i_vTpqxiX
-X-Authority-Analysis: v=2.4 cv=AqR7T+9P c=1 sm=1 tr=0 ts=6b2503ba cx=c_pps
- a=wEM5vcRIz55oU/E2lInRtA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=oDBlyXLoEaYTYYZA4G0A:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
- a=OIgjcC2v60KrkQgK7BGD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOSBTYWx0ZWRfX1mc6YQpCYdnt
- jXY1BQgBfJza9q1MAQamRgGwmE6lOlpzG8kjotx9G31AVT1AVOUYlARzBM+KxthXJhGWmZIu/Q8
- Ofyd/W96Uw/49lyX/3AhF3kyjOFJnsYlr/rzYo1pwyNtmj5aH6WuHuW45Q3e72CN3givg3PBnml
- 6JHHe5X5+g749kj6cnxIvAaOvxTTeYj4pU/vn82+KWMWuLsQ6iJ/6dYjJ9XOEQrH7kKHcNkjIXV
- 3hUxzaOWzFm7I90R4DL+zmA8mNxDXdOlHat4Hdu6wdz0++/+lE7ucO2T77kkpM9gbelASnA1Uuu
- 4nu05AVjCfjwQDcYd7ZFAjsSnJnEXPXTXmkxNzVQ8qpUW596X66BakL13mcmMgdShjckiQjNsJs
- MwmTH8CFxlQOq48ugexZk42kN+toI2LR5mTXmxLfIu5mqbDH+YYcp+xc8Q4Zzp8MzmJ5EliSmIg
- 5uavmsHH9Afr/jtwbkA==
-X-Proofpoint-ORIG-GUID: X8hySRNMnRY64GNCKdRjiY_i_vTpqxiX
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 spamscore=0 phishscore=0 lowpriorityscore=0
- clxscore=1015 impostorscore=0 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180039
 
-On 12/17/26 6:30 PM, Dmitry Baryshkov wrote:
-> The uart2 wakeup IRQ is level high, but RX idles high, so the IRQ would
-> fire continuously whenever it is enabled, waking the port as soon as it
-> is runtime suspended.
+Hi Biju,
+
+On Mon, Dec 7, 2026, at 19:32, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> Add clock and reset support for the Renesas RZ/T2N (R9A07G076) SoC,
+> which uses the RZ/T2H-style block with its own register map.
+>
+> Add the r9a07g076-cgc-clma driver, with PLL0/1/3/4 and LOCO sources,
+> PLL select muxes, the CA55 core dividers, the PCLK fixed-factor
+> clocks and the SCI1 asynchronous clock mux. SCIEXTCLK is optional. If
+> the board doesn't provide it, a 0 Hz fixed clock is registered so the
+> mux still has all its parents.
+>
+> Only the SCI1 module clock is described for now. More can be added
+> as the corresponding drivers are enabled.
+>
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+
+Thanks for your patch!
+
+> --- /dev/null
+> +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
+
+> +enum clk_ids {
+> +	/* Core Clock Outputs exported to DT */
+> +	LAST_DT_CORE_CLK = R9A07G076_CLK_PCLKM,
+> +
+> +	/* External Input Clocks */
+> +	CLK_EXTAL,
+> +	CLK_SCIEXTCLK,
+> +
+> +	/* Internal Core Clocks */
+> +	CLK_LOCO,
+> +	CLK_PLL0,
+> +	CLK_PLL1,
+> +	CLK_PLL1D20,
+
+Please move below CLK_SEL_CLK_PLL4.
+
+> +	CLK_PLL3,
+> +	CLK_PLL4,
+> +	CLK_SEL_CLK_PLL0,
+> +	CLK_SEL_CLK_PLL1,
+> +	CLK_SEL_CLK_PLL3,
+> +	CLK_SEL_CLK_PLL4,
+> +	CLK_PLL4D32,
+> +	CLK_PLL4D25,
+
+Please sort these two entries by divider.
+
+> +	CLK_SCI1ASYNC,
+> +
+> +	/* Module Clocks */
+> +	MOD_CLK_BASE,
+> +};
+> +
+> +static const struct clk_div_table dtable_1_2[] = {
+> +	{0, 2},
+> +	{1, 1},
+> +	{0, 0},
+> +};
+> +
+> +/* Mux clock tables */
+> +static const char * const sel_clk_pll0[] = { ".loco", ".pll0" };
+> +static const char * const sel_clk_pll1[] = { ".loco", ".pll1" };
+> +static const char * const sel_clk_pll3[] = { ".loco", ".pll3" };
+> +static const char * const sel_clk_pll4[] = { ".loco", ".pll4" };
+> +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
+> +static const char * const sel_sciasync[] = {
+> +	".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
+> +};
+> +
+> +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst = {
+> +	/* External Clock Inputs */
+> +	DEF_INPUT("extal", CLK_EXTAL),
+> +	DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
+> +
+> +	/* Internal Core Clocks */
+> +	DEF_RATE(".loco", CLK_LOCO, 240 * 1000),
+> +	DEF_FIXED(".pll0", CLK_PLL0, CLK_EXTAL, 1, 48),
+> +	DEF_FIXED(".pll1", CLK_PLL1, CLK_EXTAL, 1, 64),
+> +	DEF_FIXED(".pll3", CLK_PLL3, CLK_EXTAL, 1, 40),
+> +	DEF_FIXED(".pll4", CLK_PLL4, CLK_EXTAL, 1, 96),
+> +
+> +	DEF_MUX(".sel_clk_pll0", CLK_SEL_CLK_PLL0, SEL_PLL,
+> +		sel_clk_pll0, ARRAY_SIZE(sel_clk_pll0), CLK_MUX_READ_ONLY),
+> +	DEF_MUX(".sel_clk_pll1", CLK_SEL_CLK_PLL1, SEL_PLL,
+> +		sel_clk_pll1, ARRAY_SIZE(sel_clk_pll1), CLK_MUX_READ_ONLY),
+> +	DEF_MUX(".sel_clk_pll3", CLK_SEL_CLK_PLL3, SEL_PLL,
+> +		sel_clk_pll3, ARRAY_SIZE(sel_clk_pll3), CLK_MUX_READ_ONLY),
+> +	DEF_MUX(".sel_clk_pll4", CLK_SEL_CLK_PLL4, SEL_PLL,
+> +		sel_clk_pll4, ARRAY_SIZE(sel_clk_pll4), CLK_MUX_READ_ONLY),
+> +
+> +	DEF_FIXED(".pll4d32", CLK_PLL4D32, CLK_SEL_CLK_PLL4, 32, 1),
+
+Please move below .pll4d25.
+
+> +	DEF_FIXED(".pll1d20", CLK_PLL1D20, CLK_SEL_CLK_PLL1, 20, 1),
+> +	DEF_FIXED(".pll4d25", CLK_PLL4D25, CLK_SEL_CLK_PLL4, 25, 1),
+> +
+> +	DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
+> +		sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
+> +
+> +	/* Core output clk */
+> +	DEF_DIV("CA55C0", R9A07G076_CLK_CA55C0, CLK_SEL_CLK_PLL0, DIVCA55C0,
+> +		dtable_1_2),
+> +	DEF_DIV("CA55C1", R9A07G076_CLK_CA55C1, CLK_SEL_CLK_PLL0, DIVCA55C1,
+> +		dtable_1_2),
+> +	DEF_DIV("CA55S", R9A07G076_CLK_CA55S, CLK_SEL_CLK_PLL3, DIVCA55S,
+> +		dtable_1_2),
+> +	DEF_FIXED("PCLKAH", R9A07G076_CLK_PCLKAH, CLK_SEL_CLK_PLL1, 4, 1),
+> +	DEF_FIXED("PCLKAM", R9A07G076_CLK_PCLKAM, CLK_SEL_CLK_PLL1, 8, 1),
+> +	DEF_FIXED("PCLKAL", R9A07G076_CLK_PCLKAL, CLK_SEL_CLK_PLL1, 16, 1),
+> +	DEF_FIXED("PCLKH", R9A07G076_CLK_PCLKH, CLK_SEL_CLK_PLL1, 8, 1),
+> +	DEF_FIXED("PCLKM", R9A07G076_CLK_PCLKM, CLK_SEL_CLK_PLL1, 16, 1),
+> +};
+> +
+> +static const struct mssr_mod_clk r9a07g076_mod_clks[] __initconst = {
+> +	DEF_MOD("sci1fck", 9, CLK_SCI1ASYNC),
+
+"pclksci1"
+
+> +};
+
+> --- a/drivers/clk/renesas/renesas-cpg-mssr.c
+> +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
+> @@ -112,6 +112,25 @@ static const u16 mstpcr_for_rzt2h[] = {
+>  	RZT2H_MSTPCR(1, 0x334), /* MSTPCRN */
+>  };
 > 
-> Trigger it on the falling edge of the start bit, like all other Qualcomm
-> platforms using the GENI UART wakeup IRQ.
+> +static const u16 mstpcr_for_rzt2n[] = {
+> +	RZT2H_MSTPCR(0, 0x300), /* MSTPCRA */
+> +	RZT2H_MSTPCR(0, 0x304), /* MSTPCRB */
+> +	RZT2H_MSTPCR(0, 0x308), /* MSTPCRC */
+> +	RZT2H_MSTPCR(0, 0x30c), /* MSTPCRD */
+> +	RZT2H_MSTPCR(0, 0x310), /* MSTPCRE */
+> +	0,
+> +	RZT2H_MSTPCR(1, 0x318), /* MSTPCRG */
+> +	RZT2H_MSTPCR(0, 0x31c), /* MSTPCRH */
+> +	RZT2H_MSTPCR(1, 0x320), /* MSTPCRI */
+> +	RZT2H_MSTPCR(0, 0x324), /* MSTPCRJ */
+> +	0,
+> +	RZT2H_MSTPCR(0, 0x32c), /* MSTPCRL */
+> +	RZT2H_MSTPCR(0, 0x330), /* MSTPCRM */
+> +	RZT2H_MSTPCR(1, 0x334), /* MSTPCRN */
+> +	RZT2H_MSTPCR(0, 0x338), /* MSTPCRO */
+> +	RZT2H_MSTPCR(1, 0x33c), /* MSTPCRP */
+
+MSTPCRP is part of the first bank?
+
+I think this can just be merged with the existing mstpcr_for_rzt2h[].
+
+> +};
+> +
+>  /*
+>   * Standby Control Register offsets (RZ/A)
+>   * Base address is FRQCR register
+> @@ -146,7 +165,7 @@ static const u16 mrcr_for_rzt2h[] = {
+>  	0x250,	/* MRCTLE */
+>  	0x254,	/* Reserved */
+>  	0x258,	/* Reserved */
+> -	0x25C,	/* Reserved */
+> +	0x25C,	/* MRCTLH: RZ/T2N only */
+>  	0x260,	/* MRCTLI */
+
+Oops, (existing) MRCTLI is part of the second register bank.
+So RZT2H_MSTPCR() must be extended for reset registers, and
+cpg_mrcr_set_reset_state() needs to gain register bank handling.
+
+>  	0x264,	/* Reserved */
+>  	0x268,	/* Reserved */
+
+> @@ -1113,7 +1138,7 @@ static int cpg_mssr_suspend_noirq(struct device 
+> *dev)
 > 
-> Fixes: 3e6a70436d36 ("arm64: dts: qcom: shikra: Add QUPv3 configuration")
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
+>  		if (priv->reg_layout == CLK_REG_LAYOUT_RZ_A)
+>  			val = readb(priv->pub.base0 + priv->control_regs[reg]);
+> -		else if (priv->reg_layout == CLK_REG_LAYOUT_RZ_T2H)
+> +		else if (cpg_is_rzt_layout(priv->reg_layout))
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+You missed one (IMO unneeded) conversion in an earlier patch?
 
-Konrad
+>  			val = cpg_rzt2h_mstp_read(priv, priv->control_regs[reg]);
+>  		else
+>  			val = readl(priv->pub.base0 + priv->control_regs[reg]);
+
+> --- a/drivers/clk/renesas/renesas-cpg-mssr.h
+> +++ b/drivers/clk/renesas/renesas-cpg-mssr.h
+> @@ -117,6 +117,7 @@ enum clk_reg_layout {
+>  	CLK_REG_LAYOUT_RZ_A,
+>  	CLK_REG_LAYOUT_RCAR_GEN4,
+>  	CLK_REG_LAYOUT_RZ_T2H,
+> +	CLK_REG_LAYOUT_RZ_T2N,
+
+I don't think you need a new layout type.
+
+>  };
+> 
+>      /**
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
