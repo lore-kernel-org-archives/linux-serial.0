@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.67
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590095;
-	b=xhDKJUjBkTogyEZdSonnj0Aen1bp1sgODAdGdYV+FAoeBewNHztGYufGqIaaDrE8V6S6
-	 YO2AbA+3cw6uZK0lpzDSmhc+phY8lpLybn1ZbkO8jSP7ZLIErEyW1KrMRUuG3VbaxKz+q
-	 5QMUxoQkY2vG53j6mctp/pWvxbdgqOCabP4HQeQrfj4cBv9d2toM8jED9817kcWDJ0LZ9
-	 2TUuSrB1wGH8S85ELMHRAKA/uG4NJAlKXWno9QD+fM6GpJC0wZvOv8u+k1yMPStSBLs3o
-	 H+8ooR9z3JyXWVcONAMILXkGFywMMRTcUDTCQVLnBzG0cxkbhwaKlE3XjKvvLIt6r3w==
+	t=1797590166;
+	b=fXjyHGlUQgYcGRkdFVTZ4YbIyYEX3yBsRl8AxSFfX9I4OPmq3otmKIAGyEReso6RSIwX
+	 rZ2jJiKyi8bzCHdgyQoI8Sldn/VRyHRQXB20/ztLfcEda4dbRCo0FZKZBeZ8UJG4BD7g5
+	 PRhQQ8n2b4l9WmQo86fnjokwyrCYWHHSD4dXzG9a5QcRn0ntHVWeZrE64Xwo6wl+TbTRk
+	 LTJ5J9MQliTwVEels5vjdckKYYVldvczKI37eKRiQnGlI02dnYI+zwQJCLa4m+yiuJGTO
+	 DUlQxMXsppHtQsfTGTps2IOyq8CtgZ7/8bRbuxzZVlL8GyFPuVq6db9gLgBUGuw6pqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590095;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
-	b=0LFbQwAtELMSr8RbnSIYYmkJUagsgWhKcGTyDOZNyx2YyBfJMQJ1B1vLB0fu/qyc5AZA
-	 I1FQ31MFwIroTZpjkj9pqvOo2xbI593KmMsIaxpfpFhcgxU2Bj6xUiZW7M9YiZkinag9u
-	 FS2GU1vS070H5jEuIhtpd1pnM9F0nRU1YdZKL/eHUCewaYUHoMu5IaHzz4xkObiwi5u4Y
-	 UF1gtRhSdGF2Zhu0/hqX7XfjnNbePtjT72lp7HS1UP24Gkof2ot+rUIEtJO5KD1Y/FlZm
-	 240w3rK/AM0Jgph+JDYjxer0/PEyMfAZxncxKkGF7iqTuy/0zLZK+CR1fpW1aUTn6PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590166;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=jqnnZe4q16EbKMuiO5yfs+Gy30F5EtaVt2G3PIRhK9s=;
+	b=PlJb9mBRlmmpMm7kN5HcIUdyiwdwOPqOgd5UlRpOJPjAZf1ATziS0YMyAaNoIlca0wb3
+	 uqSYWzMUwtFi4NMN3fgh1DDWa0citB657fzXVLaGsuBbFa+frMnp0w8PvqaHQ1+XqE1ox
+	 5Rn6+6z3+PHbfWvoo9wdOrjCDrfFBNedGy6VoEY/eBlnH/mL8T5iSBtwJ0e/fyLdGC7K7
+	 YhoT034OZSRneiqtVz3Vs5jwm7FrXT3PkvzVsN++Wz340lD8RANnceL4DDHD/W5LLASqR
+	 8wnnYtiVaDkL1VlxyBPWZsHIuhXk/0+k2E2/hkGsqaZs1sbigVXNxfhgu61bDpo9vsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKUkSYEz;
-	arc=none smtp.remote-ip=74.125.82.67
-Received: from mail-dl1-f67.google.com (mail-dl1-f67.google.com [74.125.82.67])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=OUqevKvZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SbmN1ZeJ;
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3832A606A69D
-	for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 10:34:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3832A606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2EB606A32D
+	for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 10:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A2EB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKUkSYEz
-Received: by mail-dl1-f67.google.com with SMTP id a92af1059eb24-1b5cd9b3131so165286c88.1
-        for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 02:34:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797590094; x=1798194894; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
-        b=uKUkSYEzNkJWkohgSmSXssBuK9aOHVTtmXLbF8Zl3YJ9luU13JIHRbMGQbDydwZop+
-         BU3Yc3vwZeW5ymMVe57q5ewii3WS8iCRhjgbw4bm+EpyS22KOnp463J8h9366IYEmM1O
-         bRVn4cH9FBtnoQdqxs7h5Jcv5E9gxW9BRZSuEBAZf0dhpgIYiJcWp6A5k2/bC7FFwKAV
-         sHtjaQwRyGNXhjW0IlPC6PBUlXk6lp9tNbMzTDmjoS2yjYZmBhVuwVWr3xwYPwZClnTH
-         Z7CXGpfdBAkwKmvFuoFljSaoj7L/Sn1ocVMPMlLZv2as08rJBfBiKI6L4a+qZzAke5c3
-         1FDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797590094; x=1798194894;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
-        b=Z/7m0Qn7+tGJ61y3Zb2QsRL7vcX2rUV9Dv1p3DPI7BOsVtfdIQcB47JGhP7TuVHOga
-         6S3W1Y0k3BpkXHDEJ0/K/lUVWMQKD8JJI7TPyzb9wOuh1ES1U9M1gyuouf0mwhiHvEdR
-         7hTowI4RF91XEnAaSqxztIQ5aRQgkvDbLr8jYsRtd25O5W6OtuR/XFUoe0Tc2ijAVvyq
-         mMfnwYiytCUmILG9nJAC00BYkLxNcKxooeJsolx6f0xxNj6CqH8LOmzw6C9iV+Jc1vxZ
-         ZFblrnc5Otmeu+dy+vA8xzxmunvQ7A1VfdKnA1cTG+cR3GShAp86t31J72rtCkstx02h
-         N6XA==
-X-Forwarded-Encrypted: i=1; AL+hErH4LeyCsT9BUovIRZvxruwIO8pE5McjlfGhG/i1C0Ft7FfBQODAdBCSNN5iJ8fUbeMJ8EANtnoxsdha0XM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExRiohLIwsFPcoETtq3TL3j9pTMRT4F3bQbSpPuCOr7PotNR/c
-	XErcUhmH7lnVG5DVNlYHWSPpLEbT7hP+a8uvx/cuBz1SPc2MuUgSW0xR
-X-Gm-Gg: AZFdTZdQ805XNLjJ6mTE2w6iQ+dk4Ww7vAZGkCQ6WUsFx7fI+1lIlbPh50ofaX0jRbm
-	ou/v3tbkvKm2AxDeIX6xG4u1Yr9YbYVlVYcJn2SHLlcTMQfD348OgcoxXugmSl1AOzteP2s/Dne
-	QghLSmyBrmkPOr/IXadCdVgF/5ytBwlVNfD8Tgf9ySZHmcwY7pM+2TtSpXkpemRRezPZZX9KF7M
-	N1rK6g4hFbzepT4RLSTjCKA+GYWisATSN+nUtwmU1eIXaph5CtFEx05yYHtpqNZnyBb7JXtj/cG
-	jYNkUT67OGUQO0SFVY8KfKCl+tMJDg7Owrrl7feklJ2ZEuS06ikot0E1OLmg4T/i+RLkn91+XKI
-	Q6u5YeHua+74Fa9MbN9p6eBu1KQs1vnETkKUgSoULwIOlPLm9W259hjLn8AnGRf9vu1g4k7PsCX
-	oyDh+Xnuf+wjVPwLLBM9TyWOHDH2qyyMkOXCxiUXM+p0O+4Kt8gEus6KR18DEDPbWKq4YCnlgMO
-	a8o1JW/Q0phC+mtzCoFRq9CxgtqrEMyyMaEAOV1SzqaeYZ3sNSDPDOCtgzx9PyBAEg8bErrx7Az
-	U0z6mttiZ+bsJg7218rTFP8xl3j1lML1xE/YCxUnPO9du+LKNrmeXNpYplumWNLoGF/CQeX2omQ
-	T7MPwjn8jlWI39uMG4qEsGKdslbmE2dt09l8DzpayYWII2oaDGUq3IMhcQe8=
-X-Received: by 2002:a05:7022:b18d:20b0:1b6:161f:b010 with SMTP id a92af1059eb24-1bad169a10emr6212307c88.12.1797590094209;
-        Fri, 18 Dec 2026 02:34:54 -0800 (PST)
-Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm25928830c88.11.2026.12.18.02.34.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:34:53 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>
-Cc: Alexander Mikhalitsyn <alex@amutable.com>,
-	Jan Kara <jack@suse.cz>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>
-Subject: [PATCH v2] fcntl: store the thread group's pid as the file owner
-Date: Fri, 18 Dec 2026 10:33:44 +0000
-Message-ID: <20261218103344.46366-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=OUqevKvZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SbmN1ZeJ
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 9B63413008F3
+	for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 05:36:05 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 05:36:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797590155;
+	 x=1797593755; bh=jqnnZe4q16EbKMuiO5yfs+Gy30F5EtaVt2G3PIRhK9s=; b=
+	OUqevKvZAdnEvSb8q+9mUdrheJU79fYYTXfXWdFu1Ag5VF1cqBRjxiddpEzh/SYY
+	bb9EpGXLx3BIbtrrhZZHsRMKQHkUm/iPYHz83WHmSzdOeroLZutV7K9OmIqNGEPn
+	guY+i0VaoZJbnu3DzYFMRBm1Z/XJGx2pD0Mgn/LH5WF3RQxT79hXeSUBwsidy3Lq
+	0wSwgVvB23LqxsDbymgKxRuekd8HTFnHxweXSF02rYQJG6txCpbX3bv2NNC4H88a
+	XYM9UFivZd2JFrpxyqhB0ZBPhVew1zNVKdjKwVfXIK5CUI4cqqao4gtCVlyVqSxo
+	CHlK22gg24S/X1J8UdmY5g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797590155; x=
+	1797593755; bh=jqnnZe4q16EbKMuiO5yfs+Gy30F5EtaVt2G3PIRhK9s=; b=S
+	bmN1ZeJkKn7w30s2tEKKCYGtvHaDy7BihCHXl9mE5jttedWZ5+4+ch4I6ewWItaT
+	skguc2XuLdkDKQKxqrznj2+DzT0hAth6UwiKZRRDHtK56uI3tttn8dQazQ1NG3Qm
+	jqAkBmkgI4r+i5tYppFIjSDHdsmfmFR0cqFbLPpVGpqjT+YrAUPfo4oy7AAAmpBh
+	DJCZ/KSoiuez4tFoC25Mpc7prA11cDgGHytziG+mEUTXTTt1TwVCQ8vq7dXmP4yN
+	k/y0FWTqgjHuaZDfCAliFyGD2SY/b6BRszgLgCcVuMWQPGFNGS0zC/2T00GfKgEE
+	DpxBXIt1J01Plh6tTC6EQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797590155; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:VBsOGmzd4Ev0zX7lY9qGAm355izd9y23YqL4PgjAdjBt5p0
+	FOUdPlA6ManIOvoi2FkgEjoBsZa/7F745Q2q7yeKvbHgW4dc0kNqPgkp0dzIhuGf
+	F6DesQHqhnoobjnvYEcoF5jNAKI4T0BLOoWJ2hFV9IHrqglRTQt/DOsRHQdAMRGn
+	0IBzheP9uw2FhX3dAEliearhWY2EvW8tWrbtu8proIEi5FngDcy4XU2k9rKyqVuq
+	WHQUKY7+UQePIN+bjvh2iVt69M4UYcMG5K8Hsl26reQ6k8+E5QcBMeeaxeBDDBkR
+	ZYaq4ggyoK2USfZ+jLfsOJec+ewL1Ng/3G3sm0w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:uae9ez4bDpPTSQVW183vK4xCzMLMHdNhX1HZ4/tjKjI=:pHobsPNrD669XrlJPI/pHNkcBBXNXNOBt7wO8OAecAo=;
+X-ME-Sender: <xms:hgwlayWaqLoOgBuji87q7IDWZM4_Q-g1fedJiA7uPOflG6ntDBFXWw>
+    <xme:hgwla5az8f-atPyN2q9M_Dnh2XGcZgelJCwVw4xmmxyQ6gY2eVV4EWa6aVk6X8u54
+    lOe4pMZicSnHjahhJlS3o0Rr3Nrpx_Joo95GTyyomTo-Ra4EscVAEVa>
+X-ME-Proxy-Cause: dmFkZTGPeIZp0qeU2PP50BL6aARre7ybdqQXALeP3SHqIwUcyVXiCIIaOLEwoqcQZqL7GB
+    t1DZJUbA6dO5R7O3CnuEMLSqHjpPLyDMuQSh7xHGvGitb0+A6uqRksJk2VifkzMvry5Viz
+    IO7romENQd6Q9oMpC6B36Va1OxHI7T6bHFRrxPHhm06/z7KDyJ/iBkH3UldmRB86OF9J2H
+    T6kZ7FfGbaKiQxJsuFxmOEz6uC38S9gB8wFbulGFHEgXjZfqDchUnIpmZqKyAJYOErpqFc
+    ghX03R2NPzG+wxELksfYWKzpL356w6tU6KiuK/JKJfGzWvwWtfgN8xZ57jVuF3XsCGQdPJ
+    Zeuw8E+mhjxn3BgDuUj4Sac3eIE2SGOW65NBPZOm1M9FYfyENOcvm2lJCH8xMVeUHmdwKf
+    l0zKo17oIadpiFEIcsu0jcohW5lh2TJyEOP0X2OFwWL7dOAk07Zlsxy47pWKweSImX2EwL
+    tUny6wNQBBy7/cjoi4TDb8PHdhxaBh0qKDDln3bITifB5mSdizemwT6fuJsa6sqeXvAnEx
+    jvleupjhQvOXmKvyYo+gfstp8mwcABOGOdRtGMLoIG1PuNv9jxkw4oMWuUgjIsopc6R8HT
+    MOz9mOfHFEXlmlpJJYb9qhOs0o/nrWNL5IfrJRTwowYIg02FfwnoIfcIjiLA
+X-ME-Proxy: <xmx:iQwla42IUJgmaknFOy8LR09nlUsupO6TqH6tbZtw-Nn5P3gfy1dL-w>
+    <xmx:iQwla_abdgqHoNFkSX78M6_oAUDzplWq7RRKKEo13u0BFEJSE1RhDA>
+    <xmx:iQwlaygOXdkX-ei5zBjxeYNjkh7hHLxTJn7zAW4SzeJg3-NO0Vp1ZQ>
+    <xmx:iQwla--1ey2i5r0fV9aoFYqXz0-6tW2jfie1Gk-72isism5qd9yx5A>
+    <xmx:igwlayNHl0mH0jxCO1gCVnt1MS9QH1fuK7QMxQy0-6SD8wQBfFfX76Nv>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id A217BF8009C; Fri, 18 Dec 2026 05:35:50 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -115,160 +115,125 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AlQ_V4jzwJcB
+Date: Fri, 18 Dec 2026 11:35:30 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Message-Id: <a4679d10-e0e8-49a4-8041-3439d46cfcde@app.fastmail.com>
+In-Reply-To: <20261207-t2n_bringup-v1-7-16d01baa330a@bp.renesas.com>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-7-16d01baa330a@bp.renesas.com>
+Subject: Re: [PATCH 7/8] arm64: dts: renesas: Add initial SoC DTSI for the RZ/T2N SoC
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-F_SETOWN accepts the ID of any thread and stores it as PIDTYPE_TGID,
-and F_NOTIFY and F_SETLEASE store task_pid(current) as PIDTYPE_TGID.
-Signals then go to the whole process, but the owner is still that
-thread:
+Hi Biju,
 
-  thread 2 (not the leader)          thread 1 (the leader)
-  fcntl(fd, F_SETLEASE, F_RDLCK)
-                                     fcntl(fd, F_GETOWN)
-                                       returns 0
-  pthread_exit()
-                                     another process opens the file
-                                     for writing: the lease is broken,
-                                     no SIGIO
+On Mon, Dec 7, 2026, at 19:32, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> Add the initial SoC DTSI for the Renesas RZ/T2N ("R9A07G076") SoC, below
+> is the list of blocks added:
+>   - EXTAL clk
+>   - SCIEXT clk
+>   - 2x CA55
+>   - RSCI
+>   - CPG
+>   - GIC
+>   - ARMv8 Timer
+>
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-Since commit cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead
-owner task"), f_getown() and f_getown_ex() report the owner only if
-pid_task(pid, pid_type) finds a task. For PIDTYPE_TGID this finds a
-task only when the pid is a thread group ID. So F_GETOWN, F_GETOWN_EX
-and SIOCGPGRP return 0 for such an owner, which says that no signal
-will be sent. But send_sigio() and send_sigurg() look a PIDTYPE_TGID
-owner up with PIDTYPE_PID and keep sending signals to the process.
-Once that thread exits, send_sigio() finds no task, and the process
-gets no more signals from the file although the lease or the dnotify
-watch is still in place.
+Thanks for your patch!
 
-Store the thread group's pid instead. f_setown() replaces the pid of a
-thread with the pid of its thread group, and F_NOTIFY, F_SETLEASE, tty
-and tun use task_tgid(current). F_SETOWN_EX has F_OWNER_TID for a
-thread, so it refuses F_OWNER_PID with the ID of a thread that is not a
-thread group leader. Commit 019191342fec ("signal: Use PIDTYPE_TGID to
-clearly store where file signals will be sent") already noted that
-task_tgid would be appropriate here.
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
+> @@ -0,0 +1,117 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +/*
+> + * Device Tree Source for the RZ/T2N SoC
+> + *
+> + * Copyright (C) 2026 Renesas Electronics Corp.
+> + */
+> +
+> +#include <dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h>
+> +#include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +/ {
+> +	compatible = "renesas,r9a07g076";
+> +	#address-cells = <2>;
+> +	#size-cells = <2>;
+> +	interrupt-parent = <&gic>;
+> +
+> +	cpus {
+> +		#address-cells = <1>;
+> +		#size-cells = <0>;
+> +
+> +		cpu0: cpu@0 {
+> +			compatible = "arm,cortex-a55";
+> +			reg = <0>;
+> +			device_type = "cpu";
+> +			next-level-cache = <&L3_CA55>;
+> +			enable-method = "psci";
+> +			clocks = <&cpg CPG_CORE R9A07G076_CLK_CA55C0>;
+> +		};
+> +
+> +		cpu1: cpu@100 {
+> +			compatible = "arm,cortex-a55";
+> +			reg = <0x100>;
+> +			device_type = "cpu";
+> +			next-level-cache = <&L3_CA55>;
+> +			enable-method = "psci";
+> +			clocks = <&cpg CPG_CORE R9A07G076_CLK_CA55C1>;
+> +		};
+> +
+> +		L3_CA55: cache-controller-0 {
+> +			compatible = "cache";
+> +			cache-unified;
+> +			cache-size = <0x40000>;
+> +			cache-level = <3>;
+> +		};
+> +	};
+> +
+> +	extal: extal {
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead owner task")
-Cc: stable@vger.kernel.org
-Suggested-by: Alexander Mikhalitsyn <alex@amutable.com>
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
-Changes in v2:
-- Store the thread group's pid when the owner is set, instead of changing
-  the lookup in F_GETOWN(EX) (Alexander)
-- F_SETOWN_EX(F_OWNER_PID) with the ID of a thread that is not a thread
-  group leader now fails with -EINVAL
-- Link to v1: https://lore.kernel.org/r/20261209112917.29044-1-dennylin0707@gmail.com
+extal-clk
 
- drivers/net/tun.c           |  2 +-
- drivers/tty/tty_io.c        |  2 +-
- fs/fcntl.c                  | 22 ++++++++++++++++++++++
- fs/locks.c                  |  2 +-
- fs/notify/dnotify/dnotify.c |  2 +-
- 5 files changed, 26 insertions(+), 4 deletions(-)
+> +		compatible = "fixed-clock";
+> +		#clock-cells = <0>;
+> +		/* This value must be overridden by the board */
+> +		clock-frequency = <0>;
+> +	};
+> +
+> +	sciextclk: sciextclk {
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index b381e5c194f9..94709e42b400 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -3625,7 +3625,7 @@ static int tun_chr_fasync(int fd, struct file *file, int on)
- 		goto out;
- 
- 	if (on) {
--		__f_setown(file, task_pid(current), PIDTYPE_TGID, 0);
-+		__f_setown(file, task_tgid(current), PIDTYPE_TGID, 0);
- 		tfile->flags |= TUN_FASYNC;
- 	} else
- 		tfile->flags &= ~TUN_FASYNC;
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 71db0a15b298..3db4f5d8b19e 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -2224,7 +2224,7 @@ static int __tty_fasync(int fd, struct file *filp, int on)
- 			pid = tty->ctrl.pgrp;
- 			type = PIDTYPE_PGID;
- 		} else {
--			pid = task_pid(current);
-+			pid = task_tgid(current);
- 			type = PIDTYPE_TGID;
- 		}
- 		get_pid(pid);
-diff --git a/fs/fcntl.c b/fs/fcntl.c
-index d83c3f929bc6..a8be0cae9cd0 100644
---- a/fs/fcntl.c
-+++ b/fs/fcntl.c
-@@ -150,6 +150,21 @@ void __f_setown(struct file *filp, struct pid *pid, enum pid_type type,
- }
- EXPORT_SYMBOL(__f_setown);
- 
-+/*
-+ * F_SETOWN and SIOCSPGRP name a process, but have always accepted the ID of
-+ * any of its threads. Use the thread group's pid instead, so that the owner
-+ * stays valid for as long as the process lives, and F_GETOWN reports the
-+ * process ID.
-+ *
-+ * Must be called under rcu_read_lock().
-+ */
-+static struct pid *f_owner_tgid(struct pid *pid)
-+{
-+	struct task_struct *task = pid_task(pid, PIDTYPE_PID);
-+
-+	return task ? task_tgid(task) : pid;
-+}
-+
- int f_setown(struct file *filp, int who, int force)
- {
- 	enum pid_type type;
-@@ -177,6 +192,8 @@ int f_setown(struct file *filp, int who, int force)
- 		pid = find_vpid(who);
- 		if (!pid)
- 			ret = -ESRCH;
-+		else if (type == PIDTYPE_TGID)
-+			pid = f_owner_tgid(pid);
- 	}
- 
- 	if (!ret)
-@@ -250,6 +267,11 @@ static int f_setown_ex(struct file *filp, unsigned long arg)
- 	pid = find_vpid(owner.pid);
- 	if (owner.pid && !pid)
- 		ret = -ESRCH;
-+	else if (pid && type == PIDTYPE_TGID &&
-+		 pid_has_task(pid, PIDTYPE_PID) &&
-+		 !pid_has_task(pid, PIDTYPE_TGID))
-+		/* F_OWNER_PID takes a process ID, F_OWNER_TID is for threads */
-+		ret = -EINVAL;
- 	else
- 		 __f_setown(filp, pid, type, 1);
- 	rcu_read_unlock();
-diff --git a/fs/locks.c b/fs/locks.c
-index 9968ad600756..b00e4d81a5b6 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -592,7 +592,7 @@ lease_setup(struct file_lease *fl, void **priv)
- 	if (!fasync_insert_entry(fa->fa_fd, filp, &fl->fl_fasync, fa))
- 		*priv = NULL;
- 
--	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
-+	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
- }
- 
- /**
-diff --git a/fs/notify/dnotify/dnotify.c b/fs/notify/dnotify/dnotify.c
-index 9fb73bafd41d..862960cd0cec 100644
---- a/fs/notify/dnotify/dnotify.c
-+++ b/fs/notify/dnotify/dnotify.c
-@@ -366,7 +366,7 @@ int fcntl_dirnotify(int fd, struct file *filp, unsigned int arg)
- 		goto out;
- 	}
- 
--	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
-+	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
- 
- 	error = attach_dn(dn, dn_mark, id, fd, filp, mask);
- 	/* !error means that we attached the dn to the dn_mark, so don't free it */
--- 
-2.43.0
+sciext-clk
 
+> +		compatible = "fixed-clock";
+> +		#clock-cells = <0>;
+> +		/* This value must be overridden by the board */
+> +		clock-frequency = <0>;
+> +	};
+
+The rest LGTM (ignoring comments to the DT bindings).
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
