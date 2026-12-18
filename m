@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625153;
-	b=vsNhvl7CzLFnaSRc19NLs2A9h1YJ1E+YSbPG8FTMPSfXblcQq4lCYeAqV9xMoG5O/tHh
-	 Tm53bCs8QKy/v2CiDVHhpLpGHinBu8WA5zacLjjASnrhmmOE7Qw8rnWZgmC3tAlTDoeju
-	 No3gAP6b3GFyISFKeiJ7Zm1cEdzHuUWQcvnq+kKMVy8m9HZPJX/lfg9IOBcBLAROyYVBg
-	 JFYv3inzJ4JSarVmTsmbuX6gei3Ny5hgsCc/MDjgjnK4/QWY4msMimrYshi0noAmYSH/x
-	 TZu+kGyhs8ZOmpmXqnoQWl0yeEJnmIZ6jhl4bsgFOQjozM6hTcrB5PvxXPBF03KN0DQ==
+	t=1797625268;
+	b=5MwQlv+RxZYadsiiPBeU2U72soTx1rFvy5WMvBm930vQF48u7/v4wEM7ekorJ02Y/IOH
+	 peQn7lhezFhLOzpDO7wBHpK9JJSZVsE1bsJbt8Vax/0NsaRmJPmSa2EQtgGZxfQ5vOf/w
+	 nkIEGSJBHr5aUoBgu5Tt/b5tvH7orAbnQs0u7yS5fmgfpDWrTn3C8zgJ/iAbe099hivtT
+	 lf9Y0yrXXhgftgE4ixLfBRNMFWYC3sxQy2lWe3+TFu5eCZkcfrXwVnVZu3mFvnS67mrVR
+	 bnxAZNs0muuhg2bIy1V04AethLYGvTmRVKOv+yEVtIKXcn+oZ5/BHU+huPm2QqXf/LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625268;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Dsk02CEJSyEVK3hipTXAjQO8yZ2576JcZ7dXajpOJGc=;
-	b=RJ3ChRZrXD2yHh6+plLUBPMSL73U1nH5C/uVJUoKB6rF5h5bnViSZj0wbhRNO+JQ7dLY
-	 DPfIB35LeBPEdLqaxpJ665ss9tduqlKAaLOho0VnPZ9kEpYZEneAB6jJ9QYt3Yis5r0HF
-	 BWcC7L6Fl7V/dHd2DI+VYEikx3kupOYB2a9XALCI6VmzLrBAJEY9coih+xY4cCO8wbTn6
-	 ApU2P0YyhlNZiGYgd7VjVi3Wj2NHBcFbzUyYcmrW+/a39APtsG/gw0t0xwk8sY5FGlpXL
-	 VdVVS/BsAwft1VKmGcsXCqcZlYYHs/an75m+HHxoLqnTfDlq6FJeJeJIWuPdkAqBBzg==
+	bh=E8ydILQZXsd8bKOiAbmrc0zpe1oVaX2t/44ftMiji3g=;
+	b=tbO8kS17NWAtItAl6Dym/heVMGKINLNyF1XkaAfAL2Dp8HvnD1wC2aGpv+jpwin9PJ8c
+	 I8e2XF/qxGVVFKyfu+zRgnVDzQvwkVWn69mW0w/N7dcNhp29DrjoXT+uZvMX4TMS0JzVt
+	 YR9qH8ZyIFiO1RIaf5TaglhSZkBKP2DxUfQGlHa9nDKN9+dXw5emUSP40qUtRtOMC8Ha5
+	 im+MwNpvc7BZ39tYl8clWv5CVm1Y3XegxhrsA+nVOTBs47H4ZdSZvJBZgQxxwshXAOWcX
+	 1lPWvBUI5pIIZPnuVSemUV/in4N8vBI8Uwx6EtUo8ualPYPYkEGexHTgWZdp9at93nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQk5loiE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrhdMeyy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF5E606A32D;
-	Fri, 18 Dec 2026 20:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04C0606A32D;
+	Fri, 18 Dec 2026 20:21:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQk5loiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7F41F000D9;
-	Fri, 18 Dec 2026 20:19:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrhdMeyy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029581F000D9;
+	Fri, 18 Dec 2026 20:21:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625153;
-	bh=Dsk02CEJSyEVK3hipTXAjQO8yZ2576JcZ7dXajpOJGc=;
+	s=k20260515; t=1797625268;
+	bh=E8ydILQZXsd8bKOiAbmrc0zpe1oVaX2t/44ftMiji3g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cQk5loiEXLns5EZ+GGDPoRz8dJ8HVpOy8JCaPy2aqDDRlGdbUJbAyut1R5EFFOLax
-	 qmWBmEJdY2wRjJv0f/il5Hupo5Ww18kgPYOQ+/yRWNWEhuoWlVqP0TycTll5QjnwZf
-	 ZGnEhvFlEUepl26oD9B9o8p1wK3ZJ59dQwvrND6zJR4j9X/J5opxDp/1LYlRs8tGp5
-	 Cco9VChlEszyUI0Jj83UEXIxR+r5eMDrTbv8gmoO8k+/Go6s9nMxXhV4Zx3dCt5jeZ
-	 uszwPCfCDWEj7x2s7YLUS6xlTCAcIA0HspugIHtRA/ZaGYRhjdmqe2Scl+EJLi5pmr
-	 wb/ZgGDSSzfug==
-Message-ID: <sashiko-outbox-278631@kernel.org>
+	b=SrhdMeyy5LeBqpnt4+fX5iHIJ0y+sINBgdQ9J1QvKo7n3xo44CSkjd00tbsnP1++X
+	 4L6snremA+v9k8lOBu1f2v7T5qo/FWLKDIelSIJLKojJ8sNCRMzkEHvpYoxVoT67HZ
+	 GBgdokYxKfo6QR1THacsJWkRhzyXhM9Zfx9WQU4rpSp85FFs18q3GxkApRWaUn+ac/
+	 OV0L+38dFbSDsJ9SFha99k6hpgeUu32tQk0V3jDklVIag+xsirffo0H1RK98K0NkBE
+	 SMpokZ/fH5ritHNEYRYDybu2m1SsX8Yd4oLxV5t6T8LoNN/gIK2FHuxpq9XHJ2+4MU
+	 JgOI0zx0fHh3A==
+Message-ID: <sashiko-outbox-278632@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/9] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA
- support
+Subject: Re: [PATCH v2 9/9] arm64: dts: renesas: Add initial support for the
+ Renesas RZ/T2N eval board
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Biju Das" <biju.das.au@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261218-t2n_bringup-v2-7-ffed55f99d27@bp.renesas.com>
+In-Reply-To: <20261218-t2n_bringup-v2-9-ffed55f99d27@bp.renesas.com>
 References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
- <20261218-t2n_bringup-v2-7-ffed55f99d27@bp.renesas.com>
+ <20261218-t2n_bringup-v2-9-ffed55f99d27@bp.renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,108 +61,61 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:19:12 +0000
+Date: Fri, 18 Dec 2026 20:21:07 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] clk: renesas: r9a07g076: sci1async mux bypasses DT
-  clock-names for sciextclk
-- [Medium] clk: renesas: cpg-mssr: unvalidated mrcr_for_rzt2h[] slots
-  alias SCKCR
+- [Low] arm64: dts: renesas: undocumented RZ/T2N root compatibles in
+  renesas.yaml
+- [Low] arm64: dts: renesas: undocumented r9a07g076-rsci compatible on
+  sci1
 --
 
-commit 60b214c7b15de4b99d59fb55c0f869736ed0028c
+commit da6dffe61ad3e0262fff7dda0a11d9091041796f
 Author: Biju Das <biju.das.jz@bp.renesas.com>
 
-clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
+arm64: dts: renesas: Add initial support for the Renesas RZ/T2N eval board
 
-This commit adds clock and module reset support for the Renesas RZ/T2N
-(R9A07G076) SoC, reusing the RZ/T2H register layout and adding the extra
-MSTPCR and MRCTL registers to renesas-cpg-mssr.c.
+This commit adds the initial device tree source for the Renesas RZ/T2N
+evaluation board and hooks it into the Renesas arm64 Makefile.
 
-[ ... ]
-
-> diff --git a/drivers/clk/renesas/r9a07g076-cgc-clma.c b/drivers/clk/renes=
-as/r9a07g076-cgc-clma.c
+> diff --git a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts b/arc=
+h/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
 > new file mode 100644
-> index 0000000000000..ec2d8a11404b0
+> index 0000000000000..387de5034b4bd
 > --- /dev/null
-> +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
-> @@ -0,0 +1,153 @@
+> +++ b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
+> @@ -0,0 +1,42 @@
 
 [ ... ]
 
-> +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
-> +static const char * const sel_sciasync[] =3D {
-> +	".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
+> +/ {
+> +	model =3D "Renesas RZ/T2N EVK Board based on r9a07g076m48";
+> +	compatible =3D "renesas,rzt2n-evk", "renesas,r9a07g076m48", "renesas,r9=
+a07g076";
+
+[Severity: Low]
+Are these root compatible strings documented in
+Documentation/devicetree/bindings/soc/renesas/renesas.yaml?
+
+None of renesas,rzt2n-evk, renesas,r9a07g076m48, or renesas,r9a07g076
+appear in renesas.yaml, so running make dtbs_check on
+r9a07g076m48-rzt2n-evk.dtb fails root-node schema validation.
+
+[ ... ]
+
+> +&sci1 {
+> +	status =3D "okay";
 > +};
-> +
-> +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst =3D {
-> +	/* External Clock Inputs */
-> +	DEF_INPUT("extal", CLK_EXTAL),
-> +	DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
-> +	DEF_INPUT("tck", CLK_TCK),
 
-[ ... ]
+[Severity: Low]
+Is the renesas,r9a07g076-rsci compatible used by sci1 in r9a07g076.dtsi
+missing from Documentation/devicetree/bindings/serial/renesas,rsci.yaml?
 
-> +	DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
-> +		sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
-
-[Severity: Medium]
-Does the .sci1async mux bypass DT clock-names resolution for sciextclk?
-
-DEF_INPUT("sciextclk", CLK_SCIEXTCLK) resolves the DT input into
-pub->clks[CLK_SCIEXTCLK], but CLK_SCIEXTCLK is never used.  Instead,
-sel_sciasync[] hardcodes the literal string "sciextclk" and
-rzt2h_mux_clk_register() registers the mux with legacy parent_names via
-devm_clk_hw_register_mux(), which leaves parent_data and parent_hws NULL
-and falls back to global clk_core_lookup("sciextclk").
-
-If a board DT supplies sciextclk from a clock provider whose global CCF
-name is not literally "sciextclk", parent 3 fails to resolve and leaves
-.sci1async and pclksci1 orphaned at 0 Hz (or silently binds to a 0 Hz
-placeholder node).  Resolving the parent from pub->clks[CLK_SCIEXTCLK] or
-registering the mux with clk_parent_data (.fw_name =3D "sciextclk") would
-honor DT clock-names.
-
-[ ... ]
-
-> diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas=
-/renesas-cpg-mssr.c
-> index ea593507ad3a7..d3a1bcfb263ec 100644
-> --- a/drivers/clk/renesas/renesas-cpg-mssr.c
-> +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
-
-[ ... ]
-
-> @@ -146,7 +148,7 @@ static const u16 mrcr_for_rzt2h[] =3D {
->  	RZT2H_MSTPCR(0, 0x250),	/* MRCTLE */
->  	0,
->  	0,
-> -	0,
-> +	RZT2H_MSTPCR(0, 0x25C),	/* MRCTLH: RZ/T2N only */
->  	RZT2H_MSTPCR(1, 0x260),	/* MRCTLI */
->  	0,
->  	0,
-
-[Severity: Medium]
-Can a reset specifier for one of the zeroed slots in mrcr_for_rzt2h[]
-corrupt SCKCR?
-
-cpg_mssr_reset_xlate() checks unpacked % 100 > 31 and
-idx >=3D rcdev->nr_resets, but does not reject slots where
-priv->reset_regs[idx / 32] is 0.  When cpg_mrcr_set_reset_state() or
-cpg_mrcr_status() passes 0 to cpg_rzt2h_reg_addr(), it maps to
-priv->pub.base0 + 0x00, which is SCKCR, so asserting or deasserting a
-reserved reset index silently read-modify-writes the system clock control
-register instead of returning -EINVAL.
-
-In addition, adding MRCTLH (0x25C) directly to the shared mrcr_for_rzt2h[]
-table exposes a reserved register offset on RZ/T2H and RZ/N2H.  Validating
-priv->reset_regs[idx / 32] in cpg_mssr_reset_xlate() and keeping
-RZ/T2N-only reset registers separate from RZ/T2H/RZ/N2H would prevent
-both.
+renesas,rsci.yaml currently only permits renesas,r9a09g087-rsci with the
+renesas,r9a09g077-rsci fallback, so enabling sci1 here causes make
+dtbs_check to fail schema validation on /soc/serial@80005400.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-t2n_bringu=
-p-v2-0-ffed55f99d27@bp.renesas.com?part=3D7
+p-v2-0-ffed55f99d27@bp.renesas.com?part=3D9
