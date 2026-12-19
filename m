@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720928;
-	b=U9JL92lKhcQzw1AsYhgohvft7E7SDvVaWadesEw5Xn/FwaHWpWb2WI6dV+3N3rm5L3wC
-	 CedaWxHNWREWYruaSRz8gdXAHhgbNB2UYpg56bfq61tDk89St83m5n0YYlg3beQedEXrg
-	 66BZwThmQhG8LhTb8dsd7A2QihbFfjOeI3IPHq5QT08is7qdzqr7ou6iRQ5HJLd0VK/qx
-	 ArwM/liY9yj1TuukWBTkGOV1D1Nl7FNhHoT5Vf4ySDmmmcEng5CqSU3zr90O2at7C4hrZ
-	 S3X2baeGTikfd9yp094iWEXt+JMBWhkTRYciZx59TUpWeu8elZr8Ipq3GEqWzXIXhuA==
+	t=1797720933;
+	b=dhB/JWfY0AaByp+eTsa7ZbciYJ1pJESHdS6HgkVlGw9VY+WXWt7/5seJIak2PVnbPmt6
+	 iUOiXnBc7rEegQ/zNzUuvaqgHVeLEzFg7sVJe1/DHm1CyH8VtkgdF36TaS+jPCpkYxbHk
+	 EfiMWXuUkSU1NZ/9NLrxYyJlGQj/dIVVl2KSvQOUbB24YPz4s73TpwuxVOTny295xwtgV
+	 0ZKpYzMwFPxJEooMWm6RSOHgsEiIE0ahCV3meVLb7aFqe+DlchX3DEpsYHLzwC/yotWRd
+	 u4MPrfoMbPz4Y0/auRIfUU9SO12lv0k6M3mh1bec/2KjhlHSEhUMZCELKluRroMsMOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797720933;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XidhviJ8FCsgO1+C1FKVhkJLeGgU5qW5zykH29FaZ5s=;
-	b=WCfxXMpe/u9s/zkkvivb/8e7Nx92nFiNVJnc+9bTstQM+EwkPXhBuw6ckk9Ci01aoltO
-	 5ofFrqiyIT3EnhwsCVEl4EoboWeYd45iSg+p94vdXkSxcYFmSUsvDWDvoFL0ADrnotnai
-	 IPe2YUyfrbMU793G0eiohKQTT3rfsSzkl4BjZrXw/0qBd6SmiTmQc7+LiW+ZJItTniZjZ
-	 Trg/ViHAWXwWebo7fMansFI9qG0nEY96rYlpVX3A8XuDcLx0WiNsfIjG1imWGhHt+cZZU
-	 PLDMPg4pdmxNuKsx7rkgoFYt1nlplcUcudcQOPLHG/nRxGa0fA+gd6Cpt5RBexUJR4Q==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ida4bhI7J2W/HBc7Jqz0KlSUmJm8bnTB7VF1nNZzeX8=;
+	b=klk4ijik68SDLTuVKbnBUpSMtKZDZxxJpTIQFThPc0wPjZUpeP2jLQlQmxpqr8gxvA8G
+	 BnYpJpAqES9dfuiI+zSvuA0QTJwjc8fYRVTGbK4MPn0kg4qE0Mo4c7RBBJmnCpsrIaGVp
+	 sNSRvPExypq5B6nsZEXtOjMjV9V9jQB3v6B7uXAj/VqSfSWguGHfhyuIuyUieLAUM0fYt
+	 B042Fi6Nlh0H4Lpie6mBx2Ja3z2o+i53wUOE2xa8f5qOFFnakZ0CmMM3J2TiQxsbxYdYF
+	 YdIzZghS+bHL+qgjQsqtF46X/sz3CobLcf9lWqYAh5fvcOe31Xe1ej630KYGNy3hHzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=v-m.hu;
 	spf=pass smtp.mailfrom=v-m.hu;
-	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=LF+i9Z6U;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=nNE8IO0R;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045A3606A333
-	for <linux-serial@vger.kernel.org>; Sat, 19 Dec 2026 22:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 045A3606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF13C606A332
+	for <linux-serial@vger.kernel.org>; Sat, 19 Dec 2026 22:55:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF13C606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=v-m.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=LF+i9Z6U
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so27118745e9.2
-        for <linux-serial@vger.kernel.org>; Sat, 19 Dec 2026 14:55:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=v-m.hu header.i=@v-m.hu header.a=rsa-sha256 header.s=google header.b=nNE8IO0R
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a358881793so1984300f8f.0
+        for <linux-serial@vger.kernel.org>; Sat, 19 Dec 2026 14:55:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=v-m.hu; s=google; t=1797720926; x=1798325726; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XidhviJ8FCsgO1+C1FKVhkJLeGgU5qW5zykH29FaZ5s=;
-        b=LF+i9Z6U54ZbROzqgTW4jcLpzuJv3rMJ2LaP/GOGjFyYa1aqBtaugUkEtvPB2uwTbr
-         l/9NTGd4NLGjsgfTWok6DZKzk4vSORzjkzrcLZ8DCaxEJe40DP2MOlmxEIzc7tekwbZw
-         cCCd0bM50/grTJZZCf3cJIycm89LkxePnFe9Gcr+lsZJ++FBARG0qgW21o2MqFMzIi5Q
-         vr/Cnv/+mRag6EUzF4Ukn23WKJdeCxFtxL1qoznwgbkSsRqYLhv/pII4Lg8OKwxNsYW4
-         av7sPKgrttNhpRWsgcsuv5CaQTf0B+2XQXfPBRDWNVyC4UiMasaCNKL7/onMWtTbdLL1
-         1SYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797720926; x=1798325726;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=v-m.hu; s=google; t=1797720931; x=1798325731; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=XidhviJ8FCsgO1+C1FKVhkJLeGgU5qW5zykH29FaZ5s=;
-        b=z3irua8U9AeBs+m4Yip43U8Fokuhod/Wtn0aKxrFs761AQUuXFwVJR+0VQjHeJOj/Z
-         2HCvxwWiRSPBL4Pdprh33yWaqCyFrxvk4OHJpJqJ7FW4dCwjd5GlVAXvrOe3Fo0D/W9/
-         SuB4nFXbL0ResetFbWcxXTH6Fk6l/FUctZPhjeH2Vs1jiVGLJYYH9nbj9I0iVjW8po59
-         v+iPkBY3R39e/VjDv9LOShJx8DY2qIGumqDQ2zbbGqHd8ZTjT9eT/CnuIbFadsRJFI29
-         Bp5DSsq1JViLLPt2g6aDEwYu60ZiaI+2oD7a68RVPYOGDQjxewceiOCjdYDjYSo3uRYq
-         jPkw==
-X-Gm-Message-State: AB4q+uF250cEHnsNjzhMUwd5ItXeBvZPMQA4HvRa5h/rmULTIwfw8vpG
-	hWJ1iuBPKEoIAm2V29hdSaxqSm2yE4pdzXuXXt3282H8WbRxiMWjPiCEtUvRCY3YlJ8DZ/r7480
-	agXfmMUawPA==
-X-Gm-Gg: AZFdTZe0keiiRR+DtfBN+fS7wEJGmftoQHwxxfvCXT7ryLODdj4coZ1/Si9K+W3SUxG
-	SvyJy+eNi2KDQ6wkxuJ4gpPsqS1Kg5doGMv3d9CHrpNC8B6OEHFxeYEtIOLL2hFxqcrXcH0Bkc8
-	AIp6r7nxYRuciajVblqb5e59RZVIjDEtfO8ZV0sdX4MQDvp5+O5p9rEVxXgCeZHahzsfLOQ+XsU
-	c+dhwCXGSy3a0zjRqp0DVisI0yFyrDQrVskVzO2Lc+urFWR77zfOsuF74aRJFqJycPSHGyVTsmX
-	I0Shmyy6v7bEmudnZeBEHeXSc1qtcnWwwtBeIuZuZKWmkYbMIiSsWa99tuewZU11bn00sROJyhG
-	UX0Dgb3i0nkf1SjeVcpgn334PQTcMTOtuNQzdPd4974JFzNSsLTHicquKdXK9H/67/+Q1QerzG4
-	QHvQSueRy3/HOjOmGAKAxPvYwXQB3l+K2Ja4prScaOL650P2ZIcwskHmieqdF3n73aui6rN5G86
-	z8RAlcnb8KU21ch5u3QSpYMj2b7YICU2DroRC4dKF0HZEHZ8s45QcIFBsh2jm6NYDLCJZ2gSNQ2
-	01DboP7vIf+LFH9fNLzkrmtVkhP7v3tGzf0u72YdZTlehewUeriA+MuACBQsJAAG/mYc0F4cXFK
-	a1MZ3Wi0RH/stMTv4qRA3gYYSCILqvOCHFcQNR7yEFx+7JN8mk50QS+CYcTb/AByn3G4EOQ==
-X-Received: by 2002:a05:600c:1992:b0:4bd:84ee:f6c7 with SMTP id 5b1f17b1804b1-4bdb256baa0mr50124675e9.29.1797720926159;
-        Sat, 19 Dec 2026 14:55:26 -0800 (PST)
+        bh=Ida4bhI7J2W/HBc7Jqz0KlSUmJm8bnTB7VF1nNZzeX8=;
+        b=nNE8IO0RCuCUjnVepxDKqWaPyM+8Te+nSFsgmwlX8IG0GibQXJGEzMMSKLdaJ0jtq9
+         +BobLiBuWpA2YPxy1IOwdmlPcqp5nGWiEw+Kyj+oAcxtx1k15PUeWPoewYoyBM4Hj6kH
+         6uWYWaUDWGzULMnHJIq/BT06TpXHdS+ekAYLJ4uGuby5ACHQBTzNHyLhZmxf4D7PP85n
+         qvAAavWm7vKBAI1hYehuwa9bsWR76ScmG29+9Y7xSSqB9/oYs7wFU6UmlyjeBKqPkTia
+         7Pe6u6b/TWfVAPcWFSyeAvRzew4UhUI9b3a00t0KJBE/jAkrsfjdN7z+Nctrfc98gFZT
+         hThw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797720931; x=1798325731;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ida4bhI7J2W/HBc7Jqz0KlSUmJm8bnTB7VF1nNZzeX8=;
+        b=IIegkjYIuxuPBH37p6nHIwas5p3WRATU2GBH8qMS/fAQBPCcHe+TbViq+lJCZjVikp
+         V+AGAGuo1iwGXDbangO6ThhX0KxGBZAe7fLXHkxtihGEHZxhCq3kk+0g257q0zOnBCRM
+         y9RJ7e7T7YPYvTHGa6wxdLv3aGfYTeznhMgOGIZOjhfGSA8zrJT0Cwf3hVTaDkeRHyYJ
+         g1EpU3AE1uQndjQB/NFbpAva6cHAqij/6xzpIF5aRnp443NH8yWrGR01I/aY0Z8hd68v
+         UtzmNjr8TMQHavt2FI/V5qGs110VN0Cl6az+lukP1Zn6UzvFPzsSq2HtqS+P9wvNdqNR
+         A8fA==
+X-Gm-Message-State: AB4q+uHPHLlz4sIRVhmAFUyTamaU3LeLAl4Qx5pGlGV5uKq7anUn+Qvs
+	SAr+61Kbu7YQzV0Y8jjUSEMB/LYVccyivg0/LOxH4H2oy5/vxkMVfwd+Ws6U8bvJI3s=
+X-Gm-Gg: AZFdTZeLpTlUY9iRidWFRYRab9Gtg7+zrC103VdqAw81lh/lBzm9SvbgwfiJ0ifHE92
+	uXWgKL20drr4jIChxi9i4zbdVCVoLWkh9YTNLz+mnguDRyiV8x+TIkRtVlJfmknJNm4DZaXMkcg
+	G90KsddZFI1+bCDNqOl1aWTA1pNvTlSxikFMP7klAbDRFLe8F1DU7DC1NYmYVvgilScNqAAPFP0
+	owsD1kHU12xvBIZPwTsIY3lMy1Z5Yl9nbbd7hTQcGk7SwAYiN60rVImwrQNb/i8s3H52caMvABe
+	zZPPya88sXv/Sscq8xbHBYVGMl6pKfVOATROldb75u4ZlZqKzu9aEICLZ89N1s31UQURiNNhj+w
+	tfEM9cKYB61cAJjf+G2xUcuAGtoatCqfOfTK3ASCIYt/VK6v/5ijZL4yHH7YIGUA3so5Ri6rezX
+	n3VYpbJRckBgS4niYdvR0WdN41cot3n+gXnOpXwYfrJm/1ENcqr4Z7iOc3SdMkFJ4MiX6FFwL5l
+	QQNNIkcAE8d3hVDBnrqxJHuhfFJyw6T7G5NGX0QXQjogzerJ6ka/39Rd+rsY6wYFf4gvysvHWL4
+	VoMjOa08SorS0Cs4cngcLJGhv3cRaAZUOPqCMe1cWtwpUTXiaBL1IX/QUC/BML+3AtdpN2dAMWl
+	VW9ycwtsOn0XoGH9gcgMC6UrfX+qc/lmQzGYH0bGpqlNwgc5h
+X-Received: by 2002:a05:600c:698e:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bdb2569bacmr54492565e9.19.1797720930661;
+        Sat, 19 Dec 2026 14:55:30 -0800 (PST)
 Received: from localhost.localdomain (adslc3e4e722.fixip.t-online.hu. [195.228.231.34])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm97714425e9.3.2026.12.19.14.55.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm97714425e9.3.2026.12.19.14.55.29
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 14:55:25 -0800 (PST)
+        Sat, 19 Dec 2026 14:55:30 -0800 (PST)
 From: =?UTF-8?q?Imre=20V=C3=A1radi?= <varadi@v-m.hu>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>
@@ -90,10 +90,12 @@ Cc: linux-serial@vger.kernel.org,
 	Stefan Roese <sr@denx.de>,
 	Yixun Lan <dlan@kernel.org>,
 	spacemit@lists.linux.dev
-Subject: [RFC PATCH v4 0/3] serial: 8250: enable auto flow control for XScale UARTs
-Date: Sat, 19 Dec 2026 23:55:19 +0100
-Message-ID: <20261219225522.14866-1-varadi@v-m.hu>
+Subject: [RFC PATCH v4 1/3] serial: 8250_dw: set UPSTAT_AUTOCTS only when auto flow control is on
+Date: Sat, 19 Dec 2026 23:55:20 +0100
+Message-ID: <20261219225522.14866-2-varadi@v-m.hu>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261219225522.14866-1-varadi@v-m.hu>
+References: <20261219225522.14866-1-varadi@v-m.hu>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -106,79 +108,78 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 8250 core never enables MCR-based auto flow control on XScale-type
-UARTs (PXA, MMP, SpacemiT K1), because uart_config[PORT_XSCALE] lacks
-UART_CAP_AFE. On an Orange Pi RV2 (SpacemiT K1) this causes RX overruns
-on the Bluetooth UART and a failed Bluetooth setup (10 of 36 boots).
-Patch 3 adds the capability.
+dw8250_do_set_termios() sets UPSTAT_AUTOCTS whenever CRTSCTS is
+requested, before serial8250_do_set_termios() decides whether
+UART_MCR_AFE is set. UPSTAT_AUTOCTS tells the serial core that the
+hardware handles CTS: uart_softcts_mode() then returns false and CTS
+changes are not acted on in software. Commit 0a6c301a2db2 ("serial:
+8250: Auto CTS control by HW if AFE enabled") added the flag because
+the DesignWare UART raises no modem status interrupt on CTS changes
+while auto flow control is enabled, so the software path cannot work
+in that mode. The flag is only right when UART_MCR_AFE is actually set.
 
-Patches 1 and 2 are fixes that patch 3 depends on, found by the Sashiko
-AI review of v2 and v3:
+serial8250_set_afe() leaves UART_MCR_AFE clear when the port lacks
+UART_CAP_AFE. On a DesignWare port that is the case when the CPR
+register does not report AFCE_MODE, or when there is neither a CPR
+register nor a cpr_value and the port is a plain 16550A. With CRTSCTS
+such a port has CTS flow control neither in hardware nor in software.
 
-- Patch 2 (new in v3) leaves UART_MCR_AFE clear when RTS or CTS is a
-  GPIO, because hardware auto-CTS on an unused native CTS pin can stop
-  the transmitter.
-- Patch 1 (new in v4) makes the DesignWare driver set UPSTAT_AUTOCTS
-  only when UART_MCR_AFE is set. Before, it set the flag for every
-  CRTSCTS request, so with AFE off the serial core skipped software CTS
-  flow control too. That already affects DesignWare ports without
-  UART_CAP_AFE, and patch 2 would extend it to DesignWare ports with GPIO
-  modem lines.
+Set UPSTAT_AUTOCTS after serial8250_do_set_termios(), and only when it
+left UART_MCR_AFE set, as brcmstb_set_termios() already does. Update
+the flag under the port lock, which struct uart_port requires for
+changes to ->status. byt_set_termios() in 8250_lpss calls
+dw8250_do_set_termios() and is covered as well.
 
-Both were found by reading the code and were build-tested only.
+The next patch makes serial8250_set_afe() leave UART_MCR_AFE clear when
+RTS or CTS is a GPIO. Without this change, a DesignWare port with GPIO
+modem lines would then lose CTS flow control entirely. The Sashiko AI
+review of v3 of this series reported that [1].
 
-Other users of UPSTAT_AUTOCTS/UPSTAT_AUTORTS and UART_MCR_AFE in
-drivers/tty/serial/8250/ were checked. 8250_omap, 8250_mxpcie and
-8250_bcm2835aux manage the flags together with their own flow control
-setup. 8250_lpss and the sunxi variant of 8250_dw go through
-dw8250_do_set_termios() and are covered by patch 1. 8250_bcm7271 sets
-UPSTAT_AUTOCTS when UART_MCR_AFE is set but never clears it; this series
-does not change that.
+This follows from reading the code. I have no DesignWare board with a
+flow-controlled port, so it was build-tested only.
 
-Question for reviewers: patch 2 also turns AFE off when only RTS is a
-GPIO and CTS is the native pin (e.g. uart2 of rk3399-puma-haikou has
-rts-gpios only). CTS is then handled in software through the modem
-status interrupt instead of by hardware auto-CTS. Keeping AFE in that
-case would only need the CTS check, as auto-RTS would then drive only
-the unused native RTS pin. I followed omap_8250_set_termios(), which
-checks both lines, but can switch to a CTS-only check if that is
-preferred.
+[1] https://sashiko.dev/#/patchset/20261219192433.98708-1-varadi@v-m.hu?part=1
 
-Changes in v4:
-- New patch 1: set UPSTAT_AUTOCTS in dw8250_do_set_termios() only when
-  UART_MCR_AFE is set (reported by the Sashiko AI review of v3).
-- Patch 2: changelog notes the dependency on patch 1 and the RTS-only
-  case; code unchanged.
-- Patch 3: unchanged.
+The change was analysed and prepared with the help of an AI coding
+assistant (Claude, Anthropic); the submitter reviewed the result.
 
-Changes in v3:
-- New patch (now 2): do not set UART_MCR_AFE when RTS or CTS is a GPIO
-  (reported by the Sashiko AI review of v2).
-- XScale patch: changelog notes that GPIO-based RTS/CTS ports are not
-  affected; code unchanged. Rebased on current tty-next.
-
-Changes in v2:
-- Also set UART_CAP_AFE in the XScale branch of autoconfig_16550a()
-  (reported by the Sashiko AI review of v1).
-
-v3: https://lore.kernel.org/r/20261219192433.98708-1-varadi@v-m.hu
-v2: https://lore.kernel.org/r/20261214133342.69714-1-varadi@v-m.hu
-v1: https://lore.kernel.org/r/20261214095959.40902-1-varadi@v-m.hu
-
-The series was prepared with the help of an AI coding assistant
-(Claude, Anthropic); the submitter reviewed the result.
-
-Imre Váradi (3):
-  serial: 8250_dw: set UPSTAT_AUTOCTS only when auto flow control is on
-  serial: 8250: do not enable auto flow control when RTS/CTS are GPIOs
-  serial: 8250: enable auto flow control for XScale UARTs
-
+Fixes: 0a6c301a2db2 ("serial: 8250: Auto CTS control by HW if AFE enabled")
+Signed-off-by: Imre Váradi <varadi@v-m.hu>
+---
  drivers/tty/serial/8250/8250_dwlib.c | 17 ++++++++++++++---
- drivers/tty/serial/8250/8250_port.c  | 16 +++++++++++++---
- 2 files changed, 27 insertions(+), 6 deletions(-)
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-
-base-commit: c8b3ebc879ac946457c9c316eec02c249f79c07d
+diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
+index 2afe6c52ac19..908a21428570 100644
+--- a/drivers/tty/serial/8250/8250_dwlib.c
++++ b/drivers/tty/serial/8250/8250_dwlib.c
+@@ -92,12 +92,23 @@ static void dw8250_set_divisor(struct uart_port *p, unsigned int baud,
+ void dw8250_do_set_termios(struct uart_port *p, struct ktermios *termios,
+ 			   const struct ktermios *old)
+ {
+-	p->status &= ~UPSTAT_AUTOCTS;
+-	if (termios->c_cflag & CRTSCTS)
+-		p->status |= UPSTAT_AUTOCTS;
++	struct uart_8250_port *up = up_to_u8250p(p);
+ 
+ 	serial8250_do_set_termios(p, termios, old);
+ 
++	/*
++	 * With auto flow control enabled the UART does not interrupt on CTS
++	 * changes, so CTS must be left to the hardware. Without it (no
++	 * UART_CAP_AFE, or AFE left off by serial8250_set_afe()) the serial
++	 * core has to handle CTS in software.
++	 */
++	scoped_guard(uart_port_lock_irqsave, p) {
++		if (up->mcr & UART_MCR_AFE)
++			p->status |= UPSTAT_AUTOCTS;
++		else
++			p->status &= ~UPSTAT_AUTOCTS;
++	}
++
+ 	/* Filter addresses which have 9th bit set */
+ 	p->ignore_status_mask |= DW_UART_LSR_ADDR_RCVD;
+ 	p->read_status_mask |= DW_UART_LSR_ADDR_RCVD;
 -- 
 2.47.3
 
