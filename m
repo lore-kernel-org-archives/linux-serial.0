@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642517;
-	b=0miBmhSjt1d2p4g4thOytqu88joFgT+chtx89vx+3H2+tNyra28rx5tflTHEkkPip+4I
-	 ZTTlVP3Kdj3ZjzWKTpDitHuadVz8jIGr1Xk6Rkjiam69QA5A9Ywc8ox9UhHozngjrImkW
-	 1+0NLpQWmBvixRwOlJwukFrwhhp8B8FLPtSDSYwGAANmuUU7nw8qARXkjrFKvlyPHFnlo
-	 ok2/53ftJ14Dg8piH+2y5deL7Ttf81abpEcVxCr+7JaiiscgflWUJxM5Z+Yfw54QDBfP/
-	 92gx7KxZ/S4ZLbc9QGMqsHaM76iPngxFDS9rGXZqam3zMd1L4rErpxeAdmxwjHQQh9w==
+	t=1797642531;
+	b=EourhBvB5JRy2GEqamuRywfZzDWbsqUp66rXTzfky6NUP60WFMkkIXhmJ3O658FrdHgE
+	 5ANmtM11zHm8HZ6VbQSjONdRfviRMjolFWcFSiAzmYeaTDGXloCFEPQ7oS10NYbV5/+lk
+	 a3Au0ACeivmWp41SOsmjHyAYRcTXccxX0VXA7csTQ/eywWOlKFiZc2Xkxt6We/LHcIuHN
+	 tj8mHuGfFQiOOIVoUhG9ETxxdBAj4cPIauGpPV/0CGviDQrcVUVVlsvkrFG90URr5+7MR
+	 z36ZreaZBbarFCgHr3uKelabHci1u4GQKSFhMxWihx6qZPqFf3/weUY3V9Gxc31HdLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642531;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZgKBHOS0wxF1ZHaeppgNeZ39QRujz8T1Jls1MXUxzVs=;
-	b=4kSAsoU84+wQCb90aqbALAURPVbeR6EaX0zPsQUtiyAamIP+pzI3YA02FzNEUYymKiAR
-	 y37ninPvLaf/yQViRYrwElR8CYcP3wqwgb45UdskK7h78bhVlb1qdUiIuwV/MRTGsrLJR
-	 jvb27XdKZmlQwUpiWSHnpf9gvrJktZlyu5Fb0SGt1GDqdRxtwiBaxnyQtSm9O/hiNTpFx
-	 ZE76WXMNgKevwZ+fzfdBTmErpqUyC4rF7zhWbJ3zzLgaEUOBVmts73P+TD05r+rQvG5i7
-	 Gd+pcOFZjeJuXzf+E31Xzn/kZHm1axJ+T0Ouj4GIo2R/jzCPvQKEQGTfr9jvrmhpcOw==
+	bh=4JD9v98CE9qUzvcfqO41+73TqkBj3AN4Qz6TsgjZLO0=;
+	b=wC7yrVhWUyZIZZCAqflllkrXXyyhkmeBdBliAODJmRQNqAL0zQhaeAaT/K5NcFmN7/E7
+	 JzqGzgkuqyR9kdrI/2jlaR4Lx0VLNOHFbuaFby9ujfS4vfsNJHfTWOVMKtTupiRnSGtIh
+	 jSCKtfm+KaxfNk2/dlzNh0/FPW1oE2OVHXNde3a3XsGA/v+RC+jQTII/hnKlHp2T1e/DR
+	 LR8vIpnG2wAzKss/lIvtHkK7WANL7NBczWVQ0qSBiQERZ/zjnezUThQ1Pgou9JjB1Ps9W
+	 3TemaDA9eVEWHtHnpiv2UdOdKrGNRpTMIf44Uq5f1Yk5BGL0SDqK+S0uzxO3TSvcbVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9121606A32D;
-	Sat, 19 Dec 2026 01:08:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9121606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8331D606A32D;
+	Sat, 19 Dec 2026 01:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8331D606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xehDy-000000002yD-1Iwa;
-	Sat, 19 Dec 2026 01:08:32 +0000
-Date: Sat, 19 Dec 2026 01:08:29 +0000
+	id 1xehED-000000002zU-3iTk;
+	Sat, 19 Dec 2026 01:08:48 +0000
+Date: Sat, 19 Dec 2026 01:08:44 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	Rob Herring <robh@kernel.org>,
@@ -56,9 +56,9 @@ To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	linux-serial@vger.kernel.org
 Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v4 5/7] dt-bindings: x86: Document MaxLinear Lightning
- Mountain
-Message-ID: <26b71eac627ff537e59520a1290d3f65dcde05eb.1797641956.git.daniel@makrotopia.org>
+Subject: [PATCH v4 6/7] x86/platform: Add MaxLinear Lightning Mountain SoC
+ option
+Message-ID: <b5b911eff52f2f49cf8faf7d6f7331ee29e1c0fb.1797641956.git.daniel@makrotopia.org>
 References: <cover.1797641956.git.daniel@makrotopia.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
@@ -73,76 +73,67 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1797641956.git.daniel@makrotopia.org>
 
-The MaxLinear (formerly Intel) Lightning Mountain SoCs are x86 based
-network processors without ACPI, their boot loader passes a device tree
-to the kernel.
+The MaxLinear (formerly Intel) Lightning Mountain SoC family, with the
+MxL25641 as one member, is built around Atom Airmont cores and has no
+ACPI. Its U-Boot based boot loader hands a device tree to the kernel,
+from which the local APIC, the I/O APIC, the HPET and the CPUs are set
+up by the existing x86 device tree code.
 
-Document the root node compatibles of the MxL25641 SoC and of the
-MxL25641-HDK-6 reference board built around it.
+Add a platform option which selects device tree support, for the
+device trees of boards with these SoCs to depend on.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
 ---
-v4: use MxL25641 which is the official product name instead of URX641
-v3: no changes
+v4: no changes
+v3:
+ - help text names the AnyWAN products and their year of introduction,
+   the devices and distributions using them, and states that no other
+   x86 machine needs the option (Dave Hansen)
 v2: no changes
-v1: https://lore.kernel.org/all/199d8843c2d9fa3e3c59f0e6f299ea12ddd22e88.1796234065.git.daniel@makrotopia.org/
+v1: https://lore.kernel.org/all/82c44d45fed5c0172ecc31080823b8af4b3c12d6.1796234065.git.daniel@makrotopia.org/
 
- .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++++++++++++++
- MAINTAINERS                                   |  5 ++++
- 2 files changed, 34 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
+ arch/x86/Kconfig | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/x86/maxlinear.yaml b/Documentation/devicetree/bindings/x86/maxlinear.yaml
-new file mode 100644
-index 0000000000000..7031ac1cdbff2
---- /dev/null
-+++ b/Documentation/devicetree/bindings/x86/maxlinear.yaml
-@@ -0,0 +1,29 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/x86/maxlinear.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MaxLinear Lightning Mountain SoC based Platforms
-+
-+maintainers:
-+  - Daniel Golle <daniel@makrotopia.org>
-+
-+description:
-+  Boards with a SoC of the x86 based MaxLinear (formerly Intel) Lightning
-+  Mountain family shall have the following properties.
-+
-+properties:
-+  $nodename:
-+    const: '/'
-+  compatible:
-+    oneOf:
-+      - items:
-+          - enum:
-+              - maxlinear,mxl25641-hdk-6
-+          - const: maxlinear,mxl25641
-+          - const: intel,lgm
-+
-+additionalProperties: true
-+
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 49fbc91a1c1dd..46cfaea4c3873 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -16623,6 +16623,11 @@ S:	Supported
- F:	drivers/net/phy/mxl-86110.c
- F:	drivers/net/phy/mxl-gpy.c
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index 3159852fd6b3e..9f9e334a19c23 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
+@@ -577,6 +577,7 @@ config X86_EXTENDED_PLATFORM
+ 		RDC R-321x SoC
  
-+MAXLINEAR LIGHTNING MOUNTAIN SOC SUPPORT
-+M:	Daniel Golle <daniel@makrotopia.org>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/x86/maxlinear.yaml
+ 	  64-bit platforms (CONFIG_64BIT=y):
++		MaxLinear Lightning Mountain SoC
+ 		Numascale NumaChip
+ 		ScaleMP vSMP
+ 		SGI Ultraviolet
+@@ -588,6 +589,27 @@ config X86_EXTENDED_PLATFORM
+ 
+ # This is an alphabetically sorted list of 64 bit extended platforms
+ # Please maintain the alphabetic order if and when there are additions
++config X86_MAXLINEAR_LGM
++	bool "MaxLinear Lightning Mountain SoC"
++	depends on X86_64
++	depends on X86_IO_APIC
++	depends on X86_EXTENDED_PLATFORM
++	select OF
++	select OF_EARLY_FLATTREE
++	help
++	  Select for the x86 based MaxLinear (formerly Intel) Lightning
++	  Mountain SoC family, commercially introduced in 2022 as AnyWAN
++	  URX850, URX851 and MxL25641 (URX641). These SoCs are found in
++	  embedded devices such as broadband home gateways and routers,
++	  which run distributions built with OpenWrt or Yocto, for example
++	  prplOS and RDK-B. They have no ACPI; their boot loader describes
++	  the hardware to the kernel with a device tree.
 +
- MAXLINEAR MXL862XX SWITCH DRIVER
- M:	Daniel Golle <daniel@makrotopia.org>
- L:	netdev@vger.kernel.org
++	  Kernels for any other x86 machine, including those of general
++	  purpose distributions, do not need this option.
++
++	  If unsure, say N.
++
+ config X86_NUMACHIP
+ 	bool "Numascale NumaChip"
+ 	depends on X86_64
 -- 
 2.56.1
