@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642531;
-	b=EourhBvB5JRy2GEqamuRywfZzDWbsqUp66rXTzfky6NUP60WFMkkIXhmJ3O658FrdHgE
-	 5ANmtM11zHm8HZ6VbQSjONdRfviRMjolFWcFSiAzmYeaTDGXloCFEPQ7oS10NYbV5/+lk
-	 a3Au0ACeivmWp41SOsmjHyAYRcTXccxX0VXA7csTQ/eywWOlKFiZc2Xkxt6We/LHcIuHN
-	 tj8mHuGfFQiOOIVoUhG9ETxxdBAj4cPIauGpPV/0CGviDQrcVUVVlsvkrFG90URr5+7MR
-	 z36ZreaZBbarFCgHr3uKelabHci1u4GQKSFhMxWihx6qZPqFf3/weUY3V9Gxc31HdLA==
+	t=1797642593;
+	b=TN8wEBsW3vh+gyEkj2NCxJZqIuv4eBouD6udSd1ydQHh3fjikR8J2AjetxAA6m8E8Id0
+	 S/JFMmbgdc+csX32OajPbbau6WXGjUSKdOpLPVKbK8sjKblI+uYu8gW3lgV+ComzIwngR
+	 LMQocFcHCIsqpklVFbJm7lpmxNOJtYTpQkaRtz3KahMATrO8WUgv1pdbzUbc0B/XiLb/R
+	 +MYs2TmzAvJSeu+m+AtKn2MSLhI/aIisVM5ZVe+GCwOoKMAf9OJkO7tyOgI4cTeTyvOxs
+	 J7iHF7yCYR2zRPh1PsN5vE9TXuKzhYkhK0P77Qi0T8Zxw1KHeIQk7n0dhTYvPVbOOGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642593;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4JD9v98CE9qUzvcfqO41+73TqkBj3AN4Qz6TsgjZLO0=;
-	b=wC7yrVhWUyZIZZCAqflllkrXXyyhkmeBdBliAODJmRQNqAL0zQhaeAaT/K5NcFmN7/E7
-	 JzqGzgkuqyR9kdrI/2jlaR4Lx0VLNOHFbuaFby9ujfS4vfsNJHfTWOVMKtTupiRnSGtIh
-	 jSCKtfm+KaxfNk2/dlzNh0/FPW1oE2OVHXNde3a3XsGA/v+RC+jQTII/hnKlHp2T1e/DR
-	 LR8vIpnG2wAzKss/lIvtHkK7WANL7NBczWVQ0qSBiQERZ/zjnezUThQ1Pgou9JjB1Ps9W
-	 3TemaDA9eVEWHtHnpiv2UdOdKrGNRpTMIf44Uq5f1Yk5BGL0SDqK+S0uzxO3TSvcbVg==
+	bh=NgOrIrp+JXb580USPoAWxjNqwjuQTntkMxpkLoi/LqE=;
+	b=Pka9TYe2OHOGjFHTY1BoBzvgqVouT7R2qmYg3YBVMcW47BD7J1iqXC/itW7iPwXS28/8
+	 +wyoHRhJ338Jj9NPA5C5e/U12cASKAYAT7kPrIk06hpH09D+rJjtAtqdhXEQGJ0CYWHAX
+	 gi7TITG8AZwHz/N+nLz6BswBYtIoXN9QWmhz6VCoPa3WhlO9HdAxUdngAFI71AwMprql3
+	 97AfdnmB6XlVeRb0DlBrJI03E+dImhIFBzjyT8YToCfOR5eGLnpj5H8kkqMA37CndNQfA
+	 PScY4n7KiudAhdcvnqKAPytQo27SVhNKVc3KUJG6SZsBt1DRYZQ9l9GWV9ZMvxrZucw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8331D606A32D;
-	Sat, 19 Dec 2026 01:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8331D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44639606A32D;
+	Sat, 19 Dec 2026 01:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44639606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xehED-000000002zU-3iTk;
-	Sat, 19 Dec 2026 01:08:48 +0000
-Date: Sat, 19 Dec 2026 01:08:44 +0000
+	id 1xehFC-0000000030y-2Aie;
+	Sat, 19 Dec 2026 01:09:48 +0000
+Date: Sat, 19 Dec 2026 01:09:44 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	Rob Herring <robh@kernel.org>,
@@ -56,9 +56,8 @@ To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	linux-serial@vger.kernel.org
 Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v4 6/7] x86/platform: Add MaxLinear Lightning Mountain SoC
- option
-Message-ID: <b5b911eff52f2f49cf8faf7d6f7331ee29e1c0fb.1797641956.git.daniel@makrotopia.org>
+Subject: [PATCH v4 7/7] x86/dts: Add MaxLinear MxL25641-HDK-6 board
+Message-ID: <2a72a40764439b24b1039ebe9e2cc45195392a3e.1797641956.git.daniel@makrotopia.org>
 References: <cover.1797641956.git.daniel@makrotopia.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
@@ -73,67 +72,219 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1797641956.git.daniel@makrotopia.org>
 
-The MaxLinear (formerly Intel) Lightning Mountain SoC family, with the
-MxL25641 as one member, is built around Atom Airmont cores and has no
-ACPI. Its U-Boot based boot loader hands a device tree to the kernel,
-from which the local APIC, the I/O APIC, the HPET and the CPUs are set
-up by the existing x86 device tree code.
+Add device trees for the Lightning Mountain SoC family, its two-core
+member MxL25641 (aka. URX641) and the MxL25641-HDK-6 reference board.
+They describe what is needed to reach a shell on the serial console: the
+CPUs, the local and I/O APIC, the HPET, the clock and reset controllers
+and the ASC UART.
 
-Add a platform option which selects device tree support, for the
-device trees of boards with these SoCs to depend on.
+The device trees are placed in arch/x86/boot/dts, where the dtbs,
+dtbs_check and dtbs_install targets of the top level Makefile find
+them.
+
+The e820 map of the vendor boot loader reports RAM above 4 GiB which
+the board lacks, so mem=4G has to be passed on the kernel command line.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
-v4: no changes
+v4:
+ - use GPL-2.0-only
+ - drop URX641 name in favor of using MxL25641, which is the official
+   product name (other than URX850 and URX851, which kept their
+   existing names, supposedly dating back from before MaxLinear took
+   over the wheel)
 v3:
- - help text names the AnyWAN products and their year of introduction,
-   the devices and distributions using them, and states that no other
-   x86 machine needs the option (Dave Hansen)
-v2: no changes
-v1: https://lore.kernel.org/all/82c44d45fed5c0172ecc31080823b8af4b3c12d6.1796234065.git.daniel@makrotopia.org/
+ - SoC-specific compatibles for the I/O APIC, the HPET and the
+   local APIC, which fall back to the ce4100 ones (Conor Dooley)
+v2:
+ - clocks and clock-names before interrupts in the ASC node, following
+   dts-coding-style.rst (found by Sashiko AI review)
+v1: https://lore.kernel.org/all/3e045651bcb25b2852aa8703e94fd55fb0ebec95.1796234065.git.daniel@makrotopia.org/
 
- arch/x86/Kconfig | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ MAINTAINERS                                   |  1 +
+ arch/x86/boot/dts/Makefile                    |  2 +
+ arch/x86/boot/dts/maxlinear/Makefile          |  2 +
+ .../dts/maxlinear/lightning-mountain.dtsi     | 87 +++++++++++++++++++
+ .../x86/boot/dts/maxlinear/mxl25641-hdk-6.dts | 26 ++++++
+ arch/x86/boot/dts/maxlinear/mxl25641.dtsi     | 13 +++
+ 6 files changed, 131 insertions(+)
+ create mode 100644 arch/x86/boot/dts/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+ create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
+ create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641.dtsi
 
-diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
-index 3159852fd6b3e..9f9e334a19c23 100644
---- a/arch/x86/Kconfig
-+++ b/arch/x86/Kconfig
-@@ -577,6 +577,7 @@ config X86_EXTENDED_PLATFORM
- 		RDC R-321x SoC
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 46cfaea4c3873..44a6ac42586db 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16627,6 +16627,7 @@ MAXLINEAR LIGHTNING MOUNTAIN SOC SUPPORT
+ M:	Daniel Golle <daniel@makrotopia.org>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/x86/maxlinear.yaml
++F:	arch/x86/boot/dts/maxlinear/
  
- 	  64-bit platforms (CONFIG_64BIT=y):
-+		MaxLinear Lightning Mountain SoC
- 		Numascale NumaChip
- 		ScaleMP vSMP
- 		SGI Ultraviolet
-@@ -588,6 +589,27 @@ config X86_EXTENDED_PLATFORM
- 
- # This is an alphabetically sorted list of 64 bit extended platforms
- # Please maintain the alphabetic order if and when there are additions
-+config X86_MAXLINEAR_LGM
-+	bool "MaxLinear Lightning Mountain SoC"
-+	depends on X86_64
-+	depends on X86_IO_APIC
-+	depends on X86_EXTENDED_PLATFORM
-+	select OF
-+	select OF_EARLY_FLATTREE
-+	help
-+	  Select for the x86 based MaxLinear (formerly Intel) Lightning
-+	  Mountain SoC family, commercially introduced in 2022 as AnyWAN
-+	  URX850, URX851 and MxL25641 (URX641). These SoCs are found in
-+	  embedded devices such as broadband home gateways and routers,
-+	  which run distributions built with OpenWrt or Yocto, for example
-+	  prplOS and RDK-B. They have no ACPI; their boot loader describes
-+	  the hardware to the kernel with a device tree.
+ MAXLINEAR MXL862XX SWITCH DRIVER
+ M:	Daniel Golle <daniel@makrotopia.org>
+diff --git a/arch/x86/boot/dts/Makefile b/arch/x86/boot/dts/Makefile
+new file mode 100644
+index 0000000000000..d1ff013a06201
+--- /dev/null
++++ b/arch/x86/boot/dts/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++subdir-y += maxlinear
+diff --git a/arch/x86/boot/dts/maxlinear/Makefile b/arch/x86/boot/dts/maxlinear/Makefile
+new file mode 100644
+index 0000000000000..e4e8d079e4374
+--- /dev/null
++++ b/arch/x86/boot/dts/maxlinear/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++dtb-$(CONFIG_X86_MAXLINEAR_LGM) += mxl25641-hdk-6.dtb
+diff --git a/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+new file mode 100644
+index 0000000000000..99cc9a5097716
+--- /dev/null
++++ b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+@@ -0,0 +1,87 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
++ */
 +
-+	  Kernels for any other x86 machine, including those of general
-+	  purpose distributions, do not need this option.
++#include <dt-bindings/clock/intel,lgm-clk.h>
 +
-+	  If unsure, say N.
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
 +
- config X86_NUMACHIP
- 	bool "Numascale NumaChip"
- 	depends on X86_64
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu0: cpu@0 {
++			device_type = "cpu";
++			reg = <0x0>;
++		};
++
++		cpu1: cpu@2 {
++			device_type = "cpu";
++			reg = <0x2>;
++		};
++
++		cpu2: cpu@8 {
++			device_type = "cpu";
++			reg = <0x8>;
++		};
++
++		cpu3: cpu@a {
++			device_type = "cpu";
++			reg = <0xa>;
++		};
++	};
++
++	soc {
++		compatible = "simple-bus";
++		ranges;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		interrupt-parent = <&ioapic>;
++
++		rcu: reset-controller@e0000000 {
++			compatible = "intel,rcu-lgm";
++			reg = <0xe0000000 0x20000>;
++			#reset-cells = <2>;
++			intel,global-reset = <0x10 30>;
++		};
++
++		cgu: clock-controller@e0200000 {
++			compatible = "intel,cgu-lgm";
++			reg = <0xe0200000 0x33c>;
++			#clock-cells = <1>;
++		};
++
++		asc0: serial@e0a00000 {
++			compatible = "intel,lgm-asc";
++			reg = <0xe0a00000 0x1000>;
++			clocks = <&cgu LGM_CLK_NOC4>, <&cgu LGM_GCLK_ASC0>;
++			clock-names = "freq", "asc";
++			interrupts = <128 1>;
++
++			status = "disabled";
++		};
++
++		ioapic: interrupt-controller@fec00000 {
++			compatible = "intel,lgm-ioapic", "intel,ce4100-ioapic";
++			reg = <0xfec00000 0x1000>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++		};
++
++		hpet: timer@fed00000 {
++			compatible = "intel,lgm-hpet", "intel,ce4100-hpet";
++			reg = <0xfed00000 0x400>;
++		};
++
++		lapic: interrupt-controller@fee00000 {
++			compatible = "intel,lgm-lapic", "intel,ce4100-lapic";
++			reg = <0xfee00000 0x1000>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
++			intel,virtual-wire-mode;
++		};
++	};
++};
+diff --git a/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts b/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
+new file mode 100644
+index 0000000000000..fe22a8d230d20
+--- /dev/null
++++ b/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
++ */
++
++/dts-v1/;
++
++#include "mxl25641.dtsi"
++
++/ {
++	model = "MaxLinear MxL25641-HDK-6";
++	compatible = "maxlinear,mxl25641-hdk-6", "maxlinear,mxl25641",
++		     "intel,lgm";
++
++	aliases {
++		serial0 = &asc0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++};
++
++&asc0 {
++	status = "okay";
++};
+diff --git a/arch/x86/boot/dts/maxlinear/mxl25641.dtsi b/arch/x86/boot/dts/maxlinear/mxl25641.dtsi
+new file mode 100644
+index 0000000000000..fb0c7ceb06ce7
+--- /dev/null
++++ b/arch/x86/boot/dts/maxlinear/mxl25641.dtsi
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
++ */
++
++#include "lightning-mountain.dtsi"
++
++/ {
++	cpus {
++		/delete-node/ cpu@8;
++		/delete-node/ cpu@a;
++	};
++};
 -- 
 2.56.1
