@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656091;
-	b=e5bE+7AhJJvm+az903HyKe2MNlCKeXlFtFDwrwJ0Zge92DF5y1aacpjoEyYJuoG7Rj3G
-	 KOZ6Tau5nMq+QpO9KOIiN3CScYl5h8YEJcn7Tl/9hubMKoIJCKAyAQHaxVDDZaFme5SXO
-	 yig+nEn/73aiM9LcruS832iWlqUyw6CZCNuhL5u7H1utTLkSaD2w/SS0Los8YwJv06ARf
-	 lxWCOvalhjsXS38kiIIISuxOq+iPamsc4IP/umuXllOdg8kyQsIZ7V04FfxiaBOFBu7+H
-	 LouQApFwLzBD9WkG1KObFahU64jYK9fSZaPeeT7vDuYqqo1kEA/TI+DUY5UIREXAQqw==
+	t=1797656243;
+	b=coS2bkwXgqQhLaEKX7u0n9MMfvj+oMWP16zo32G9v8DxZX8TVB3PKO9QY5kTRQwvhkOI
+	 uA6vIxLaUUpORq4vWvj/IrW5y3G7XseoEoLYAp6/dlcHbuypVf3TteVwewE9jgauq89Xj
+	 Vs0jYZ5L4SQNP0wIqy96xWqr1yv0P8XRF0e2fBoZ59raMDImIlDUa07O2SYUA0cHp5jir
+	 ZWtVDW4Shc8A/vEAwFFqk4vUPlJib5QOKWmYSkUBOnYC6jwCg1aRJjYnc+ad74AxVVapI
+	 tGHR4JlFp8ZLHDqXYwmNt7geNeFWCzDqlOtSBKx9cFvEkMVfOriy7RinPl6FMm8aGSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656243;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+jL7BTzAkdbZgORP+xrlF9fcndjBBjwlvTSuKpoSBIY=;
-	b=OS302aG+TNGuK72zkmDJO8JEPVlYDe5GJ/TI9JmwHlooLTzJKDsSlfTEncN1sJMzRoqD
-	 zEjgGvY9PsR99RvxqDCcMNzm/mXTXJjczq71gQLab+9nYxB5BPRAODfOu914SQsgE4iTn
-	 T9nycImOxbPzHLN3SCl4mOmWDvoxq9uFkfWw2glDqFi7iX9eUma7of3z7K+sgYHR44quM
-	 004j+iVMJ+kWfPjQdkOip08hgCfD2ZjWcssKtJZB5weE3WwJTpjhAWvmGSWW7u2OB0VOW
-	 fpZ/SSw5Q3xoBw7hl5aXUlSQvsnJkfkaUussMeTuQVsOb9phFCBg/hnzDxpD0qy6Bgg==
+	bh=A3AGTbitrcJW8pr0Z6EajAGvMXJ1uWbFDL9JNTjpDl8=;
+	b=Y6Pod03BkRiTG2RAaKzU/+RBSGBUrXTAZ20CcnFlejeFoB9jG6ZQwM5A4Xx7UfN8I08f
+	 0QVwocmZ9ZAjnjfQ9kH2/1opyy/8JKWkEAYnJ4MhR+rh82HDy1nBsZ/i+GUpAU3iv2IXq
+	 iw0/fCOfYVAv9K1g5m8xVQyUI0vbUyQbiviA19pMg6/wahnLsIN+tkCWdu51MTWEuqtyN
+	 K+TOev8r1C+sBV3z4KCunhlLpHcTIg+IQ3ZEEjhAGnYAF5Xj7YgtmyZYfjafowUpVoINO
+	 2H7wNHUwdlLJlHSm27hDKichYp+J3AE+SHCLQ/pDVID+O6E5RzhxgpZAeWdmqpXWbzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+k04MYV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/j8fLcR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7847E606A332;
-	Sat, 19 Dec 2026 04:54:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C39606A32D;
+	Sat, 19 Dec 2026 04:57:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+k04MYV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C856A1F000DE;
-	Sat, 19 Dec 2026 04:54:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/j8fLcR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 716AD1F000D9;
+	Sat, 19 Dec 2026 04:57:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797656091;
-	bh=+jL7BTzAkdbZgORP+xrlF9fcndjBBjwlvTSuKpoSBIY=;
+	s=k20260515; t=1797656242;
+	bh=A3AGTbitrcJW8pr0Z6EajAGvMXJ1uWbFDL9JNTjpDl8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l+k04MYVYRFTyTzeUnYAVSva3MZmkdttEBVozEXfm7T4Gr2hmTvrq0aw3Zkqr4Dzc
-	 YT0mrRd7Km+kXS6ZRj681rAF1HxTGTVfaHdTzW1jf3RLkFiJvHhtANHHZDB5XcnUUt
-	 scIee2jE/GlXyjKWr02mZvQTTSNwIm/VmjI7hKLv+TS1iE/Vj6JzUBZ53ku7c2SMVf
-	 RZs5CyTA2+5P8Ng+KD6WebHDoR6181AnFZAQaTTL13bt3yq8ZT3AT9lOAL95i/whcv
-	 +i/egAwjlPTlTH/dbknUHlQSN0G/UqGl3g+O+aNIVcXttEOZT0uZ/BcSMJK7GP2AHZ
-	 1zzWTt4DJg7kw==
-Message-ID: <sashiko-outbox-279022@kernel.org>
+	b=Z/j8fLcRSr7eLWF0QJItA/K7vj44Vp5uHSOcHMoout4pK7Kzlg9eEaGXdyknclenl
+	 N6Voxo5PJgKQMU2vXyrPvTVSqOAbT4dOnu4EmqzjuPFiGrx59nRtC5rK1UVPSfsTo/
+	 YA3biP3q/tE6tcBVOdOY8LyJuixGcfYGzVsi8eLtsbFIcMMdO75H890s4UAZHMwHfw
+	 k4oynLN/HcFSgLOhCYZnC7wG4SS0M9eCb91c3IiqQrKis1DN9eXt5D5ArC23OHy2B2
+	 Y0WHhWowa/TgxzAYrMNVrmsJhNqY/hhaYqG+ZzgX22wH9QREvpkBCloHgPuyslZ44N
+	 iZJ0qBxENxrKw==
+Message-ID: <sashiko-outbox-279024@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 05/15] serial: 8250: serialize live RS-485 changes
- with transmission
+Subject: Re: [PATCH v18 09/15] serial: 8250_omap: serialize RX DMA
+ completion and flushing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261218-submit-serial-8250-dma-cancel-v1-v18-5-02f62c3f636f@gmail.com>
+In-Reply-To: <20261218-submit-serial-8250-dma-cancel-v1-v18-9-02f62c3f636f@gmail.com>
 References: <20261218-submit-serial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com>
- <20261218-submit-serial-8250-dma-cancel-v1-v18-5-02f62c3f636f@gmail.com>
+ <20261218-submit-serial-8250-dma-cancel-v1-v18-9-02f62c3f636f@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,151 +61,148 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 04:54:50 +0000
+Date: Sat, 19 Dec 2026 04:57:22 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] serial: 8250: stale RS-485 GPIOs and state persist across
-  unbind and reuse
-- [Medium] serial: core: sleeping RS-485 GPIO writes race active console
-  on resume/open
-- [Medium] serial: 8250_omap: unclocked MMIO on RS-485 retry in
-  uart_port_startup()
+- [Medium] serial: 8250_omap: missing EFR2/IIR clear before unmasking RX
+  on suspend
+- [Medium] serial: 8250_omap: IRQ can rearm RX DMA or set active during
+  runtime suspend
+- [Low] serial: 8250_omap: lost rx_throttled state on console resume in
+  startup
 --
 
-commit 139bf8b7b2c88816185f5760544ad5b5d284d760
+commit 819af145d754c1fa114b9f3cff2d5fbb9e8afa71
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: 8250: serialize live RS-485 changes with transmission
+serial: 8250_omap: serialize RX DMA completion and flushing
 
-This commit rejects live RS-485 configuration changes on 8250 ports while
-TX, DMA, or direction timers are active, defers RS-485 GPIO updates until
-after driver validation, and retries failed GPIO setup on open or resume.
+This commit replaces the private rx_dma_lock in 8250_omap with the port
+lock across RX DMA completion, submission, and runtime suspend flushes,
+adding a delayed autosuspend retry when the lock is contended.  It also
+tracks RX stop and throttle state separately across startup, shutdown,
+overrun backoff, and RS-485 turnaround.
 
-[ ... ]
-
-> diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/825=
-0/8250_core.c
-> index cb99e542c3d7a..1f983729d64cc 100644
-> --- a/drivers/tty/serial/8250/8250_core.c
-> +++ b/drivers/tty/serial/8250/8250_core.c
-
-[ ... ]
-
-> @@ -781,6 +791,9 @@ static int __serial8250_register_8250_port(struct uar=
-t_8250_port *uart,
->  	uart->port.rs485_config	=3D up->port.rs485_config;
->  	uart->port.rs485_supported =3D up->port.rs485_supported;
->  	uart->port.rs485	=3D up->port.rs485;
-> +	uart->port.rs485_configuring =3D false;
-> +	uart->port.rs485_gpio_failed =3D false;
-> +	uart->port.rs485_gpio_flags =3D 0;
->  	uart->rs485_start_tx	=3D up->rs485_start_tx;
->  	uart->rs485_stop_tx	=3D up->rs485_stop_tx;
->  	uart->lsr_save_mask	=3D up->lsr_save_mask;
-
-[Severity: Medium]
-Can stale rs485_term_gpio and rs485_rx_during_tx_gpio pointers survive
-slot reuse here?
-
-When a firmware-node 8250 port with RS-485 GPIOs is unbound or fails probe
-after uart_get_rs485_mode(), devres releases its GPIO descriptors, but the
-pointers remain in serial8250_ports[].  If a port without a firmware node
-later reuses the slot, uart_get_rs485_mode() returns 0 early without
-clearing them, serial8250_apply_quirks() sets UPQ_RS485_GPIO_AFTER_CONFIG,
-and uart_set_rs485_config() dereferences the released descriptors in
-gpiod_cansleep() and gpiod_set_value*(), risking a use-after-free if the
-GPIO controller is removed.
-
-serial8250_unregister_port() also leaves rs485_term_gpio,
-rs485_rx_during_tx_gpio, rs485_configuring, rs485_gpio_failed,
-rs485_gpio_flags, and the RS-485 callbacks set when re-adding a fallback
-ISA port.
+> diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/825=
+0/8250_omap.c
+> index 3039773b1b30a..dbbba5af69f80 100644
+> --- a/drivers/tty/serial/8250/8250_omap.c
+> +++ b/drivers/tty/serial/8250/8250_omap.c
 
 [ ... ]
 
-> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
-_core.c
-> index a242c01b35dfd..a2f9e27ea4ac3 100644
-> --- a/drivers/tty/serial/serial_core.c
-> +++ b/drivers/tty/serial/serial_core.c
-
-[ ... ]
-
-> @@ -320,6 +321,16 @@ static int uart_port_startup(struct tty_struct *tty,=
- struct uart_state *state,
->  	 */
->  	uart_change_pm(state, UART_PM_STATE_ON);
+> @@ -749,11 +777,21 @@ static int omap_8250_startup(struct uart_port *port)
+>  		up->dma =3D NULL;
+>  	}
 > =20
-> +	/* Retry a failed initial pin setup before enabling the port. */
-> +	if (uport->rs485_gpio_failed) {
-> +		retval =3D uart_rs485_config(uport);
-> +		if (retval) {
-> +			if (!uart_console(uport))
-> +				uart_change_pm(state, UART_PM_STATE_OFF);
-> +			return retval;
-> +		}
-> +	}
-> +
->  	retval =3D uart_alloc_xmit_buf(&state->port);
->  	if (retval)
->  		return retval;
+> -	/* Synchronize UART_IER access against the console. */
+> +	/* Hangup can clear TTY_THROTTLED without calling unthrottle(). */
+> +	tty =3D tty_port_tty_get(&port->state->port);
+>  	scoped_guard(uart_port_lock_irq, port) {
+> -		up->ier =3D UART_IER_RLSI | UART_IER_RDI;
+> +		up->rx_stopped =3D false;
+> +		up->rx_throttled =3D tty && tty_throttled(tty) &&
+> +			((C_CRTSCTS(tty) && (port->status & UPSTAT_AUTORTS)) ||
+> +			 (I_IXOFF(tty) && (port->status & UPSTAT_AUTOXOFF)));
+> +		if (up->rx_throttled)
+> +			port->status |=3D UPSTAT_SYNC_FIFO;
+> +		else
+> +			port->status &=3D ~UPSTAT_SYNC_FIFO;
+> +		up->ier =3D omap_8250_rx_blocked(up) ? 0 : UART_IER_RLSI | UART_IER_RD=
+I;
+>  		serial_out(up, UART_IER, up->ier);
+>  	}
+> +	tty_kref_put(tty);
 
-[Severity: Medium]
-Can this uart_rs485_config() retry perform unclocked MMIO on 8250_omap?
+[Severity: Low]
+Can omap_8250_startup() lose the RX throttle state when a console UART
+resumes from system suspend?
 
-omap_8250_pm() drops its runtime PM reference via
-pm_runtime_put_autosuspend() before returning, so the UART can
-runtime-suspend while uart_rs485_config() sleeps updating an expander GPIO
-in uart_set_rs485_gpios().  uart_rs485_config() then calls
-omap8250_rs485_config() and serial8250_em485_stop_tx(), accessing
-UART_OMAP_MDR3 and UART_MCR with clocks gated, which causes an external
-abort on OMAP/K3 hardware.
+For a registered console UART, uart_resume_port() calls set_termios()
+with the console termios before ops->startup(), and only restores the
+tty's termios via uart_change_line_settings() afterward.  Because
+omap_8250_set_termios_atomic() clears UPSTAT_AUTORTS and
+UPSTAT_AUTOXOFF, both flags are cleared when omap_8250_startup() checks
+port->status unless the console itself enabled hardware flow control.
+
+If the tty was open with CRTSCTS or IXOFF and throttled before suspend,
+up->rx_throttled evaluates to false and UART_IER_RLSI | UART_IER_RDI
+are unmasked, allowing FIFO reads to drop bytes into a full flip buffer
+until the next unthrottle and throttle cycle.
 
 [ ... ]
 
-> @@ -2526,7 +2616,16 @@ int uart_resume_port(struct uart_driver *drv, stru=
-ct uart_port *uport)
->  			if (ret =3D=3D 0) {
->  				if (tty)
->  					uart_change_line_settings(tty, state, NULL);
-> -				uart_rs485_config(uport);
-> +				ret =3D uart_rs485_config(uport);
-> +				if (ret && (uport->quirks & UPQ_RS485_GPIO_AFTER_CONFIG)) {
-> +					/* Pair the successful startup with a shutdown. */
-> +					tty_port_set_initialized(port, true);
-> +					uart_shutdown(tty, state);
-> +					/* The console has already resumed independently. */
-> +					if (!uart_console(uport))
-> +						uart_change_pm(state, UART_PM_STATE_OFF);
-> +					return ret;
-> +				}
->  				scoped_guard(uart_port_lock_irq, uport) {
->  					if (!(uport->rs485.flags & SER_RS485_ENABLED))
->  						ops->set_mctrl(uport, uport->mctrl);
+> @@ -1800,9 +1836,20 @@ static int omap8250_runtime_suspend(struct device =
+*dev)
+>  		}
+>  	}
+> =20
+> -	if (up && up->dma && up->dma->rxchan)
+> +	if (flush_rx && up->dma->rx_running) {
+>  		omap_8250_rx_dma_flush(up);
+> +		/* The flush consumed the completion that would unmask RX. */
+> +		omap_8250_enable_rx(up);
+> +	}
 
 [Severity: Medium]
-Can sleeping RS-485 GPIO updates in uart_rs485_config() race with an
-active console here?
+Should UART_IIR be read and UART_OMAP_EFR2 cleared before calling
+omap_8250_enable_rx() on UART_HAS_EFR2 ports?
 
-uart_set_rs485_config() rejects sleeping GPIO writes on consoles because
-serial8250_console_write() bypasses start_tx() and rs485_configuring.
-Here, uart_resume_port() calls console_resume() before uart_rs485_config()
-writes the GPIOs without console synchronization:
+On AM654/K3, am654_8250_handle_rx_dma() sets UART_OMAP_EFR2_TIMEOUT_BEHAVE
+when arming RX DMA and clears UART_OMAP_EFR2 to 0x0 after reading UART_IIR
+before unmasking RX.  That is why omap_8250_rx_dma_flush() skips
+omap_8250_enable_rx() when UART_HAS_EFR2 is set.
 
-CPU0                                 CPU1
-uart_resume_port()
-  console_resume(uport->cons)
-  uart_rs485_config(uport)
-    gpiod_set_value_cansleep(...)    serial8250_console_write()
-                                       transmits on bus  <-- races GPIO
+AM654 does not soft-reset on runtime suspend and omap8250_restore_regs()
+never writes UART_OMAP_EFR2.  Unmasking RX here leaves timeout behavior
+armed with dma->rx_running cleared, causing spurious periodic RX timeout
+interrupts on an empty FIFO and defeating autosuspend.
 
-If uart_rs485_config() fails, this path shuts down the tty port but leaves
-the console active and transmitting with the failed pin state, which can
-corrupt RS-485 framing or termination state.  The uart_port_startup() retry
-has the same race when uart_configure_port() registers the console after
-an initial uart_rs485_config() failure.
+> +out_unlock:
+> +	if (flush_rx)
+> +		uart_port_unlock_irqrestore(&up->port, flags);
+> +	if (ret) {
+> +		dev_err(dev, "timed out waiting for reset done\n");
+> +		return ret;
+> +	}
+> =20
+> +	cancel_delayed_work(&priv->suspend_retry_work);
+>  	priv->latency =3D PM_QOS_CPU_LATENCY_DEFAULT_VALUE;
+>  	schedule_work(&priv->qos_work);
+>  	atomic_set(&priv->active, 0);
+
+[Severity: Medium]
+Can omap8250_irq() rearm RX DMA after uart_port_unlock_irqrestore() while
+runtime suspend is still completing?
+
+On SoCs without UART_ERRATA_CLOCK_DISABLE (such as AM654/K3 and OMAP2/3),
+RX interrupts are unmasked before unlocking up->port.lock:
+
+CPU0                                CPU1
+omap8250_runtime_suspend()
+  omap_8250_rx_dma_flush()
+  omap_8250_enable_rx()
+  uart_port_unlock_irqrestore()
+                                    omap8250_irq()
+                                      pm_runtime_get_noresume()
+                                      omap_8250_dma_handle_irq()
+                                        omap_8250_rx_dma()  <-- rearms DMA
+                                      pm_runtime_put()
+  atomic_set(&priv->active, 0)
+  return 0
+rpm_suspend() -> RPM_SUSPENDED      <-- clocks gated with RX DMA active
+
+Neither pm_runtime_get_noresume() nor pm_runtime_put() sets
+dev->power.deferred_resume, so rpm_suspend() still finishes suspending
+the device.  The later RX DMA callback then accesses UART registers while
+clocks are gated and without a runtime PM reference.
+
+If omap8250_irq() fires after atomic_set(&priv->active, 0) instead, it
+sets priv->active to 1 before suspend completes, causing the next
+omap8250_runtime_resume() to return early and skip omap8250_restore_regs()
+and RX DMA restart.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-submit-ser=
-ial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com?part=3D5
+ial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com?part=3D9
