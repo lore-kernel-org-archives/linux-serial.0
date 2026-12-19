@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656033;
-	b=SGZRBTPvhGYsG48uv77pmJSgStaksr5YeBD2pevc+ggxYYoBN9qJvte0FlH5xQGlaDiZ
-	 m4Yw2JUhohwI/nXeRBuPml/1DhI+Ukx0j5FQZ2PEcO6li+uaf45cz7qtfewjEn9rO3fP0
-	 yacZrX8WNozgnlRRJz9LK/z0gelLtcb84osxsNW/wRYouian4XPAh6YXsJQZOef/QZBhe
-	 jAUaShIRZIze9OacY8zGORSzPSmm4qT21BnbFSajC4KOHejvNa+FYpTqPyeMy9SJaJprU
-	 8ESbbBrL10GPLy2ue2bRqq55R+aoMoS7sGe73BZ+/1jcN3mn7DOMB3kKypvCxhnt3rQ==
+	t=1797656091;
+	b=e5bE+7AhJJvm+az903HyKe2MNlCKeXlFtFDwrwJ0Zge92DF5y1aacpjoEyYJuoG7Rj3G
+	 KOZ6Tau5nMq+QpO9KOIiN3CScYl5h8YEJcn7Tl/9hubMKoIJCKAyAQHaxVDDZaFme5SXO
+	 yig+nEn/73aiM9LcruS832iWlqUyw6CZCNuhL5u7H1utTLkSaD2w/SS0Los8YwJv06ARf
+	 lxWCOvalhjsXS38kiIIISuxOq+iPamsc4IP/umuXllOdg8kyQsIZ7V04FfxiaBOFBu7+H
+	 LouQApFwLzBD9WkG1KObFahU64jYK9fSZaPeeT7vDuYqqo1kEA/TI+DUY5UIREXAQqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656091;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9Y5bKkZNedMBQUtl3wwWPPLXtS1PmUacjl036syAxtw=;
-	b=EHLol/bfZJjUoVsY9fNzYMXYGk8rfg1/Z2sirnAfrmSnH7uEE9UMEQuj2vpUZZ1rz1LU
-	 i4wnJQXGt3xMSaVtenygaUDAZPKd9kGkOmAlgtkLlWGybnHbtc+B3Y2IkKwcBEldeUrMz
-	 n+JZjP6G33gjyiJRUR3WfJ1QN8aZ17IGQkFRO6a95noPDB5HnT7k5FwxZEUPpvXKuqFij
-	 iNNgyHWtzkpI49OJZ64J2zY3aPSAyLLJmZrAfsO4sNPSDF/y8NLU2RYX7n+PKP+EdbV98
-	 HHcHWsRBCwkAy7fHgYMq4MxFsBv/Q0tIN87imyDfh4ErXcm37V0rz21RMtsVgeSEYuw==
+	bh=+jL7BTzAkdbZgORP+xrlF9fcndjBBjwlvTSuKpoSBIY=;
+	b=OS302aG+TNGuK72zkmDJO8JEPVlYDe5GJ/TI9JmwHlooLTzJKDsSlfTEncN1sJMzRoqD
+	 zEjgGvY9PsR99RvxqDCcMNzm/mXTXJjczq71gQLab+9nYxB5BPRAODfOu914SQsgE4iTn
+	 T9nycImOxbPzHLN3SCl4mOmWDvoxq9uFkfWw2glDqFi7iX9eUma7of3z7K+sgYHR44quM
+	 004j+iVMJ+kWfPjQdkOip08hgCfD2ZjWcssKtJZB5weE3WwJTpjhAWvmGSWW7u2OB0VOW
+	 fpZ/SSw5Q3xoBw7hl5aXUlSQvsnJkfkaUussMeTuQVsOb9phFCBg/hnzDxpD0qy6Bgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRRRqMF+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+k04MYV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE88E606A32D;
-	Sat, 19 Dec 2026 04:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7847E606A332;
+	Sat, 19 Dec 2026 04:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRRRqMF+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF951F000D9;
-	Sat, 19 Dec 2026 04:53:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+k04MYV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C856A1F000DE;
+	Sat, 19 Dec 2026 04:54:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797656033;
-	bh=9Y5bKkZNedMBQUtl3wwWPPLXtS1PmUacjl036syAxtw=;
+	s=k20260515; t=1797656091;
+	bh=+jL7BTzAkdbZgORP+xrlF9fcndjBBjwlvTSuKpoSBIY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dRRRqMF+KUNXsOZ5G5EYcVDeG5qFF26T+t8Htla8z3Itmd1j1TWRXqoMkOwD3MaEM
-	 0Jngxf/1mOsKopGTeUQ+IL7DXIA3BAcTastv49TZ6yIKSegPuok91X8XoKxDOsmXHR
-	 D4+z70LEHxtnoywLmyA4S8Fu9shd/TlsImZE4n2/ZrQJkDmB/aqYze/E6uKSSNNcur
-	 WH1ayP0EY1Ec2RAi5z3JsJpJEn8llEwLKvLPz4p4Fi2A9+ITBEZFCdiqdWwmK1BgOv
-	 B7gM4vTFdX4EQe8OLu3zCS33ltcpuEmwZ6Ps2+vDOB++AFKiBJNttUKfjU4qYAzgrs
-	 lHB28+jBgf2Vg==
-Message-ID: <sashiko-outbox-279020@kernel.org>
+	b=l+k04MYVYRFTyTzeUnYAVSva3MZmkdttEBVozEXfm7T4Gr2hmTvrq0aw3Zkqr4Dzc
+	 YT0mrRd7Km+kXS6ZRj681rAF1HxTGTVfaHdTzW1jf3RLkFiJvHhtANHHZDB5XcnUUt
+	 scIee2jE/GlXyjKWr02mZvQTTSNwIm/VmjI7hKLv+TS1iE/Vj6JzUBZ53ku7c2SMVf
+	 RZs5CyTA2+5P8Ng+KD6WebHDoR6181AnFZAQaTTL13bt3yq8ZT3AT9lOAL95i/whcv
+	 +i/egAwjlPTlTH/dbknUHlQSN0G/UqGl3g+O+aNIVcXttEOZT0uZ/BcSMJK7GP2AHZ
+	 1zzWTt4DJg7kw==
+Message-ID: <sashiko-outbox-279022@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 02/15] serial: 8250_mtk: keep the APDMA receive ring
- private
+Subject: Re: [PATCH v18 05/15] serial: 8250: serialize live RS-485 changes
+ with transmission
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org, imx@lists.linux.dev, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261218-submit-serial-8250-dma-cancel-v1-v18-2-02f62c3f636f@gmail.com>
+In-Reply-To: <20261218-submit-serial-8250-dma-cancel-v1-v18-5-02f62c3f636f@gmail.com>
 References: <20261218-submit-serial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com>
- <20261218-submit-serial-8250-dma-cancel-v1-v18-2-02f62c3f636f@gmail.com>
+ <20261218-submit-serial-8250-dma-cancel-v1-v18-5-02f62c3f636f@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,188 +61,151 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 04:53:53 +0000
+Date: Sat, 19 Dec 2026 04:54:50 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] serial: 8250_mtk: hardirq storm and tasklet starvation when
-  APDMA ring stops
-- [Medium] serial: 8250_mtk: APDMA RX remains active and delivers data
-  after stop_rx()
-- [Medium] serial: 8250_mtk: mtk8250_needs_pio() needlessly disables RX
-  DMA for IGNPAR
-- [Medium] serial: 8250_mtk: mtk8250_rx_mode() switches to PIO without
-  quiescing APDMA
+- [Medium] serial: 8250: stale RS-485 GPIOs and state persist across
+  unbind and reuse
+- [Medium] serial: core: sleeping RS-485 GPIO writes race active console
+  on resume/open
+- [Medium] serial: 8250_omap: unclocked MMIO on RS-485 retry in
+  uart_port_startup()
 --
 
-commit 4b1f7ebd6e031f2e752912b6fb8fa0351aca4371
+commit 139bf8b7b2c88816185f5760544ad5b5d284d760
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: 8250_mtk: keep the APDMA receive ring private
+serial: 8250: serialize live RS-485 changes with transmission
 
-This commit keeps the MediaTek APDMA receive ring private to 8250_mtk by
-adding a use_rx_pio() hook to prevent generic 8250 RX DMA from taking over
-the channel, handling PIO fallback and mode switching, realigning the TX
-FIFO at startup, and tracking explicit stop_rx() requests.
-
-> diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250=
-/8250_mtk.c
-> index 3b6444f422214..3913fb11959e7 100644
-> --- a/drivers/tty/serial/8250/8250_mtk.c
-> +++ b/drivers/tty/serial/8250/8250_mtk.c
+This commit rejects live RS-485 configuration changes on 8250 ports while
+TX, DMA, or direction timers are active, defers RS-485 GPIO updates until
+after driver validation, and retries failed GPIO setup on open or resume.
 
 [ ... ]
 
-> @@ -91,122 +97,308 @@ enum {
+> diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/825=
+0/8250_core.c
+> index cb99e542c3d7a..1f983729d64cc 100644
+> --- a/drivers/tty/serial/8250/8250_core.c
+> +++ b/drivers/tty/serial/8250/8250_core.c
 
 [ ... ]
 
-> +static void mtk8250_dma_rx_complete(void *param)
-> +{
-> +	struct uart_8250_port *up =3D param;
-> +	struct uart_8250_dma *dma =3D up->dma;
-> +	struct mtk8250_data *data =3D up->port.private_data;
-> +
-> +	guard(uart_port_lock_check_sysrq_irqsave)(&up->port);
-> =20
-> -	uart_port_unlock_irqrestore(&up->port, flags);
-> +	if (data->rx_status =3D=3D DMA_RX_SHUTDOWN)
-> +		return;
-> +	if (data->rx_status =3D=3D DMA_RX_RUNNING)
-> +		mtk8250_rx_status(up);
-> +	mtk8250_rx_drain(up);
-> +	dma->rx_cookie =3D 0;
-> +	if (data->rx_status =3D=3D DMA_RX_RUNNING)
-> +		mtk8250_rx_dma(up);
->  }
+> @@ -781,6 +791,9 @@ static int __serial8250_register_8250_port(struct uar=
+t_8250_port *uart,
+>  	uart->port.rs485_config	=3D up->port.rs485_config;
+>  	uart->port.rs485_supported =3D up->port.rs485_supported;
+>  	uart->port.rs485	=3D up->port.rs485;
+> +	uart->port.rs485_configuring =3D false;
+> +	uart->port.rs485_gpio_failed =3D false;
+> +	uart->port.rs485_gpio_flags =3D 0;
+>  	uart->rs485_start_tx	=3D up->rs485_start_tx;
+>  	uart->rs485_stop_tx	=3D up->rs485_stop_tx;
+>  	uart->lsr_save_mask	=3D up->lsr_save_mask;
 
 [Severity: Medium]
-Can mtk8250_dma_rx_complete() still deliver RX data and breaks after
-serial8250_stop_rx() has been called?
+Can stale rs485_term_gpio and rs485_rx_during_tx_gpio pointers survive
+slot reuse here?
 
-serial8250_stop_rx() sets up->rx_stopped and masks UART_IER, but leaves
-MTK_UART_DMA_EN_RX enabled, so APDMA continues pulling bytes from the FIFO.
-During uart_suspend_port(), ops->stop_rx() runs before a TX-empty poll that
-can sleep up to 30ms prior to mtk8250_shutdown() setting DMA_RX_SHUTDOWN.
+When a firmware-node 8250 port with RS-485 GPIOs is unbound or fails probe
+after uart_get_rs485_mode(), devres releases its GPIO descriptors, but the
+pointers remain in serial8250_ports[].  If a port without a firmware node
+later reuses the slot, uart_get_rs485_mode() returns 0 early without
+clearing them, serial8250_apply_quirks() sets UPQ_RS485_GPIO_AFTER_CONFIG,
+and uart_set_rs485_config() dereferences the released descriptors in
+gpiod_cansleep() and gpiod_set_value*(), risking a use-after-free if the
+GPIO controller is removed.
 
-Because mtk8250_dma_rx_complete() only checks DMA_RX_SHUTDOWN, it still
-runs mtk8250_rx_status() and mtk8250_rx_drain() during that window,
-pushing bytes and break/SAK events after reception was stopped.  Checking
-up->rx_stopped here (and clearing MTK_UART_DMA_EN_RX on stop_rx) would
-prevent delivery once RX is stopped.
+serial8250_unregister_port() also leaves rs485_term_gpio,
+rs485_rx_during_tx_gpio, rs485_configuring, rs485_gpio_failed,
+rs485_gpio_flags, and the RS-485 callbacks set when re-adding a fallback
+ISA port.
 
 [ ... ]
 
-> +static bool mtk8250_use_rx_pio(struct uart_8250_port *up)
->  {
-> -	struct uart_8250_dma *dma =3D up->dma;
->  	struct mtk8250_data *data =3D up->port.private_data;
-> -	int lcr =3D serial_in(up, UART_LCR);
+> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
+_core.c
+> index a242c01b35dfd..a2f9e27ea4ac3 100644
+> --- a/drivers/tty/serial/serial_core.c
+> +++ b/drivers/tty/serial/serial_core.c
+
+[ ... ]
+
+> @@ -320,6 +321,16 @@ static int uart_port_startup(struct tty_struct *tty,=
+ struct uart_state *state,
+>  	 */
+>  	uart_change_pm(state, UART_PM_STATE_ON);
 > =20
-> -	if (data->rx_status !=3D DMA_RX_START)
-> +	/* A failed rearm does not switch the UART to PIO. */
-> +	lockdep_assert_held_once(&up->port.lock);
-> +	if (up->rx_stopped)
-> +		return false;
-> +	if (data->rx_status =3D=3D DMA_RX_RUNNING)
-> +		mtk8250_rx_status(up);
-> +
-> +	return data->rx_status =3D=3D DMA_RX_START || data->rx_status =3D=3D DM=
-A_RX_PIO;
-> +}
-
-[Severity: High]
-Can returning false here while UART_IER_RDI remains unmasked cause an
-infinite hardirq storm that starves the APDMA completion tasklet?
-
-On every normal APDMA completion, mtk_uart_apdma_rx_handler() clears
-VFF_EN in hardirq and defers mtk8250_dma_rx_complete() (which rearms
-APDMA) to TASKLET_SOFTIRQ via vchan_cookie_complete().  While VFF_EN is
-clear, incoming bytes stay in the UART FIFO and assert the level-triggered
-UART RX interrupt:
-
-<hardirq: APDMA>
-  mtk_uart_apdma_rx_handler()
-    mtk_uart_apdma_write(c, VFF_EN, VFF_EN_CLR_B)
-    vchan_cookie_complete()
-      tasklet_schedule(&vc->task)  /* deferred to softirq */
-<hardirq: UART>
-  serial8250_handle_irq_locked()
-    handle_rx_dma() -> mtk8250_use_rx_pio()  /* returns false */
-    return IRQ_HANDLED  <-- RDI still asserted, loops forever
-
-Because mtk8250_rx_dma() only masks UART_IER_RDI on the retry failure path
-and mtk8250_use_rx_pio() neither reads UART_RX nor masks UART_IER_RDI in
-DMA_RX_RUNNING, the UART hardirq re-enters continuously and starves
-vchan_complete() on the same CPU, locking up the CPU.
-
-> +static bool mtk8250_needs_pio(struct uart_port *port, const struct kterm=
-ios *termios)
-> +{
-> +	return uart_console(port) || !(termios->c_cflag & CREAD) ||
-> +	       (termios->c_iflag & (IGNBRK | BRKINT | PARMRK | INPCK | IGNPAR));
-> +}
-
-[Severity: Medium]
-Does checking IGNPAR here needlessly disable APDMA RX offload when IGNPAR
-has no per-byte effect?
-
-In serial8250_set_errors_and_ignores(), UART_LSR_PE and UART_LSR_FE are
-only added to port->read_status_mask when INPCK is set, and UART_LSR_OE is
-only added to port->ignore_status_mask when both IGNBRK and IGNPAR are set.
-Because serial8250_read_char() masks lsr with port->read_status_mask before
-uart_insert_char(), IGNPAR alone is a no-op even in PIO mode, while every
-combination where IGNPAR matters is already matched by INPCK or IGNBRK.
-
-As a result, any workload configuring c_iflag =3D IGNPAR silently falls back
-from 32 KiB APDMA RX rings to per-FIFO-trigger PIO interrupts, raising RX
-IRQ rates dramatically and risking overruns at high baud rates.
-
-> +static void mtk8250_rx_mode(struct uart_8250_port *up, bool pio)
-> +{
-> +	struct mtk8250_data *data =3D up->port.private_data;
-> +
-> +	lockdep_assert_held_once(&up->port.lock);
-> +	if (!up->dma || !up->dma->rxchan || data->rx_status =3D=3D DMA_RX_SHUTD=
-OWN)
->  		return;
-> =20
-> +	if (pio) {
-> +		if (data->rx_status =3D=3D DMA_RX_RUNNING) {
-> +			/*
-> +			 * Gate requests before sampling the ring. Bytes can
-> +			 * precede the DMA IRQ and must precede any RBR reads.
-> +			 */
-> +			serial_out(up, MTK_UART_DMA_EN, MTK_UART_DMA_EN_TX);
-> +			serial_in(up, MTK_UART_DMA_EN);
-> +			mtk8250_rx_status(up);
-> +			if (up->dma->rx_cookie)
-> +				mtk8250_rx_drain(up);
+> +	/* Retry a failed initial pin setup before enabling the port. */
+> +	if (uport->rs485_gpio_failed) {
+> +		retval =3D uart_rs485_config(uport);
+> +		if (retval) {
+> +			if (!uart_console(uport))
+> +				uart_change_pm(state, UART_PM_STATE_OFF);
+> +			return retval;
 > +		}
-> +		data->rx_status =3D DMA_RX_PIO;
-> +		mtk8250_restore_rx_irq(up);
-> +	} else if (data->rx_status =3D=3D DMA_RX_PIO) {
-> +		data->rx_status =3D DMA_RX_START;
-> +		mtk8250_rx_dma(up);
 > +	}
-> +}
+> +
+>  	retval =3D uart_alloc_xmit_buf(&state->port);
+>  	if (retval)
+>  		return retval;
 
 [Severity: Medium]
-Can switching to DMA_RX_PIO without flushing or stopping APDMA deliver
-in-flight RX bytes out of order?
+Can this uart_rs485_config() retry perform unclocked MMIO on 8250_omap?
 
-Reading back MTK_UART_DMA_EN only orders the write on the UART side so no
-new DMA requests are issued; it does not flush or quiesce the separate
-mtk-uart-apdma controller.  Bytes already accepted from the UART FIFO may
-still be in flight in the APDMA write pipeline and not yet counted in
-VFF_VALID_SIZE when mtk8250_rx_drain() runs.
+omap_8250_pm() drops its runtime PM reference via
+pm_runtime_put_autosuspend() before returning, so the UART can
+runtime-suspend while uart_rs485_config() sleeps updating an expander GPIO
+in uart_set_rs485_gpios().  uart_rs485_config() then calls
+omap8250_rs485_config() and serial8250_em485_stop_tx(), accessing
+UART_OMAP_MDR3 and UART_MCR with clocks gated, which causes an external
+abort on OMAP/K3 hardware.
 
-Once up->port.lock is dropped, PIO can read newer bytes from UART_RX and
-push them to the tty layer before the in-flight APDMA beat completes.
-When the APDMA completion callback then runs mtk8250_rx_drain() in
-DMA_RX_PIO mode, those older bytes are inserted after the newer PIO bytes
-(or silently discarded if the termios change cleared CREAD).
+[ ... ]
+
+> @@ -2526,7 +2616,16 @@ int uart_resume_port(struct uart_driver *drv, stru=
+ct uart_port *uport)
+>  			if (ret =3D=3D 0) {
+>  				if (tty)
+>  					uart_change_line_settings(tty, state, NULL);
+> -				uart_rs485_config(uport);
+> +				ret =3D uart_rs485_config(uport);
+> +				if (ret && (uport->quirks & UPQ_RS485_GPIO_AFTER_CONFIG)) {
+> +					/* Pair the successful startup with a shutdown. */
+> +					tty_port_set_initialized(port, true);
+> +					uart_shutdown(tty, state);
+> +					/* The console has already resumed independently. */
+> +					if (!uart_console(uport))
+> +						uart_change_pm(state, UART_PM_STATE_OFF);
+> +					return ret;
+> +				}
+>  				scoped_guard(uart_port_lock_irq, uport) {
+>  					if (!(uport->rs485.flags & SER_RS485_ENABLED))
+>  						ops->set_mctrl(uport, uport->mctrl);
+
+[Severity: Medium]
+Can sleeping RS-485 GPIO updates in uart_rs485_config() race with an
+active console here?
+
+uart_set_rs485_config() rejects sleeping GPIO writes on consoles because
+serial8250_console_write() bypasses start_tx() and rs485_configuring.
+Here, uart_resume_port() calls console_resume() before uart_rs485_config()
+writes the GPIOs without console synchronization:
+
+CPU0                                 CPU1
+uart_resume_port()
+  console_resume(uport->cons)
+  uart_rs485_config(uport)
+    gpiod_set_value_cansleep(...)    serial8250_console_write()
+                                       transmits on bus  <-- races GPIO
+
+If uart_rs485_config() fails, this path shuts down the tty port but leaves
+the console active and transmitting with the failed pin state, which can
+corrupt RS-485 framing or termination state.  The uart_port_startup() retry
+has the same race when uart_configure_port() registers the console after
+an initial uart_rs485_config() failure.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-submit-ser=
-ial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com?part=3D2
+ial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com?part=3D5
