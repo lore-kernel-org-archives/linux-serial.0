@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642509;
-	b=dVdKSKCVLRA/1qXDUVJs3vzU4CIMLUuISAliN7DKt0I36PlduoaOEktFANYmqey0BbNS
-	 W9eYmg/F0CqzDt2NCY1WjS8dAu91Cnq/845DsxXgLg29JevniGeG6Dyl945hcxxY7/sag
-	 t1XaTGW6ZQz5y67y93d5Kw4gbnVE8t7042agWNuEvU9JLEfz/P/OlD588JWcLM+aRUVq0
-	 yOaNIwVN1VBecCmncVy2x2+nixLcJAYSbSMu57/ZzmyrXRdPLZSTgmkCzPGtYZJbP/ido
-	 OrlihQlXRdE04+NyhniEXTpv6Kv3QUAGOjp70Ap5wyh/Fd7eyyILM+dcYhvFXJpo/8w==
+	t=1797642517;
+	b=0miBmhSjt1d2p4g4thOytqu88joFgT+chtx89vx+3H2+tNyra28rx5tflTHEkkPip+4I
+	 ZTTlVP3Kdj3ZjzWKTpDitHuadVz8jIGr1Xk6Rkjiam69QA5A9Ywc8ox9UhHozngjrImkW
+	 1+0NLpQWmBvixRwOlJwukFrwhhp8B8FLPtSDSYwGAANmuUU7nw8qARXkjrFKvlyPHFnlo
+	 ok2/53ftJ14Dg8piH+2y5deL7Ttf81abpEcVxCr+7JaiiscgflWUJxM5Z+Yfw54QDBfP/
+	 92gx7KxZ/S4ZLbc9QGMqsHaM76iPngxFDS9rGXZqam3zMd1L4rErpxeAdmxwjHQQh9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642517;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tJB5Rove7dpE4CiqUy8LNci2Uqd7jR1vn4sUYq8CaOI=;
-	b=DRktoK4q6hFLLgO27Vq3L3UPtNX4eKwE2wkVUyF/r2smS/Dz9AXgP1xejrWSDTMpS0ky
-	 DU58JwTA5F0NZCeb5OHomHkWLbv8TpHroWK0Na4Ni1J68cKYzr4qLsCeSH7XyN3NsLaO/
-	 VimndXu2z+r0R9VL8T05Zq4jrXns7iXCjelaEhmVohS46TTLRGACH4fnEAs8Mim/doakC
-	 QDPls4OwCOe+DAtPq21+mkv81Z2M346MQcOwDQ4jqa+lirZ1d6fEGoVxv44DtqIjoMPY2
-	 wvh6wBDTLrJThMk18am2JpMUMjwqifEsHVm+p52NmaRjngJgB6CLtYYCWCPtSs0OLjw==
+	bh=ZgKBHOS0wxF1ZHaeppgNeZ39QRujz8T1Jls1MXUxzVs=;
+	b=4kSAsoU84+wQCb90aqbALAURPVbeR6EaX0zPsQUtiyAamIP+pzI3YA02FzNEUYymKiAR
+	 y37ninPvLaf/yQViRYrwElR8CYcP3wqwgb45UdskK7h78bhVlb1qdUiIuwV/MRTGsrLJR
+	 jvb27XdKZmlQwUpiWSHnpf9gvrJktZlyu5Fb0SGt1GDqdRxtwiBaxnyQtSm9O/hiNTpFx
+	 ZE76WXMNgKevwZ+fzfdBTmErpqUyC4rF7zhWbJ3zzLgaEUOBVmts73P+TD05r+rQvG5i7
+	 Gd+pcOFZjeJuXzf+E31Xzn/kZHm1axJ+T0Ouj4GIo2R/jzCPvQKEQGTfr9jvrmhpcOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF25606A32D;
-	Sat, 19 Dec 2026 01:08:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CF25606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9121606A32D;
+	Sat, 19 Dec 2026 01:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9121606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xehDq-000000002xD-41d4;
-	Sat, 19 Dec 2026 01:08:25 +0000
-Date: Sat, 19 Dec 2026 01:08:21 +0000
+	id 1xehDy-000000002yD-1Iwa;
+	Sat, 19 Dec 2026 01:08:32 +0000
+Date: Sat, 19 Dec 2026 01:08:29 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	Rob Herring <robh@kernel.org>,
@@ -56,9 +56,9 @@ To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	linux-serial@vger.kernel.org
 Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v4 4/7] dt-bindings: interrupt-controller: Add LGM APIC
- compatibles
-Message-ID: <57567f96f46394c2fcc9e0f27f7baeffc92cca00.1797641956.git.daniel@makrotopia.org>
+Subject: [PATCH v4 5/7] dt-bindings: x86: Document MaxLinear Lightning
+ Mountain
+Message-ID: <26b71eac627ff537e59520a1290d3f65dcde05eb.1797641956.git.daniel@makrotopia.org>
 References: <cover.1797641956.git.daniel@makrotopia.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
@@ -73,53 +73,76 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1797641956.git.daniel@makrotopia.org>
 
-The MaxLinear (formerly Intel) Lightning Mountain SoCs have an I/O APIC
-and local APICs which are programmed like the ones of the CE4100. Add
-compatibles for them, which fall back to the CE4100 ones.
+The MaxLinear (formerly Intel) Lightning Mountain SoCs are x86 based
+network processors without ACPI, their boot loader passes a device tree
+to the kernel.
+
+Document the root node compatibles of the MxL25641 SoC and of the
+MxL25641-HDK-6 reference board built around it.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 ---
-v4: no changes
-v3: new patch (Conor Dooley)
+v4: use MxL25641 which is the official product name instead of URX641
+v3: no changes
+v2: no changes
+v1: https://lore.kernel.org/all/199d8843c2d9fa3e3c59f0e6f299ea12ddd22e88.1796234065.git.daniel@makrotopia.org/
 
- .../bindings/interrupt-controller/intel,ce4100-ioapic.yaml  | 6 +++++-
- .../bindings/interrupt-controller/intel,ce4100-lapic.yaml   | 6 +++++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-ioapic.yaml b/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-ioapic.yaml
-index a3ac818f067d6..4d6b2f96723dd 100644
---- a/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-ioapic.yaml
-+++ b/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-ioapic.yaml
-@@ -29,7 +29,11 @@ description: |
- 
- properties:
-   compatible:
--    const: intel,ce4100-ioapic
+diff --git a/Documentation/devicetree/bindings/x86/maxlinear.yaml b/Documentation/devicetree/bindings/x86/maxlinear.yaml
+new file mode 100644
+index 0000000000000..7031ac1cdbff2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/x86/maxlinear.yaml
+@@ -0,0 +1,29 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/x86/maxlinear.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MaxLinear Lightning Mountain SoC based Platforms
++
++maintainers:
++  - Daniel Golle <daniel@makrotopia.org>
++
++description:
++  Boards with a SoC of the x86 based MaxLinear (formerly Intel) Lightning
++  Mountain family shall have the following properties.
++
++properties:
++  $nodename:
++    const: '/'
++  compatible:
 +    oneOf:
 +      - items:
-+          - const: intel,lgm-ioapic
-+          - const: intel,ce4100-ioapic
-+      - const: intel,ce4100-ioapic
++          - enum:
++              - maxlinear,mxl25641-hdk-6
++          - const: maxlinear,mxl25641
++          - const: intel,lgm
++
++additionalProperties: true
++
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 49fbc91a1c1dd..46cfaea4c3873 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16623,6 +16623,11 @@ S:	Supported
+ F:	drivers/net/phy/mxl-86110.c
+ F:	drivers/net/phy/mxl-gpy.c
  
-   reg:
-     maxItems: 1
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-lapic.yaml b/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-lapic.yaml
-index 6b20a5fa8590d..45a0fb0075112 100644
---- a/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-lapic.yaml
-+++ b/Documentation/devicetree/bindings/interrupt-controller/intel,ce4100-lapic.yaml
-@@ -29,7 +29,11 @@ description: |
- 
- properties:
-   compatible:
--    const: intel,ce4100-lapic
-+    oneOf:
-+      - items:
-+          - const: intel,lgm-lapic
-+          - const: intel,ce4100-lapic
-+      - const: intel,ce4100-lapic
- 
-   reg:
-     maxItems: 1
++MAXLINEAR LIGHTNING MOUNTAIN SOC SUPPORT
++M:	Daniel Golle <daniel@makrotopia.org>
++S:	Maintained
++F:	Documentation/devicetree/bindings/x86/maxlinear.yaml
++
+ MAXLINEAR MXL862XX SWITCH DRIVER
+ M:	Daniel Golle <daniel@makrotopia.org>
+ L:	netdev@vger.kernel.org
 -- 
 2.56.1
