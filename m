@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625357;
-	b=STaUEI9axsuAqckoT3PoGpZTytm+aJDfMoi8IS4y3jwQru0VUWpIQ6WrJqb77dqV749B
-	 HIk9fDMGrQ5gOR9LZbp2o4vFu6/JHqJH/tGdLOWkDKKDSpoqrxeqi+8468nGEO0EpHGA7
-	 bnWysZ9xtT7YRSHSqZOUSUlAdHhYqJ3G1wUEFWaDGNpBYp5abXgjtm6OHKBXR5s3sLBxx
-	 LtfNiN+gFXoETzr37aSj7Z412oqNJdnBZLPo7oQFY/uPqjqUpg+b4nD4Jf0m1rOCHwN0P
-	 bziiMorwC8Uj+F1LCxZJnpmSIIZBgTL5lWBjEcucPHZ6RBMwePaAKmJlxvs28URbtvw==
+	t=1797642480;
+	b=BFcV6u9cQG3aBtk964tOfn1H5gxceCUeMQsWCBCFoK25OKoZ7y8fqn07IoLFRY5ig7G0
+	 B76FXxnBHEjo7OBQs0KnbYB5Sw9XmXJVPZD2upHFOHzefkozlFao7nj4fyyw2WefFrb8m
+	 Csy2EIphcmhz5lh9swJ1mUWPSaxlMuBa5z75hw2PKYh5VpqT62iiugmwdzjVYbYehuLOQ
+	 8jf1UM3lbgkDN2DxfRvbdrf3GUGYXGecDhouw2EqNdEGETo9DDJeYP3a2q+VREajuZeBg
+	 mS5y5tUw/8nI7OLnQjcc1zCOa2eaOjcjp8qLV6k0m6bBlRksjPutt3dE/SHl7aP76kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625357;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7wZNfcyBbjFuofCyUakM+1k+i7M2ydH6WltkIEdO7Fc=;
-	b=SCkoW5RKJozij7pMX/yvdxN6HjW7+jzPUkVfiSBLaa65fbqgBuAI9NN1nidhZQ1TLex+
-	 ctZJ8ab5d0QQSrcwCIoOxNW8VPi3zCK/ZjxMIYmU2KNK5VwfINDJiJwadNXrPZYleCDTg
-	 oUH/FErQ7gPrB49qtklsCmWVmQHC1YqUSuRS81qVTVPCMqy3y2rlkOUShpGT0laBcA741
-	 ab2wP5xjllRHuklLM2uOk5+G+EjVJF8/DqUn+aaX5xpVzgVNzqTVv2sUFAGL8obd9L5a2
-	 WnQWwpEQpvRdVdqbbYXChrgsKzKuI9XxtqYjOsve21O48ev/p4yjyFqBYHIl40wAMog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642480;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=cfTiXYUMUWU/irrUjAGEOLv+GmUVlqgD1UHX4vN3VtM=;
+	b=2EkTnlRXaW1gn/Y2Fcoox6zPQ9QqMk+sMuz8SIb2FsjfdVMPeYhCYsjLDuCDr3rNoa73
+	 j7JfUf01WB5U5m6O8ZOJOPq9u1PVtKLdD8TKPvygQce900nVwqa92UM2iOiGovQk3HYPQ
+	 sOfNjdelQ1/xpnVxCEReSqoHPf/NGtb5fiuM5JGFxsHd0ynWV6kk1Rp9SQmyZpfMuU/Cl
+	 i4HCi0Mrj5lPdo6kdlgWPMUGvoYzGBa+ZirzjcsXPNxl0gPZNczT2c7sehP5vnMy7vnN7
+	 C7+5Hm7Rg7yNEjRbllMGp+pxg/7MUbp2AR2TlDL3sEVtbg8zBS9QH3dFlKqEu7hf1Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYWPsmhE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A60606A32D
-	for <linux-serial@vger.kernel.org>; Fri, 18 Dec 2026 20:22:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYWPsmhE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698DD1F000DB;
-	Fri, 18 Dec 2026 20:22:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625357;
-	bh=7wZNfcyBbjFuofCyUakM+1k+i7M2ydH6WltkIEdO7Fc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lYWPsmhEnrpnghpoDfu1nT1CxStEkvnQOr1ioJN7RPrnBz+XNdCiqsv72rd91sq6c
-	 GkimYWJ0O6poD9hTOYy4VSm/fSoaZ28rKKNuc3D9bJtTtBAN7GjVii6nRfrMVMSpg2
-	 sVFWcFbxsLo7VTp2WRKMUeaEjEzG3Dvl+YUa9iziBDRHO1w3atp/5/UKIeA4b7cmWw
-	 4D79JkDM5hNEsniQk+T9dUaw4h9XKSAu4M9J9E6XdYb0ut3iYRcnkLekUHehYyQcN9
-	 6x0iChCqAmZbFAL+Lgs3m0nB5JpIjOs7XvZJbWplgEIvSH3XNGx49XUqJac/yzWd6m
-	 YwabZGKai+z+g==
-Message-ID: <sashiko-outbox-278635@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/9] Add RZ/T2N minimal boot support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
-References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 235BC606A32D;
+	Sat, 19 Dec 2026 01:07:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 235BC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xehDG-000000002u9-2mb2;
+	Sat, 19 Dec 2026 01:07:48 +0000
+Date: Sat, 19 Dec 2026 01:07:45 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Rahul Tanwar <rtanwar@maxlinear.com>,
+	John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: [PATCH v4 0/7] x86: Initial support for MaxLinear Lightning Mountain
+Message-ID: <cover.1797641956.git.daniel@makrotopia.org>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -59,27 +67,185 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:22:37 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Sashiko has finished reviewing this 9-patch series:
+The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
+URX641, are network processors built around Atom Airmont cores. They
+have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
+device tree to the kernel. Drivers for several of their peripherals
+have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
+ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
+for any board using them.
 
-- Patches 1, 3, and 6: no issues found.
-- Patch 2 ("soc: renesas: Introduce ARCH_RZT2H helper config symbol"): 1
-  potential issue (1 Low)
-- Patch 4 ("dt-bindings: clock: renesas,cpg-mssr: Document RZ/T2..."): 2
-  potential issues (2 Low)
-- Patch 5 ("clk: renesas: cpg-mssr: Handle RZ/T2H reset register..."): 1
-  potential issue (1 Medium)
-- Patch 7 ("clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support"): 2
-  potential issues (2 Medium)
-- Patch 8 ("arm64: dts: renesas: Add initial SoC DTSI for the RZ..."): 3
-  potential issues (3 Low)
-- Patch 9 ("arm64: dts: renesas: Add initial support for the Ren..."): 2
-  potential issues (2 Low)
+This series adds what is needed to boot the MxL25641-HDK-6 reference
+board (URX641, two cores) into a shell on the serial console:
 
-Detailed reviews have been sent as separate replies to patches 2, 4, 5,
-and 7-9.
+ - the "intel,lgm-asc" compatible, matched by the ASC driver, is
+   documented
+ - the HPET binding is converted to DT schema, so that the new device
+   tree passes dtbs_check without warnings
+ - SoC-specific compatibles for the HPET, the I/O APIC and the local
+   APIC, with the CE4100 ones as fallback
+ - root node compatibles, a platform Kconfig option and the device
+   trees themselves, in arch/x86/boot/dts
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-t2n_bringu=
-p-v2-0-ffed55f99d27@bp.renesas.com
+The clock controller only probes with a node which follows its binding
+once "clk: mxl: Look up the CGU regmap by device node" [1] is applied,
+which is in clk-next and in linux-next since next-20261208. The series
+builds and passes all checks without it.
+
+The x86 device tree code already sets up the local APIC, the I/O APIC,
+the HPET and the secondary CPU from this device tree, and it finds them
+by their CE4100 fallback compatibles, so no change is needed there.
+
+As Krzysztof suggested, I would like the series to be merged through
+the SoC tree, as Documentation/process/maintainer-soc.rst describes
+for a new platform, and it is based on soc/for-next. Dave, Thomas,
+Ingo, Borislav: an Acked-by for the Kconfig patch would allow that.
+
+The device trees are in arch/x86/boot/dts, where the dtbs, dtbs_check
+and dtbs_install targets find them, which Krzysztof named as the
+preferred place. arch/x86/platform/ce4100/falconfalls.dts stays where
+it is: nothing builds it today, most of its bindings are still in text
+form, so moving it would only add dtbs_check warnings for a board I
+cannot test. Arnd has raised whether the CE4100 platform should stay
+at all; Andy would keep it for a while, as removing it later is easy,
+and its only maintenance cost is a quirk callback in the 8250 driver.
+
+Sebastian, the converted HPET schema names you as its maintainer, as
+you added the device tree support of x86 and the CE4100 device tree,
+and I have no CE4100 hardware. Please say if you would rather not be
+listed there.
+
+Booting: the vendor U-Boot (2022.01-MXL) starts a bzImage with the
+standard boot protocol and passes the device tree as SETUP_DTB:
+
+  tftpboot 0x8000000 mxl25641-hdk-6.dtb
+  tftpboot 0x8200000 bzImage
+  setenv fdtaddr 0x8000000
+  setenv bootargs mem=4G
+  zboot 0x8200000
+
+mem=4G is required with this boot loader, its e820 map reports RAM
+from 4 GiB to 17 GiB which the board does not have. The console is
+taken from stdout-path.
+
+XXX Daniel: replace this paragraph after the v3 test.
+Tested on a MxL25641-HDK-6 with v1 on top of next-20261127: boots
+into a busybox shell from an initramfs with both CPUs online, serial
+console input and output work, reboot resets the board through the
+RCU restart handler. v2 changes only the order of properties in one
+node and drops the clk fix from the series.
+
+Checks run on v3: dt_binding_check and dtbs_check with W=12 and
+DT_CHECKER_FLAGS=-m, dt-check-style --mode=stricter, yamllint -s with
+the bindings' .yamllint, dtc with all checks as errors, and
+checkpatch.pl --strict --codespell, without findings in what the series
+adds. dt-check-style reports unused labels in the examples the two APIC
+schemas already have, which v3 leaves as they are.
+
+Dave, Andy: the Kconfig help now names the SoCs, the devices and
+distributions they are used in, and says that no other x86 machine
+needs the option. It dates their commercial introduction to 2022, when
+MaxLinear announced the URX850, URX851 and URX641 (MxL25641) as
+available [2]. The design is older: Intel posted the first drivers for
+it in 2019, before MaxLinear took over Intel's Home Gateway Platform
+Division in 2020 [3].
+
+Conor: the HPET, I/O APIC and local APIC nodes now carry
+intel,lgm-hpet, intel,lgm-ioapic and intel,lgm-lapic, documented by two
+new patches, with the CE4100 compatibles as fallback.
+
+Known limitations, to be addressed separately:
+ - a panic or emergency restart hangs, as
+   native_machine_emergency_restart() never reaches the restart
+   handler of the reset controller
+ - the kernel probes for a CMOS RTC which the SoC does not have, which
+   costs about a second during boot; Andy pointed out that Intel MID
+   has the same issue, and a common solution for both is the plan
+
+Tool use: An LLM coding assistant (Claude Code) was used to find out
+which of our downstream changes mainline still needs for a console boot,
+by booting unmodified linux-next on the board and analysing the
+failures, and it drafted the patches and changelogs of this series. For
+v2 and v3 it also ran the checks listed above and drafted the cover
+letters, and for v3 the changes asked for in review. I personally review
+every line of code before submission, and test manually on the hardware,
+then add my SoB. LLM is producing drafts queued for human review and
+submission.
+
+Changes since v3:
+ - prefer MxL25641 (which is the official product name) instead of
+   URX641
+ - device tree sources are licenced GPL-2.0-only
+
+Changes since v2:
+ - Acked-by from Conor on the ASC binding, the HPET conversion and the
+   root node binding
+ - new patches with SoC-specific compatibles for the HPET and for the
+   I/O APIC and local APIC, falling back to the CE4100 ones, used by
+   the device tree (Conor Dooley)
+ - Kconfig help: the SoC product names, their year of introduction, the
+   devices and distributions using them, and that no other x86 machine
+   needs the option (Dave Hansen)
+ - rebased onto current soc/for-next
+
+Changes since v1:
+ - patch 1 (clk: mxl: Look up the CGU regmap by device node) sent
+   separately to the clk maintainers [1]
+ - clocks and clock-names before interrupts in the ASC binding example
+   and in the ASC node, following dts-coding-style.rst (found by
+   Sashiko AI review)
+ - HPET schema: Sebastian Andrzej Siewior as maintainer, and the schema
+   listed in the HPET: x86 entry of MAINTAINERS
+ - rebased onto soc/for-next
+
+v3: https://lore.kernel.org/all/cover.1797469863.git.daniel@makrotopia.org/
+v2: https://lore.kernel.org/all/cover.1796654085.git.daniel@makrotopia.org/
+v1: https://lore.kernel.org/all/cover.1796234065.git.daniel@makrotopia.org/
+[1] https://lore.kernel.org/all/5f5e0a86b98ba0100f44e61fc9c950e1578ff6f8.1796650756.git.daniel@makrotopia.org/
+[2] https://www.cnx-software.com/2022/09/09/maxlinear-anywan-urx850-urx851-mxl25641-intel-atom-socs-target-broadband-routers-and-gateways/
+[3] https://www.phoronix.com/news/Lightning-Mountain-Code-2021
+
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+Daniel Golle (7):
+  dt-bindings: serial: lantiq,asc: Add Lightning Mountain
+  dt-bindings: timer: Convert intel,ce4100-hpet to DT schema
+  dt-bindings: timer: intel,ce4100-hpet: Add LGM compatible
+  dt-bindings: interrupt-controller: Add LGM APIC compatibles
+  dt-bindings: x86: Document MaxLinear Lightning Mountain
+  x86/platform: Add MaxLinear Lightning Mountain SoC option
+  x86/dts: Add MaxLinear MxL25641-HDK-6 board
+
+ .../intel,ce4100-ioapic.yaml                  |  6 +-
+ .../intel,ce4100-lapic.yaml                   |  6 +-
+ .../bindings/serial/lantiq,asc.yaml           | 46 ++++++++--
+ .../bindings/timer/intel,ce4100-hpet.yaml     | 41 +++++++++
+ .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++
+ .../devicetree/bindings/x86/timer.txt         |  6 --
+ MAINTAINERS                                   |  7 ++
+ arch/x86/Kconfig                              | 22 +++++
+ arch/x86/boot/dts/Makefile                    |  2 +
+ arch/x86/boot/dts/maxlinear/Makefile          |  2 +
+ .../dts/maxlinear/lightning-mountain.dtsi     | 87 +++++++++++++++++++
+ .../x86/boot/dts/maxlinear/mxl25641-hdk-6.dts | 26 ++++++
+ arch/x86/boot/dts/maxlinear/mxl25641.dtsi     | 13 +++
+ 13 files changed, 277 insertions(+), 16 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+ create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
+ delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
+ create mode 100644 arch/x86/boot/dts/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+ create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
+ create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641.dtsi
+
+
+base-commit: 95cced5a77f2df6dd764cf8af57534408367e5e8
+-- 
+2.56.1
