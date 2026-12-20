@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797765976;
-	b=03XUYernWgBx2dOS2Oayvr3VCUVXhT2ly9zbn6K1qmJXs5GcSqCumKWynRldnmryeJnV
-	 9LDolsnH9z3tsf7TNdbgB2tTT1U+L96fdgDA8/wz741uFQeXjId56puLMbd7q944e3ZgY
-	 Aq6JA0/+AaxoyvqyUFwuADkN/SXeW6yjIqXf1zjqqkO28+6rtqiuAmQzjA6juRTwPYo+4
-	 tBV+s6WsFL+BEIrhh0GfnshevqixGFOURL1a70xHGSHfmSuAGDDwIZS0cTAZGwACWki7w
-	 gvxSHMhRadxzgCjLpkSQ4/vnQGAJOZbSXZDf+VRwfklbIGJ7sMDm3HrBaCf6pIlASBg==
+	t=1797766096;
+	b=KKwr2SEueNbBnMuM7u4uQO1azO4ZWKPP3EpH1nU/2nh8X5Pb7RrUE1vv//+UW24ziWHl
+	 hpvaB+mZXAg9JfeXgVljBw6EM7uHZ82WLch8nOOzprVK1TUR+wTqrbcixP4oslSMPnaTz
+	 VnETXo9yFfgj222XNniR83lueLOlejutAAuNDedk/7yb0WFudwLDAPLRfJJQDai3Xg3RD
+	 Cd2GrulGIaMFaSi6No9aBRnmmgARBuhTn247eXkxmZvZp11Pdeg4FbziMVowOC2mzyErf
+	 im50jgJR+kqNAzrO6TnWsrGaaQZkrBFIq5dh971uNSTOrGD8o5Q3LfBUl+OCAG4o+ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797765976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797766096;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
 	 Organization;
-	bh=3CgLa5mMxBxsRomyJ5Kd3cknvWpAAdXJCbaX0uXs52M=;
-	b=j9FXT9gawxGvVDM49S6bN0YpujAFGJx8hay/sSDpBlWsMTaVoFhSYlf8gp730vDky2q6
-	 qAJF1w+8+428gce6A4+B8I8IkWFZq4KGDnsWlKakNcwNbAuPzC+sVAUprZ0r+7OtzOSzg
-	 puuNcJGigLNx2b/ymcMR/aC+AzmNdNZcw2AmHwpx6k/FRZo8s+7EFTUerzAGa/ZhQmal4
-	 EvcCGzOEFPWGeGUclKJLnc90uNtOAJvltWQJC9wV8vt9iqDxF52FQZqHzJgq3t0dVY83K
-	 TgMq+LPO3RspmLt4N3K8h3pExopvYcbJDOFL5c8ECLRq7QLCh+eQc0kd6+DeKFQvtKg==
+	bh=vGgnXA4LqmmwhYdd5fz5iTu40U6LDs6RTqmsFKbSzB4=;
+	b=urQGkbucr3DvEqbo3BprNtIUgtw1+8XOWTnh8Gb369Cx80ShnSKV6f+gCD7+1exwvY1F
+	 TGgAcXFPXAhif6lGR/rrJnGGBfLBySioU/kIjpAjCLy1GZotnp9XmQ78FKGj5iUCHLbxE
+	 CgBZKkeAbW2jKrwJbNWOsxxU2LGvIJQXTqJffNA1Yy2qkMIxYkiIoTbjPGRo4uIxrDQn9
+	 FW4zQeZ4FiFomxvgTUpV50fll8nUPYy8dGEus75z7Bfb16grRTuvFdzm8UbU9cYUkga+/
+	 alEzUgUQLtzZzvOWMWasFw8rLZYty2LqCeLkl2Xa+lMs0A9uvjGAJlZIjMVEqlyjflg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LyBSg603;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SRVP7oZ9;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D5A606A31A;
-	Sun, 20 Dec 2026 11:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3D5A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33879606A31A;
+	Sun, 20 Dec 2026 11:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33879606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LyBSg603
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SRVP7oZ9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797765976; x=1829301976;
+  t=1797766096; x=1829302096;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:content-transfer-encoding:in-reply-to;
-  bh=3CgLa5mMxBxsRomyJ5Kd3cknvWpAAdXJCbaX0uXs52M=;
-  b=LyBSg603C80XTmbbuoCUNVJIOCNK69deL5CtuFUItgofax5DA1aO/xih
-   wmVrpj7hHMdTWnSFyIA4c1vj7ByAQW77wjT6ycZkxTGaGkl4lHAdlmYpW
-   SHROKc4lXO8+iEEHr0vkg8u0iu5aHiZK/aV+megXCmfXDFluShu8VuRZw
-   uzBwI5a04ZPP6r+C+myykuAaR+XMnA+Z6XkcBBf6ATVUUpmui43oV0DuT
-   sM+BfBNc4l5wuxf1qonYhgmqeW8UUnCMNIbLHToqybQZPcKP4AUUMwC3F
-   s+o4h2cSkZYbsciw7CuoGsWf4WIkKX2fdGzs67pfKbOmq+Qs91nWd0u7P
-   A==;
-X-CSE-ConnectionGUID: ceRs97AGRIGJVbTwNJf2gg==
-X-CSE-MsgGUID: cI9WvHZlT8aL0EkWVqUPfA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6913941"
+  bh=vGgnXA4LqmmwhYdd5fz5iTu40U6LDs6RTqmsFKbSzB4=;
+  b=SRVP7oZ9wvh3E7D1Hyu9Kx94NC2nJOJXfcBiQEAzl/Hcrat0w6RtBP5Y
+   gwecJHLoeuc9wY/dZ0OvewHKbEjQb9dL1vi+4kfSFBDpSlQlHpxDF8fsj
+   pRVNgL0+SPG4fLqtRBmac6nCFIqDsTUrPWN5KCkGk6DSD7EXIMlrdkuz9
+   TQo0i8dTJTbigvRMhYLqM+2ZAM0Ssx/s1ckLbW+fGEXOK+S/iS2irxihZ
+   DUNwJYiEhML36KeE40hGqUDh6fP7VacxqNLSaaF1ITdc1dfWxHmgB8l7C
+   McRmw78t5qq1E56kbCksZ3BJYKW9ulVxSSRyZeMtqrKgBKX2qcNtvzcM/
+   Q==;
+X-CSE-ConnectionGUID: nPQ6pdmlT5WPuE6+T5YUwg==
+X-CSE-MsgGUID: QRcu2sbXSiijEorwm9jSRg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6791846"
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="6913941"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:26:15 -0800
-X-CSE-ConnectionGUID: VYTUG+gxTpyKsj7s8Y5K+Q==
-X-CSE-MsgGUID: Fw6NYHEwQhORDxk8Xi7oYg==
+   d="scan'208";a="6791846"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:28:15 -0800
+X-CSE-ConnectionGUID: 8cTROva2TVeHWOEzbM5/MA==
+X-CSE-MsgGUID: 5ul84ubxRwGhf3cSskxfTQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="18357745"
+   d="scan'208";a="18351782"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:26:13 -0800
-Date: Sun, 20 Dec 2026 13:26:10 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:28:13 -0800
+Date: Sun, 20 Dec 2026 13:28:11 +0200
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 To: Imre =?iso-8859-1?Q?V=E1radi?= <varadi@v-m.hu>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -72,11 +72,11 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Yegor Yefremov <yegorslists@googlemail.com>,
 	Stefan Roese <sr@denx.de>, Yixun Lan <dlan@kernel.org>,
 	spacemit@lists.linux.dev
-Subject: Re: [RFC PATCH v4 3/3] serial: 8250: enable auto flow control for
- XScale UARTs
-Message-ID: <aye7UvXI3ttdehsJ@ashevche-desk.local>
+Subject: Re: [RFC PATCH v4 1/3] serial: 8250_dw: set UPSTAT_AUTOCTS only when
+ auto flow control is on
+Message-ID: <aye7y_XyQuKwuQGe@ashevche-desk.local>
 References: <20261219225522.14866-1-varadi@v-m.hu>
- <20261219225522.14866-4-varadi@v-m.hu>
+ <20261219225522.14866-2-varadi@v-m.hu>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -89,26 +89,50 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261219225522.14866-4-varadi@v-m.hu>
+In-Reply-To: <20261219225522.14866-2-varadi@v-m.hu>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Sat, Dec 19, 2026 at 11:55:22PM +0100, Imre Váradi wrote:
-> The XScale-type UART (PXA, MMP, SpacemiT K1, all registered as
-> PORT_XSCALE) supports hardware RTS/CTS flow control through MCR[5]
-> (UART_MCR_AFE). The legacy PXA serial driver sets UART_MCR_AFE whenever
-> CRTSCTS is requested (serial_pxa_set_termios() in
-> drivers/tty/serial/pxa.c), but uart_config[PORT_XSCALE] in the 8250 core
-> lacks UART_CAP_AFE, so serial8250_set_afe() never sets it. With CRTSCTS
-> the hardware then never deasserts RTS when the 32-byte RX FIFO fills
-> up, the port relies on software throttling only, and interrupt latency
-> longer than the time needed to fill the remaining FIFO space (16 bytes
-> above the RX trigger level, ~1.4 ms at 115200 baud) results in RX
-> overruns.
+On Sat, Dec 19, 2026 at 11:55:20PM +0100, Imre Váradi wrote:
+> dw8250_do_set_termios() sets UPSTAT_AUTOCTS whenever CRTSCTS is
+> requested, before serial8250_do_set_termios() decides whether
+> UART_MCR_AFE is set. UPSTAT_AUTOCTS tells the serial core that the
+> hardware handles CTS: uart_softcts_mode() then returns false and CTS
+> changes are not acted on in software. Commit 0a6c301a2db2 ("serial:
+> 8250: Auto CTS control by HW if AFE enabled") added the flag because
+> the DesignWare UART raises no modem status interrupt on CTS changes
+> while auto flow control is enabled, so the software path cannot work
+> in that mode. The flag is only right when UART_MCR_AFE is actually set.
+> 
+> serial8250_set_afe() leaves UART_MCR_AFE clear when the port lacks
+> UART_CAP_AFE. On a DesignWare port that is the case when the CPR
+> register does not report AFCE_MODE, or when there is neither a CPR
+> register nor a cpr_value and the port is a plain 16550A. With CRTSCTS
+> such a port has CTS flow control neither in hardware nor in software.
+> 
+> Set UPSTAT_AUTOCTS after serial8250_do_set_termios(), and only when it
+> left UART_MCR_AFE set, as brcmstb_set_termios() already does. Update
+> the flag under the port lock, which struct uart_port requires for
+> changes to ->status. byt_set_termios() in 8250_lpss calls
+> dw8250_do_set_termios() and is covered as well.
+> 
+> The next patch makes serial8250_set_afe() leave UART_MCR_AFE clear when
+> RTS or CTS is a GPIO. Without this change, a DesignWare port with GPIO
+> modem lines would then lose CTS flow control entirely. The Sashiko AI
+> review of v3 of this series reported that [1].
+> 
+> This follows from reading the code. I have no DesignWare board with a
+> flow-controlled port, so it was build-tested only.
+> 
+> [1] https://sashiko.dev/#/patchset/20261219192433.98708-1-varadi@v-m.hu?part=1
+> 
+> The change was analysed and prepared with the help of an AI coding
+> assistant (Claude, Anthropic); the submitter reviewed the result.
 
-Please, do not use AI to write a commit message for you.
-Do it yourself (yes, it's fine to use AI for translation and/or refining
-it).
+There is the same issues with this commit message as per my other relies.
+It should be squeezed to the point, written by a human, and cleaned from
+the stuff that usually goes to the cover letter (such as AI assistance
+related paragraphs).
 
 -- 
 With Best Regards,
