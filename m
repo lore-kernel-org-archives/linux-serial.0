@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791176;
-	b=zqQLlxE/ILzjPzhSJ6fQG/RahJ5cZ/88M8R/fur/20GFG+3fCduLu7Krfu5sS7Smg2/m
-	 I3rpDkBi2XakY6DBORSN3s2mT1KVlxPZI6eTpkH/Rh5rMHFpSU1sWp0cfZArlFDGvUIMD
-	 lzpUCF4rcdle0Sp5kYJ3o/qJMdWVjab7M0HqV5cjHbhZwUBbJER+FE0/skUQN/PgAxZcO
-	 DJ/8wLIgf/aNBjn9erEu8UUvZOfOkopPXSPcms3woV6cW4inVwVpK1YQA/83cCoSaX8Du
-	 6Tx1OZuYZcK90UvHadoZL57qwLaV5Jh6iC6vkwpITmGRmT1wAKeQaKTcxl8hOkR+VzQ==
+	t=1797791599;
+	b=lzKU8udLWUuhz2xkcwq75kMj9xadg99rUg+kUHQ0JdkBkGD/SAR4XXCGwV7dPCm5f6bZ
+	 0BwJS+WSOQz63a/TOL6xmKs8I65ark/3mnpOjC5AKJlhnHA7i6MM5gjWPXcq4Ief89Mo7
+	 l0Ok91p7xa3NVlcibZ/OHCwFYjYbNT96rmv//+yTjnKBX7yi5OuwSA1KgUoO3+OzGhktf
+	 8m/6Jr88pqPex6esA1SW64mj7VfPzF0oF/bAbmMwew0xq0XVEFxJ4c9yNr6gYfJRsR6K7
+	 Vd+25wlWdgNNuRqJqga3NdLHK3WUR4r6fDj2JvtKdPEfHKUMGqPqjTIML/74NP60RqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791176;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RxiqVKiwAK+X4ygKvq4fhgQOtxcyTjFwZXEOXdYzCtw=;
-	b=ureO6FBDS/L95FXSvUMbKmLheA/cQii73PObxrA+OZJ3SxYa6vafGV7Hpr62Vhlxqa7m
-	 htj//jw5OgjdWLdRfGnoyRrmIKFbh4RrKEChqAZTMaBw5Fw+U5AUhtkOEGM+s/CszYIXP
-	 L/q73RWUtECh39shTX51Fp4hkpF7obpEiD2iccHkMTpRXgKmMbd0FV9u6T7BJamMdRyFu
-	 CDM6kuKmXXJA/gFEpFq2rBapxN6aw/6VgxE1/gYrtvT9c81VDUAOvDRMaAdv1pT+gmgwo
-	 Fmmzg1c84eUwHSE2f+TKqTsn/s19vXSOMysr8OKK0guix4zBEww9a+Jl/wZ13EZOKcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791599;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=H4fHA4MmC9tCoDkW/sNF5tBfqccT/d02rVHgttA8KrE=;
+	b=kPBwU2OE/UFrCroRxyAdEY84J9CQy+gp5OJy2ZUlY5mCFOv8UFOi7zeu0Bj/5DUsLB5G
+	 agVxusETUPny1smPDx66zAtcQcjyrQaqCv/5LpOlniM8UbS/j3Yb/4WhvegDBTEhG6Vkl
+	 mTUWa6k2MGckEkpeh9IuHCaoVmGKMv0xzI++WOlFHbW4kUfbmYd48EkjJUvONaSgcmckE
+	 QBvIT479VrK3VlPGeeo+ATDcxo70DLZ1p+iTW37tImVEyYjZWzhJhkkcsVetBkFGdRC+4
+	 ttNlKZeePcAZxKgT9YFXrZYYCs/drPikqPCKj7vfoLR2xO+R43IrjIaBDvdv7ctnNEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CleLPcoV;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B069DKaK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E727606A332
-	for <linux-serial@vger.kernel.org>; Sun, 20 Dec 2026 18:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E727606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C4F606A31A
+	for <linux-serial@vger.kernel.org>; Sun, 20 Dec 2026 18:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CleLPcoV
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso18783955e9.0
-        for <linux-serial@vger.kernel.org>; Sun, 20 Dec 2026 10:26:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797791174; x=1798395974; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RxiqVKiwAK+X4ygKvq4fhgQOtxcyTjFwZXEOXdYzCtw=;
-        b=CleLPcoV4oOlk67Cr59MNz9CsgLVBYqMK1R8Z6YMutzHB74qo72luQe852DdAFhkDy
-         0EtPxfJrDtptHu7noo5adPtejhLkXAlqyg0F3gd8DA7fE1RdG8WnUnxi39MZz4xhLJxg
-         +3YpE0QXca5eW2V2mljA8yZhFB6B0Hx0QLUKIurjqXi61byWnHPHxYcW4f9/xLHmbk5u
-         RLN35t1g1fp/uUdFKC1yqT9axeDT7j1gyHxxpcsZrrY0U+f/7DloMo/jQxzwWoM7E8Ph
-         Ew+0W3QQaZPKLhR+yK7DIS1fYGe+m1FPwM/GEmn24r9+hWppoRTg9Vli8Vs3nNT9ha0Q
-         0e3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797791174; x=1798395974;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RxiqVKiwAK+X4ygKvq4fhgQOtxcyTjFwZXEOXdYzCtw=;
-        b=fhkW5oZAiflPxHp9E7C6FsEwtAu1SoO8ASqucAdA8aLc6t+rK+DJcQOucO/bMtBmD9
-         EL4gEnT1Y0637O8FpJtuJZoaQ9ZH6WMxybxDdjBU1qEgJQsdZ5X7utknK77hsD7SxcSw
-         Z+eLHDBHXqDrqTLhw2Y6AfsDYgqNa0/kx9EkTk8BzB4tn/xy9NCj+HYlWxBtbUe5zouP
-         a08gScnA2Gods24RRa6qaw90Gu0FzenSVasRS632Y/M472yYWe1uTiZV7l/ls2M90eT9
-         z/LUk10VoT61OXq3MxaFOnhsiXcxA9eVk3yMteqJUHNPCTqyVgKolTagetjIAURCmuDh
-         0myA==
-X-Gm-Message-State: AB4q+uGc7+Iz/oTcPi7Ww6hE21ub4n+X6iQall18KNsFM9yaegpXB3qD
-	zHhtRRQonscxWrjjwZOOAigOZELezhcvru9B2LZZkc3J8EM4ARcf/BwL
-X-Gm-Gg: AZFdTZf/EZxLm8IxSJhyLWVphA7jZwFQe0WbasDC/wCDHv/7g45MnVTzc2uIqIfbvYn
-	Hol+E/dZi5p9gCOj5kf0pow5Rx2g6LE3/zAPg0zyfc+B/i+BN570T0WMbAIxtvZn0uPlVjb2SX+
-	u+4gR/wBBAEPq7uGnUrBENweaEt3FlaVdsd+37Y1deFFlnsDtwyHAaiHkRbIQ5Q1eMBgf/Qjqsi
-	hLfaVOi21nRGBa8yKseXXFkPXfV78JldyBQK1M0d5jaPqjmQF95oKvmDtjmDtIYWv0QdKR7UKNF
-	MNSqgVEz/KBnBvyKen1BWuy7yq5VbaZM0A/JlsJWo4O4YZbcjIivGypAOWc7i0ab2MbLM7JjNAL
-	sd+RQdM8glmgjI/kkGQhMPJC6ntDqzytEby6yAGG6WjYLq/7Hk4fwjwTKmme1Y9ArHvgN4N1d8g
-	AAYKbp396TVxHIQlrfnQdSr5SlB8jPAUQGX4QkaWeyZBkod1MXXXXcW0cwI1gJKMRKBSp6lZyVy
-	YDHHL24iPuL4sECtVZ2Rnwau2A6nK1oBiuW4Q4wmpASKZDTBDcyZEk/XFVhyvVp1I12y8Gvl91c
-	EjDanJPca5ighPXAUUZzWH68st9QWskx29i4CRXcPC5+KVzKCQ==
-X-Received: by 2002:a05:600c:6385:b0:4bd:bf05:dc7e with SMTP id 5b1f17b1804b1-4bdbf05ddfdmr31358005e9.2.1797791173956;
-        Sun, 20 Dec 2026 10:26:13 -0800 (PST)
-Received: from fedora ([102.210.29.17])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm145804095e9.1.2026.12.20.10.26.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 10:26:13 -0800 (PST)
-From: Bramuel Barack <bramwelbarack89@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	John Ogness <john.ogness@linutronix.de>,
-	Petr Mladek <pmladek@suse.com>,
-	Bramuel Barack <bramwelbarack89@gmail.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>
-Subject: [PATCH 4/4] serial: sifive: touch the watchdogs in write_atomic()
-Date: Sun, 20 Dec 2026 21:24:18 +0300
-Message-ID: <20261220182422.29287-5-bramwelbarack89@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220182422.29287-1-bramwelbarack89@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B069DKaK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16B2D1F000D9;
+	Sun, 20 Dec 2026 18:33:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797791599;
+	bh=H4fHA4MmC9tCoDkW/sNF5tBfqccT/d02rVHgttA8KrE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B069DKaKLgaDli58s7nC34pHn+hmj5cJ0YE66klt28xTJUIGwFiNchqjCcarHxCEL
+	 m51sediiV75PFayJ+uu/GqT/vKglyKOZzGSNU1KHmeWTtAEaOPVZ7blB+ewnsk45Jq
+	 UIAn8xMc4avx+EyCsl29bOE0gQZIhZKb0VfyIEy+2iH2N/og4Z5h5wOcQN9wr8NtNe
+	 MmlNq4J2i/LRuS/xuRgqQSuz48n5o9FrXTG81uEbKZrYLcKQ7DuH7cmAdolhVj+dRG
+	 bFjtzP5oFOgK4EvxW9KUlxbt3kGlPnP3nSeFcYKCGk4/nBk63LPTE+u8GAw8P4zXjU
+	 4w4tEdeS9KSwA==
+Message-ID: <sashiko-outbox-280622@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] serial: sifive: touch the watchdogs in
+ write_atomic()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bramuel Barack" <bramwelbarack89@gmail.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261220182422.29287-5-bramwelbarack89@gmail.com>
 References: <20261220182422.29287-1-bramwelbarack89@gmail.com>
+ <20261220182422.29287-5-bramwelbarack89@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -102,47 +61,40 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 18:33:18 +0000
 
-In emergency context, such as WARN(), nbcon prints pending records
-through write_atomic() with preemption disabled and IRQs potentially
-masked for the entire backlog.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] serial: sifive: missing Fixes trailer for nbcon write_atomic()
+  bug fix
+--
 
-sifive_serial_console_write_atomic() busy-waits on the UART while
-transmitting characters, so flushing a large backlog over a slow
-serial console can outlast the hard lockup threshold and trigger a
-false hard lockup report or panic.
+commit 8fa32c3d70f3e244eeb2a7c3cdedb3620ab7ba63
+Author: Bramuel Barack <bramwelbarack89@gmail.com>
 
-Follow commit 687b9af7fc3f ("serial: amba-pl011: touch the watchdogs
-in write_atomic()") and call touch_nmi_watchdog() at the end of
-sifive_serial_console_write_atomic().
+> serial: sifive: touch the watchdogs in write_atomic()
+>
+> In emergency context, such as WARN(), nbcon prints pending records
+> through write_atomic() with preemption disabled and IRQs potentially
+> masked for the entire backlog.
+>
+> sifive_serial_console_write_atomic() busy-waits on the UART while
+> transmitting characters, so flushing a large backlog over a slow
+> serial console can outlast the hard lockup threshold and trigger a
+> false hard lockup report or panic.
+>
+> Follow commit 687b9af7fc3f ("serial: amba-pl011: touch the watchdogs
+> in write_atomic()") and call touch_nmi_watchdog() at the end of
+> sifive_serial_console_write_atomic().
+>
+> Signed-off-by: Bramuel Barack <bramwelbarack89@gmail.com>
 
-Signed-off-by: Bramuel Barack <bramwelbarack89@gmail.com>
----
- drivers/tty/serial/sifive.c | 3 +++
- 1 file changed, 3 insertions(+)
+[Severity: Low]
+This looks like a bug fix for the nbcon write_atomic() implementation
+introduced when switching the driver to nbcon.  Should this include:
 
-diff --git a/drivers/tty/serial/sifive.c b/drivers/tty/serial/sifive.c
-index 44ce0567e364..4e8ed05e0412 100644
---- a/drivers/tty/serial/sifive.c
-+++ b/drivers/tty/serial/sifive.c
-@@ -35,6 +35,7 @@
- #include <linux/io.h>
- #include <linux/irq.h>
- #include <linux/module.h>
-+#include <linux/nmi.h>
- #include <linux/of.h>
- #include <linux/of_irq.h>
- #include <linux/platform_device.h>
-@@ -832,6 +833,8 @@ static void sifive_serial_console_write_atomic(struct console *co,
- 	__ssp_writel(ier, SIFIVE_SERIAL_IE_OFFS, ssp);
- 
- 	nbcon_exit_unsafe(wctxt);
-+
-+	touch_nmi_watchdog();
- }
- 
- static void sifive_serial_console_write_thread(struct console *co,
--- 
-2.56.1
+  Fixes: 66f5f70ce07a ("serial: sifive: Switch to nbcon console")
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220182422.2928=
+7-1-bramwelbarack89@gmail.com?part=3D4
