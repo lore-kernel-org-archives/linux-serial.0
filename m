@@ -1,82 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797766096;
-	b=KKwr2SEueNbBnMuM7u4uQO1azO4ZWKPP3EpH1nU/2nh8X5Pb7RrUE1vv//+UW24ziWHl
-	 hpvaB+mZXAg9JfeXgVljBw6EM7uHZ82WLch8nOOzprVK1TUR+wTqrbcixP4oslSMPnaTz
-	 VnETXo9yFfgj222XNniR83lueLOlejutAAuNDedk/7yb0WFudwLDAPLRfJJQDai3Xg3RD
-	 Cd2GrulGIaMFaSi6No9aBRnmmgARBuhTn247eXkxmZvZp11Pdeg4FbziMVowOC2mzyErf
-	 im50jgJR+kqNAzrO6TnWsrGaaQZkrBFIq5dh971uNSTOrGD8o5Q3LfBUl+OCAG4o+ug==
+	t=1797768510;
+	b=szZDzckq1clQzdm4S1f9lcwa3srQqSn92FYBWsifw2d0PI5MjffFG+J4c2gQOw6BJNPa
+	 LEBDRUFvmai8Yiy0uMLem3xXQptZsFkgsrR+5Ch2I27SlYtw6KRQlygdq6m+rClMzCsj3
+	 hPlFVw7IUQIBdwBuMWEelqkcKWGBcHbLsHjHlg4l6qMhAVVVGGxeFLMqr6wY1AdX+ikpO
+	 hwvirCjxYGFEW2kaPeKkpR+AiFwFOgOFwJGqE+4jeRd1cSFCGOBDadclBw46c/2ZCVXqZ
+	 ZAhWDKzVHAG7VgM6p5MTbUv+eR3mEZ5m+f9NP+Pdcb5PRhXw/DlNWPX2GvVxrmuG0cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797766096;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=vGgnXA4LqmmwhYdd5fz5iTu40U6LDs6RTqmsFKbSzB4=;
-	b=urQGkbucr3DvEqbo3BprNtIUgtw1+8XOWTnh8Gb369Cx80ShnSKV6f+gCD7+1exwvY1F
-	 TGgAcXFPXAhif6lGR/rrJnGGBfLBySioU/kIjpAjCLy1GZotnp9XmQ78FKGj5iUCHLbxE
-	 CgBZKkeAbW2jKrwJbNWOsxxU2LGvIJQXTqJffNA1Yy2qkMIxYkiIoTbjPGRo4uIxrDQn9
-	 FW4zQeZ4FiFomxvgTUpV50fll8nUPYy8dGEus75z7Bfb16grRTuvFdzm8UbU9cYUkga+/
-	 alEzUgUQLtzZzvOWMWasFw8rLZYty2LqCeLkl2Xa+lMs0A9uvjGAJlZIjMVEqlyjflg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797768510;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
+	b=WEmKRMkhcflmcTpyuih0FN0SsADpMMra6BqbKtqmYQz3wCjo1ayVnK9cBU4vNCR/Ux+x
+	 mfwpo0EPcWs2cEYWkSo+MieUju8S5Vc5pyrY+hrEGNVo1ciYKC1m35y6o+nhGFqS+8E9Y
+	 EqpEMPLraBkzdCp7Eo/cMRp8mD5DIIhQl5Wewavph3k5Q58kmxb8No+MfuXgHSibGPlEm
+	 4OfBkxR2/e/JMIVO1pd4p9lsFG9e3Zy5uc8munk0HuHDDpHIC6BEN9pkRk9IM5efEIcBY
+	 AgDwTqfU8O9jyesDqYFt39DSRsxia8fGoDS8150r4rw260zKuYJEsR8U6q9hZfXnoQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SRVP7oZ9;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oVhSbfvx;
+	arc=none smtp.remote-ip=91.218.175.28
+Received: from mta0.migadu.com (out-28.mta0.migadu.com [91.218.175.28])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33879606A31A;
-	Sun, 20 Dec 2026 11:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33879606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8206D606A33F
+	for <linux-serial@vger.kernel.org>; Sun, 20 Dec 2026 12:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8206D606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SRVP7oZ9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797766096; x=1829302096;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=vGgnXA4LqmmwhYdd5fz5iTu40U6LDs6RTqmsFKbSzB4=;
-  b=SRVP7oZ9wvh3E7D1Hyu9Kx94NC2nJOJXfcBiQEAzl/Hcrat0w6RtBP5Y
-   gwecJHLoeuc9wY/dZ0OvewHKbEjQb9dL1vi+4kfSFBDpSlQlHpxDF8fsj
-   pRVNgL0+SPG4fLqtRBmac6nCFIqDsTUrPWN5KCkGk6DSD7EXIMlrdkuz9
-   TQo0i8dTJTbigvRMhYLqM+2ZAM0Ssx/s1ckLbW+fGEXOK+S/iS2irxihZ
-   DUNwJYiEhML36KeE40hGqUDh6fP7VacxqNLSaaF1ITdc1dfWxHmgB8l7C
-   McRmw78t5qq1E56kbCksZ3BJYKW9ulVxSSRyZeMtqrKgBKX2qcNtvzcM/
-   Q==;
-X-CSE-ConnectionGUID: nPQ6pdmlT5WPuE6+T5YUwg==
-X-CSE-MsgGUID: QRcu2sbXSiijEorwm9jSRg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6791846"
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="6791846"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:28:15 -0800
-X-CSE-ConnectionGUID: 8cTROva2TVeHWOEzbM5/MA==
-X-CSE-MsgGUID: 5ul84ubxRwGhf3cSskxfTQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="18351782"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:28:13 -0800
-Date: Sun, 20 Dec 2026 13:28:11 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Imre =?iso-8859-1?Q?V=E1radi?= <varadi@v-m.hu>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Yegor Yefremov <yegorslists@googlemail.com>,
-	Stefan Roese <sr@denx.de>, Yixun Lan <dlan@kernel.org>,
-	spacemit@lists.linux.dev
-Subject: Re: [RFC PATCH v4 1/3] serial: 8250_dw: set UPSTAT_AUTOCTS only when
- auto flow control is on
-Message-ID: <aye7y_XyQuKwuQGe@ashevche-desk.local>
-References: <20261219225522.14866-1-varadi@v-m.hu>
- <20261219225522.14866-2-varadi@v-m.hu>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oVhSbfvx
+X-Envelope-To: linux-serial@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797768507; v=1; x=1798373307;
+ b=oVhSbfvx7aaS5/XScl7RP5vXaH3sPrSdFX799i+jpEdUShnDTm+UN6+33yyFwosHygCH+PL3
+ RbTy9ws+e90Wzn2xpS9DOpGcVYlavhSXPQw7+UaYHj3BMCOxskRrnoEyVmb1kuiw+10fCRWRuTp
+ otS4kRP7g2VB94E5dZphYDYs=
+X-Envelope-To: linux-serial@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 16292085af560b36;
+	Sun, 20 Dec 2026 12:08:26 +0000
+X-Mizu-Trace-ID: 16292085af560b36
+X-Migadu-Flow: FLOW_OUT
+From: Igor Korotin <igor.korotin@linux.dev>
+To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Liam R. Howlett <liam@infradead.org>,
+ Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Onur Özkan <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Christian Brauner <brauner@kernel.org>, Rafael J. Wysocki <rafael@kernel.org>,
+ Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>,
+ Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Krzysztof Wilczyński <kwilczynski@kernel.org>,
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+ Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas Hellström <thomas.hellstrom@linux.intel.com>,
+ Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Christian König <christian.koenig@amd.com>, Dave Jiang <dave.jiang@intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>,
+ Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Markus Probst <markus.probst@posteo.de>
+Cc: Philipp Stanner <phasta@kernel.org>, Oliver Mangold <oliver.mangold@pm.me>,
+ Uwe Kleine-König <ukleinek@kernel.org>,
+ Benoît du Garreau <benoit@dugarreau.fr>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, driver-core@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-security-module@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-serial@vger.kernel.org, Viresh Kumar <viresh.kumar@linaro.org>
+Subject: Re: [PATCH v24 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+In-Reply-To: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
+References: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
+Message-ID: <1797768503027.bb394381555b4b47b1a5e480fb8a908f@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -86,56 +101,10 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261219225522.14866-2-varadi@v-m.hu>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Date: Sun, 20 Dec 2026 12:08:26 +0000
 
-On Sat, Dec 19, 2026 at 11:55:20PM +0100, Imre V�radi wrote:
-> dw8250_do_set_termios() sets UPSTAT_AUTOCTS whenever CRTSCTS is
-> requested, before serial8250_do_set_termios() decides whether
-> UART_MCR_AFE is set. UPSTAT_AUTOCTS tells the serial core that the
-> hardware handles CTS: uart_softcts_mode() then returns false and CTS
-> changes are not acted on in software. Commit 0a6c301a2db2 ("serial:
-> 8250: Auto CTS control by HW if AFE enabled") added the flag because
-> the DesignWare UART raises no modem status interrupt on CTS changes
-> while auto flow control is enabled, so the software path cannot work
-> in that mode. The flag is only right when UART_MCR_AFE is actually set.
-> 
-> serial8250_set_afe() leaves UART_MCR_AFE clear when the port lacks
-> UART_CAP_AFE. On a DesignWare port that is the case when the CPR
-> register does not report AFCE_MODE, or when there is neither a CPR
-> register nor a cpr_value and the port is a plain 16550A. With CRTSCTS
-> such a port has CTS flow control neither in hardware nor in software.
-> 
-> Set UPSTAT_AUTOCTS after serial8250_do_set_termios(), and only when it
-> left UART_MCR_AFE set, as brcmstb_set_termios() already does. Update
-> the flag under the port lock, which struct uart_port requires for
-> changes to ->status. byt_set_termios() in 8250_lpss calls
-> dw8250_do_set_termios() and is covered as well.
-> 
-> The next patch makes serial8250_set_afe() leave UART_MCR_AFE clear when
-> RTS or CTS is a GPIO. Without this change, a DesignWare port with GPIO
-> modem lines would then lose CTS flow control entirely. The Sashiko AI
-> review of v3 of this series reported that [1].
-> 
-> This follows from reading the code. I have no DesignWare board with a
-> flow-controlled port, so it was build-tested only.
-> 
-> [1] https://sashiko.dev/#/patchset/20261219192433.98708-1-varadi@v-m.hu?part=1
-> 
-> The change was analysed and prepared with the help of an AI coding
-> assistant (Claude, Anthropic); the submitter reviewed the result.
+For i2c:
 
-There is the same issues with this commit message as per my other relies.
-It should be squeezed to the point, written by a human, and cleaned from
-the stuff that usually goes to the cover letter (such as AI assistance
-related paragraphs).
+Acked-by: Igor Korotin <igor.korotin@linux.dev>
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Igor
