@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797790840;
-	b=L7PNzW/mfCeNYN+NPWpSrJag6ghUYcQQQ8W/i5PZHd5NzGjyS0hTrqSq+VLlzOyNIOUy
-	 1YSqb+kNbJmiqoQ0Hd2cYmqXO7+tl5ZG/3ysNyhlNTy1kS4el6fNgiuVK+XfZDKdYN24I
-	 +nAyjJL2Cr1+JYBq0b0AlCnO1VyWwmyMutRlpG0AJk18CeUvS5+z8XfesNDh8ZmpCwRP+
-	 nLOg71JTqiW29LUoX0c5CdHRuwfrAXRJKcv/yEe76vBF3TOavdAWke7BaPsQ4W2VOuSdY
-	 DD04YU1vt637RmYMIHtsuY1q9kSq7na4Q1+3qww0eOOwPgWhoOFpnzNTZYpN2JDXDLA==
+	t=1797790886;
+	b=Z7fTVGhF+b2N2zgH1zR6RIZSKXnIqtCHSRyZHjYY669koglkMI/aToKKdsREGVoUO6aQ
+	 VMo/TGO2IWpkhip1yM43v50HWs06GNK33nACCeiGzuTFdriyqK8Ljyvoi3zS9AxhESMlZ
+	 MtW0cuDX1OKxoG56tNSR91Hr8W7po85ekBFmxvTotbySmXAiFR4mFMNjjkSdSpMfM6L4V
+	 vTYxXUB+1KhloVz42Q9NSuaHcwfgyYBLBmT52tfhkteQiRedWvEhREiXImF+vFgBVJjmC
+	 dNPgSLusstDLWqBwxX+c0EsScsOwKol1yBqVatEyCiBbwqeItWl8ITAha0gVX9LOC0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797790840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797790886;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mCTZxSqZ4LoLb/sRRD0Ewp85MsobTKQI69xbpkFWV1k=;
-	b=oJKK/QtIzAHgTj15KvvJQtQN+cKQS+2p2xXREWyeIEmfFQAz2xDr916zI1SQ52a/NtVx
-	 80LRLnbXUkq8e+IeCcJfGxyYwv17eMCcNvYTQ/rC/NsMLMHoTucRGIhMFceW5Vbssrjeh
-	 wkDixdco1sUzgmKndhqXYHfdEKRP03G7WJVewKU/EcZDLB4KWrXB9CRSU//KOe5cxvmIP
-	 vZZRFGlcNYLAPs77AF+gGAPQt7oQ6Yw5npD7Gqna4iTGVaoNV23B5WyoVq1tc64+BhCcw
-	 oziaHg3K1Irsheo+iTp3clwDWCZwQm9Bw9rlXBfItpKnH5mCudfNWvoRKlu04DaZIwg==
+	bh=EvCL5YXb01rgdPRTV9mI7eft27UuRvHvsTlrw2QWwvg=;
+	b=3hzwELJdNGhd9/o+UDWN6UQ88P6OVZ5srqFJ2e0Nou4WGtlBTWZQftPkMYGymSBjeMxn
+	 sZyuIW7kV9Ne2pVks/S9fAzpLlAKZpoKAIrp1J1PFYsAu5mrT+jdvAMb4D0JSNc3fnnc+
+	 11VaePgN3wDwfL3GFAo4FmRezbAcQUdzECVTgqIYFYcgZjIbUYeumrRr9CpoLLlEF9W+B
+	 8k/0cOowqw/6afnwQd+ozGCgikhPNdac8AJVuYPJr4XcPAQziIoOtyzOTjM1Y23SkQSjC
+	 MHyYjevA3qmAT2KQx6ePw4cYWdZ0Sxha3VPdp81qdgWuNlum+rAymPjxpwPwAYQJ+ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5NzU6Rl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hstpNu3Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321B9606A31A;
-	Sun, 20 Dec 2026 18:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68AE3606A32F;
+	Sun, 20 Dec 2026 18:21:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5NzU6Rl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADCA11F000DD;
-	Sun, 20 Dec 2026 18:20:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hstpNu3Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C781F000D9;
+	Sun, 20 Dec 2026 18:21:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797790840;
-	bh=mCTZxSqZ4LoLb/sRRD0Ewp85MsobTKQI69xbpkFWV1k=;
+	s=k20260515; t=1797790886;
+	bh=EvCL5YXb01rgdPRTV9mI7eft27UuRvHvsTlrw2QWwvg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G5NzU6RlgSz0kdkqnZ/x0Q4g4viiwfYrrPI7AFu0UxQ3W060+hLaMGCoe7V7XyudQ
-	 fJAt//VoBx07Pud3enifhmeqZRwTnOwWdljAg9SnLMlyECo4gOen1oCUc84RSuHWnA
-	 UT8W2FUI9RpNU5YgFGsB1o7SG2ZnCTQkHm19Ay0O5vb4D10OGv1Jyctuaq4M3+P3X0
-	 n8CCHCoQvqoagvj4lzNTbhg6MdYqimq1jiIlsYRDFYmLtLvoVWF7BXBcKnajjZmYbs
-	 +i3mHwK+BBHQRsVtuqrrrLFr+q0RleB7vBpdiMwKG2v1ACBOV3oABfG/OGCcZF74O+
-	 wrR80hmsfoj/w==
-Message-ID: <sashiko-outbox-280615@kernel.org>
+	b=hstpNu3ZxSzfXhTx2MU4XJis03ppDq+zJM68ABL3yXS2zmVag5Hctyj29M1E6AYAm
+	 ZbFSmyOt8M34XmZe5LE1DIcD4hmLdRvUm1xmJJ6lKpRO6lB7YecRUvDdU1vu4AnFlk
+	 4rp0Un8G6XzOnrH/7+5FfX6TGxMqZD5lQb10pcbeAumEouvXmdKDvQpVWmJue5CNsa
+	 zg9l637UxmlXjcKiNW2rtYPuAWkjTUThjTLaGDGYSkRptQBS9UhVek92OwpHMDcLjP
+	 cwhNOGCw9hTKy8pdZlvM+3hIEAqYPz/VEBaKmESHifU0//btrR0B9R+iVoFS6b7pv5
+	 SPrAFoCzp5yMg==
+Message-ID: <sashiko-outbox-280616@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 7/9] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA
- support
+Subject: Re: [PATCH v3 8/9] arm64: dts: renesas: Add initial SoC DTSI for
+ the RZ/T2N SoC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Biju Das" <biju.das.au@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261220-t2n_bringup-v3-7-0c49efc7d5f2@bp.renesas.com>
+In-Reply-To: <20261220-t2n_bringup-v3-8-0c49efc7d5f2@bp.renesas.com>
 References: <20261220-t2n_bringup-v3-0-0c49efc7d5f2@bp.renesas.com>
- <20261220-t2n_bringup-v3-7-0c49efc7d5f2@bp.renesas.com>
+ <20261220-t2n_bringup-v3-8-0c49efc7d5f2@bp.renesas.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,65 +61,85 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 18:20:39 +0000
+Date: Sun, 20 Dec 2026 18:21:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: renesas: r9a07g076: sci1async mux bypasses DT
-  clock-names for sciextclk
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] arm64: dts: renesas: sci1 uses undocumented
+  renesas,r9a07g076-rsci compatible
+- [Low] arm64: dts: renesas: root compatible renesas,r9a07g076 missing
+  in renesas.yaml
+- [Low] arm64: dts: renesas: non-generic fixed-clock names coupled to
+  clk driver ABI
 --
 
-commit e667ecc8375b352b8fc43b36934d5dd93ac6d081
+commit 4a661066942c6047965a99bb0e041d5705cf2dc7
 Author: Biju Das <biju.das.jz@bp.renesas.com>
 
-clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
+arm64: dts: renesas: Add initial SoC DTSI for the RZ/T2N SoC
 
-This commit adds clock and module reset support for the Renesas RZ/T2N
-(R9A07G076) SoC, reusing the RZ/T2H register layout and extending the
-shared module stop and reset register tables.
+This commit adds the initial device tree source include file for the Renesas
+RZ/T2N (R9A07G076) SoC, describing the external clocks, two Cortex-A55 CPUs,
+RSCI1, CPG, GICv3, and ARMv8 architected timer.
 
-> diff --git a/drivers/clk/renesas/r9a07g076-cgc-clma.c b/drivers/clk/renes=
-as/r9a07g076-cgc-clma.c
+> diff --git a/arch/arm64/boot/dts/renesas/r9a07g076.dtsi b/arch/arm64/boot=
+/dts/renesas/r9a07g076.dtsi
 > new file mode 100644
-> index 0000000000000..ec2d8a11404b0
+> index 0000000000000..09044cd5f4809
 > --- /dev/null
-> +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
+> +++ b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
+> @@ -0,0 +1,124 @@
 
 [ ... ]
 
-> +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
-> +static const char * const sel_sciasync[] =3D {
-> +	".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
-> +};
-> +
-> +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst =3D {
-> +	/* External Clock Inputs */
-> +	DEF_INPUT("extal", CLK_EXTAL),
-> +	DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
-> +	DEF_INPUT("tck", CLK_TCK),
+> +/ {
+> +	compatible =3D "renesas,r9a07g076";
+
+[Severity: Low]
+Is the root compatible string "renesas,r9a07g076" missing from
+Documentation/devicetree/bindings/soc/renesas/renesas.yaml?  Without a
+binding entry for RZ/T2N, make dtbs_check fails root-node schema validation
+for board device trees that include this dtsi.
 
 [ ... ]
 
-> +	DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
-> +		sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
+> +	extal_clk: extal {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		/* This value must be overridden by the board */
+> +		clock-frequency =3D <0>;
+> +	};
 
-[Severity: Medium]
-Does .sci1async bypass the DT clock-names lookup for sciextclk?
+[ ... ]
 
-DEF_INPUT("sciextclk", CLK_SCIEXTCLK) resolves the DT input into
-pub->clks[CLK_SCIEXTCLK], which is never used.  Instead, sel_sciasync[]
-passes the literal string "sciextclk" via legacy parent_names in
-rzt2h_mux_clk_register(), which only does a global clock name lookup.
+> +	sciext_clk: sciextclk {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		/* This value must be overridden by the board */
+> +		clock-frequency =3D <0>;
+> +	};
 
-If a board DT supplies sciextclk from a provider whose global clock name
-is not literally "sciextclk" (for example an external clock synthesizer),
-parent 3 fails to bind to it, leaving .sci1async and pclksci1 orphaned
-at 0 Hz when selected.
+[Severity: Low]
+Should the fixed-clock nodes extal, sciextclk, and tck use generic clock-*
+node names?  Documentation/devicetree/bindings/clock/fixed-clock.yaml marks
+arbitrary fixed-clock node names as deprecated.
 
-Using clk_parent_data with .fw_name =3D "sciextclk", or wrapping
-CLK_SCIEXTCLK in a 1:1 DEF_FIXED internal clock, would honor the DT
-clock-names binding.
+Also, drivers/clk/renesas/r9a07g076-cgc-clma.c hardcodes "sciextclk" in
+sel_sciasync[], and _of_fixed_clk_setup() defaults to node->name when
+clock-output-names is absent.  That makes the sciextclk node name a driver
+ABI: renaming it breaks .sci1async parent lookup without fw_name.
+
+[ ... ]
+
+> +		sci1: serial@80005400 {
+> +			compatible =3D "renesas,r9a07g076-rsci", "renesas,r9a09g077-rsci";
+
+[Severity: Low]
+Does Documentation/devicetree/bindings/serial/renesas,rsci.yaml need an
+entry for "renesas,r9a07g076-rsci"?  Although the "renesas,r9a09g077-rsci"
+fallback allows the driver to bind, make dtbs_check fails schema validation
+on /soc/serial@80005400 without the SoC-specific compatible documented.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-t2n_bringu=
-p-v3-0-0c49efc7d5f2@bp.renesas.com?part=3D7
+p-v3-0-0c49efc7d5f2@bp.renesas.com?part=3D8
