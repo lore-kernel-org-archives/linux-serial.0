@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.28
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797768510;
-	b=szZDzckq1clQzdm4S1f9lcwa3srQqSn92FYBWsifw2d0PI5MjffFG+J4c2gQOw6BJNPa
-	 LEBDRUFvmai8Yiy0uMLem3xXQptZsFkgsrR+5Ch2I27SlYtw6KRQlygdq6m+rClMzCsj3
-	 hPlFVw7IUQIBdwBuMWEelqkcKWGBcHbLsHjHlg4l6qMhAVVVGGxeFLMqr6wY1AdX+ikpO
-	 hwvirCjxYGFEW2kaPeKkpR+AiFwFOgOFwJGqE+4jeRd1cSFCGOBDadclBw46c/2ZCVXqZ
-	 ZAhWDKzVHAG7VgM6p5MTbUv+eR3mEZ5m+f9NP+Pdcb5PRhXw/DlNWPX2GvVxrmuG0cw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797768510;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
-	b=WEmKRMkhcflmcTpyuih0FN0SsADpMMra6BqbKtqmYQz3wCjo1ayVnK9cBU4vNCR/Ux+x
-	 mfwpo0EPcWs2cEYWkSo+MieUju8S5Vc5pyrY+hrEGNVo1ciYKC1m35y6o+nhGFqS+8E9Y
-	 EqpEMPLraBkzdCp7Eo/cMRp8mD5DIIhQl5Wewavph3k5Q58kmxb8No+MfuXgHSibGPlEm
-	 4OfBkxR2/e/JMIVO1pd4p9lsFG9e3Zy5uc8munk0HuHDDpHIC6BEN9pkRk9IM5efEIcBY
-	 AgDwTqfU8O9jyesDqYFt39DSRsxia8fGoDS8150r4rw260zKuYJEsR8U6q9hZfXnoQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oVhSbfvx;
-	arc=none smtp.remote-ip=91.218.175.28
-Received: from mta0.migadu.com (out-28.mta0.migadu.com [91.218.175.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797773592;
+	b=ZG9Qfg3rlUXLpsU+Kqv86T4d+UiBPICzBfClipLswWnaFtGLaCX1j6npvOQwBVrQhGh4
+	 PCgCdi9ia8/gSpUnc4BCn3SNhKU2TqMrMUxtCYnw9cRgvXmArHuP2vPp0gdU3+oJya5sm
+	 27UM0of9YDLCcNx1+gk0veiQ/JAh55sUryw6rnxJRU1BDjwjNnksWVg8U0SZ4ssyRzYfp
+	 pO2BiwPuXva/1m+Wo+Tpdr/AQHnKOZ62p+yKj75tXpK3SqzToIlQUncrh7j068Tek5BYz
+	 r/g9CWdi8p4HAtyFNaI7DG5qYBZ6BZPGw04hnjFdOK4l2LbixvEb9hU4zXt0ntAyzJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797773592;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cGUmRFUbuEYfqmXsyxHSjPWK6o5iS6UQCL2ItkYKrss=;
+	b=i71t9WYqQKB1Yd1Uppj7zNYIDEjgpZAGrdrgYqlmdBtY8AK6WhHSOHm5+C6nMvtXRoBo
+	 wXWfAlVKF1AxgjlnyrVtRnWWGCMlGbU+fNLhq8D/xaIearkSCSApX+iyFul8ABzTHPArX
+	 DzoF8XZkWugHMPtgQnGTPdxqI4wt3qokcEp4zbd04tULukA4Hqm45RFftOkdvTPanegS3
+	 ZtPctIqFbBlOBqEgc9iBMgPE/MFUTawUQreIkUkVY9v243c3iW2onHcxDowRStfxNgIsJ
+	 qnK5Kne9qztNejJ8y6EzV0T64fcLTsp9y1+iZHc4blFRGBNRKMiDYRpjr9h5Li+qbXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=hifiphile.com;
+	spf=pass smtp.mailfrom=hifiphile.com;
+	dkim=pass header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=E6EtSe9f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8206D606A33F
-	for <linux-serial@vger.kernel.org>; Sun, 20 Dec 2026 12:08:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8206D606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AED606A334
+	for <linux-serial@vger.kernel.org>; Sun, 20 Dec 2026 13:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AED606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hifiphile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hifiphile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oVhSbfvx
-X-Envelope-To: linux-serial@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gZUb4c+aTzrTBh3gorUeNCW4TXbVoj8nv/lxR6FNTFo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797768507; v=1; x=1798373307;
- b=oVhSbfvx7aaS5/XScl7RP5vXaH3sPrSdFX799i+jpEdUShnDTm+UN6+33yyFwosHygCH+PL3
- RbTy9ws+e90Wzn2xpS9DOpGcVYlavhSXPQw7+UaYHj3BMCOxskRrnoEyVmb1kuiw+10fCRWRuTp
- otS4kRP7g2VB94E5dZphYDYs=
-X-Envelope-To: linux-serial@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 16292085af560b36;
-	Sun, 20 Dec 2026 12:08:26 +0000
-X-Mizu-Trace-ID: 16292085af560b36
-X-Migadu-Flow: FLOW_OUT
-From: Igor Korotin <igor.korotin@linux.dev>
-To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Liam R. Howlett <liam@infradead.org>,
- Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- Björn Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Onur Özkan <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Christian Brauner <brauner@kernel.org>, Rafael J. Wysocki <rafael@kernel.org>,
- Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>,
- Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
- Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Krzysztof Wilczyński <kwilczynski@kernel.org>,
- Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
- Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas Hellström <thomas.hellstrom@linux.intel.com>,
- Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>,
- Christian König <christian.koenig@amd.com>, Dave Jiang <dave.jiang@intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>,
- Zhi Wang <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
- Markus Probst <markus.probst@posteo.de>
-Cc: Philipp Stanner <phasta@kernel.org>, Oliver Mangold <oliver.mangold@pm.me>,
- Uwe Kleine-König <ukleinek@kernel.org>,
- Benoît du Garreau <benoit@dugarreau.fr>, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, driver-core@lists.linux.dev,
- linux-block@vger.kernel.org, linux-security-module@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-serial@vger.kernel.org, Viresh Kumar <viresh.kumar@linaro.org>
-Subject: Re: [PATCH v24 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
-In-Reply-To: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
-References: <20261215-unique-ref-v24-4-ceae387e3f20@kernel.org>
-Message-ID: <1797768503027.bb394381555b4b47b1a5e480fb8a908f@linux.dev>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=E6EtSe9f
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3ace304021eso34976321fa.2
+        for <linux-serial@vger.kernel.org>; Sun, 20 Dec 2026 05:33:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797773590; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G7SRekq5zhEkI3c4slBGrszrwr6WgxZP3IS2i0xh1EX44DlbqCnUVLlpXgraB6XQfA
+         tmaQ6I67V0IAI5twM97JEPWf5Dx1PMYAPC9mRW+JZZtzDluH3AFXP2kZR092ECW8DaLq
+         LDkx/bvezvwJaP3wwTlBtCBwcNftYbpACyVRTgPlMAK7ryHvRIOaiAocoeBfXDScR2nr
+         aRMvVzEzjEBclozoPeG/JmoZ/vIZQxQLHw3xAVUjFnpH11YMR4H8JuB0bZSi0CCbDXDr
+         UiLxi6sxdvZ0KVUHWojwV00Kyf0ph/UwJZnEqtxhPk6iqb5xqjeGPmjuvN0HrqFcnMsO
+         PZYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cGUmRFUbuEYfqmXsyxHSjPWK6o5iS6UQCL2ItkYKrss=;
+        fh=6ghIdGP9znSdOdfkU56pWZt9wJ9qd8vESfhZjQMjbhw=;
+        b=B+9Kndq6LWQOPWSmi1tmOF6ZvpHY+vKWuJoMhW/HL/kuw9SmgfJjvzra3ZhldlYLho
+         efwpNPYnoZbQxE6gc+DdOVZ9hhr/QUfMe64+kbGiKIR+dzaD83itHiOq1KEUnsAlcwKr
+         WekxJE+2J4G0jCvhT/7wPRSbfmxl5+jNEyxd1K/wRvSvGxV9aW9m3OED18IklfwClmTX
+         E3r2B7c/4PKfIDqeXiZCV2jWL9mjfH49NqfBxTGdIHRnMd5K4IgWHCfsoShtheJNzR3c
+         QwuOk16wiAzv6WGG8U42JKA4b5TTnt9Cityp015JNNU/ZaSKBc0WvAqlCWkt3NKi2kdT
+         3ZRw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=hifiphile.com; s=google; t=1797773590; x=1798378390; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cGUmRFUbuEYfqmXsyxHSjPWK6o5iS6UQCL2ItkYKrss=;
+        b=E6EtSe9f110pxl9B2uuOcaPrS9HWtgetBQm8KQuMZimDPY+RcAaSyBVBPVF9919qx/
+         W3gI+L3dUpWhPbwo9dqeu+wX9Q4MKK03bAw/t6ZPCQ3vcfKoWKejtNFESbp/GEnOABdD
+         1pIUA3OEiWwOYJO5D/DPnxaXwZtVvarfdJcTmTrAxxnO3gZwWrQPbJ4NP8O4Nrz36BKI
+         QAOT35vbuQ6RACSdNi81F7Uv+XmtUrYaFNXKLqypCLOX33l+qAaC4H968D4uG3wP3R0Q
+         aWr7+XEO5FfZZrvJ2qD5cfVah7gnBAkHtPbUl4aY86b2/huoXtXhcTWlirLF/1IthVVB
+         urrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797773590; x=1798378390;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cGUmRFUbuEYfqmXsyxHSjPWK6o5iS6UQCL2ItkYKrss=;
+        b=wWPpW159hO5Zwu7EJ/2M4jR/uddcy8QHRzX/tsB2CFURzRrM5PblLm/PxLkJz2uRnP
+         c1cX73otRe+JNZExO6P+bxGgWnLS1eaH/7JRD5YLkeDHJqxicuza1Y4jmp1/jHeucTWO
+         XQgT1DRyv4JYnAbVOfdfibb2Xbf7TS+i/NuUt4g+mZ83/Ec2vnpw1uR063n/IcSwr9R9
+         HhcgaYRtvYcobFjF8xfkLEkX2h9YX8ItAx43f8HtEwHMKwz2fWdJdQbEEEimN5BODovi
+         jCUogvITuh8O98J7jNm1cGC9Urj9ovCLEgqlZBAnbiS2O25oOC10b3SxaxYYnyOjiIt0
+         7zfQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBJ1rMAHJ9aff9TsrJJiwoow8tBK86YfsqsxoDfMbvvB7ghqzbVuTtk4cnGR4tx9ovrkhahTc/qai4RAE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPnvR2UJl3mpdKJKnDcOxCGRK5Ymh8lLFb+khG2K1E6u1CV4ut
+	PcQXGwk0v71+KebMJDxs3S09ogMKCkh81KOJaQZkxWq/ueB3kZVD1QQOAxgn4TrKIHz4IVf47Zy
+	QvXDvoQpp2K7QA38xpwftzVQ21YhAmSNzE8KDEoPKhw==
+X-Gm-Gg: AZFdTZcWJNEICAzw8kMbK4qdRI0mmXZOFqR7Fdb0G4pnCQ5hDth+iE5y3ArklyLlgT0
+	oxeRDNnuApxFHYqFZUv7lvvKo8RULPA2gpPOfj6KU5IPslBrmQSGTES1UTUqwai5EgwXwHBImho
+	Ibb5HQ9wtfmwv+cnzR13RQHp3VofR1Y+RLADjr4P81K7PwtOqPEJzZnGczRyZaDfF+SbFKuT+V3
+	0o4I4qsUmKmWynQL2QS1XsJlIMvTcb/qI6IxKhbUdXla5xwCRkMliJgda7kGzyibIUyz81Qu4PB
+	dZyPJ6e5COUAKZTlufPnQgM4+7HiqjyAVvIR/Um/XF+sGvNQTIqOnKyYKTrkYD3ccw4/ZD36WtY
+	jZfSflymKJaLq3QiHNzafHum7hjHaQ++9vZrJL5syj5nA4ZGgdjevUTq1Ik/H0hDeOWKoU9gnNY
+	AI7INjn+/l773qew==
+X-Received: by 2002:a05:6512:3d87:b0:5c3:9936:bad1 with SMTP id
+ 2adb3069b0e04-5c580a43394mr1163515e87.42.1797773589814; Sun, 20 Dec 2026
+ 05:33:09 -0800 (PST)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -101,10 +105,39 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 12:08:26 +0000
+References: <2026121639-surrender-nimbly-dc51@gregkh> <20261216161551.1120431-1-admin@hifiphile.com>
+ <ayK-cabdeW4cXc6n@google.com> <ayLBOfO01IvIcyfv@google.com>
+ <2af4ce31dc8fabe50d7ce1c6c363a14a@gmail.com> <CA+GyqeY7GaS-teamGNV=9BGW3OSfKN3atMgrNQ47-6F994yGCQ@mail.gmail.com>
+In-Reply-To: <CA+GyqeY7GaS-teamGNV=9BGW3OSfKN3atMgrNQ47-6F994yGCQ@mail.gmail.com>
+From: Zixun LI <admin@hifiphile.com>
+Date: Sun, 20 Dec 2026 14:32:53 +0100
+X-Gm-Features: Aa3M54qKoklTATLbWc3aekh-aHm_Y6D2kYnYShJd9yrk3yCgf_QbJPP9jV24u7w
+Message-ID: <CA+GyqebcOGmLEkTVFRBD1wJqu3AvJjmhLC3pwDeHNEoEV+T1hQ@mail.gmail.com>
+Subject: Re: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Samuel Thibault <samuel.thibault@ens-lyon.org>, Lee Jones <lee@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>, linux-serial@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-For i2c:
+> On Thu, Dec 17, 2026 at 7:05=E2=80=AFAM Dmitry Torokhov
+> <dmitry.torokhov@gmail.com> wrote:
+> >
+> > I put together a patch below following this approach instead of scoping
+> > kbd_start() to a single device.
+> >
 
-Acked-by: Igor Korotin <igor.korotin@linux.dev>
+I've tested your patch and it works well on both Wayland and Xorg.
 
-Igor
+Tested-by: Zixun LI <admin@hifiphile.com>
+
+My LLM checked your patch and raised a concern about programs who set the
+LEDs with KDSETLED such as SDL, a keyboard that is connected or released
+afterwards keeps its own LEDs instead of showing the ones set with KDSETLED=
+.
+
+Thanks,
+Zixun
