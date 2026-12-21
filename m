@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883229;
-	b=uAY9HKSCp2aOhbjAqyrdnkCasR9QIoI/T5+J9uIEdeXQELXPTesF2n9E0pb2naXDwUuq
-	 krxtsNoXKC9+fiOtD55f+LCHTAnRLNGJfeLe59tC+gJY/7puLK/kWrhHQxhn7TaOcNY9l
-	 opA4ZuL9DVM6eQ49VMJXYRrUaWBQOZCJMQMxia2MEpyN9fZA31mg+ZApqUEXXfnAme4Jw
-	 DNgSdfAy3qFLt763X5rfVOCWw6JeEdc1c3WqYGN6zmv6Quq7z9sng4ZhMCCcT4XLw1C3g
-	 a4I/oyNdkrjxfoOmeNHnkTnFl7CISs98sW+Axi1ZsTjlrAq8ccvu2dfBkZBtUKpjfuA==
+	t=1797883973;
+	b=0BFBQcvEg6jcCiaTtqeu1GAbpFU644GH3dtLNTZXazIG5aL5EFhGNbNk4LRhZMmitcEn
+	 S4yOgOPEP7lEBViS//eM3f30VnuEG8Fa+GmrEQ8B4Q3A1F+40NrcDVrvNZPppXSQh6ZwC
+	 IHQ3f+UZ3Tpe3DfSYjzyhmgJCL26A0+ZW4LwJNMRuOD9XXFaar+SKamBmPrGFFwKhuIUy
+	 vFLrVBCHofXWtX/Y7K5Xc+GqmLfi/b+wyMnSP/BOKFSk7zaUTbRV9i7oFukWg3gKrVmg+
+	 9qazApvym8YOYp9v+W+CuZ8o+my1+4NxS7trq8E3Ci/O32GafiGC6V/dtHX38qW/uRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883973;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wvRc38Ax/WTqZL7tPZin/F2x+Taw7u1l6Y9C//TcxV8=;
-	b=KKM1m2pljlZCNJwN+UjVlCRNh7OC80nVAqm870jwUO7gXWs7xiv8ev/2U4hkjYmvZELU
-	 zLmR3kHGTzw/cj1dSgPgzNku3uR0f38f2oy+8deEw5+UlYrIXB5M8DIgRRPpo4nyUHPrM
-	 CuhvROLW799IQ9ARcCY1lc1Mrq7DtBh2KTpWCwqZ1xkvHaxa6VT7xPDXgTmLheh5kmJm/
-	 ZLISk63Dt6nMgavYmlcUnL2O3x3q6hNNOTYBGISe/IEetVR4j9HEPTRW59FVSTNr8Nm9I
-	 HaoB4/Hq61dOmjUlgj70CCexU/i6uqy9WOKeQ/wNuW2JmvzB+J1T84O+uaWHsNXMqTg==
+	bh=xp8iCYdTqVJ5z/mYjjA2iEd9/LQsvB0mJaBT2F4po8U=;
+	b=3mENFMD6XEufHGQObgXLDmjyS1rj4hLDWlfUd9Frxq8QuToW0b7GbLmtXv+IuFsiA16y
+	 bYnxbIDXQuBVb3cWc0UmbtcxuvDe99lQocUnP5OpXlBcNhViNGy7o3odTfzIXEEqpqdCA
+	 xIMRpXpUoY/gGI1xdCYuiwE8364Alc8p32an05wNVlbwGfljLMRKLKWaBNYMwMFCSKR1z
+	 3vVRs5vSsND+bsmtA3YKmq6TLBGKt7NHzsBzAV9HYB9ig57d+mSmLonkUAi7arIL2xad6
+	 5lMD89uCGq4FFa2yNdoJskhV06Ti8csQRlDOVpiSI9pxuRT1hqFgGBv13HV9NnBkw3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHuTmmBP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nv0p01Ig;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5714B606A330
-	for <linux-serial@vger.kernel.org>; Mon, 21 Dec 2026 20:00:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3829606A31A
+	for <linux-serial@vger.kernel.org>; Mon, 21 Dec 2026 20:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHuTmmBP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 200EB1F000D9;
-	Mon, 21 Dec 2026 20:00:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nv0p01Ig
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55AE01F000D9;
+	Mon, 21 Dec 2026 20:12:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883229;
-	bh=wvRc38Ax/WTqZL7tPZin/F2x+Taw7u1l6Y9C//TcxV8=;
+	s=k20260515; t=1797883973;
+	bh=xp8iCYdTqVJ5z/mYjjA2iEd9/LQsvB0mJaBT2F4po8U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CHuTmmBPTQzbOPRihBiuMewsleVBgWqkKwbtIqYvq0KfMh0va8lBJ43fVCIDD2gbK
-	 8+21Csr046cuKB8YLsE0KglJAeLIVoTG32Z313E4z17OKbVe1zHFPU/8k0r53Z2YgW
-	 yB1hXdD/xDJdpu+nvv2chxwRgvALx/zB/yJuQGbezcKlQ6uFJYi+bo4xJrFuxuTz0w
-	 En55JamUO13Sc3K/fCfHHWJvhoQ+KZSgChLIErUPt859ze+J05N0XW68SPjkCHeDUg
-	 l9+DI5v6Q6ZRM9Jj4uGUZqNTZUa/sLmRoZnAuGUBn6MT5O/lW3sR2K+WtZ4FI295yG
-	 RDRUkGgXwGJ1Q==
-Message-ID: <sashiko-outbox-283112@kernel.org>
+	b=Nv0p01IgwEv7Tulgl1KnByjx+4sS/rmQ9Z5mEi0SyaC73ififLWatY+hfSVhBgfmi
+	 zKFMqY5cKxRjUOZMX/+59RTx4RnYEDkVwh9cokNhR3TMp2LKu8uRcv46PzANSTQCka
+	 tes2smDP75YvF12IA+8IZJE9dhUrJBLw5RWzd+frcyUvWo0+Ltvm+dnaA79eIrj7ey
+	 Pahg474oEvjnahvNy41WhXRULIfpXwALNfxvIBnPBjQysqkM4ZFGZw6kXXdMdpQLUD
+	 7BbGaUZJnkIyUQIOqOIdJxr8LCjj8+DwZdMVPf8fEtmSLlaDPJ0dbi+DLj7kwN5ngD
+	 bRsKjYzvofxMg==
+Message-ID: <sashiko-outbox-283203@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] serial: core: Fix a potential NULL
- pointer dereference in uart_parse_earlycon()
+Subject: Re: [PATCH] serial: stm32: use async DMA termination in
+ rx_dma_start_or_resume()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
+To: "Keqin Zhang" <2024302183046@whu.edu.cn>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-1174-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-1174-sashal@kernel.org>
+In-Reply-To: <179787678030.243262.12253524350443819310@whu.edu.cn>
+References: <179787678030.243262.12253524350443819310@whu.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,34 +60,30 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:00:28 +0000
+Date: Mon, 21 Dec 2026 20:12:52 +0000
 
-> From: Xiaochun Li <lixiaochun@open-hieco.net>
+> stm32_usart_unthrottle() acquires port->lock via uart_port_lock_irqsave()
+> and calls stm32_usart_rx_dma_start_or_resume(). On dmaengine_submit()
+> error, stm32_usart_rx_dma_start_or_resume() calls
+> dmaengine_terminate_sync(), which may sleep and waits for any running
+> DMA completion callback to finish.
 >=20
-> [ Upstream commit 9d3aedc075ebbf35f33cdc4221e02341760c0b9e ]
+> If stm32_usart_rx_dma_complete() is executing concurrently, it attempts
+> to acquire port->lock via uart_port_lock_irqsave(), causing both a
+> deadlock on port->lock and sleeping in atomic context.
 >=20
-> console=3Duart and console=3Dpl011 can reach the preferred console matchi=
-ng
-> path without an options field when a comma is absent from the command
-> line. In that case uart_parse_earlycon() receives a NULL pointer and
-> immediately passes it to strncmp(), which triggers a NULL pointer
-> dereference during console matching.
+> Use stm32_usart_rx_dma_terminate(), which calls
+> dmaengine_terminate_async() and clears rx_dma_busy, matching the error
+> handling already used earlier in stm32_usart_rx_dma_start_or_resume()
+> and in stm32_usart_transmit_chars_dma().
 >=20
-> Address this by returning -EINVAL when the options pointer is missing,
-> ensuring incomplete console arguments are cleanly rejected while
-> preserving the behavior of all valid earlycon-style command lines.
->=20
-> As this is a trusted string, this is not a real security issue at all as
-> it can not normally happen.
->=20
-> Signed-off-by: Xiaochun Li <lixiaochun@open-hieco.net>
-> Link: https://patch.msgid.link/20260806084827.16239-1-lixiaochun@open-hie=
-co.net
-> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> Fixes: a01ae50d7eae ("serial: stm32: replace access to DMAR bit by dmaeng=
+ine_pause/resume")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-1174-sashal@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179787678030.243262=
+.12253524350443819310@whu.edu.cn?part=3D1
