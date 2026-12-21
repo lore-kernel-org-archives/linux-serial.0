@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880044;
-	b=0UlYLciMzmq1f4AzrPNyTsAdFlwu434yYboW50ii8z9Z0L62KE+34vpvy9ZgN+8YtiJ/
-	 /qW3CtDOZm3M60zOCrrVDm280iiFRZ3JdohdN48cwSvpTGQFCh8MJfkLPd2zMBQO7x3GP
-	 oOQqD+xsS1nGq2/cu4r3ZQM8T50PbisqLmlHpb1tcODGu7alwUiku1PgnGylZTEZ4uF8r
-	 Tsa3T5CzSPPngdfifU7CWS0Lsdn7f3k+myc5k7/D8r2of3Crfb13Bw39xiFZ8geiDs+4y
-	 EyOTwSei7HEEV6NccnTQ1UDflbdwURCagEjDqfcsIlrG8zu9nBYuRCa+4lp5q6DJoyQ==
+	t=1797882978;
+	b=1I2AW5NVVsAyLkrbeaQtBo+b/bJ8+hV8aYUAvn0o/VMreiQ2ilf2BfKsrgFvfjrfYyly
+	 ZrzYC5js5tkqhZSji039YbQC55MxDZAgAx0b8m++sOTW4SQdq3MmJ3h835Ed4nLFWFLrV
+	 X7x9v+DQiEpHX8PIO/hUfR9A2QkGDfk17hPhpTqbPX2Chs0/OX1AjEUzZ32Ch4GSQlCLE
+	 hNnbSUb6f3zCeDckgB6BXr/PXPagWVjBqwQfrnocfRpl2EhJVt5AvKDumSK9DzAlPMxuJ
+	 hOhbExMlm7Z1oYwBBnxxjHYxJ9BWxi3FczGz6w+dBv4H429jwNwqnKgA/Qhgb4slvZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880044;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Xz+lr4tyb727UzR0nAeOWMNMJeHdDGpxX5Ik5yhgTxY=;
-	b=noa67rCmnUpk18RmfhVWV6IWVPLQUEFUGnqyIJHXI0TbjMMFjTNlsq+H92o77x/Qpxw8
-	 E330R0VW85CV7pG66Izoy/upeyc4JYLDcV7M8qKBsgAGau+2tjgOa1HPyuRDGQ1gCOGM6
-	 POPpXV9/MM4UGnIE2Sa58tqOCRGKl+/lw6N180LuyV0TC+L3sySnh4HahAUTt0mfY+0BY
-	 coJuTMbJTLYPjZLxv0jyj77bA4pHb3pKaCH2zNgLnrlUoBxJQvbLAIGAUXUTOPpctaQbV
-	 c0ti18Ch6UzgUqeL7DfrJNeWrLENjYmOLHI++52tG9r5Sn8WbN6p9k/Y/dgodsORIGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882978;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+O50w6Rb1B8gyj9j6pWKpgKZgGzze7sfFkg0TvUpiW8=;
+	b=O9cYiemDNY3TI64usoW+GrsjKflRDmc+gzLEWt6FSwmfovKG+jh4Z+/Pawww2pQFnsYn
+	 DXEXbRcRC4edXCZ2FXntzCxbrZuHi3NWCU1OY0knalMh92fL5QD4gawQRsc8g570cF4wg
+	 VdYwjm+eWfa+getImgpzobJSRD191xCNx+GDODblBVLdGbqBETdLLdVrigzwwPlwpppQR
+	 U2/4+5hJfvmZO/xkviUTHRXMAQ8csSu6BDuzz7fr6I2qAmX3i4uSTdjip7pTrAe1sud0W
+	 tecaYX6LDx0nx540MKYVq5eCqj4gxo4+2DMsuv9MzLpmFsi+l29wrBdBiNywrQWHnjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYO7Vcbm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnEdHpsF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F308606A685
-	for <linux-serial@vger.kernel.org>; Mon, 21 Dec 2026 19:07:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55ED606A31A;
+	Mon, 21 Dec 2026 19:56:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYO7Vcbm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70831F000DA;
-	Mon, 21 Dec 2026 19:07:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnEdHpsF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A95CD1F000D9;
+	Mon, 21 Dec 2026 19:56:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880044;
-	bh=Xz+lr4tyb727UzR0nAeOWMNMJeHdDGpxX5Ik5yhgTxY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fYO7VcbmSTx4w/Nf12Fm2ZUPSYwNfDBreSRnvHM7iGdkwzmaYEZ1V/DA4bl402ZHL
-	 puQOiuezHZF5gl39Xs6TwU1oUTdWToe22DRHTxi1BKOORzfRlzeo+Xmu49MZPIp7Kz
-	 DwlJCGaoe/68rQvUdMvnNe4ROpJIr5xbQrtvFEes3QY21Zzbon4szLR7zknkYIhEkj
-	 ScKVG9UNInehzeUzo2fdSaV6dCHSvdEG150jEQAXKzhyNIChXc2XTOpStng5e4Pvzb
-	 laQ7/djHXbAIXSfUOFwoKmYvNhzZkyHojMkrAYOyjz+vSZTzzoXKui9TJ10fabBle7
-	 RKLRlDnmQrGeg==
-Message-ID: <sashiko-outbox-282709@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] serial: 8250_dw: Prefer SRBR in bogus RX
- timeout workaround if available
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-733-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-733-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797882977;
+	bh=+O50w6Rb1B8gyj9j6pWKpgKZgGzze7sfFkg0TvUpiW8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EnEdHpsFCTQE6vJSyDMio1lWM0RLZ0SSVf9dCTddWcDFDMKi+xCQcgd6FgCRoivN4
+	 rqsGBn8/sjikkhc5iicZXtLxon53mDnkd3g0QJAqwsbYk8uVViFrO4HJ5XuZiTM0zQ
+	 uWF3dS8bD6SDHAvtyJivQVroXqT5v7yiyp2Yz3uGsrRVgKnuMNKLqJhvZ0BOJqZynk
+	 CQowVJWbM5UyU0Unk1t0On+OWsrBNJ3FL9VvwHIS3cDahE6gJFVitQWUyWenzF0xiN
+	 4UJyYUSYEQKcoRbG4Sv0j5WJmxmg5cYHp09yAWfVMhT0Cf51ZTzzdbMCDQpwePuDqc
+	 v4Fb3h14tnmEg==
+Date: Mon, 21 Dec 2026 19:56:12 +0000
+From: Conor Dooley <conor@kernel.org>
+To: msingh2127@gmail.com
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH] dt-bindings: serial: amlogic,meson-uart: Add Amlogic SC2
+Message-ID: <20261221-driller-smite-c143989de65d@spud>
+References: <20261221-sc2-uart-v1-1-8e735643e1c2@gmail.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -61,37 +65,82 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 19:07:23 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="LXAq0wLJcxCIxgPB"
+Content-Disposition: inline
+In-Reply-To: <20261221-sc2-uart-v1-1-8e735643e1c2@gmail.com>
 
-> From: Yicong Yang <yang.yicong@picoheart.com>
->=20
-> [ Upstream commit 7c08f3c4da9205fc64a9c99180f9cffc3e435f7f ]
->=20
-> The DW uart could get into the cases where a bogus RX timeout
-> interrupt is asserted but no available data. This could be
-> workaround by doing a bogus read.
->=20
-> Currently the driver's using the standard RBR (receive buffer
-> register) for this bogus read. However the reading of RBR
-> in this case is allowed to raise a hardware error if vendor
-> choose to implement in this way (our platform). It's also
-> allowed to do the bogus read using SRBR (shadow RBR) for
-> workaround which won't raise the hardware error. So change
-> to use the SRBR to workaround the issue if it's available.
->=20
-> Signed-off-by: Yicong Yang <yang.yicong@picoheart.com>
-> Link: https://lore.kernel.org/linux-serial/20260907074035.77796-1-yang.yi=
-cong@picoheart.com/
-> Link: https://lore.kernel.org/linux-serial/20260629075510.32854-1-yang.yi=
-cong@picoheart.com/
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> Link: https://patch.msgid.link/20260908141524.20302-1-yang.yicong@picohea=
-rt.com
-> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+--LXAq0wLJcxCIxgPB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Sashiko has reviewed this patch and found no issues.
+On Mon, Dec 21, 2026 at 09:38:20AM +0000, Mayank Raut via B4 Relay wrote:
+> From: Mayank Raut <msingh2127@gmail.com>
+>=20
+> The Amlogic SC2 (S905X4) UART supports the same divide-by-two mode
+> for the crystal clock as S4. Use amlogic,meson-s4-uart as the fallback
+> so the existing driver can select this mode for baud rate generation.
+>=20
+> Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3=
+826944a9160b6e9b8cc883d9696bc516f4cf019/drivers/amlogic/uart/meson_uart.c#3=
+49
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-733-sashal@kernel.org?part=3D1
+Again, pointless citation. Random links to downstream drivers prove
+nothing.
+Get rid of it if you respin.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
+
+> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+> ---
+> The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
+> same peripheral register map for most blocks. Mainline has no SC2
+> support yet; this is part of a set of small series adding it, ending
+> with the SC2 SoC and Jio JMSC200A board device trees.
+>=20
+> Testing: Built on next-20261217 with the combined SC2 series.
+> The revised device tree has not yet been booted on the board.
+>=20
+> Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+> builds, hardware tests and drafting these notes.
+> ---
+>  Documentation/devicetree/bindings/serial/amlogic,meson-uart.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/serial/amlogic,meson-uart.=
+yaml b/Documentation/devicetree/bindings/serial/amlogic,meson-uart.yaml
+> index a2702319685d..037d73e38c29 100644
+> --- a/Documentation/devicetree/bindings/serial/amlogic,meson-uart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/amlogic,meson-uart.yaml
+> @@ -60,6 +60,7 @@ properties:
+>                - amlogic,s6-uart
+>                - amlogic,s7-uart
+>                - amlogic,s7d-uart
+> +              - amlogic,sc2-uart
+>                - amlogic,t7-uart
+>            - const: amlogic,meson-s4-uart
+> =20
+>=20
+> ---
+> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+> change-id: 20261221-sc2-uart-5d385a5ccc2c
+>=20
+> Best regards,
+> -- =20
+> Mayank Raut <msingh2127@gmail.com>
+>=20
+>=20
+
+--LXAq0wLJcxCIxgPB
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymEXAAKCRB4tDGHoIJi
+0r0UAP0Uav9Xfq+N9PjJKO5iqhqxlz97Wz9SUKRDK6hAmzljVQEAwoBYcCAe/lVk
+Sb9sIBqRGuhNX95CY5IooL+whSfPDww=
+=Q4M7
+-----END PGP SIGNATURE-----
+
+--LXAq0wLJcxCIxgPB--
