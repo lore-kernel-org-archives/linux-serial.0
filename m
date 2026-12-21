@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879402;
-	b=2FA7I+ta4iKnzuMF3elfKLMYKZX+VOSzbQKeU16EpwF7jPawZ2OanQaZV+Hc08Lvoa27
-	 1Vgy/tO5QG0IZR1KtN1NbTSdbPhqUVfbq9seH6JXJux6F54zbAgBxw3Mon+kJCwjEKnex
-	 yuDU81rX+tP+IT1ALW6ry7XdQNwNXGXAFY0snZMpPvUtBHghQoyCMqZIhAcReBPl/emWl
-	 7/eLAMNyKajwS13dGnrj2Y94d8nnLsA17QEZMI/eTszth9Xz4TOADzUPT7A13XNduD/FP
-	 PDK+8EZ9tMeiiCFm++T6ftiOmPGl6CKxG8paWcpyRK4AiVZRioaQPKgO+ZfcNyrylQg==
+	t=1797879794;
+	b=SfXBgecupSpBI/XvWblIFMhwMV/EqJlxY0UiVTkzQQ5aLNY/Ya02MTCh62uuS6Nf/cuW
+	 qYRJ6UwDV1vPFyPfsB+w7MWLI8MfJ23pq7miA96q+Vr8pTAY+ARoev3aNM60VeOjS3Pd1
+	 qUY/dsuQsA64fqmu5mI1xM1o3bSIiuf/HccLBmaiM+CoaXZ5fXyfSuEQkRBDxF4XRRN9g
+	 Di0Q0X0leXbN8lxXwLcukBvWA7k7SZ660PAYnKJp/5Fd6OUarppJywKWQWvtv8wDghR9B
+	 84/HJx+HJna3Sw62s/0FoJM5kGFbSJ6GA/g8s5UsPqRC6PcQK1MT/oPx8Xpy4cEYLSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797879794;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=O/ldLexnCPUUpdDBYKS6MQKT0NOnRGmFEWwM7zPnEeM=;
-	b=iu62yJvqJEfLlj6AxRQq9Fu66XcEmWJ6Cm4cJmFg+0+8RffyBqLcNinxqRZODDN5PK5q
-	 cEu8pk6C9BumEZj89W0hhW2JqEgFPU1ToZkIm4hUpaSk1W4qvuU1Exxj1E4HgGto4jtQ9
-	 A6fxYqe0DZIZsW38uB4tIWsDCsqdOuvSFlzwFVkisk35L2Mj0qzv/K1WlxmCTdpOUa2P6
-	 hZw6LrYTtXJbMRnjM/GpcRTjVNfyF9Nj/vErDFLKDKlFBXpLMrYNCyEaVifGU6vszx7tj
-	 WZIHPFNt3NH/JlKcR6hz7wZcpdQnSpC6uhPDP0R0gzDZJh2B5TPeHDNTFFSPxq77A5w==
+	bh=Nwqlen2ZRn0KSdP/JFL25fozEB2shNh2N5hlaDYWnkQ=;
+	b=mTg8wLrwYMY71O+seSyb/fua3jk7dnYpGFfHFuQSfy72skNaaYpw3GEV7wEBW43ObtOZ
+	 fTS/g5dWk9rBeC4efhDnRWMMCFI3OqpVUhBZEEKNgmkIx7tD67JHIZk+IRJaG6Fdh5fa6
+	 N2WEB/Lp7F0GzkcliC5WO2GBLbCeRO0SmMba+szI4DUaikRRbQrl7ge+153B+PGXK1zgJ
+	 Pk1Ewvb/e2sA2xX1WzX8hENGWhnhsAUzAlLh6GAYxuL7gToftwpQGab3jbqnvFQuq+ovL
+	 IVgxTgf4xiW9oafzNrYDamaoWwHNwncTnI9vpm0mcFU+fU0P9QYT3v5Lj9EriTNyTEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/zBQNdq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTAGaXdr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55402606A684
-	for <linux-serial@vger.kernel.org>; Mon, 21 Dec 2026 18:56:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C276075ACD
+	for <linux-serial@vger.kernel.org>; Mon, 21 Dec 2026 19:03:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/zBQNdq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7C621F000DC;
-	Mon, 21 Dec 2026 18:56:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTAGaXdr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4E61F00AEB;
+	Mon, 21 Dec 2026 19:03:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879401;
-	bh=O/ldLexnCPUUpdDBYKS6MQKT0NOnRGmFEWwM7zPnEeM=;
+	s=k20260515; t=1797879793;
+	bh=Nwqlen2ZRn0KSdP/JFL25fozEB2shNh2N5hlaDYWnkQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A/zBQNdqQe1z1VGFJsM5L27T+HXi2oACeeVMhpDZxA9F8BpO0tth4fSkeNxW0DmeK
-	 0UxThJR2qqYttbz2YFzCuz2f9djqqBh9K91FR6UbT/sFfN/Hqq0PqoWE7UI/sCkycP
-	 z564voSpK7myo8qYyQu9mTpIUZZBgTNkxLS6uIa/HmbO9BP5CVw8FBxsLWIuCZAOnc
-	 35gpd4zfSfh/r5MyWEUQxL6ybre8gw8jCQhacXlVuaahvr6GJ7VMJrmKd8tUJnui2y
-	 Y0u5UOR0oAP8Ll4gZ8trNFtUKloSFPVZE+d25iIu18j4KmnUjk9LxbtDUqQAuOvZAs
-	 aQspXgCgQ63mg==
-Message-ID: <sashiko-outbox-282623@kernel.org>
+	b=QTAGaXdrZPZd1oCSj4KvCNuOd733ymXWhCwV2aINdckbOkQqHN6zXYL23/YlEgnkL
+	 DjX6/TGgIMapueuZAVhOpPTJhkjcIpWo/5ri60RHV0eT1RPALWQm4/EviBlbHgQdUt
+	 Pewfh8yN8Uj86Oo/qFNXwVT1lI2wZiMYxN5aowE7RZpIJpLaPbCDMUP8iMzHtH5m7v
+	 /gJq+jSe+tzcUDmnWWlA+T0tRpY3O3LHiv982wPMCp+8pKaCQLsMShsTXpTwugmdd4
+	 a3od0D9dNW5b+8LZ0LJOPiXFkcvpyTTAkdCKpsGDmIuFW5ZmfFYAOKtS8CI/RJMos1
+	 4v3jqErntZBbA==
+Message-ID: <sashiko-outbox-282684@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] serial: qcom-geni: Avoid double-free of PM
- domain list
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] serial: 8250_dw: Add device HID for
+ AMDI0021 AMD UART controller
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-623-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-712-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-623-sashal@kernel.org>
+ <20261221171316.1184659-712-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,29 +61,26 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 18:56:41 +0000
+Date: Mon, 21 Dec 2026 19:03:13 +0000
 
-> From: Aniket Randive <aniket.randive@oss.qualcomm.com>
+> From: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
 >=20
-> [ Upstream commit 4a86249c87ec07c0fa89671c39f7b3c1075394fc ]
+> [ Upstream commit 22a4e56a37c8b8badb325a55e72d626399070ffe ]
 >=20
-> The SA8255P UART variants attach PM domains through
-> devm_pm_domain_attach_list(), which registers a devres cleanup action
-> to detach and free the PM domain list automatically on probe failure
-> or device removal.
+> This ID is found on AMD V1202B.
+> Like the AMDI0022 [1] this one works with the same match and the existing=
+ driver.
+> Tested with a loopback cable.
 >=20
-> Remove the manual dev_pm_domain_detach_list() calls from the probe
-> error path and remove callback. These calls can operate on memory
-> that has already been freed by the devres-managed cleanup, resulting
-> in a potential double-free. Also remove the unused pm_domain.h header.
+> [1] commit 3c35d2a960c0 ("serial: 8250_dw: Add device HID for new AMD UAR=
+T controller")
 >=20
-> Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Signed-off-by: Aniket Randive <aniket.randive@oss.qualcomm.com>
-> Reviewed-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> Link: https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-0bc2b00c9=
-70e@oss.qualcomm.com
+> Signed-off-by: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
+> Link: https://git.kernel.org/torvalds/c/3c35d2a960c0 [1]
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> Acked-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+> Link: https://patch.msgid.link/20260813-b4-raven-ridge-uart-v1-1-fae44241=
+6ba1@beckhoff.com
 > Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 > Signed-off-by: Sasha Levin <sashal@kernel.org>
 
@@ -91,4 +88,4 @@ Sashiko has reviewed this patch and found no issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-623-sashal@kernel.org?part=3D1
+659-712-sashal@kernel.org?part=3D1
