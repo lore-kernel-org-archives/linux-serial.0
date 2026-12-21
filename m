@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797882978;
-	b=1I2AW5NVVsAyLkrbeaQtBo+b/bJ8+hV8aYUAvn0o/VMreiQ2ilf2BfKsrgFvfjrfYyly
-	 ZrzYC5js5tkqhZSji039YbQC55MxDZAgAx0b8m++sOTW4SQdq3MmJ3h835Ed4nLFWFLrV
-	 X7x9v+DQiEpHX8PIO/hUfR9A2QkGDfk17hPhpTqbPX2Chs0/OX1AjEUzZ32Ch4GSQlCLE
-	 hNnbSUb6f3zCeDckgB6BXr/PXPagWVjBqwQfrnocfRpl2EhJVt5AvKDumSK9DzAlPMxuJ
-	 hOhbExMlm7Z1oYwBBnxxjHYxJ9BWxi3FczGz6w+dBv4H429jwNwqnKgA/Qhgb4slvZg==
+	t=1797883229;
+	b=uAY9HKSCp2aOhbjAqyrdnkCasR9QIoI/T5+J9uIEdeXQELXPTesF2n9E0pb2naXDwUuq
+	 krxtsNoXKC9+fiOtD55f+LCHTAnRLNGJfeLe59tC+gJY/7puLK/kWrhHQxhn7TaOcNY9l
+	 opA4ZuL9DVM6eQ49VMJXYRrUaWBQOZCJMQMxia2MEpyN9fZA31mg+ZApqUEXXfnAme4Jw
+	 DNgSdfAy3qFLt763X5rfVOCWw6JeEdc1c3WqYGN6zmv6Quq7z9sng4ZhMCCcT4XLw1C3g
+	 a4I/oyNdkrjxfoOmeNHnkTnFl7CISs98sW+Axi1ZsTjlrAq8ccvu2dfBkZBtUKpjfuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797882978;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+O50w6Rb1B8gyj9j6pWKpgKZgGzze7sfFkg0TvUpiW8=;
-	b=O9cYiemDNY3TI64usoW+GrsjKflRDmc+gzLEWt6FSwmfovKG+jh4Z+/Pawww2pQFnsYn
-	 DXEXbRcRC4edXCZ2FXntzCxbrZuHi3NWCU1OY0knalMh92fL5QD4gawQRsc8g570cF4wg
-	 VdYwjm+eWfa+getImgpzobJSRD191xCNx+GDODblBVLdGbqBETdLLdVrigzwwPlwpppQR
-	 U2/4+5hJfvmZO/xkviUTHRXMAQ8csSu6BDuzz7fr6I2qAmX3i4uSTdjip7pTrAe1sud0W
-	 tecaYX6LDx0nx540MKYVq5eCqj4gxo4+2DMsuv9MzLpmFsi+l29wrBdBiNywrQWHnjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883229;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wvRc38Ax/WTqZL7tPZin/F2x+Taw7u1l6Y9C//TcxV8=;
+	b=KKM1m2pljlZCNJwN+UjVlCRNh7OC80nVAqm870jwUO7gXWs7xiv8ev/2U4hkjYmvZELU
+	 zLmR3kHGTzw/cj1dSgPgzNku3uR0f38f2oy+8deEw5+UlYrIXB5M8DIgRRPpo4nyUHPrM
+	 CuhvROLW799IQ9ARcCY1lc1Mrq7DtBh2KTpWCwqZ1xkvHaxa6VT7xPDXgTmLheh5kmJm/
+	 ZLISk63Dt6nMgavYmlcUnL2O3x3q6hNNOTYBGISe/IEetVR4j9HEPTRW59FVSTNr8Nm9I
+	 HaoB4/Hq61dOmjUlgj70CCexU/i6uqy9WOKeQ/wNuW2JmvzB+J1T84O+uaWHsNXMqTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnEdHpsF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHuTmmBP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55ED606A31A;
-	Mon, 21 Dec 2026 19:56:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5714B606A330
+	for <linux-serial@vger.kernel.org>; Mon, 21 Dec 2026 20:00:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnEdHpsF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A95CD1F000D9;
-	Mon, 21 Dec 2026 19:56:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHuTmmBP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 200EB1F000D9;
+	Mon, 21 Dec 2026 20:00:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797882977;
-	bh=+O50w6Rb1B8gyj9j6pWKpgKZgGzze7sfFkg0TvUpiW8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EnEdHpsFCTQE6vJSyDMio1lWM0RLZ0SSVf9dCTddWcDFDMKi+xCQcgd6FgCRoivN4
-	 rqsGBn8/sjikkhc5iicZXtLxon53mDnkd3g0QJAqwsbYk8uVViFrO4HJ5XuZiTM0zQ
-	 uWF3dS8bD6SDHAvtyJivQVroXqT5v7yiyp2Yz3uGsrRVgKnuMNKLqJhvZ0BOJqZynk
-	 CQowVJWbM5UyU0Unk1t0On+OWsrBNJ3FL9VvwHIS3cDahE6gJFVitQWUyWenzF0xiN
-	 4UJyYUSYEQKcoRbG4Sv0j5WJmxmg5cYHp09yAWfVMhT0Cf51ZTzzdbMCDQpwePuDqc
-	 v4Fb3h14tnmEg==
-Date: Mon, 21 Dec 2026 19:56:12 +0000
-From: Conor Dooley <conor@kernel.org>
-To: msingh2127@gmail.com
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH] dt-bindings: serial: amlogic,meson-uart: Add Amlogic SC2
-Message-ID: <20261221-driller-smite-c143989de65d@spud>
-References: <20261221-sc2-uart-v1-1-8e735643e1c2@gmail.com>
+	s=k20260515; t=1797883229;
+	bh=wvRc38Ax/WTqZL7tPZin/F2x+Taw7u1l6Y9C//TcxV8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CHuTmmBPTQzbOPRihBiuMewsleVBgWqkKwbtIqYvq0KfMh0va8lBJ43fVCIDD2gbK
+	 8+21Csr046cuKB8YLsE0KglJAeLIVoTG32Z313E4z17OKbVe1zHFPU/8k0r53Z2YgW
+	 yB1hXdD/xDJdpu+nvv2chxwRgvALx/zB/yJuQGbezcKlQ6uFJYi+bo4xJrFuxuTz0w
+	 En55JamUO13Sc3K/fCfHHWJvhoQ+KZSgChLIErUPt859ze+J05N0XW68SPjkCHeDUg
+	 l9+DI5v6Q6ZRM9Jj4uGUZqNTZUa/sLmRoZnAuGUBn6MT5O/lW3sR2K+WtZ4FI295yG
+	 RDRUkGgXwGJ1Q==
+Message-ID: <sashiko-outbox-283112@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] serial: core: Fix a potential NULL
+ pointer dereference in uart_parse_earlycon()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261221171316.1184659-1174-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
+ <20261221171316.1184659-1174-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -65,82 +61,34 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LXAq0wLJcxCIxgPB"
-Content-Disposition: inline
-In-Reply-To: <20261221-sc2-uart-v1-1-8e735643e1c2@gmail.com>
+Date: Mon, 21 Dec 2026 20:00:28 +0000
 
---LXAq0wLJcxCIxgPB
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> From: Xiaochun Li <lixiaochun@open-hieco.net>
+>=20
+> [ Upstream commit 9d3aedc075ebbf35f33cdc4221e02341760c0b9e ]
+>=20
+> console=3Duart and console=3Dpl011 can reach the preferred console matchi=
+ng
+> path without an options field when a comma is absent from the command
+> line. In that case uart_parse_earlycon() receives a NULL pointer and
+> immediately passes it to strncmp(), which triggers a NULL pointer
+> dereference during console matching.
+>=20
+> Address this by returning -EINVAL when the options pointer is missing,
+> ensuring incomplete console arguments are cleanly rejected while
+> preserving the behavior of all valid earlycon-style command lines.
+>=20
+> As this is a trusted string, this is not a real security issue at all as
+> it can not normally happen.
+>=20
+> Signed-off-by: Xiaochun Li <lixiaochun@open-hieco.net>
+> Link: https://patch.msgid.link/20260806084827.16239-1-lixiaochun@open-hie=
+co.net
+> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-On Mon, Dec 21, 2026 at 09:38:20AM +0000, Mayank Raut via B4 Relay wrote:
-> From: Mayank Raut <msingh2127@gmail.com>
->=20
-> The Amlogic SC2 (S905X4) UART supports the same divide-by-two mode
-> for the crystal clock as S4. Use amlogic,meson-s4-uart as the fallback
-> so the existing driver can select this mode for baud rate generation.
->=20
-> Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3=
-826944a9160b6e9b8cc883d9696bc516f4cf019/drivers/amlogic/uart/meson_uart.c#3=
-49
+Sashiko has reviewed this patch and found no issues.
 
-Again, pointless citation. Random links to downstream drivers prove
-nothing.
-Get rid of it if you respin.
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
-
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
-> ---
-> The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
-> same peripheral register map for most blocks. Mainline has no SC2
-> support yet; this is part of a set of small series adding it, ending
-> with the SC2 SoC and Jio JMSC200A board device trees.
->=20
-> Testing: Built on next-20261217 with the combined SC2 series.
-> The revised device tree has not yet been booted on the board.
->=20
-> Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-> builds, hardware tests and drafting these notes.
-> ---
->  Documentation/devicetree/bindings/serial/amlogic,meson-uart.yaml | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/serial/amlogic,meson-uart.=
-yaml b/Documentation/devicetree/bindings/serial/amlogic,meson-uart.yaml
-> index a2702319685d..037d73e38c29 100644
-> --- a/Documentation/devicetree/bindings/serial/amlogic,meson-uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/amlogic,meson-uart.yaml
-> @@ -60,6 +60,7 @@ properties:
->                - amlogic,s6-uart
->                - amlogic,s7-uart
->                - amlogic,s7d-uart
-> +              - amlogic,sc2-uart
->                - amlogic,t7-uart
->            - const: amlogic,meson-s4-uart
-> =20
->=20
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261221-sc2-uart-5d385a5ccc2c
->=20
-> Best regards,
-> -- =20
-> Mayank Raut <msingh2127@gmail.com>
->=20
->=20
-
---LXAq0wLJcxCIxgPB
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymEXAAKCRB4tDGHoIJi
-0r0UAP0Uav9Xfq+N9PjJKO5iqhqxlz97Wz9SUKRDK6hAmzljVQEAwoBYcCAe/lVk
-Sb9sIBqRGuhNX95CY5IooL+whSfPDww=
-=Q4M7
------END PGP SIGNATURE-----
-
---LXAq0wLJcxCIxgPB--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
+659-1174-sashal@kernel.org?part=3D1
