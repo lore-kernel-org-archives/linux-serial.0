@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829355;
-	b=BM6bT9thEEuTbRqy8CoterVoLnl54pYDaCqpW06ozwDsLYRepqrtf4dTvNAX9LxmR5YE
-	 fIqLUFs78f4HumdJgP4y+eSdU1/zCdxPQKvGvvkleZMQlQ+NR1qwDBJUsQxh9v5buW3BU
-	 hJGra1AqfehH8+NwHlwFzvtBbCCA2GB5igOTaLPP3AqhZ+q5OPU2fQ+sBdIvecW3qvT6T
-	 Sn5RjleHUpIsw/zfFeAGXATKI94lnGd7rqxxocCyzNZvDK/hNEl3DWbmZu1lmie3K+pmC
-	 7jLxZLcnWD1iyFdIhTIDmbygM7oy7Q5XhLnpOJEiTN0p2LbcGAwwYUDQ0/ZD8rNaK8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829355;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=C2X0DWHLturLO5xA0LSsh5KseF+21EesthSyWnpsAcg=;
-	b=zz34fuzZWy4twArEz8CbpLyE3w9l+8BNxSWoM0i278SyB0SLPrnL/tPDFKuNG1xPByDh
-	 ayhITAe8LzSodsGdVWh1orrS8DVyxF+r9MjvuxxPiORUnwfuQ2zkDur7CIj5KQgyeCT2r
-	 koWr+1OQR3elb3NJO0lJCu5vn61funmGzVSVZxtirr5NnRo1jwU7j6JcGLTwOFv33PWKU
-	 2eOWywZUWiHPtOlENOKyUWH2ujfso64ZGdF9lKKsrc0ulacXCY5JfWN5A7rnya82695ut
-	 P+SE6C0wKDuGQYyss6NN1UhRAPyaP0tKcCnj3daU0VvtOpGpPoaM3rwcrNCldxKr9CQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUTOEgWz;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797840648;
+	b=GXiQqDdsSeYTzx9QfQ6gtCS7e3LgCxiEPPwogIW7RC99XF+wzEeuHfX+EZ0lwK4usy5T
+	 UidY0uJiFAcZjosEnXkERwRYeLojiJi3WgxUs4sKdZrxDL7Qj4OKkhH4E/IGiA9TsMCta
+	 mejG/FoPa53g10CYSw9kmpnF3UloAIdBm0XNaqIsFcw7DqAUqfmrTlfwVeEH9xQ3sw8nn
+	 t2WOQe7/+OO+Aj7vOQv5H/H8Dil5wRaC/BFGJMiV0zzsEAL8MhnloNTdeC3bkmMQCwXur
+	 8/B4FNIn47vPav9lpqxoWa+daSewibw8JCgYf2wQmMLr3ZkN3DAuXwuKu5JED+VjwuQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840648;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gT3vv5+1vfigzXQcKDZ4W46m27tUt+qYdodapTB4WhE=;
+	b=KHWMkNpf+qmtdGdsAXC0j+ri/VrMJedOI1e8atIFe4VvzGesciuyVcMMiGTVygufMQ4X
+	 9ZVH//dHQOLRPN+rRxR1orFPRj58SqmPwO7qRF2BUD71CdOlLUjj3vXWCDif1i7flYoN/
+	 zzfdizq4f+auK/UBj8umRip3jVDx4Nq4dNX72G5VHFWq/ArlYZ+5UWOsSutHySG+m5hk/
+	 /UPv3S0GZjCCCp9urdCDAiwhWb/1yMsR5Go80PGKeA9NbNAGqFIlh0vs7kMrF4XNHVMoz
+	 3b0Um73qsS5XZjZtBLlMpLz1CVuugng+bav+aYSO8SHPNpuzXLA+ZWxg8FSvJ8/xpQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAd2thRo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8FB606A31A
-	for <linux-serial@vger.kernel.org>; Mon, 21 Dec 2026 05:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93211606A31A;
+	Mon, 21 Dec 2026 08:10:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUTOEgWz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D71671F000D9;
-	Mon, 21 Dec 2026 05:02:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YAd2thRo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797840648;
+	b=cCeuq+P1ENHMY8dbRxDeMpcLn+LUWUunSH6IM0OACjq4wZAZ7iZ7z434FSKz/NP7pYXt
+	 r7PdG01U8OJfZmfccvzX8fXyyCUNJaXJSjc8zruoMUIvWuHKdXgTVz2xin8aIRcnNZV3n
+	 PEr+5CWwphewDV2O5N381FFBrO/ni2DRljHNQWTFkpDmZU2837Gtgz2ZPQjHD/sNxhaet
+	 O4IL4oEy9yc/+2Gb6ujXMFQytXWvdzxI5rT91HfO0fGz7QSGn65DHcw7HJa1qGhTpYukz
+	 RJ8gkMX47ER15PYcDN/lxdYEYLrxPjyUxRpFx80Bm8XovabZuPk7w0OsdJPqzArfQiw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797840648;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gT3vv5+1vfigzXQcKDZ4W46m27tUt+qYdodapTB4WhE=;
+	b=TJJm0Ec4/holX2wX9KUVhMaw82or+oFq/1NSbE8IeiiWdU9khhiWNEnHqopJWIdyNIYB
+	 fEhxiSRJuiodpDMdvedAk4QBPuIcOBGg92rbkMjWCmCyqWyDmFpc4tkReOTGiTo2wH5sD
+	 izQOIuoEVfmS0YknZfPp7Ml4tec10m8L2//uKuEXCUtn62Qa90+cKUnSHVyjz9g+nPruQ
+	 WfsLqEMTEi7iT3xwuEpF84IJeXAnhAHYffrnC2ZE5QMcPiSUCqyqqMcDiB0ePQ0pm85cI
+	 LAu2Lq2KRLjJpiB6gKPi9Khbx+bQ9b865f5+sQXOZk8toKeMMs8WRFnbzj+5581ESOA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DEFF61F000D9;
+	Mon, 21 Dec 2026 08:10:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797829355;
-	bh=C2X0DWHLturLO5xA0LSsh5KseF+21EesthSyWnpsAcg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NUTOEgWzqG7vyC1nsFUTMxtvbLzo7dkUCvpfLv0UI8x7k7qmv1ckgKQSRnsQjbq3Y
-	 AdKZgEv6CGCPbw18QycfA3xB+h/hpPdpdP8fU1dhPVPCg4XldAvGc8YirAjhNKkFSz
-	 +Cw8/afztOr+ciITzPNd+4+68cjEACgOfAinROVmD9zrGsNXZImfpya6+/lS0z9S9C
-	 xVsUFx6c4SyGFAs72VEqRT+v5NUOzcz/idi2aK0iopJUfPq4U+0A3+qqnSfxObd/kr
-	 4TQ26mynxE3laGk0FkGZX2K3Gpz5dxdWtp0rNLcqABuJkfLnV9LXqUd9AzgeRyakMq
-	 ZDKhAAI2PGiLQ==
-Message-ID: <sashiko-outbox-280946@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tty: pty: Handle flip buffer allocation failures
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhuangzhuang Wang" <2509741240@qq.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261221-ptyfix-v1-1-ee768ff319d1@qq.com>
-References: <20261221-ptyfix-v1-1-ee768ff319d1@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797840648;
+	bh=gT3vv5+1vfigzXQcKDZ4W46m27tUt+qYdodapTB4WhE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=YAd2thRo1TAS1OCqRkvisS2WFf/Bw9cwKpQtNx0fhSErixZjPNzyVUsL1044ZwtEK
+	 1ZGlTek0pmqsBZzAlBEJTNMhckSSUhPpY4+NfKtSR8c3WK5H4XBCUOrUajhejn2Y6s
+	 W+AqDzlyQnHS3XKvt8aby8NkVHlE4LsophXM4hvtKIWqt+TfDb0y5DKvgIM6uoqPdy
+	 rEfAna4z7BW0k3IqtLFPsX0AccWgy8HxaJfMhF2Oz6XkZLQtrhB740wtfBAZYcAb+T
+	 0UAY2fxrp/8J9RTV2jjmB3nXOrotNi33VDEYXGEbtnf8wCnUA0rJyGsdSbjWgydBQ5
+	 ZcA2BHQJuIyOA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 754BC56065;
+	Mon, 21 Dec 2026 08:10:47 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Mon, 21 Dec 2026 08:10:43 +0000
+Subject: [PATCH] serial: 8250_mtk: clear the DMA enable when the port runs
+ without DMA
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -59,220 +83,95 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 05:02:34 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-8250-mtk-dma-enable-v1-1-29fe5fa9d191@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOyw7CIBBFf6Vh7USKqNhfMS54jIJaahg0NQ3/L
+ mhcnpv7WhhhCkhs6BaW8BUoTLFCv+qY9TpeEIKrzAQXu170CowEJbYcxnwDN2rAqM0dQRi52XM
+ lD9JZVsOPhOcwf4uPpx/T01zR5tbWHEYTgkk6Wt+khuuIc4b/VDP5QHlK73avlPIBpzN64q4AA
+ AA=
+X-Change-ID: 20261218-b4-8250-mtk-dma-enable-2b43708494dc
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840647; l=2381;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=tFAT6Bx0bilm/ydTBzyGALoQJPvBehNA0DFmHGewEVU=;
+ b=ltho5kA1d+2VJzG2qV6+amuFuDbyoVPQuPLXISQNzbCNWA2J6RLyHMRRWyFTDlscT7tV1pr0X
+ 6kI0Hwx51ZjCRVrspetCZKpwclKOnx50joGU0Mg30kKTmuLCtyBEYiV
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] tty: pty: negative -ENOMEM from pty_write() causes OOB reads in
-  SLIP/SLCAN
-- [High] tty: pty: TOCTOU race in pty_write() post-hoc
-  tty_buffer_space_avail() check
-- [Medium] tty: n_tty: unchecked ops->write() return in do_output_char()
-  XTABS path
-- [Medium] tty: pty: partial flip-buffer write on OOM silently drops
-  bytes in n_tty
-- [Medium] tty: n_tty: -1 no-room sentinel collides with -EPERM driver
-  write errors
-- [Medium] tty: n_tty: do_output_char() mutates column state before
-  write error check
---
+From: Erik Peterson <emcp@enser.io>
 
-commit bff836e12116e2bda796399daa5ed358beeae4b8
-Author: Zhuangzhuang Wang <2509741240@qq.com>
+MTK_UART_DMA_EN is only written when the driver sets the port up for DMA.
+A port that is used without DMA keeps the value a previous owner left
+there. If that value enables RX DMA, the UART raises no RX data or RX
+timeout interrupt, and received bytes stay in the FIFO.
 
-tty: pty: Handle flip buffer allocation failures
+Clear the register at startup when the port has no DMA.
 
-This commit makes pty_write() return -ENOMEM when nothing is queued despite
-available flip buffer space, and updates do_output_char(), process_output(),
-and n_tty_write() to propagate negative driver errors on the OPOST
-single-character output path.
+Seen on an Amazon Fire HD 7 (2014, MT8135) after a kexec from the vendor
+3.10 kernel, which uses DMA on the UART of the Wi-Fi and Bluetooth chip:
+the first command to the chip timed out while its answer was waiting in
+the FIFO. With this patch the driver receives the answer.
 
-> diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
-> index e6a0f5b40d0a5..350c6cab4fdea 100644
-> --- a/drivers/tty/n_tty.c
-> +++ b/drivers/tty/n_tty.c
+Prepared with help from an AI coding assistant.
 
-[ ... ]
+Fixes: 85b5c1dd0456 ("serial: 8250-mtk: add uart DMA support")
+Signed-off-by: Erik Peterson <emcp@enser.io>
+---
+Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
+further MT8135 patches that are not posted yet. The kernel was started by
+kexec from the vendor 3.10 kernel; a cold boot was not tested.
+---
+ drivers/tty/serial/8250/8250_mtk.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-> @@ -415,7 +415,9 @@ static int do_output_char(u8 c, struct tty_struct *tt=
-y, int space)
->  			if (space < 2)
->  				return -1;
->  			ldata->canon_column =3D ldata->column =3D 0;
-> -			tty->ops->write(tty, "\r\n", 2);
-> +			res =3D tty->ops->write(tty, "\r\n", 2);
-> +			if (res < 0)
-> +				return res;
->  			return 2;
->  		}
->  		ldata->canon_column =3D ldata->column;
+diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
+index 3b6444f42221..91ba04bba437 100644
+--- a/drivers/tty/serial/8250/8250_mtk.c
++++ b/drivers/tty/serial/8250/8250_mtk.c
+@@ -191,8 +191,8 @@ static void mtk8250_dma_enable(struct uart_8250_port *up)
+ 
+ static int mtk8250_startup(struct uart_port *port)
+ {
+-#ifdef CONFIG_SERIAL_8250_DMA
+ 	struct uart_8250_port *up = up_to_u8250p(port);
++#ifdef CONFIG_SERIAL_8250_DMA
+ 	struct mtk8250_data *data = port->private_data;
+ 
+ 	/* disable DMA for console */
+@@ -204,6 +204,14 @@ static int mtk8250_startup(struct uart_port *port)
+ 		kfifo_reset(&port->state->port.xmit_fifo);
+ 	}
+ #endif
++	/*
++	 * A previous owner (bootloader, or the kernel before a kexec) may have
++	 * left the port in DMA mode. Without DMA here the RX data and timeout
++	 * interrupts are then never raised: received bytes only make DMA
++	 * requests, and sit in the FIFO.
++	 */
++	if (!up->dma)
++		serial_out(up, MTK_UART_DMA_EN, 0);
+ 	memset(&port->icount, 0, sizeof(port->icount));
+ 
+ 	return serial8250_do_startup(port);
 
-[Severity: Medium]
-Can a partial write on flip buffer allocation failure still silently drop
-the trailing '\n' here?
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261218-b4-8250-mtk-dma-enable-2b43708494dc
 
-When the peer's tail flip buffer has 1 byte remaining and
-tty_buffer_alloc() fails, __tty_buffer_request_room() returns left (1)
-instead of 0.  pty_write() then sees a non-zero count and returns 1 rather
-than -ENOMEM, so do_output_char() treats res =3D=3D 1 as full success and
-returns 2, delivering only '\r' and dropping '\n'.  The same partial-write
-drop happens for XTABS expansion when fewer than spaces bytes remain.
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
 
-> @@ -456,7 +458,9 @@ static int do_output_char(u8 c, struct tty_struct *tt=
-y, int space)
->  		break;
->  	}
-> =20
-> -	tty_put_char(tty, c);
-> +	res =3D tty_put_char(tty, c);
-> +	if (res < 0)
-> +		return res;
->  	return 1;
->  }
 
-[Severity: Medium]
-Was the third driver write in do_output_char() missed in the XTABS tab
-expansion path?
-
-In the case '\t' branch when O_TABDLY(tty) =3D=3D XTABS, do_output_char()
-still ignores the return value of tty->ops->write(tty, "        ", spaces)
-and unconditionally returns spaces.  Because process_output_block() always
-stops before '\t', tabs with OPOST and XTABS enabled are still silently
-dropped when pty_write() returns -ENOMEM.
-
-[Severity: Medium]
-Does do_output_char() leave ldata->column and ldata->canon_column updated
-when tty->ops->write() or tty_put_char() fails?
-
-Both fields are modified before the driver write is attempted and are not
-restored on error.  When pty_write() returns -ENOMEM, __process_echoes()
-leaves the character queued and retries it on the next flush, applying the
-column update a second time; the same happens when n_tty_write() retries
-on -EAGAIN, desynchronizing subsequent tab expansion and ONOCR handling.
-
-[ ... ]
-
-> @@ -2374,8 +2381,14 @@ static ssize_t n_tty_write(struct tty_struct *tty,=
- struct file *file,
->  				nr -=3D num;
->  				if (nr =3D=3D 0)
->  					break;
-> -				if (process_output(*b, tty) < 0)
-> -					break;
-> +				res =3D process_output(*b, tty);
-> +				if (res < 0) {
-> +					/* no room: wait and retry the character */
-> +					if (res =3D=3D -1 || res =3D=3D -EAGAIN)
-> +						break;
-> +					retval =3D res;
-> +					goto break_out;
-> +				}
->  				b++; nr--;
->  			}
->  			if (tty->ops->flush_chars)
-
-[Severity: Medium]
-Does overloading -1 as the "no room" sentinel collide with -EPERM from a
-tty driver?
-
-Because -EPERM is -1, a driver returning -EPERM from .write() (for example
-cdc-acm's acm_tty_write() -> usb_hcd_submit_urb() when an URB is poisoned)
-is misclassified here as retryable "no room", so blocking writes sleep in
-wait_woken() and non-blocking writes get -EAGAIN instead of -EPERM.
-Returning -EAGAIN or -ENOSPC for no room in do_output_char() would avoid
-the collision.
-
-In addition, the if (res =3D=3D -1) branch in process_output() is redundant=
- with
-return min(res, 0), and do_output_char()'s kernel-doc still states that it
-only returns the byte count or -1.
-
-> diff --git a/drivers/tty/pty.c b/drivers/tty/pty.c
-> index 9a37008c4e91d..5981596a29e29 100644
-> --- a/drivers/tty/pty.c
-> +++ b/drivers/tty/pty.c
-> @@ -113,7 +113,17 @@ static ssize_t pty_write(struct tty_struct *tty, con=
-st u8 *buf, size_t c)
->  	if (tty->flow.stopped || !c)
->  		return 0;
-> =20
-> -	return tty_insert_flip_string_and_push_buffer(to->port, buf, c);
-> +	c =3D tty_insert_flip_string_and_push_buffer(to->port, buf, c);
-> +	/*
-> +	 * Nothing was queued even though the flip buffer has room left: the
-> +	 * allocation of a new buffer failed.  A full buffer is drained later
-> +	 * and that wakes the writer, but nothing retries a failed allocation,
-> +	 * so report it instead of leaving the writer blocked forever.
-> +	 */
-> +	if (!c && tty_buffer_space_avail(to->port))
-> +		return -ENOMEM;
-> +
-> +	return c;
->  }
-
-[Severity: High]
-Can this post-hoc tty_buffer_space_avail() check race with flush_to_ldisc()
-and return a spurious -ENOMEM under normal PTY backpressure?
-
-Because flush_to_ldisc() drains buffers under to->port->buf.lock without
-taking to->port->lock, mem_used can drop below the 8192-byte PTY mem_limit
-between tty_buffer_alloc() hitting the limit and tty_buffer_space_avail()
-reading mem_used:
-
-CPU0                              CPU1
-pty_write()
-  tty_insert_flip_string_and_push_buffer()
-    spin_lock(&to->port->lock)
-    tty_buffer_alloc()
-      mem_used > mem_limit (8192)
-      return NULL  (queue full)
-    spin_unlock(&to->port->lock)
-    tty_buffer_queue_work()
-                                  flush_to_ldisc()
-                                    mutex_lock(&to->port->buf.lock)
-                                    tty_buffer_free()
-                                      atomic_sub(..., &mem_used)
-  tty_buffer_space_avail()
-    mem_used < mem_limit -> > 0
-  return -ENOMEM  <-- spurious OOM
-
-In the !O_OPOST path of n_tty_write() (used by all PTY masters and raw
-slaves), that spurious -ENOMEM is returned directly to userspace write() on
-a healthy system instead of waiting or returning -EAGAIN.
-
-Separately, tty_buffer_alloc() checks mem_used > mem_limit while
-tty_buffer_space_avail() returns 0 at mem_used =3D=3D mem_limit, so a real
-allocation failure at exact mem_used =3D=3D 8192 still returns 0.  Propagat=
-ing
-the allocation error directly from tty_buffer_alloc() and
-tty_insert_flip_string_and_push_buffer() would avoid both problems.
-
-[Severity: High]
-Can returning negative -ENOMEM from pty_write() cause out-of-bounds heap
-reads in line disciplines that assume pty_write() never returns a negative
-value?
-
-Previously pty_write() only returned non-negative byte counts, and both
-N_SLIP and N_SLCAN perform unchecked pointer and length arithmetic on the
-return value of tty->ops->write():
-
-drivers/net/slip/slip.c:sl_encaps() {
-	...
-	actual =3D sl->tty->ops->write(sl->tty, sl->xbuff, count);
-	...
-	sl->xleft =3D count - actual;
-	sl->xhead =3D sl->xbuff + actual;
-}
-
-When pty_write() returns -ENOMEM (-12), sl->xhead underflows 12 bytes
-before the kmalloc'd sl->xbuff and sl->xleft increases by 12, causing
-slip_transmit() to read out-of-bounds slab memory into the peer PTY (and
-walk further backwards on repeated errors).  The same unchecked arithmetic
-exists in slip_transmit() and in slcan_encaps(), slcan_transmit(), and
-slcan_transmit_cmd() in drivers/net/can/slcan/slcan-core.c, where
-underflowing sl->xbuff reads preceding struct slcan fields and kernel
-pointers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-ptyfix-v1-=
-1-ee768ff319d1@qq.com?part=3D1
