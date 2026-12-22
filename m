@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797902651;
-	b=5HSIsGRAdkpDlUdpZwBh7WpO5UgbFwCU/jN1Oo1Dxh5nf+2lwpT8chAin6xZYwHy5aiy
-	 mtG0JRlFHWegUpYvTcslNOx/3CEGEtJIAaMW/zwi4+Xqw2i/GIb5zxeKLIlJZxi4wYq09
-	 zduH0p9onzRFTsFKqtuzD40MqpJxU+nAfApP4LKLvMPTEVyDgG1zx1bctIcRE7Bss/T3Y
-	 TNPKU+NyihZPHs/YCLrGFzHR+ApXeSh9j/tHb90AChE2dEfXH+ic9cWB12ZeeYR9Y1VRK
-	 TZYMN/rHRGgVuP3Ubv/+iY92NabOGfX5cavSIMgXLhwCwg7ZDiKEI0ymOCxGa7gfJRA==
+	t=1797907897;
+	b=cABlTJIGV4Cy9jCok16+l9e0BF9jso6RNiF3X2H3K0hscZrsa/Q/fTVXBSaEXM9ihZKi
+	 GAXY8l+0sr5EY/3Z2JkkNpU228xvK8kMCn/nYQhcZnUf3vq2c5JRjoRYC7I21ZX9fvbey
+	 JZKhkuzfHiUahNvepjAQ6AmVupBVZ42jD+zwAXuQizgXa4MjiWP5dW9ICqQor+GhQGExq
+	 7giaZy5Z+d9ed5UZPSfdjawiny0Y6NQho0Ehx5DZmzphSoKvlkSpgkL+Yppojc+e+ht6F
+	 3QXxasW9qg1yUj5wlbjAcLsTT/topAxjYD5zPih3Q8GqhTjPlh2pl7ahvDjC+/eaT2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797902651;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wsVRbN1Vn8j6To3dOD93I+Kkx8rT7bDiFugLVBudwSg=;
-	b=ibmCVZAhOisMt1aIPjulWElJJemMn3+vzjGJ5xDYLEzqR4Kx+QNWUF2t9fvmUKb/PMDk
-	 bkIpo3SQOYAdPVhd3mbVw0tK8/YWjKiP9xwWjBD98OOxhTXr1rqj/839VKrbIO4WkNPgU
-	 qM/r/h+xORYY2Ln7k8CpW6McyUgXPX3I92vBvj9Bz+ctaAweSVToh8elpbTeRS7H6BRGa
-	 2paOHeFA2aS743VhM+gFxUiichwWoyW9qADpbrWooYYCU/OU+FJ5rcGTvkNbYbvDWUUZs
-	 nkMWEHb8Zq9qjbF1+AztY55cjYi1f1/nqJEZrSqHukHKjntmg1Xy17KOqs/Vdzh6RLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907897;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=HYqwl4e/Fl8eVulCbGSecQuH7R9VwBkJAk6UN0Owq/A=;
+	b=HvnOWxVWIQvy90BsAjo07nDwYyJOYnzpb1gBpfOVctUipol8VWN3BhrXk0SxBqFusCcy
+	 KyTLW5qx97vY1jgqff4j57HblWKi+Q2VA/zgV/Gv9TS+sgJpiME9xNCjpWSl98Bw8CpzA
+	 akNw1BGJH0FXPa34U5vJ2ytl1orHjyp3Qo9sUIn913pyrpJ8UBYXDpFwjL/Eu7GZojuJY
+	 zeAw8QQNMTpbL4GzyJGg3coFEJG2gefsjPUz/qXqMY3qRdxObd+/0GuUsbgZq7QBVis7H
+	 QrWg+R94gbeo4FlUY4XyQ1jhvMHHN0tiPHU9ZoxHwN0TfoswMxV7Bz+VagXnrbtZVWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+DC11HC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V+FAi6lq;
+	arc=none smtp.remote-ip=91.218.175.46
+Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48665606A31A
-	for <linux-serial@vger.kernel.org>; Tue, 22 Dec 2026 01:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1458606A337
+	for <linux-serial@vger.kernel.org>; Tue, 22 Dec 2026 02:51:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1458606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+DC11HC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7C941F000DA;
-	Tue, 22 Dec 2026 01:24:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797902650;
-	bh=wsVRbN1Vn8j6To3dOD93I+Kkx8rT7bDiFugLVBudwSg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F+DC11HCCB0u3CKVyPCEgwxSWR8aH3YfIOemHmh9Gd0dOKH1XAib5fOQi7edibUVy
-	 yTpPHeWoh3NMkjjfj9l8vEoN6KOYbsvnoumdSCmYQMryfThw0423ta7fO4KkEnEBds
-	 nxzbPU0hQ+7x146acCEVsERBe084A5lURtZLcEvhYRszABMmEAAr3o3DHJ8Qcgk83O
-	 uO1/tkHF1Q2nGQuzVe/Gzx31RTYOC6XvCqsq1/w5f6JxZO6VyNzBqm/Ccd7w2GHJdJ
-	 3jPH4sXXcHTaa9rNOxaZNwUAB72iqekbdt/FUFdzYinKwYgb+1ijMzqwu35S27qVya
-	 ThgsaxTN8qb0A==
-Message-ID: <sashiko-outbox-283596@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] hvc/xen: End foreign access to the ring page on
- disconnect
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuho Choi" <oss.patchbox@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261222011206.1115572-2-oss.patchbox@gmail.com>
-References: <20261222011206.1115572-2-oss.patchbox@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V+FAi6lq
+X-Envelope-To: linux-serial@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pSBQZ9EEXidm/Oi33yZVQ+CL56u3hpvISW18y2ham/g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797907893; v=1; x=1798512693;
+ b=V+FAi6lqh+1PbYqKFdva+0DqcH37K37PEfmalK9kJM1tMULKWANiSHCTe4s9xU8VI8cXmBzk
+ U9qjZrFmGgKZQEPBkVuNCFse0d7hqS56/T+bC3C0RiVRhqTxuJd5vqBgg0dQnPIicPe7ZgKiuk9
+ p2Hz9e7j2w3+BVLqT7HlnX6s=
+X-Envelope-To: linux-serial@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 34fa83d3c4135e38;
+	Tue, 22 Dec 2026 02:51:33 +0000
+X-Mizu-Trace-ID: 34fa83d3c4135e38
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: printk@lists.linux.dev,
+	Petr Mladek <pmladek@suse.com>
+Cc: John Ogness <john.ogness@linutronix.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Joel Granados <joel.granados@kernel.org>,
+	Chris Down <chris@chrisdown.name>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: [PATCH v2 0/2] printk: replace saved_console_loglevel with force_minimum_loglevel
+Date: Tue, 22 Dec 2026 11:51:15 +0900
+Message-ID: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,67 +72,74 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 01:24:10 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] hvc/xen: xencons_resume() reuses info->intf after deferred
-  grant end
---
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-commit b1e711e851205c7fcfb844503db9434e55a99f58
-Author: Yuho Choi <oss.patchbox@gmail.com>
+When console logging is temporarily disabled via syslog(2)
+SYSLOG_ACTION_CONSOLE_OFF (e.g., "dmesg -D" or Plymouth during boot),
+do_syslog() saves console_loglevel in saved_console_loglevel and restores
+it on SYSLOG_ACTION_CONSOLE_ON.
 
-hvc/xen: End foreign access to the ring page on disconnect
+Paths that update console_loglevel outside SYSLOG_ACTION_CONSOLE_LEVEL --
+such as /proc/sys/kernel/printk, console_verbose(), and SysRq -- leave
+saved_console_loglevel stale, so a later SYSLOG_ACTION_CONSOLE_ON silently
+overwrites console_loglevel back to the old saved value.
 
-This commit replaces gnttab_free_grant_references() with
-gnttab_end_foreign_access() in xencons_disconnect_backend() so the ring
-page grant reference is revoked on disconnect.
+This series replaces saved_console_loglevel with a lockless
+force_minimum_loglevel flag and annotates the lockless console loglevel
+accesses.
 
-> diff --git a/drivers/tty/hvc/hvc_xen.c b/drivers/tty/hvc/hvc_xen.c
-> index c407592442cd9..06494274a0831 100644
-> --- a/drivers/tty/hvc/hvc_xen.c
-> +++ b/drivers/tty/hvc/hvc_xen.c
-> @@ -410,7 +410,7 @@ static void xencons_disconnect_backend(struct xencons=
-_info *info)
->  		xenbus_free_evtchn(info->xbdev, info->evtchn);
->  	info->evtchn =3D 0;
->  	if (info->gntref > 0)
-> -		gnttab_free_grant_references(info->gntref);
-> +		gnttab_end_foreign_access(info->gntref, NULL);
->  	info->gntref =3D 0;
->  }
+Patch 1 replaces saved_console_loglevel with force_minimum_loglevel and
+set_console_loglevel_force(), updates SYSLOG_ACTION_CONSOLE_LEVEL,
+console_verbose(), and SysRq to use it, and wraps /proc/sys/kernel/printk
+in printk_sysctl_set_loglvl().
 
-[Severity: Medium]
-Can xencons_resume() reuse info->intf while the backend still has it
-mapped?
+Patch 2 annotates the lockless console loglevel reads and writes in
+kernel/printk/printk.c with READ_ONCE()/WRITE_ONCE().
 
-When the remote domain still maps info->gntref,
-gnttab_end_foreign_access() defers revocation and forbids immediately
-reusing the page even when page is NULL.  xencons_resume() zeroes and
-re-grants the same page right after disconnecting:
+Note on proc_dointvec(): it has been about two weeks since the
+proc_dointvec() discussion [1], and Chris Down is also preparing
+per-console loglevel v10 touching the same do_syslog() paths, so I am
+sending v2 now with the (!err && *lenp) check in
+printk_sysctl_set_loglvl() without modifying kernel/sysctl.c. If Joel
+has any concerns or prefers a different approach, I can update it.
 
-drivers/tty/hvc/hvc_xen.c:xencons_resume() {
-    ...
-	xencons_disconnect_backend(info);
-	memset(info->intf, 0, XEN_PAGE_SIZE);
-	return xencons_connect_backend(dev, info);
-}
+[1] https://lore.kernel.org/all/axlAOu2qgckvwWHi@pathway/
+---
+Changes:
+v2:
+  Patch 1:
+  - Replace saved_console_loglevel and the mutex with a lockless
+    force_minimum_loglevel flag and set_console_loglevel_force(),
+    converting SYSLOG_ACTION_CONSOLE_LEVEL, console_verbose(), and SysRq
+    handlers to use it. (Suggested by Petr Mladek.)
+  - Report minimum_console_loglevel on /proc/sys/kernel/printk reads
+    while force_minimum_loglevel is set to preserve existing read
+    behavior.
+  - Simplify the write check in printk_sysctl_set_loglvl() to
+    (!err && *lenp). (Petr Mladek)
+  - Simplify the commit message. (Petr Mladek)
 
-Because xencons_driver has no .suspend callback, a failed
-dpm_suspend_end(PMSG_FREEZE) in do_suspend() runs
-dpm_resume_end(PMSG_RESTORE) -> xenbus_dev_restore() -> xencons_resume()
-without HYPERVISOR_suspend() resetting the grant table.
+  Patch 2 (new):
+  - Split READ_ONCE()/WRITE_ONCE() annotations for lockless console
+    loglevel accesses into a separate patch with the lockless-reader
+    rationale. (Petr Mladek)
 
-With the old mapping still active, the old backend can read and write
-info->intf concurrently with the new session, causing ring corruption,
-eavesdropping on console output, or injected input.
+v1: https://lore.kernel.org/all/20261127071548.333115-1-xuanqiang.luo@linux.dev/
 
-Allocating a fresh zeroed page for info->intf in xencons_resume() and
-releasing the old page with free_page() (or only reusing info->intf when
-gnttab_try_end_foreign_access() succeeds) would keep the old page isolated
-until the backend unmaps it.
+Xuanqiang Luo (2):
+  printk: replace saved_console_loglevel with force_minimum_loglevel
+  printk: use READ_ONCE()/WRITE_ONCE() for console loglevel
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222011206.1115=
-572-2-oss.patchbox@gmail.com?part=3D1
+ drivers/tty/sysrq.c      |   8 ++--
+ include/linux/printk.h   |   1 +
+ kernel/printk/internal.h |   2 +
+ kernel/printk/printk.c   | 100 ++++++++++++++++++++++++++++++++-------
+ kernel/printk/sysctl.c   |   2 +-
+ 5 files changed, 92 insertions(+), 21 deletions(-)
+
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+2.43.0
