@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941690;
-	b=gnyB6MZG8bnpkwTSFRE+HRQDMWC3fgUTng1o/Hf/Hlj9FwpS3ov5uIICkpSpqQ3Goy7/
-	 61OMbfQvLmXCDhuHKYsCbufQ1M2AKsOMXK3/LMzVkcuLnTSNEzseGzNCqNwh92gBHh5EX
-	 q74RCUy4H94rIIhOdPu4rHz1/U+bjhsz1LWLAq+ob1SfVvVsM1PuOobDo1YAq51suknk8
-	 edU7Y1klKORTfxl1npnGvnVr+IeTcE0NYd59msMhXstbTivo9XXWMc3Sphb0VDvupZuS3
-	 KUEt0OdoSghjxKjsr3kwh4xuaK0lvO3yr1cI2CSbK5YMGmRXYx7QuOMqvWRhStKbsWA==
+	t=1797942229;
+	b=wrnu0ZfjGOG9rzPLjewCmjjwI156zm+pqaFtetqO+gzH9D8klwunNQDIB4XEAoHvvaQx
+	 LwVjw7NGjucRgx4INR2ejhhqhYHApmPXJ1ciLYViflyzWpWPjQ8pdc9wVCb7Bwn54QSHI
+	 otNrB+FeJMXaAz4JKE+D6lJESYLhedlxnC5CzgkGWYF/NDYWmqOPiJ3i1rVd1CLarrjjv
+	 BHT0yRel/du4r1y8lGE2JrcUmVPhBJ211+BGxf+tdBs/sfJJ0P5vOAAZ9pEPpUzBb0+Jy
+	 FWk5swxub/iN8TdMUWTZ2WHnjyQ5TSvsMSkzshBpfa6nLret8kak4dVh375hujYjMBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941690;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942229;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Nye940XyVhASkvblf76gS7lMq12YJSpxuPghkvvjUgI=;
-	b=kEOMENThCg+yQDHQF0Cv4+KO9Iy+0QGviAUMzAeIpHkbHYXB+UmKDOjoEp0ClF/jZrvZ
-	 10fa/WFZQGIVX1jQsH357YukQa047ncDt4+cvLJWgqb/1QhIKg6lR/DgmujhcQZmcRWO+
-	 KI63XjQv3fpa1Luw1L6Kdqkzo17omaUHC0iJVK3ljKczG0G3zqBnZxJklIThdCc73LFQT
-	 0HfJ2cANFlDhWw3xVD6A+JbLYiZEGSmMhOfHbsFjdg0xOhcKVDy3WAbA7gvKon+i0WdYu
-	 D83IDq3aHLDp+tmnIQJd6TMHyqgUIR/aipumrbS3gPsivNSuxiiDpzuZ3syLW2HO/WA==
+	bh=qB9vcxd2y8xikp9onbdTz9mJu8Oe2MrtbRGG5x/SkOA=;
+	b=y7BIbiclaX8VwEBw3oEJPjvuO9q3aDBJmGfHmVf9w6TTnimwNKgmUAEeevl1Ou2FpTmr
+	 ncp8VSAo/oQbZdD4fpgwED7HdCvyHYiNJXeAAqtHlGtFiGIGnuv3CB26gLgUGULNzotxR
+	 dYvCfdIkBHagPbva+viLQg7EpdpQTqrhR/I6lB/csyKint5A+dDnWwXUj10VWNCxUaS23
+	 Rq6zahjKMZdTJsXpAfAii9YfcQ+msaC+tcs835rRKJ32zUtpqmMwCu4mYtYk+D8eR5RKq
+	 26ZRcpJ2KVsICQr4E5j/ZLnWq+Qki/oyEZHdtbWosqFBbki3NH8inBWZ9sLfOGzGz4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1DkTogF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+GGmWcI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DEE606A333
-	for <linux-serial@vger.kernel.org>; Tue, 22 Dec 2026 12:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8BE606A333
+	for <linux-serial@vger.kernel.org>; Tue, 22 Dec 2026 12:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i1DkTogF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74BE1F000D9;
-	Tue, 22 Dec 2026 12:14:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+GGmWcI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B2CE1F000DA;
+	Tue, 22 Dec 2026 12:23:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797941690;
-	bh=Nye940XyVhASkvblf76gS7lMq12YJSpxuPghkvvjUgI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i1DkTogFzC8+CyhgTkuKbPwLzFSgTQPDTT6t2UmN3iAA+zfOsxmNqelY7UophrHcb
-	 6EYpfbq15VvL9bZ7d69+/KX3QSXCLyhZ36J3NbG9dt/zsj9OW9RBzhWg5K39MJX7Fr
-	 u1yQEG3hhjW1YWm8uAeV1gazU3kGN2WR/TIlNL5/I5ut+vXo69AYJysWmmkFsnTIHm
-	 Lyx+gEAL1uv1yZGNLQVq9q9lM0uX1/DSm56WNUlSmGBWOQeBodM1MSdcc8U5hG2XaB
-	 DLPMHgnNKN43BAcEj0j6JlNcLragZlGwQG3eb2cbTgUPHblEWzD5QCIF2B6x3RfS14
-	 8rU1ASa/5BPAA==
-Message-ID: <sashiko-outbox-284248@kernel.org>
+	s=k20260515; t=1797942228;
+	bh=qB9vcxd2y8xikp9onbdTz9mJu8Oe2MrtbRGG5x/SkOA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=Z+GGmWcIDfPLwCmu3Y1E+pbZ+fiXD1tfu0ZuG8zkxLEVxWfXPRzLkWJfLaEnosJCR
+	 CtQgdEgkMtCt6nwPZBTQ8IE76P6n0dH3JpIv9GlYxKqb7Z5B5qvMfDI2D5+zb0ZMMe
+	 uaQxgjaZ2bcJZYUoLdr1MvXoLcQxmE7pdsVXdqrEdv1zr5AgsZmQ/ql5QOZLxiSaBo
+	 +rpUZRz0OaSJzKAIUtNcOGujgjXS89qJFucDmVebV96Wv4onYThZCZMQJ9nVSYZwxc
+	 39JFUm7+h+PYUQYnLgp6i22WNH+pfnqF5WLEY/8hj6UTJaSMOaEzWumcSs0qKyXEZQ
+	 KDm9Nq97Po2Lw==
+Message-ID: <sashiko-outbox-284254@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tty: n_gsm: serialize ioctl configuration paths with
- gsm->mutex
+Subject: Re: [PATCH] serial: 8250: Clear and disable FIFO before clearing
+ interrupts to avoid PSLVERR on reading empty RX FIFO
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bin Luo" <luob87709@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261222115908.2620-1-luob87709@gmail.com>
-References: <20261222115908.2620-1-luob87709@gmail.com>
+To: yangyang.8776 <yangyang.8776@picoheart.com>, linux-serial@vger.kernel.org
+In-Reply-To: <20261222120842.67051-1-yangyang.8776@picoheart.com>
+References: <20261222120842.67051-1-yangyang.8776@picoheart.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -60,192 +59,134 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 12:14:49 +0000
+Date: Tue, 22 Dec 2026 12:23:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] tty: n_gsm: holding gsm->mutex across wait stalls global
-  tty_mutex
-- [Medium] tty: n_gsm: NULL dlci deref in gsm_data_kick() during
-  __gsm_cleanup_mux()
-- [Low] tty: n_gsm: inaccurate Fixes trailers and commit message
-  attribution
+- [Medium] serial: 8250: unlocked serial8250_clear_fifos() races after
+  enable_irq()
+- [Medium] serial: 8250_dw: dw8250_idle_exit() FIFO re-enable root cause
+  left unfixed
+- [Low] serial: 8250: commit message describes removed
+  dw8250_force_idle() path
+- [Low] serial: 8250: Fixes trailer cites refactoring aa05931abcfb
 --
 
-commit 2e95f122107bc49b5f75ae4e4f12be0b26dce773
-Author: Bin Luo <luob87709@gmail.com>
+commit 3c06e3ef246e12b9cace9e62deed2dc4a4fa05c2
+Author: yangyang.8776 <yangyang.8776@picoheart.com>
 
-> tty: n_gsm: serialize ioctl configuration paths with gsm->mutex
+> serial: 8250: Clear and disable FIFO before clearing interrupts to avoid =
+PSLVERR on reading empty RX FIFO
 >
-> Commit 3c4f8333b582 ("tty: n_gsm: fix the UAF caused by race condition
-> in gsm_cleanup_mux") established gsm->mutex to serialize DLCI lifecycle
-> operations in gsm_cleanup_mux() and gsmtty_install().  However, the line
-> discipline ioctl paths in gsmld_ioctl() were left unsynchronized:
->
-> - GSMIOC_GETCONF_DLCI and GSMIOC_SETCONF_DLCI look up or allocate
->   gsm->dlci[addr] and access it in gsm_dlci_copy_config_values() and
->   gsm_dlci_config() without holding gsm->mutex.  Concurrent mux cleanup
->   via GSMIOC_SETCONF or GSMIOC_SETCONF_EXT (GSM_FL_RESTART) can release
->   and free the DLCI while gsm_dlci_config() is sleeping in
->   wait_event_interruptible() or updating DLCI fields, leading to a
->   slab-use-after-free.  Concurrent lookups on an unallocated channel can
->   also race in gsm_dlci_alloc() and leak a DLCI object.
->
-> - gsm_config() and gsm_config_ext() only lock gsm->mutex inside
->   gsm_cleanup_mux(), leaving mux field updates, gsm_activate_mux(), and
->   gsm_dlci_begin_open(gsm->dlci[0]) unprotected against concurrent
->   reconfiguration or cleanup.
->
-> - When gsm_cleanup_mux() releases a non-zero DLCI that still has an open
->   virtual tty reference, gsm->dlci[i] remained populated until the last
->   reference was dropped later in gsm_dlci_free() without gsm->mutex,
->   allowing subsequent lookups or cleanups to observe a dying DLCI.
->
-> Factor gsm_cleanup_mux() into __gsm_cleanup_mux() (requiring gsm->mutex),
-> serialize gsm_config(), gsm_config_ext(), and the configuration ioctls in
-> gsmld_ioctl() with gsm->mutex (never held across copy_from_user() or
-> copy_to_user()), and detach non-zero gsm->dlci[i] slots under gsm->mutex
-> before releasing them.
->
-> Fixes: 4ca589661d96 ("tty: n_gsm: add ioctl for DLC specific parameter co=
-nfiguration")
-> Fixes: a031c77dfce4 ("tty: n_gsm: add restart flag to DLC specific ioctl =
-config")
-> Fixes: e112ec4202b1 ("tty: n_gsm: add restart flag to extended ioctl conf=
-ig")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
+> In serial8250_do_startup(), serial8250_initialize() writes LCR.
+> For DW UART, when the UART is busy, LCR writes can be silently dropped.
+> dw8250_check_lcr() retries the LCR write up to 1000 times until the UART
+> becomes idle. This retry path calls dw8250_force_idle() ->
+> serial8250_clear_and_reinit_fifos(), which programs FCR to 0x81 and
+> enables the UART FIFO early.
 
 [Severity: Low]
-Are the commit attribution and Fixes tags accurate?
+Does this paragraph still match the current 8250_dw code?  Commit
+a7b9ce39fbe4 ("serial: 8250_dw: Ensure BUSY is deasserted") removed
+dw8250_force_idle() and the 1000-iteration retry loop.  dw8250_check_lcr()
+now calls dw8250_idle_enter() and dw8250_idle_exit(), and
+dw8250_idle_exit() writes up->fcr to UART_FCR.
 
-Commit 3c4f8333b582 ("tty: n_gsm: fix the UAF caused by race condition in
-gsm_cleanup_mux") only moved dlci =3D gsm->dlci[0] under an existing lock.
-gsm->mutex and its locking in gsm_cleanup_mux() and gsmtty_install() were
-introduced by commit dfabf7ffa305 ("n_gsm: race between ld close and gsmtty
-open").
+> The second serial8250_clear_interrupts() call within
+> serial8250_do_startup() then unconditionally reads RBR.
+> On DW UART with PSLVERR_RESP_EN=3D1, reading RBR while RX FIFO is empty
+> (LSR.DR =3D 0) triggers PSLVERR. This causes a RISC-V badaddr exception
+> and kernel panic.
+>
+> Fix it by calling serial8250_clear_fifos() before clearing interrupts,
+> which disables the FIFO so empty RBR read will not trigger PSLVERR.
+>
+> Fixes: aa05931abcfb ("serial: 8250: extract serial8250_clear_interrupts()=
+")
+> Signed-off-by: yangyang.8776 <yangyang.8776@picoheart.com>
 
-In addition, GSMIOC_GETCONF_DLCI and GSMIOC_SETCONF_DLCI in gsmld_ioctl()
-were added by commit afe3154ba87e ("tty: n_gsm: add ioctl for DLC config via
-ldisc handle"), whereas 4ca589661d96 ("tty: n_gsm: add ioctl for DLC specif=
-ic
-parameter configuration") only added them to gsmtty_ioctl() and a031c77dfce4
-("tty: n_gsm: add restart flag to DLC specific ioctl config") only added the
-GSM_FL_RESTART check in gsm_dlci_config().  Should this add:
+[Severity: Low]
+Commit aa05931abcfb ("serial: 8250: extract serial8250_clear_interrupts()")
+only extracted the existing register reads into a helper without changing
+behavior.  Should this cite the commit that introduced the DW LCR-retry
+FIFO re-enable instead?
 
-  Fixes: afe3154ba87e ("tty: n_gsm: add ioctl for DLC config via ldisc hand=
-le")
+  Fixes: c49436b657d0 ("serial: 8250_dw: Improve unwritable LCR workaround")
 
-and drop Fixes: a031c77dfce4 ("tty: n_gsm: add restart flag to DLC specific
-ioctl config")?
-
-> diff --git a/drivers/tty/n_gsm.c b/drivers/tty/n_gsm.c
-> index babd9dfb861ba..be4d1dc02930a 100644
-> --- a/drivers/tty/n_gsm.c
-> +++ b/drivers/tty/n_gsm.c
-
-[ ... ]
-
-> @@ -3155,10 +3159,14 @@ static void gsm_cleanup_mux(struct gsm_mux *gsm, =
-bool disc)
->  		gsm_unregister_devices(gsm_tty_driver, gsm->num);
->  		gsm->has_devices =3D false;
->  	}
-> -	for (i =3D NUM_DLCI - 1; i >=3D 0; i--)
-> -		if (gsm->dlci[i])
-> -			gsm_dlci_release(gsm->dlci[i]);
-> -	mutex_unlock(&gsm->mutex);
-> +	for (i =3D NUM_DLCI - 1; i >=3D 0; i--) {
-> +		if (gsm->dlci[i]) {
-> +			dlci =3D gsm->dlci[i];
-> +			if (i > 0)
-> +				gsm->dlci[i] =3D NULL;
-> +			gsm_dlci_release(dlci);
-> +		}
-> +	}
->  	/* Now wipe the queues */
->  	tty_ldisc_flush(gsm->tty);
+> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
+0/8250_port.c
+> index 5647ea54d5855..0bb55512275bb 100644
+> --- a/drivers/tty/serial/8250/8250_port.c
+> +++ b/drivers/tty/serial/8250/8250_port.c
+> @@ -2369,10 +2369,14 @@ int serial8250_do_startup(struct uart_port *port)
+>  	serial8250_initialize(port);
+> =20
+>  	/*
+> +	 * Clear and disable FIFO before clearing interrupt registers.
+> +	 * This guarantees subsequent UART_RX reads happen with FIFO disabled,
+> +	 * preventing invalid read side-effects such as PSLVERR.
+>  	 * Clear the interrupt registers again for luck, and clear the
+>  	 * saved flags to avoid getting false values from polling
+>  	 * routines or the previous session.
+>  	 */
+> +	serial8250_clear_fifos(up);
+>  	serial8250_clear_interrupts(port);
+>  	up->lsr_saved_flags =3D 0;
+>  	up->msr_saved_flags =3D 0;
 
 [Severity: Medium]
-Can clearing gsm->dlci[i] before gsm_dlci_release() and queue cleanup cause
-a NULL pointer dereference in gsm_data_kick()?
+Can calling serial8250_clear_fifos() here race with active IRQs, timers,
+and console output?
 
-CPU0                              CPU1
-__gsm_cleanup_mux()
-                                  gsmld_write_trigger()
-                                    if (!gsm->dlci[0]->dead)
-  dlci->dead =3D true
-  flush_work(&gsm->tx_work)
-  gsm->dlci[i] =3D NULL
-  gsm_dlci_release(dlci)
-    ... (sleeps) ...
-                                    schedule_work(&gsm->tx_work)
-                                  gsmld_write_task()
-                                    gsm_data_kick()
-                                      dlci =3D gsm->dlci[msg->addr]
-                                      dlci->state  <-- NULL deref
-  /* tx_data_list wiped here */
+At this point setup_irq() and setup_timer() have already run, and
+serial8250_initialize() has dropped port->lock and called enable_irq().
+On a DW UART with PSLVERR_RESP_EN=3D1, an IRQ or polling timer can
+re-enable the FIFO before serial8250_clear_interrupts() reads UART_RX:
 
-gsm_dlci_release() does not clear gsm->tx_data_list, and
-gsmld_write_trigger() checks gsm->dlci[0]->dead without locking.  If a call=
-er
-passes that check before dlci->dead is set and queues gsm->tx_work after
-flush_work() completes, gsm_data_kick() loads the NULL slot and dereferences
-dlci->state without a NULL check.  Before this patch, an open virtual tty h=
-eld
-a reference on the DLCI, keeping gsm->dlci[i] non-NULL until after
-tx_data_list was wiped.
+CPU0                                CPU1
+serial8250_do_startup()
+  serial8250_initialize()
+    ... unlocks port, enable_irq()
+  serial8250_clear_fifos()
+                                    <hardirq>
+                                    serial8250_handle_irq_locked()
+                                      serial8250_clear_and_reinit_fifos()
+                                        serial_out(up, UART_FCR, up->fcr)
+  serial8250_clear_interrupts()
+    serial_port_in(port, UART_RX)  <-- PSLVERR on empty RX FIFO
 
-[ ... ]
+An RX timeout IRQ in dw8250_handle_irq() can also hit an empty UART_RX
+read in the window between enable_irq() and serial8250_clear_fifos().
 
-> @@ -3874,13 +3896,16 @@ static int gsmld_ioctl(struct tty_struct *tty, un=
-signed int cmd,
->  		if (dc.channel =3D=3D 0 || dc.channel >=3D NUM_DLCI)
->  			return -EINVAL;
->  		addr =3D array_index_nospec(dc.channel, NUM_DLCI);
-> -		dlci =3D gsm->dlci[addr];
-> -		if (!dlci) {
-> -			dlci =3D gsm_dlci_alloc(gsm, addr);
-> -			if (!dlci)
-> -				return -ENOMEM;
-> +		scoped_guard(mutex, &gsm->mutex) {
-> +			dlci =3D gsm->dlci[addr];
-> +			if (!dlci) {
-> +				dlci =3D gsm_dlci_alloc(gsm, addr);
-> +				if (!dlci)
-> +					return -ENOMEM;
-> +			}
-> +			ret =3D gsm_dlci_config(dlci, &dc, 0);
->  		}
-> -		return gsm_dlci_config(dlci, &dc, 0);
-> +		return ret;
->  	default:
->  		return n_tty_ioctl_helper(tty, cmd, arg);
->  	}
+On FIFO-capable 8250 consoles, this unlocked UART_FCR_CLEAR_XMIT can also
+flush the TX FIFO during a concurrent serial8250_console_write().
 
-[Severity: High]
-Can holding gsm->mutex across gsm_dlci_config() stall the global tty_mutex?
+On 8250_em, each of the three UART_FCR writes triggers
+serial8250_em_reg_update(), performing an unlocked software reset and
+UART_IER read-modify-write.
 
-When need_restart is true, gsm_dlci_config() sends DISC and sleeps in
-wait_event_interruptible() waiting for the peer response or up to
-(gsm->n2 + 1) * gsm->t1 * 10ms of retries, where t1 has no upper bound in
-gsm_config().  While gsm->mutex is held during this wait, any concurrent op=
-en
-of a /dev/gsmttyN device enters tty_open_by_driver(), acquires the global
-tty_mutex, and calls tty_init_dev() -> gsmtty_install(), which blocks
-uninterruptibly on gsm->mutex.  This stalls TTY opens, closes, and PTY
-allocations system-wide, and deadlocks if the peer daemon needs tty_mutex to
-respond.
+Running the FIFO and interrupt clear inside serial8250_initialize() under
+disable_irq() and uart_port_lock_irqsave(port) (or fixing
+dw8250_idle_exit() directly) avoids these races.
 
-Holding gsm->mutex here also blocks other mux ioctls and serializes
-concurrent DLCI reconfigurations across channels.  Similarly, gsm_config()
-and gsm_config_ext() now hold gsm->mutex across tty_ldisc_flush() and all 61
-tty_register_device() calls in gsm_activate_mux().
+[Severity: Medium]
+Should this be fixed in dw8250_idle_exit() instead of adding a workaround
+in generic serial8250_do_startup()?
 
-Pinning the DLCI with dlci_get() under gsm->mutex and dropping the mutex
-before calling gsm_dlci_config() would avoid holding gsm->mutex across the
-wait.
+serial8250_do_startup() disables hardware FIFOs early until set_termios()
+runs, while up->fcr still holds the FIFO-enabled value.  When a busy DW
+UART hits dw8250_check_lcr() during serial8250_initialize(),
+dw8250_idle_exit() unconditionally writes up->fcr to UART_FCR.
+
+Leaving dw8250_idle_exit() unfixed means serial8250_iir_txen_test() and
+enable_irq() still run with the FIFO unexpectedly enabled on busy DW
+UARTs, while all non-DW 8250 drivers pay for an extra FIFO clear on
+startup (three software resets on 8250_em).
+
+Preserving the hardware FIFO-enabled state across dw8250_idle_enter() and
+dw8250_idle_exit() in 8250_dw.c would fix the root cause without adding
+side effects to other 8250 controllers.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222115908.2620=
--1-luob87709@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222120842.6705=
+1-1-yangyang.8776@picoheart.com?part=3D1
