@@ -1,71 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797907918;
-	b=ULuxp9/sNkojFY5jjpNqqBc4k+yP+YPTrF0NbHbY8RkwbM5j7YMBYmjd+/Vu8kXB4al4
-	 GQldU9DJ3uqXpDLvq2YmB8lc3lUDsXpG+pWKvFACBiQGqL2HsVuEzm4AnVqNLBQUpOo6c
-	 OIGIihr3shub9mEX1TEOjqLbq2fMFsQ5ueCTzSVGfX1IvH7x1SrNeVHQ0WQ/wn/iMBXXn
-	 7XIJn2nKzSoXa47IPcP8/5lOxUlruf988JrQ/zO80TQHAp+vxbPgdyT+zhSTGpS3Edb9p
-	 MtnXOW2EDugxwnNnyXHPxlOFzaShST/Rbc2EXqLOGmWBTukmPkFgioGAuMM3U1t1M8A==
+	t=1797908420;
+	b=DKB2G7w8PvYg7uUsCsIV8jD+KjIkC+o+mTw9izMBR4QwU3PDX3Hg2JUPoOrtLimcOZ6H
+	 ZV6abC1dCtRuzco85vU/U9P+UTjraMN+MOJLkHWqu4agapAJdN4B8GE5Zlk3Yxx8WnEk6
+	 403uqdmxNl2ddsNR0lGSvZ1mU+rNGy0IrP+H1nrUyUMBQN4+vrA+pLysKAxTRQmGWT+/8
+	 emAVA7CnH+4KPO3TBs23PFoPQ5FKzU1nzMvT338HMwb9Tk41pUhzC8CchbtY6lZa1FiPy
+	 KYbWZecnL8CvoNxmt6YArkcFX0TGddiSs1xNG+CK6hEcy+3LwLqp/zUzQNdP8wNBvCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797907918;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xFfTIhKDJhi6f8IgrjtXr9LURr4D3ep8W5D/6J4ig2g=;
-	b=dHjYfm9R1+0xLxZ2ANL50hGlfyDp8BFieD6EHfHJ3yquVDJaDLXWEvvkTpbYjHySVhsy
-	 amyxwxf4mQj+0KlaFIHGJ/itEHg4YaXWBCp1Tfj9fZRsQIT5XaxSGBzss6LRhbcqdZupZ
-	 LfwWun/tPtMfAIIUUaMcMRivyfqvJeZKFcgom7tUBb0e/kdSuISNNwOdAFYWHL31Xk1+n
-	 4mx/ZPOBBAhxRD/uCeVXdoXPvUYKil9sqwZ3bBjGHGMzgjlwa+MlIy6x4kSpo3UG67e++
-	 N5rT0A2FJ7y/CTmKxMkN1nvQK5akl+/79Dnk3K+Mkv3UWxZwioxiIcGRe4xeGVX1qtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797908420;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JCsFaN/cx4g4K15aC1rHrogFZMZM2aL/Lsw0LWePJmE=;
+	b=tRu60IXpI59YMMXv3nWnmoCfV1UNM5iLXoznX94L8k+OrUYgu5n8JikCLhCqG5Xqru2F
+	 3LvE7tkNYvFTOCC+GulQXOMs8bRB4mI1emxfu3BGd89Jo6P52nsNVTw6N5KKT01An7/WW
+	 GN30HWU8gD27z5mNjHMi1eK3yIdhLtD/m3M9Kw0H/o7UL/WwIPFJ6ZG7jqPi1+C4uTHg9
+	 ltjLaVcWjDgxT5I3nrWlTPGmpAyw1aXkc2XbZFGgg01o57w8aAJLew0pGaJBw7dO1Rv8r
+	 n2CIXCuOd1QsQUzZa3HdXK8VfetKMOtL31dmn13q9JC/GUf+y9Tt3iOMbj3P4Gv4r2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J5GYpNz1;
-	arc=none smtp.remote-ip=91.218.175.56
-Received: from mta0.migadu.com (out-56.mta0.migadu.com [91.218.175.56])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrJ4hAEN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F36C606A33B
-	for <linux-serial@vger.kernel.org>; Tue, 22 Dec 2026 02:51:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F36C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F52606A339;
+	Tue, 22 Dec 2026 03:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J5GYpNz1
-X-Envelope-To: linux-serial@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6rRzi0SwGbwaaokUTZAt1CBh1EHs9l+VaRmT0jxdEfg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797907915; v=1; x=1798512715;
- b=J5GYpNz1HQ9wt2vRZ6ZdFieZRiQSXJd4/eMfOn2HvRrO/g1os6TtD7O2DqGeNuJOYUu3rekx
- mAEErjaP+08QNeRdrFAlRhS0pVwXVOGwrc00UZHpOgTYzSpSWrvBskFhyqJF83xH98hUYS4bibx
- bhz+QUaeviTqYa6MqG9AGzXA=
-X-Envelope-To: linux-serial@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3e0e0544dfa8c78d;
-	Tue, 22 Dec 2026 02:51:55 +0000
-X-Mizu-Trace-ID: 3e0e0544dfa8c78d
-X-Migadu-Flow: FLOW_OUT
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-To: printk@lists.linux.dev,
-	Petr Mladek <pmladek@suse.com>
-Cc: John Ogness <john.ogness@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Joel Granados <joel.granados@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH v2 2/2] printk: use READ_ONCE()/WRITE_ONCE() for console loglevel
-Date: Tue, 22 Dec 2026 11:51:17 +0900
-Message-ID: <20261222025117.1129131-3-xuanqiang.luo@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrJ4hAEN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF5A31F000D9;
+	Tue, 22 Dec 2026 03:00:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797908420;
+	bh=JCsFaN/cx4g4K15aC1rHrogFZMZM2aL/Lsw0LWePJmE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PrJ4hAENT+WzLte04gSVbaCQNui2PKp9YtFEx3/VoOtXo6Sh1cXPG2j27lsopVv/R
+	 B/xUFsXYmG/eNI7oCPgRcY4p1Me4upTh37zfxFJNSAsGaw5/VWP3yG3Ldp6LVeYrWo
+	 w7U/PJpmdtlaot2/WeOiHTWMTNl/jnH7YNG+lHT4YGceKuPn8M8WtYJKUG4AtjqEae
+	 M+bXeWP3lusWSj7DsTwR/q/sQXONEgxZ/jJJX0GnTVRKMLhiPawUbZKkFQKH5okcAK
+	 zZfjnjsKUi1yT6RSI41sSsJA9qj1w51oIH/14mEboYzdKAwtz7WkFa2NHhpT8xYJRf
+	 Xb7mUkI7/2J/A==
+Message-ID: <sashiko-outbox-283656@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] printk: use READ_ONCE()/WRITE_ONCE() for console
+ loglevel
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xuanqiang Luo" <xuanqiang.luo@linux.dev>, printk@lists.linux.dev, "Petr
+ Mladek" <pmladek@suse.com>
+Cc: "John Ogness" <john.ogness@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Sergey
+ Senozhatsky" <senozhatsky@chromium.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Jiri
+ Slaby" <jirislaby@kernel.org>, "Joel Granados" <joel.granados@kernel.org>, "Chris
+ Down" <chris@chrisdown.name>, linux-serial@vger.kernel.org, "Xuanqiang Luo" <luoxuanqiang@kylinos.cn>
+In-Reply-To: <20261222025117.1129131-3-xuanqiang.luo@linux.dev>
 References: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
+ <20261222025117.1129131-3-xuanqiang.luo@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -75,118 +65,80 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 03:00:19 +0000
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] printk: missing release/acquire ordering on
+  force_minimum_loglevel clear
+--
 
-console_loglevel, minimum_console_loglevel, and force_minimum_loglevel
-are read without locking in suppress_message_printing() and other printk
-paths, while being updated concurrently via syslog(2),
-/proc/sys/kernel/printk (which already uses WRITE_ONCE() in
-proc_dointvec()), SysRq, and console_verbose().
+commit 17c4fecdbd74708bd24a0bab6c6454bfb76497de
+Author: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-Annotate these lockless reads and writes in kernel/printk/printk.c --
-along with the console_printk[] read snapshot in
-printk_sysctl_set_loglvl() -- with READ_ONCE()/WRITE_ONCE() to prevent
-load/store tearing and compiler reloading.
+printk: use READ_ONCE()/WRITE_ONCE() for console loglevel
 
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
----
- kernel/printk/printk.c | 35 ++++++++++++++++++++---------------
- 1 file changed, 20 insertions(+), 15 deletions(-)
+This commit annotates lockless reads and writes of console_loglevel,
+minimum_console_loglevel, and force_minimum_loglevel in
+kernel/printk/printk.c with READ_ONCE() and WRITE_ONCE().
 
-diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-index 23e3ab1cd98f..d69b0db05094 100644
---- a/kernel/printk/printk.c
-+++ b/kernel/printk/printk.c
-@@ -1288,7 +1288,7 @@ static bool __read_mostly force_minimum_loglevel;
- 
- static void clear_force_minimum_loglevel(void)
- {
--	force_minimum_loglevel = false;
-+	WRITE_ONCE(force_minimum_loglevel, false);
- }
- 
- static bool suppress_message_printing(int level)
-@@ -1299,10 +1299,10 @@ static bool suppress_message_printing(int level)
- 	if (unlikely(ignore_loglevel))
- 		return false;
- 
--	if (unlikely(force_minimum_loglevel))
--		check_console_loglevel = minimum_console_loglevel;
-+	if (unlikely(READ_ONCE(force_minimum_loglevel)))
-+		check_console_loglevel = READ_ONCE(minimum_console_loglevel);
- 	else
--		check_console_loglevel = console_loglevel;
-+		check_console_loglevel = READ_ONCE(console_loglevel);
- 
- 	return level >= check_console_loglevel;
- }
-@@ -1799,21 +1799,25 @@ int do_syslog(int type, char __user *buf, int len, int source)
- 		break;
- 	/* Disable logging to console */
- 	case SYSLOG_ACTION_CONSOLE_OFF:
--		force_minimum_loglevel = true;
-+		WRITE_ONCE(force_minimum_loglevel, true);
- 		break;
- 	/* Enable logging to console */
- 	case SYSLOG_ACTION_CONSOLE_ON:
- 		clear_force_minimum_loglevel();
- 		break;
- 	/* Set level of messages printed to console */
--	case SYSLOG_ACTION_CONSOLE_LEVEL:
-+	case SYSLOG_ACTION_CONSOLE_LEVEL: {
-+		int min_loglevel;
-+
- 		if (len < 1 || len > 8)
- 			return -EINVAL;
--		if (len < minimum_console_loglevel)
--			len = minimum_console_loglevel;
-+		min_loglevel = READ_ONCE(minimum_console_loglevel);
-+		if (len < min_loglevel)
-+			len = min_loglevel;
- 		/* Implicitly re-enable logging to console */
- 		set_console_loglevel_force(len);
- 		break;
-+	}
- 	/* Number of chars in the log buffer */
- 	case SYSLOG_ACTION_SIZE_UNREAD:
- 		mutex_lock(&syslog_lock);
-@@ -1873,12 +1877,13 @@ int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
- 	int err;
- 
- 	if (!write) {
--		if (force_minimum_loglevel) {
-+		if (READ_ONCE(force_minimum_loglevel)) {
-+			int min_loglevel = READ_ONCE(minimum_console_loglevel);
- 			int val[ARRAY_SIZE(console_printk)] = {
--				minimum_console_loglevel,
--				default_message_loglevel,
--				minimum_console_loglevel,
--				default_console_loglevel,
-+				min_loglevel,
-+				READ_ONCE(default_message_loglevel),
-+				min_loglevel,
-+				READ_ONCE(default_console_loglevel),
- 			};
- 			const struct ctl_table tmp = {
- 				.data = val,
-@@ -2828,13 +2833,13 @@ static bool printk_console_no_auto_verbose;
-  */
- void set_console_loglevel_force(int level)
- {
--	console_loglevel = level;
-+	WRITE_ONCE(console_loglevel, level);
- 	clear_force_minimum_loglevel();
- }
- 
- void console_verbose(void)
- {
--	if (console_loglevel && !printk_console_no_auto_verbose)
-+	if (READ_ONCE(console_loglevel) && !printk_console_no_auto_verbose)
- 		set_console_loglevel_force(CONSOLE_LOGLEVEL_MOTORMOUTH);
- }
- EXPORT_SYMBOL_GPL(console_verbose);
--- 
-2.43.0
+> diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+> index 23e3ab1cd98f1..d69b0db05094a 100644
+> --- a/kernel/printk/printk.c
+> +++ b/kernel/printk/printk.c
+> @@ -1288,7 +1288,7 @@ static bool __read_mostly force_minimum_loglevel;
+> =20
+>  static void clear_force_minimum_loglevel(void)
+>  {
+> -	force_minimum_loglevel =3D false;
+> +	WRITE_ONCE(force_minimum_loglevel, false);
+>  }
+> =20
+>  static bool suppress_message_printing(int level)
+> @@ -1299,10 +1299,10 @@ static bool suppress_message_printing(int level)
+>  	if (unlikely(ignore_loglevel))
+>  		return false;
+> =20
+> -	if (unlikely(force_minimum_loglevel))
+> -		check_console_loglevel =3D minimum_console_loglevel;
+> +	if (unlikely(READ_ONCE(force_minimum_loglevel)))
+> +		check_console_loglevel =3D READ_ONCE(minimum_console_loglevel);
+>  	else
+> -		check_console_loglevel =3D console_loglevel;
+> +		check_console_loglevel =3D READ_ONCE(console_loglevel);
+> =20
+>  	return level >=3D check_console_loglevel;
+>  }
 
+[Severity: Low]
+Does force_minimum_loglevel need release/acquire ordering when cleared?
+
+set_console_loglevel_force() and the write path of printk_sysctl_set_loglvl=
+()
+update console_loglevel before calling clear_force_minimum_loglevel().
+Because READ_ONCE() and WRITE_ONCE() provide no CPU ordering barriers, a
+weakly ordered CPU can reorder the stores or the control-dependent loads:
+
+CPU0                           CPU1
+set_console_loglevel_force(4)
+  WRITE_ONCE(console_loglevel, 4)
+  clear_force_minimum_loglevel()
+    WRITE_ONCE(force_minimum_loglevel, false)
+                               suppress_message_printing()
+                                 READ_ONCE(force_minimum_loglevel) -> false
+                                 READ_ONCE(console_loglevel) -> 7  <-- stale
+
+Starting from console_loglevel =3D=3D 7 with force_minimum_loglevel =3D=3D =
+true, CPU1
+can observe 7 instead of 4 and print messages that should be suppressed, or
+return a stale value from /proc/sys/kernel/printk in
+printk_sysctl_set_loglvl().
+
+Using smp_store_release() in clear_force_minimum_loglevel() paired with
+smp_load_acquire() in suppress_message_printing() and
+printk_sysctl_set_loglvl() would ensure readers seeing
+force_minimum_loglevel =3D=3D false observe the updated console_loglevel.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222025117.1129=
+131-1-xuanqiang.luo@linux.dev?part=3D2
