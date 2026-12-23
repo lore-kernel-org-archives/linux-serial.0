@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998095;
-	b=Kr3+3vmjtfjt2d4chsgJMIAPyXy4sbYTJZ56/XC+3JljaEFGHSOkw0bt/dgYdqx14YZn
-	 nj2YkW4SOhktZdJLanPz6yQy7AbdGNrqbnA3fc2R9q0eFfA9+ANUg6xcK0q6el6j/pVfs
-	 kAUOX3bs++PHdDi4ip/Ayj5r7G3coo2dVIvhgfRV9olM8+n0hivLSDqLc95DKas48Qv9K
-	 m5G/WMGN3/Di/86xbdMJg9iWXusjimx109ve1ZOelPxwNzRM2DODZvtDZwOmXCD+LtEV5
-	 8DwHoM0+Q5tfbK73DCHhI8mINKSLg3v0WsL16f1oML10bFsMzK/HPkbC154hqbhvt+A==
+	t=1797998101;
+	b=yiZblz11AuE3K1jbuMWpIc4saDpAX5Jp6AfDf+mi0JSWdoZY8QQm2sNBRssYsCzkwttc
+	 yR+yqUjUTbK7SUPrQ4mmakyw/K2EOizoiCmxWcvC7MbTLy/fnBm++59PhZNb0GdqeCopL
+	 9fM3SaA8+i2bk0313R2eUezaaOiUTt/IMSnRS5cMGyBBLiYzBN/h6jJkiOpU2/9H8goSo
+	 lRaVkaJCaOravbaylridnrWe1cmWAX1nPbIAeJQIor00lj4hZORpjjU4HY8DkchBVBpHg
+	 qCxD/pdzBBE7zKfXWo0ETBWJi13s/2I26cbm64e/OfTwFCo+rXxgsy+nw2vqHJiVyEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998101;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JAztOwJPawJC/tHqu9tGq40Nyx8051ekWDk3EvORtQc=;
-	b=MazIo1lhYT/8EToZpCnMFJbb8Y9oKKXluwj27/wK8vsrCBxU/Dsrum9A4oLHxnW8ahO3
-	 LS/9u/LmfDbLqny4K4MuczUTDJURjCxhqXmhuaGe9n5FeHk9JOV7o+iWie9GVy+C26sJY
-	 /FMZWhC+gyQmzoGUZ/UMD5y4nEFYfzCBkKiIMbIoVx9YxmPkNAmPk2bpMMO/+4M9WqXtx
-	 ZjBTI5WYf16PebiUL7qbBB4KuGKjYlBl1J6+VTcW8bNUtdlFbQT64sx/OnOGEmCe2X+9f
-	 g6gObQmkITsgzwCdzkcAsCwZEiLQxTj9r5cQbLw/tJw8z41aJoiVue9RaEPTaSsvYpg==
+	bh=h/yXxTL1A/ZZLRy4BhT41/T3PZCWjSZw/qOi9kn8fF4=;
+	b=oBZmjEs8Nq+uYn2fmvRLzkv55AkkNvKqjV09fhmEXOVv65DBTpTmLoaH8PzyJ49+DjI9
+	 yVhycIiU2MbkzGSWGGIot75mcn+AH2W0x5htiwUdxvi2YUxV+3v3b2MXYeF7nWYqSajmV
+	 AGPIAayBf6llbKviycfgwYu5sV3fxNAE89uoACcz4CUHgmRag/gBuMQFEdfE3D1KPSsZA
+	 A/ks22LSY4hNys4uRIAuaKeFclDAWl+o4TQcvyjv+YMtrxuVCluQshDbGsQrOQSx3Lhk4
+	 rKhoB1qI3c+SBhKbti8VRIQWFBCfqcoU3LhZC3NeXqT16xY5KcJpyQ4vK3YoJuJTVkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYBXziLI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgF62oXb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E736606A31A
-	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 03:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8BC606A31A
+	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 03:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYBXziLI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16ABC1F000D9;
-	Wed, 23 Dec 2026 03:54:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgF62oXb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C6781F000D9;
+	Wed, 23 Dec 2026 03:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797998095;
-	bh=JAztOwJPawJC/tHqu9tGq40Nyx8051ekWDk3EvORtQc=;
+	s=k20260515; t=1797998100;
+	bh=h/yXxTL1A/ZZLRy4BhT41/T3PZCWjSZw/qOi9kn8fF4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZYBXziLImbJYGIB2xo6u5QTKEl7BtJAOFEtnGKdlk0DYFZFoXM3sLzz7zRlM+G/q5
-	 QLoq5yxEoRJiiPivC6DkFF42XshJzVMMM0dYrZcgOo//YoXlJv/pjq4QZgdM0hngbK
-	 vB4eDNNzxA1A7ZAhEgG7FfkY6Z+2/o0jKakgX4m6g/2gtUL8ekV6k/jgaBd3Tj1r/S
-	 QrbpE9Jl8+8fhdYNAMPAo7y+AJmFFCdWU57lJwFEm3lM45DXLX5Z/abHZcWx1vqpvk
-	 aZauIwj5s9gwtjMh3H4Kt/Y6myhJTYkLWAiHMFqr3FICpjF+6Cq09QZfB5AsFlSXwK
-	 vC4El1X49I4aA==
-Message-ID: <sashiko-outbox-285416@kernel.org>
+	b=cgF62oXbjPUVL4sL5T3crLB6yxs1xn31jm8K+sxxFm6FLR1PSm++QsipNQA2sJPrl
+	 VIxLuGvbrPzfpv/arMACkYsPC2W/VP8aELG50kMzA0DK5MRBI+bnCI03llPGfU65QQ
+	 GFB2d902izEf0nZnXuV6Ik+ATCZ5ioheGxj5LMa9+jfXEAqQ0I5vQe0Sx9V4Ly9Hi0
+	 tylwlfyyDqcM1o0ATRxSlGn8xB3wZdIdpnijbwN5kBoekBbDm7Aiw/jsTPhfsadl7b
+	 fl+jfef/c0ghQuBg3ttuZ78YCmOaQsmjN9S48qQtJqGWV5MH+x6x+nr7huxFj48b9Q
+	 5tIusyp7ogiOg==
+Message-ID: <sashiko-outbox-285417@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 10/26] serial: sb1250-duart: serialize CTS and
- console line updates
+Subject: Re: [PATCH v19 12/26] serial: 8250: separate explicit receiver
+ stops from temporary RX masking
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-10-40097e38d7bc@gmail.com>
+In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-12-40097e38d7bc@gmail.com>
 References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
- <20261222-submit-serial-8250-dma-cancel-v1-v19-10-40097e38d7bc@gmail.com>
+ <20261222-submit-serial-8250-dma-cancel-v1-v19-12-40097e38d7bc@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,216 +61,98 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:54:54 +0000
+Date: Wed, 23 Dec 2026 03:55:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] serial: sb1250-duart: non-reentrant console_tx and
-  unsynchronized line writes
-- [Medium] serial: sb1250-duart: sbd_stop_tx() halts TX during unlocked
-  sbd_line_drain()
-- [Low] serial: sb1250-duart: redundant port lock cycles in
-  sbd_interrupt()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250: overrun backoff PM acquire suppresses -EACCES
+  via RPM_TRANSPARENT
 --
 
-commit 94ea141b6a009cdcc45358e87825bfedce25d974
+commit 4e3a3854c21dba81317e840d3f06bc949adde380
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: sb1250-duart: serialize CTS and console line updates
+serial: 8250: separate explicit receiver stops from temporary RX masking
 
-This commit serializes CTS handling, TX interrupt mask updates, and line
-configuration under the port lock in the SB1250 DUART driver, deferring
-termios line register updates to an active console writer when console
-output is in progress.
+This commit separates explicit receiver stops from temporary RX masking
+across 8250 drivers, keeps the TX runtime PM reference held through the
+RS-485 stop timer, and updates overrun backoff work to acquire runtime PM
+with retry handling and drain on shutdown.
 
-> diff --git a/drivers/tty/serial/sb1250-duart.c b/drivers/tty/serial/sb125=
-0-duart.c
-> index b4e1b90e59608..bd1f0b29c3092 100644
-> --- a/drivers/tty/serial/sb1250-duart.c
-> +++ b/drivers/tty/serial/sb1250-duart.c
-
-[ ... ]
-
-> @@ -454,12 +474,31 @@ static irqreturn_t sbd_interrupt(int irq, void *dev=
-_id)
+> diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/825=
+0/8250_core.c
+> index 38835378d525a..e7e9a585dea6b 100644
+> --- a/drivers/tty/serial/8250/8250_core.c
+> +++ b/drivers/tty/serial/8250/8250_core.c
+> @@ -849,9 +849,25 @@ static void serial_8250_overrun_backoff_work(struct =
+work_struct *work)
+>  {
+>  	struct uart_8250_port *up =3D container_of(to_delayed_work(work), struc=
+t uart_8250_port,
+>  						 overrun_backoff);
+> +	int err;
 > =20
->  		if (intstat & M_DUART_ISR_RX)
->  			sbd_receive_chars(sport);
-> -		if (intstat & M_DUART_ISR_IN)
-> -			sbd_status_handle(sport);
-> -		if (intstat & M_DUART_ISR_TX)
-> -			sbd_transmit_chars(sport);
-> +		if (intstat & (M_DUART_ISR_IN | M_DUART_ISR_TX)) {
-> +			guard(uart_port_lock)(uport);
+> +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(up->port.dev, pm);
+>  	guard(uart_port_lock_irqsave)(&up->port);
+> +	if ((up->port.flags & UPF_DEAD) || !up->port.state || serial8250_rx_blo=
+cked(up))
+> +		return;
+>  	up->ier |=3D UART_IER_RLSI | UART_IER_RDI;
+> +	err =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
+> +	if (err =3D=3D -EAGAIN || err =3D=3D -EBUSY || err =3D=3D -EACCES) {
+> +		/* A failed parent resume can keep returning -EBUSY. */
+> +		unsigned int delay =3D up->overrun_retry_ms ?: 100;
 > +
-> +			/* Shutdown can mask a sampled CTS edge before we get the lock. */
-> +			if ((intstat & M_DUART_ISR_IN) &&
-> +			    (read_sbdshr(sport, R_DUART_IMRREG(uport->line % 2)) & M_DUART_IM=
-R_IN))
-> +				sbd_status_handle(sport);
-> +			/* TX may have stopped since we sampled the IRQ mask. */
-> +			if (intstat & M_DUART_ISR_TX) {
-> +				while (tx_budget && sport->tx_irq &&
-> +				       !sport->draining && !sport->console_tx &&
-> +				       sbd_transmit_ready(sport)) {
-> +					sbd_transmit_chars(sport);
-> +					tx_budget--;
-> +					/* RX and modem work take priority between bytes. */
-> +					if (read_sbdshr(sport, R_DUART_ISRREG(uport->line % 2)) &
-> +					    (M_DUART_ISR_RX | M_DUART_ISR_IN))
-> +						break;
-> +				}
-> +			}
-> +		}
-> =20
->  		status =3D IRQ_HANDLED;
-> +		if (!tx_budget && !(intstat & (M_DUART_ISR_RX | M_DUART_ISR_IN)))
-> +			break;
->  	}
-
-[Severity: Low]
-Can this loop take uport->lock repeatedly with no work to do once
-tx_budget reaches zero?
-
-When RX interrupts keep the outer loop running after 16 TX bytes have
-been sent, M_DUART_ISR_TX can remain set and re-enter the locked block
-on every remaining iteration only to skip the while (tx_budget && ...)
-loop.  Gating the M_DUART_ISR_TX check on tx_budget avoids these empty
-hardirq lock cycles under full-duplex traffic.
-
-[ ... ]
-
-> @@ -632,8 +653,77 @@ static void sbd_set_termios(struct uart_port *uport,=
- struct ktermios *termios,
->  	write_sbdchn(sport, R_DUART_AUXCTL_X, aux | oldaux);
-> =20
->  	write_sbdchn(sport, R_DUART_CMD, command);
-> +	sport->active_cflag =3D cflag;
-> +	sport->active_baud =3D baud;
-> +}
-> +
-> +static void sbd_set_termios(struct uart_port *uport, struct ktermios *te=
-rmios,
-> +			    const struct ktermios *old_termios)
-> +{
-> +	struct sbd_port *sport =3D to_sport(uport);
-> +	unsigned long flags;
-> +	unsigned int read_mask =3D M_DUART_OVRUN_ERR;
-> +	unsigned int ignore_mask =3D 0;
-> +	unsigned int baud;
-> +	bool wait_for_console =3D false;
-> +
-> +	baud =3D uart_get_baud_rate(uport, termios, old_termios, 1200, 5000000);
-> +
-> +	uart_port_lock_irqsave(uport, &flags);
-> +	if (!sport->console_tx && !sport->tx_stopped && !sbd_transmit_empty(spo=
-rt)) {
-> +		sport->draining =3D true;
-> +		sbd_update_tx_irq(sport);
-> +		uart_port_unlock_irqrestore(uport, flags);
-> +		sbd_line_drain(sport);
-> +		uart_port_lock_irqsave(uport, &flags);
-> +		sport->draining =3D false;
+> +		up->overrun_retry_ms =3D min(delay * 2, 10000U);
+> +		mod_delayed_work(system_wq, &up->overrun_backoff, msecs_to_jiffies(del=
+ay));
+> +		return;
 > +	}
-
-[Severity: Medium]
-Can sbd_stop_tx() disable the transmitter while sbd_set_termios() has
-dropped uport->lock for sbd_line_drain()?
-
-sbd_stop_tx() only skips writing M_DUART_TX_DIS when sport->console_tx
-is set, not when sport->draining is set.  A CTS deassertion interrupt
-during the drain can therefore halt TX with bytes still queued:
-
-CPU0                            CPU1
-sbd_set_termios()
-  sport->draining =3D true
-  uart_port_unlock_irqrestore()
-  sbd_line_drain()
-                                sbd_interrupt()
-                                  ...
-                                    sbd_stop_tx()
-                                      write_sbdchn(..., M_DUART_TX_DIS)
-    polls M_DUART_TX_EMT  <-- spins until ~20 ms timeout
-  uart_port_lock_irqsave()
-  sbd_apply_line()        <-- reprograms line with undrained TX bytes
-
-With TX disabled, M_DUART_TX_EMT never asserts, so sbd_line_drain()
-busy-waits for the full 10000-iteration timeout and sbd_apply_line()
-reprograms the baud rate and framing while undrained bytes remain in
-the TX FIFO.
-
-[ ... ]
-
-> @@ -837,24 +927,28 @@ static void sbd_console_write(struct console *co, c=
-onst char *s,
->  	struct sbd_port *sport =3D &sbd_duarts[chip].sport[side];
->  	struct uart_port *uport =3D &sport->port;
->  	unsigned long flags;
-> -	unsigned int mask;
-> =20
->  	/* Disable transmit interrupts and enable the transmitter. */
->  	uart_port_lock_irqsave(uport, &flags);
-> -	mask =3D read_sbdshr(sport, R_DUART_IMRREG((uport->line) % 2));
-> -	write_sbdshr(sport, R_DUART_IMRREG((uport->line) % 2),
-> -		     mask & ~M_DUART_IMR_TX);
-> +	sport->console_tx =3D true;
-> +	sbd_update_tx_irq(sport);
->  	write_sbdchn(sport, R_DUART_CMD, M_DUART_TX_EN);
->  	uart_port_unlock_irqrestore(uport, flags);
-> =20
->  	uart_console_write(&sport->port, s, count, sbd_console_putchar);
-> +	sbd_line_drain(sport);
-> =20
->  	/* Restore transmit interrupts and the transmitter enable. */
->  	uart_port_lock_irqsave(uport, &flags);
-> -	sbd_line_drain(sport);
-> -	if (sport->tx_stopped)
-> +	sport->console_tx =3D false;
-> +	if (sport->pending_baud) {
-> +		sbd_apply_line(sport, sport->pending_cflag, sport->pending_baud);
-> +		/* Publish the register updates to the waiting settings caller. */
-> +		smp_store_release(&sport->pending_baud, 0);
-> +	} else if (sport->tx_stopped) {
->  		write_sbdchn(sport, R_DUART_CMD, M_DUART_TX_DIS);
-> -	write_sbdshr(sport, R_DUART_IMRREG((uport->line) % 2), mask);
-> +	}
-> +	sbd_update_tx_irq(sport);
->  	uart_port_unlock_irqrestore(uport, flags);
+> +	up->overrun_retry_ms =3D 0;
+> +	if (err)
+> +		return;
+>  	serial_out(up, UART_IER, up->ier);
 >  }
 
 [Severity: Medium]
-Can a nested or concurrent panic/oops console write clear
-sport->console_tx while an outer sbd_console_write() is still writing?
+Can serial_8250_overrun_backoff_work() write UART_IER to a suspended,
+clock-gated UART when runtime PM is disabled?
 
-Because sport->console_tx is a boolean and uport->lock is dropped across
-uart_console_write() and sbd_line_drain(), an inner console write resets
-sport->console_tx on exit before the outer write finishes:
+PM_RUNTIME_ACQUIRE_AUTOSUSPEND() calls pm_runtime_get_active() with
+RPM_TRANSPARENT, which suppresses -EACCES to 0 when runtime PM is disabled
+on a suspended device:
 
-sbd_console_write()
-  sport->console_tx =3D true
-  uart_port_unlock_irqrestore()
-  uart_console_write()
-  <nested oops/panic console write>
-    sbd_console_write()
-      sport->console_tx =3D true
-      ...
-      sport->console_tx =3D false
-      write_sbdchn(..., M_DUART_TX_DIS)  <-- halts outer console TX
-  sbd_line_drain()                       <-- stalls with TX disabled
+drivers/base/power/runtime.c:rpm_resume() {
+    ...
+	} else if (dev->power.disable_depth > 0) {
+		if (dev->power.runtime_status =3D=3D RPM_ACTIVE &&
+		    dev->power.last_status =3D=3D RPM_ACTIVE)
+			retval =3D 1;
+		else if (rpmflags & RPM_TRANSPARENT)
+			goto out;
+		else
+			retval =3D -EACCES;
+	}
+    ...
+}
 
-If a termios update is pending, the inner exit instead calls
-sbd_apply_line() and reprograms mode and baud registers mid-output, or
-re-enables TX interrupts via sbd_update_tx_irq().  Tracking active
-console writers with a nesting counter instead of a bool would avoid
-prematurely clearing console state.
+This makes the err =3D=3D -EACCES retry branch unreachable and lets executi=
+on
+reach serial_out(up, UART_IER, up->ier) without resuming the hardware.
 
-Dropping uport->lock across uart_console_write() also leaves other
-shared register writers racing with active console output: sbd_startup()
-still modifies R_DUART_MODE_REG_1, sbd_set_mctrl() updates
-R_DUART_MODE_REG_2 without checking sport->console_tx, and
-sbd_break_ctl() writes break commands to R_DUART_CMD without holding
-uport->lock.
+On a wakeup-enabled 8250_of port with overrun-throttle-ms configured,
+uart_suspend_port() returns early without calling ops->shutdown(), leaving
+up->overrun_backoff queued on non-freezable system_wq while
+of_serial_suspend() calls pm_runtime_put_sync() and disables the clocks.
+Once dpm_suspend_late() disables runtime PM, the work item receives
+err =3D=3D 0 and writes UART_IER to clock-gated hardware, risking a bus abo=
+rt
+or lost register write.
+
+Later commit "serial: 8250_omap: serialize RX DMA completion and runtime
+PM recovery" fences suspended 8250_omap writes, but leaves the unreachable
+-EACCES path and wakeup-enabled 8250_of ports unaddressed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-submit-ser=
-ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D10
+ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D12
