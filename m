@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999390;
-	b=g2CxuoJJah/scKpAUeioy3wahoJ4lzyMKMyfUxqmasuyfA/3iFeD8eJQmEZC4iOXXNUM
-	 XC+ce6Egtg3Z05+2LgYWij9sVBIvYIX1LK40wX5+PJQgeLt7AtsJAPG+D/MatZA2fYppt
-	 MSoj4rwCNootN94pzs+2yAeopVmO3IVQKrW4DeNwiTjNXaUrPZDs1Nrs2a93KcZHJjBE8
-	 D1kCOV4LDMNOGPZeoXkhaHTALHoubuzpErVRnpVDz5XdQJbwRmBm5Im7QF3U4QWHu6F7J
-	 dgMft/3Jlwzh3gG7IP8k9NT9OSZnJ6dOUd46/WyKM/wRFMtqibVm09oG2cVjv9cSKRg==
+	t=1797999412;
+	b=eSbzFkR/Xn/sboF3gYBEHY1kTJoBfiRUF7al4/0UTLh1sYnLFVhSIblKrAy98Fmwnhuq
+	 WaxK5oCFFWPVwig5tsVVNdHanJlFzLnrbsTrQhkYU4pb+XgH7XKjmRPz7Vm4REYANi4du
+	 wjAr63V79trl40fUF/wbXeOR3TMuyGqJZWHaqsX6KBrrNvGn7mtTG+xY68bGaGHfQ9Euh
+	 mRrCCrkzxpRSkX3RSRJ7Ae0MbqrsYjXMrGZdY7ALw96GRHO50RB/+qlD/IGF2EscceC+P
+	 0JYnnvaQ07LWEQ7YYOq52bBo7SaN3JWrRUNhmc+rh6SkXt9xWgSvBjFhXRM5DPR/+fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999412;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BgjZvMjyO79DhTYCwTzYksoZnx5PnjFPTjc3SY3nwm0=;
-	b=2sfRNV53Vrb0JWbZVfEoLawL5Xxo7if5qSSpXjAFgIX9QsvGj4cEuooXeDPTkw2wCktG
-	 fTrjRrh7xjjoHW6AlkPiMdVLjfk9I0T0X13s3ANwuHBwaKMsUtd0o0Hj1sLChqvrzu3cz
-	 iyaolWarRwMXxex8KdF3kQBVZ8PPWGEIMeMAC0UC7Jo96uARDiqfkSmhIxtVat21qubq3
-	 3h12rMrfpg8H63Q4t3na0waZRPQUa0rjx7kXMQNEhboa9wLu27bGspl5KdVM5vMY5+nmz
-	 HO9pmS5w/MpoqLz9cGhxf0F+9rMdoEIN9UsNMhCI15RUrCcwM8LtKtaJfKFvMHlManw==
+	bh=tHKamEiSFNRzDqDyd4PuC+g/P6lNGhpIgP9nLGwS3G0=;
+	b=z6WyTyMJ+EEzrDSoyJDuHuqlK+Ni45LltLV8F5+5zwXdPVHX0/NFANTQ9/K5LNa3qYfQ
+	 Y7yupsolavhssAtj/+JSTLPJrahk3BCMF7V7PBquvxyGpl397skJQe0jTvQ7uKRKL5hP2
+	 UHsVklnbwoVUsaY1Zd0E4EDJ/uaPgLcqexwnpuMbnSUowqHttClYXl+pHozBBj3mo0aNU
+	 eTrHb7maxnfJ8RXrSaoB1s9yNZrd/EIbijuiBmqWi3QALPPx/U5EjBA2wvbmTsR7/TyaG
+	 lGH+xPeILcuycdDrF2XvBqpkL7bTuuP+7iM6+4AM+vq83ALmQWvkY34jCq2qxsLifng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8CEmvCe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GR9340m/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDC2606A31A
-	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 04:16:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E52E1606A333
+	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 04:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8CEmvCe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756231F000D9;
-	Wed, 23 Dec 2026 04:16:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GR9340m/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF7EC1F000D9;
+	Wed, 23 Dec 2026 04:16:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999390;
-	bh=BgjZvMjyO79DhTYCwTzYksoZnx5PnjFPTjc3SY3nwm0=;
+	s=k20260515; t=1797999411;
+	bh=tHKamEiSFNRzDqDyd4PuC+g/P6lNGhpIgP9nLGwS3G0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d8CEmvCesu+WmXkDNoT87aV7c+qgeBySzA8lsapB8lv9dCFcrBvyE9O5uvZWyAXh3
-	 aBjNdr7LJGYEqupTOgXstmPrTId8JW7hFZBBQR0BdipHLdWsGjsqElEAez5V4LZSI2
-	 gJ3+QDmTLcAA8uqkF6IWTVjJk1O466YtEfyubAV/z7LdVtJYPZIxQ5NttMLfyLZnEb
-	 +lEv1hkyxH2P6wiNW3yOHihx09b8VsnoKKaK3AmFiVafA2uQPbKSyN4xmZLXKj5KEB
-	 uEdwP0TuQz0mTh0bGhTpvKxUBBB10n22R0hqt8q0+tQa4xKQOauFSHkO3CASKP8Lsm
-	 pEEBwGhZ/JH7w==
-Message-ID: <sashiko-outbox-285462@kernel.org>
+	b=GR9340m/BezVwgJ6YoiEv8SwbDqs13YlM3BCdB8XMJQTh7elRLwE+/HXculmp6pys
+	 UfCRTAmt/+uBWCP6gblKE+GhlrjXO4lPYTtvFDmtJJzsPLed+cavLKyMQpOtnePmN7
+	 Dk97Q9sAp0vvviSRD3H1eGz0MGdVhNMbRyAXn4jETRCC/hKDvxUaGrCu5+47eikI2h
+	 npEyFj+9668OcodmesrOeVs7LsOqJ4sRqrbLo77u9KmJNvDsB6LcxF3iSqJrY2bMET
+	 OhKHqcx+1vC2MletnccPqjoO1oC2df/JIs/qy35u+N+A9qUZtuo+SC8dtfgKRh+GP/
+	 LNi5vb+BobfBA==
+Message-ID: <sashiko-outbox-285464@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 19/26] serial: 8250: retire canceled RX DMA before
- reusing the receive buffer
+Subject: Re: [PATCH v19 18/26] serial: 8250: drain canceled TX DMA before
+ reusing its buffer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-19-40097e38d7bc@gmail.com>
+In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-18-40097e38d7bc@gmail.com>
 References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
- <20261222-submit-serial-8250-dma-cancel-v1-v19-19-40097e38d7bc@gmail.com>
+ <20261222-submit-serial-8250-dma-cancel-v1-v19-18-40097e38d7bc@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,222 +61,195 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:16:30 +0000
+Date: Wed, 23 Dec 2026 04:16:51 +0000
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] serial: 8250: missing dmaengine_resume() after RX pause -EAGAIN
-  on DW AXI DMAC
-- [Medium] serial: 8250: per-RX-timeout workqueue sync and PIO demotion
-  in RX DMA flush
+- [High] serial: 8250: silent TX DMA demotion to PIO on pause-only DMA
+  controllers
+- [High] serial: 8250: terminating paused TX DMA omits
+  dmaengine_resume()
 - [Medium] serial: 8250: dev_err_ratelimited() called under port lock in
-  TX flush
-- [Medium] serial: 8250: deferring half-duplex RS-485 TX onto normal wq
-  adds latency
-- [Low] serial: 8250: duplicate finish_rx_dma() call in
-  serial8250_do_shutdown()
+  tx_dma_flush_work
+- [Medium] serial: 8250: 1-jiffy TX stall due to missing
+  restart_after_termios handoff
+- [Medium] serial: 8250: LSR_THRE check breaks x_char on TX-threshold
+  UARTs
 --
 
-commit 6bb8e99edb8141c7d00d8659d954d70807f36b5c
+commit 3b9b636d7dee72b0ad372148d0ebca7a92aff8ed
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: 8250: retire canceled RX DMA before reusing the receive buffer
+serial: 8250: drain canceled TX DMA before reusing its buffer
 
-This commit separates RX DMA FIFO ownership from callback retirement so
-the receive buffer is held until dmaengine_synchronize() completes while
-PIO handles intervening bursts, and retries failed RX DMA pauses from
-freezable delayed work.  It also defers half-duplex RS-485 TX until RX
-DMA is retired and performs a bounded final RX drain on shutdown.
+This commit introduces a port-locked TX DMA state machine that redirects
+post-flush writers to a spare FIFO until delayed work terminates and
+synchronizes the canceled transfer, and pauses live TX DMA across
+shared-bank termios updates.
 
-Link: https://lore.kernel.org/r/20261109162135.906262-1-rrangel@chromium.or=
-g/
+> diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/825=
+0.h
+> index 85bf206a89760..2f32fa2f8d9fa 100644
+> --- a/drivers/tty/serial/8250/8250.h
+> +++ b/drivers/tty/serial/8250/8250.h
+
+[ ... ]
+
+> +static inline bool serial8250_tx_dma_defer(struct uart_8250_dma *dma)
+> +{
+> +	if (dma->tx_state !=3D UART8250_TX_IDLE)
+> +		return true;
+> +	if (!dma->setting_termios && !dma->termios_pending &&
+> +	    !READ_ONCE(dma->port->port.state->changing_termios))
+> +		return false;
+> +
+> +	dma->tx_state =3D UART8250_TX_RESTART;
+> +	serial8250_clear_THRI(dma->port);
+> +	if (!dma->setting_termios)
+> +		mod_delayed_work(system_percpu_wq, &dma->tx_flush_work,
+> +				 dma->termios_pending ? 0 : 1);
+> +	return true;
+> +}
+
+[Severity: Medium]
+Can skipping state->restart_after_termios here stall TX for a full jiffy?
+
+When serial8250_end_termios() queues tx_flush_work while
+state->changing_termios is still set, or when a TX DMA completion or
+start_tx() runs between serial8250_end_termios() unlocking port->lock and
+uart_change_line_settings() clearing changing_termios,
+serial8250_tx_dma_defer() parks tx_state in UART8250_TX_RESTART and arms
+tx_flush_work with a 1-jiffy delay.  Because UART8250_TX_RESTART blocks
+subsequent start_tx() calls until the worker runs, TX stalls for 1-10 ms
+(depending on CONFIG_HZ) on workloads doing frequent tcsetattr(TCSANOW)
+updates.  Handing off via state->restart_after_termios as
+serial8250_tx_dma_resume() does would let uart_change_line_settings()
+restart TX synchronously.
 
 > diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250=
 /8250_dma.c
-> index def9802abc606..18671e09125e2 100644
+> index 6541c32b5d414..def9802abc606 100644
 > --- a/drivers/tty/serial/8250/8250_dma.c
 > +++ b/drivers/tty/serial/8250/8250_dma.c
 
 [ ... ]
 
-> @@ -174,55 +177,271 @@ static enum dma_status serial8250_rx_dma_status(st=
-ruct uart_8250_port *p,
+> +/* The port lock protects the descriptor, but the barrier can sleep. */
+> +static void serial8250_tx_dma_flush_work(struct work_struct *work)
+> +{
+> +	struct uart_8250_dma *dma =3D container_of(to_delayed_work(work), struc=
+t uart_8250_dma,
+> +						 tx_flush_work);
+> +	struct uart_8250_port *p =3D dma->port;
+> +	bool sync, replay;
+> +	int pm_err;
+> +
+> +	scoped_guard(uart_port_lock_irqsave, &p->port) {
+> +		if (dma->shutting_down)
+> +			return;
+> +
+> +		switch (dma->tx_state) {
+> +		case UART8250_TX_IDLE:
+> +		case UART8250_TX_RUNNING:
+> +			return;
+> +		case UART8250_TX_PAUSED:
+> +			serial8250_tx_dma_resume(p);
+> +			return;
+> +		case UART8250_TX_STOP_FAILED:
+> +			/* Termination may have lost the completion callback. */
+> +			if (dmaengine_terminate_async(dma->txchan)) {
+> +				schedule_delayed_work(&dma->tx_flush_work, msecs_to_jiffies(100));
+> +				dev_err_ratelimited(p->port.dev, "retrying TX DMA termination\n");
+> +				return;
+> +			}
+
+[Severity: Medium]
+Can calling dev_err_ratelimited() while holding p->port.lock trigger a
+lockdep recursive-locking splat or deadlock?
+
+uart_port_spin_lock_init() assigns every uart_port::lock to the shared
+port_lock_key class, so synchronous printk() output to a legacy serial
+console that takes uart_port_lock_irqsave() nests the same lock class (and
+deadlocks if it is the same port).  Since this runs in workqueue context,
+recording a flag under the lock and logging outside the scoped_guard avoids
+calling printk() with port->lock held.
 
 [ ... ]
 
-> +	ret =3D dmaengine_pause(dma->rxchan);
-> +	status =3D serial8250_rx_dma_status(p, &state);
-> +	if (status =3D=3D DMA_ERROR) {
-> +		ret =3D -EIO;
-> +		goto recover;
-> +	}
-> +	if (ret && status !=3D DMA_COMPLETE) {
-> +		if (ret =3D=3D -ENOSYS || ret =3D=3D -EOPNOTSUPP)
-> +			goto recover;
-> +		/*
-> +		 * Hardware may be idle before the provider publishes completion.
-> +		 * Leave the descriptor alive and retry outside interrupt context;
-> +		 * copying its buffer is not safe until it stops.
-> +		 */
-> +		goto retry;
-> +	}
+> +	/* Termination can return before the transfer actually stops. */
+> +	ret =3D dmaengine_terminate_async(dma->txchan);
+> +	if (!ret)
+> +		dma->tx_paused =3D false;
+> +	dma->tx_state =3D ret ? UART8250_TX_STOP_FAILED : UART8250_TX_SYNCING;
 
 [Severity: High]
-Does retrying after dmaengine_pause() returns -EAGAIN leave DesignWare
-AXI DMAC (dw-axi-dmac) stuck suspended?
+Does terminating a paused TX channel without calling dmaengine_resume()
+leave the hardware channel suspended on controllers like dw-axi-dmac?
 
-In drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c, dma_chan_pause()
-leaves CH_SUSP and chan->is_paused set when its poll times out and
-returns -EAGAIN, and neither dma_chan_terminate_all() nor
-axi_chan_enable() clears them.  Without calling
-dmaengine_resume(dma->rxchan) on -EAGAIN (as serial8250_tx_dma_pause()
-already does for TX), every retry fails until timeout, discarding
-pending RX data and leaving CH_SUSP latched for subsequent RX DMA
-transfers.
-
-[ ... ]
-
-> +	if (recover) {
-> +		ret =3D dmaengine_terminate_async(dma->rxchan);
-> +		if (ret) {
-> +			dev_err_ratelimited(p->port.dev, "failed to stop RX DMA: %d\n", ret);
-> +			guard(uart_port_lock_irqsave)(&p->port);
-> +			dma->rx_err =3D true;
-> +			if (!dma->shutting_down)
-> +				serial8250_rx_dma_retry(dma, HZ);
-> +			return;
-> +		}
-> +	}
-
-[Severity: Medium]
-While serial8250_rx_dma_flush_work() logs outside p->port.lock, does
-serial8250_tx_dma_flush_work() (added by commit "serial: 8250: drain
-canceled TX DMA before reusing its buffer") still call
-dev_err_ratelimited() while holding p->port.lock with interrupts
-disabled?
-
-drivers/tty/serial/8250/8250_dma.c:serial8250_tx_dma_flush_work() {
-	...
-	scoped_guard(uart_port_lock_irqsave, &p->port) {
-		...
-		case UART8250_TX_STOP_FAILED:
-			if (dmaengine_terminate_async(dma->txchan)) {
-				schedule_delayed_work(&dma->tx_flush_work, msecs_to_jiffies(100));
-				dev_err_ratelimited(p->port.dev, "retrying TX DMA termination\n");
-				return;
-			}
-	...
-}
-
-uart_port_spin_lock_init() places all uart_port spinlocks in the shared
-port_lock_key lockdep class, so synchronous printk output on a legacy
-uart_port serial console (such as serial_omap_console_write()) acquires
-another port_lock_key lock and triggers a lockdep recursive-locking
-warning while holding p->port.lock with IRQs disabled.  Recording a flag
-and logging after leaving scoped_guard() avoids this.
+In drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c, dma_chan_terminate_all()
+disables the channel but never clears the hardware suspend bit or
+chan->is_paused; only dma_chan_resume() does.  A flush or port close while
+TX DMA is paused (for instance, with CTS deasserted after a termios update)
+clears dma->tx_paused here, in serial8250_tx_dma_flush_work(), and in
+serial8250_release_dma() without resuming the channel, which permanently
+stalls future TX DMA on that channel even after close and reopen.
 
 [ ... ]
 
-> @@ -504,16 +726,19 @@ void serial8250_end_termios(struct uart_8250_port *=
-up)
+> @@ -322,6 +622,13 @@ int serial8250_request_dma(struct uart_8250_port *p)
+>  		goto err;
+>  	}
+> =20
+> +	/*
+> +	 * A shared register bank needs reversible pause for line changes.
+> +	 * Live-bank variants can keep TX DMA and defer priority output until
+> +	 * the current descriptor completes when pause is unavailable.
+> +	 */
+> +	dma->tx_pio =3D !dma->live_termios && (!caps.cmd_pause || !caps.cmd_res=
+ume);
 
-[ ... ]
+[Severity: High]
+Does requiring both caps.cmd_pause and caps.cmd_resume silently demote TX
+to PIO on shared-bank 8250 ports paired with pause-only DMA controllers?
 
-> +	/* Keep draining via PIO until a half-duplex direction change starts. */
-> +	if (dma->rx_err || dma->rx_terminating || dma->rx_tx_pending)
-> +		return -EIO;
+Controllers such as ARM PL330 (used with 8250_dw on Rockchip, SoCFPGA, and
+Broadcom SoCs) implement device_pause without device_resume, so
+caps.cmd_resume is always false and every TX submission falls back to PIO
+via serial8250_tx_dma().  That increases TX interrupts by 64x-128x per 4 KB
+transfer while serial8250_request_dma() still holds the TX DMA channel,
+allocates dma->tx_spare, and maintains an unused DMA mapping.
 
-[ ... ]
-
-> +	ret =3D serial8250_rx_dma_try_flush(p);
-> +	if (ret) {
-> +		queue_delayed_work(system_freezable_wq, &dma->rx_flush_work, 0);
-> +	} else if (dma->rxchan->device->device_synchronize) {
-> +		queue_work(system_freezable_wq, &dma->rx_retire_work);
-> +	} else {
-> +		/* No sleepable provider barrier. Callbacks check the live cookie. */
-> +		dma->rx_terminating =3D false;
-> +	}
-
-[Severity: Medium]
-Does queueing rx_retire_work on system_freezable_wq on every successful
-RX timeout flush regress CPU overhead and RX throughput on bursty
-high-baud links?
-
-On any DMA controller implementing device_synchronize (including
-virt-dma providers such as idma64, dw-axi-dmac, and hsu-dma), every
-frame shorter than dma->rx_size (PAGE_SIZE) hits UART_IIR_RX_TIMEOUT ->
-handle_rx_dma() -> serial8250_rx_dma_flush() and wakes a normal-priority
-kworker to run dmaengine_synchronize() (tasklet_kill() on virt-dma).
-Until that worker clears rx_terminating, serial8250_rx_dma() returns
--EIO and demotes incoming bursts to byte-by-byte PIO in
-serial8250_rx_chars(), increasing hardirq rate, MMIO overhead, and RX
-FIFO overrun risk under load.
+In addition, serial8250_tx_dma_callback() permanently latches dma->tx_pio
+on any dmaengine_resume() error other than -EINVAL or -EPERM for the rest
+of the open session.
 
 > diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
 0/8250_port.c
-> index e6fea9a6a0601..5f8ee638369ed 100644
+> index 8b492913e3c04..e6fea9a6a0601 100644
 > --- a/drivers/tty/serial/8250/8250_port.c
 > +++ b/drivers/tty/serial/8250/8250_port.c
 
 [ ... ]
 
-> @@ -1566,6 +1579,14 @@ static bool start_tx_rs485(struct uart_port *port)
->  	em485->active_timer =3D NULL;
-> =20
->  	if (em485->tx_stopped) {
-> +		/* Retire RX before changing direction or generating local echo. */
-> +		if (!(port->rs485.flags & SER_RS485_RX_DURING_TX) &&
-> +		    (serial8250_rx_dma_flush(up) || (up->dma && up->dma->rx_terminatin=
-g))) {
-> +			up->dma->rx_tx_pending =3D true;
-> +			serial8250_clear_THRI(up);
-> +			serial8250_rpm_put_tx(up);
-> +			return false;
-> +		}
->  		em485->tx_stopped =3D false;
+>  	if (port->x_char) {
+> +		/* The backup timer can enter here before THRE is asserted. */
+> +		if (!(serial_lsr_in(up) & UART_LSR_THRE))
+> +			return;
+>  		uart_xchar_out(port, UART_TX);
+>  		return;
+>  	}
 
 [Severity: Medium]
-Does deferring half-duplex RS-485 TX onto system_freezable_wq until
-rx_retire_work finishes dmaengine_synchronize() add turnaround latency
-spikes?
+Does gating port->x_char on UART_LSR_THRE here break priority XON/XOFF on
+Altera 16550 UARTs configured with a non-zero TX FIFO low watermark?
 
-On DMA controllers with device_synchronize, every half-duplex RX-to-TX
-turnaround now aborts synchronous TX start, drops the TX runtime PM
-reference, and waits for normal-priority system_freezable_wq (not
-WQ_HIGHPRI) to run dmaengine_synchronize() and reacquire runtime PM
-before restarting TX.  Under CPU contention this risks turnaround delays
-and protocol timeouts on strict-timing RS-485 buses such as Modbus RTU.
-
-[ ... ]
-
-> @@ -2672,11 +2711,10 @@ void serial8250_do_shutdown(struct uart_port *por=
-t)
->  	 */
->  	scoped_guard(uart_port_lock_irqsave, port) {
->  		if (up->dma) {
-> +			if (up->dma->rx_running && !up->dma->rx_pause_pending &&
-> +			    up->dma->finish_rx_dma)
-> +				up->dma->finish_rx_dma(up);
->  			up->dma->shutting_down =3D true;
-> -			if (keep_rx)
-> -				serial8250_rx_dma_flush(up);
-> -			else
-> -				up->dma->rx_running =3D 0;
->  		}
-
-[Severity: Low]
-Should this guard also check !up->dma->rx_terminating to avoid calling
-finish_rx_dma() twice for the same transfer?
-
-Both dma_rx_complete() on DMA_ERROR and serial8250_rx_dma_flush() on a
-recovery error call finish_rx_dma() and enter serial8250_rx_dma_recover()
-with rx_running =3D 1, rx_pause_pending =3D false, and rx_terminating =3D t=
-rue.
-If serial8250_do_shutdown() runs before rx_flush_work clears rx_running,
-finish_rx_dma() is invoked a second time, violating the 1:1
-prepare_rx_dma() / finish_rx_dma() contract.
+serial8250_tx_threshold_handle_irq() calls serial8250_tx_chars() when
+UART_IIR_THRI fires at the low watermark while bytes are still in the FIFO
+and UART_LSR_THRE is clear.  Returning early leaves port->x_char unsent and
+skips refilling the FIFO, stalling TX or causing repeated interrupts until
+the FIFO drains; the THRE check belongs in serial8250_backup_timeout()
+instead.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-submit-ser=
-ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D19
+ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D18
