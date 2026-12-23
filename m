@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996740;
-	b=AUubOd4a/bHW9FSwtIxHmUT+9Qmuc3WD2lSbRPh9LFar1gw2bCwdXbshkXC0JqEnt7K8
-	 1CUCu1QGEmtMcsqcPT1jbGptFHgCbeNtNVvsEABo7Kdk/hw4PGR7FZILhd55buh+aMNki
-	 g1IsqYZL+nOpi5V2crtKAIwqIrIXga1xd6jK+Yia+GOINzdLpmI9yeCfKiWsFRIlrbeL0
-	 eXe6xWQpvT80sA0xs/9sJ0GkdBY3pyV+AmoIU/7BsC1vJ1gaQKqnIJsI0Zvzjoxcb3sIB
-	 byIv0FuYwqBviwamEtkGERe7cdmeOigrtezw6CtWs5LFG5YZNuaRwXXtPhN6r69GNtA==
+	t=1797996741;
+	b=1O0CUvjpz+l189ON7affK26nfJ990fHTW6GM5WzFsWjLDKqb2DukEOWMGyyF1ZVgVXf+
+	 IBawB+ElWpZd57Wg43yGwI/5KCajyTDBiL3+ImFTQNUZFbKP6HgVT+xRjOakOogEYF9ay
+	 OusWAc6tLEobqxhBCey1V5HeRJg+khPK3bRt51kx8Miz7zpNTMxewcM2cJ2XE9s8F3Did
+	 FdMXsL5LYy31gib12KqKfUNyDYpZ/mhMFNu21f0+EwnpQBuK469OUgGhW8O6Wps5N39s3
+	 y57tnPq3Ef9chWZ9brBKBldaB6odwx1cOnqsz7wLnSo5WyE63ljgo45T8DzP+aODzqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=H6GNJgj7ZQQAXPsy+kWEH8eGydCb3nftR8thaHTKM8c=;
-	b=uIIatQvqvIKxNtyU5vsLoV+EYFj1r1+ZjOeCbF9ziXhq724Zxsdib+FiAb+DDbtvqfh2
-	 hrxWvn6SH66kZItDMFEgb6+c7dq/byvN0/V4fQH5iU1cU/26EE5W3mevHh4nOkFoVQqPT
-	 SAy3xdfV2OSWlvoo+SIih8wO6Fi19ie1S88L/I/uBXjDUMYmM9AacUxqRD2vFHIXDc67J
-	 Do3zJWO3XPK29ieMlqplqvO4LXClYNjXMGpPxCu0ENgx6aIpg1VTlaC0hreH0qOxJTk1T
-	 zX+l0wXLGrRgg8tPO3QoKZ3/zYLikVv65Qp4G2rLycLfBE8MnWlkrZlE6G9BM+oeTZg==
+	bh=OCcfl+ucjNubNBBg3mPnWAzvbFjq8TO40nd+L2W8N1M=;
+	b=BIP+z0df8+CQppQvUrVvImqIxStjZmxI+BBRBmudkZw7PKLoADjdQLn6yAVESt0P/DPh
+	 vO3IFjdRdQuLCEXwLyTe5iDpCvFruZpsQ1L9gJ+nJJHMkNUsReWEwdzHduwn3D5Ciyo8R
+	 Sc/AT4NobHUB/YM+pbfFsE44JMbGTvlf8b+VfXtqtpBPUSByrz8PT0+BrQUANr43OynNP
+	 x76+V6Ks6APqAKEnJK/UWUNwk5bhTkh3v8heWBRtp7x8NU/znfC+CW+hh8VXKFMOrV1lw
+	 A9PAchTVOEYxVhnQeHJybKBI9XDJRNKZYsVT6Ygh3kRvI7Na5ZGLtZ1OyVnXFcRu4Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=soG4Vxsu;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N98hAmUS;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DBF360A380F
-	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 03:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DBF360A380F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8A060A3816
+	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 03:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF8A060A3816
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=soG4Vxsu
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-7206decfbc3so840471eaf.2
-        for <linux-serial@vger.kernel.org>; Tue, 22 Dec 2026 19:32:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N98hAmUS
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-865be8e64d5so915076a34.0
+        for <linux-serial@vger.kernel.org>; Tue, 22 Dec 2026 19:32:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996739; x=1798601539; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797996740; x=1798601540; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H6GNJgj7ZQQAXPsy+kWEH8eGydCb3nftR8thaHTKM8c=;
-        b=soG4Vxsu2d7MF2PH+nCX8Dnhgp4j192pxgXbD7j/aqqwCeLNOqERv3tDs/WbDIjEDM
-         xv3wa5SQtMYRwI0Up5BpWdeP7bNUG1FTGtACQzid0pIzk316vHv/3FBgjqdNXx7iGByO
-         jkVuOnd3pNxkYj8pWG6NMAFFewX61kisRw2WPAOAFTMUaEsXWSY2OQqxF6AVLB9pD+8x
-         hKMs9QbwvnXknXVUUSPGaN4b2jxhsaBEyLnTuPh81EFbx2GSi4FssRYn9xkCGy6voc0g
-         cfqiN7Bp+1+KqBZgSxSu+u9qbBzeLgxQmgy4KbMNRJ8k//iPqPHu6UqsM5ULMTpb5vvx
-         64GA==
+        bh=OCcfl+ucjNubNBBg3mPnWAzvbFjq8TO40nd+L2W8N1M=;
+        b=N98hAmUSah0MOnH2rS4O7WetvEgx4OlcImcCB7fDOj7y8hOZtUxWw+V8ZpsRlkyCfs
+         7zVv23mY2qM8OaJmJlw4EPxrP1MvrqJcQgpUad/9P5HXw8ByxoRXd4Pe+dJiKHrtnEJA
+         LRMY/Hcf0B4n95gojxXdRrq4ye9MaQMYEITgJQ0fYN1RhPeFjBF1yZpzbjXpF6TFTl+j
+         zs0/oZZBFYQgto/vcQSP7tZYBYd8hQ7QsFIg5nWfG0ko3STVmakaeWDdVz94kcKRq3/9
+         GVJMijRBwm9R2x06chxPRAMAMcZQC4LtbmkGW8hfUBiFlCCC0QLferszPPiwbZuCN46i
+         MtxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996739; x=1798601539;
+        d=1e100.net; s=20260707; t=1797996740; x=1798601540;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=H6GNJgj7ZQQAXPsy+kWEH8eGydCb3nftR8thaHTKM8c=;
-        b=hPuQnGWJ4kHltxRqMbfnOnShdxjPRraDlkoTrFc0Oar1DcNxvT3PQCjdw875QQXL4D
-         LaoDvL9XFgKjG2f0Di03ELCNa5zNyEGPq9xOnh8rfgFRUf1apV18r4h++JRo9P6/+5Yh
-         DsvyvkCWv+j5PShPF33LznLdWEWESeXz/clBLZ2xXjFujaARrSLD4d37ozTUrmVjMQUm
-         ELlQBdS3WzUTQi6cEo4o8wInIjpBwFM82yYezcB2XNsWDiw2YCyh4ux05515rKBsIF9F
-         hmfYZLqvtGMnuMCKD2smk67PiWirwz9w/tCQFyrDj4HZj6b8efOVMejYVgwLwKdge6iJ
-         Dh9A==
-X-Gm-Message-State: AB4q+uEzqy80rN7C0tVFB5neoMG1HHDIJvmEaAFqen9JeFNQGCPbsQQp
-	wUyjnhqpAB/aZyvv2N5GAYsuoACoEn3lDAYEDhWAEjdFeWrAG8jxjAfD
-X-Gm-Gg: AZFdTZeiUOTg2SlLJI5oWw8hLsVJIqBCN1ypCqx0n4nhgNfrD/i+uDXpvTb9ySje27L
-	lo2TlGTbDPtKDP4D4WamaTfk1Mm9wUzuVcLibfJyY51DNLJyXKCiQWLQTHiKbPe+WiJTMZ09ZV6
-	DBu7rC98ZmOYFJzJzsAUd8atMM8lS337/YWuoC9b0DLoZJpA6JFFPc8gzKwrZgPSTSG2pXORxlm
-	GaBV92u+RQnMftcZaSUxTDGbmplpXNviSDpjYimCo/4CX1YIszd/U5hEBv5GpIQkTJnv8aawzvB
-	FI2Qlt8LorGruna5ZHv5LR0dyvzZeeWhSzFrQy6/FlMf05LHXJ4vJ20oMS1+ChtLzaIvP4TVaFJ
-	Z4pxHPCBHXfA/EBmRGfAiM0WGGyJCgGL8a8OisYtY0IO/s3ExSKJ9EONDOjYl4f76Wo2lyGFoS9
-	AG3YuCGr1O4axssh8QDr4z15XQkH/9Kr4ap19GpWOBWst+fThyy3mRfqrwdfSmn8UBE28hA7WWQ
-	nlhun4QZg3Jzsu6kuDSGVlRi2FtMyYFi2t+Qt4rX0eR4p0RcOvw1yzKedDpqc+0t9V5DN1DLcER
-	FGyGOHCaveRL/96+IdXzX3ftooM8tl2SBjjyNwktgD80aRk5rFirfRZ8I6TgyTULFF5dffr/wDV
-	p1fbg2yfJPo9Mk9VlBp1FBK0Jg/uRF767YEv31ixx109aoiU/BhBzvDH3k6Yw5iwIf/2X2Xccez
-	7jZAG8rHbI8xRTyGGToLU97MVmc/FR8r3JCXTzJ8PSqBePz30Tx3VVKZ7EQirNg1zBoFDGd6HAy
-	do=
-X-Received: by 2002:a05:6820:55cd:20b0:71d:fe7a:6244 with SMTP id 006d021491bc7-73ac4b8dce6mr2607968eaf.40.1797996739052;
+        bh=OCcfl+ucjNubNBBg3mPnWAzvbFjq8TO40nd+L2W8N1M=;
+        b=BI3KkTb6FA6TyzbtUrasuLXM1oy65WMEoEkAguHo47l5dLOfkEo8GDfxU9gHQ3M1Y4
+         Vo+gDz0auiGs1KGZUXA0calvEBOFOnJvYvResnvaMGMGM+H2FsYavV5lCgU6KK7BEpCo
+         f9oxBGZR6RXO+m9ZBSMZIqvCj3X3LJ2UYsuvu+v9lKBwvXqKdgIgGtKtTv7s037FrVXR
+         G/DByMBUJu1I9mJKWKVTFkJM0zV7g2T02WysQlz/49a4mzCInanxizQidwXE0jCXzoSe
+         VLK+wNb+SKS3dXj2YWI1mdZ98DIOQ6AVVL84GEmTmuDXyYRQYzkIeIX0TT4qr11+ldpa
+         mowQ==
+X-Gm-Message-State: AB4q+uFDmwLG7YIGjWgl+q3MHfD1xXV3C9miHtE5n6YZlkMi8M+xOvg/
+	/cK3/Ua1+mO0gj6FOmrLslny14oLo9mjTFOZeZZ4/QT84qXZEA196fwo
+X-Gm-Gg: AZFdTZc//vzRy19NCStPuB414/eMcJTqjggnC8jQROK998ebcCxSHoBSDA/yOQIntr0
+	so6rOM5fVRtcFOU7NJfPpAElUUfpivUW8ddMwSdZ6rKqFPBAhkeeFLwCiet8OdStki6WwklnvfL
+	cg5/KJ2DD0oTEu5+3avSmKLSMJOXa4YW3hmmUGwD4AMWrUt2Y4ZrWfMsLaSpAXL9PHo+9ckm5vX
+	7mqmqco8zDAIzI6SQcv9qMvuyPgK1V8jZHwxPMguiojlgWiE7vn/Lz0hhgW4UqhVTQaD5nzdI/q
+	jUXauQxnqqLAEqN8atvZa/SAPB/WdS5ectybLm7oMR+0KQhRzDU2QbqUT8lRddp412GlgexyMBP
+	Uwuf3aaImg+7HtSbs+b5SBmgXyKTgyZAmBNBpuAwmotKhYFRdO9ZyuZ867cHfM/CnVTRSGmdPql
+	KUvxu+9pDovkq0YDY2qu5dkC35dClpOvuTQnJyx0653ImljC38oq2+ovs3hF+oUCGgjdkuCT6dZ
+	eby3wDlTCmJMN98Aq05d/O7vilQwUuJ9Ub48VIXy3vJAoIP3mnr8h1yIB5kJ0fKYNzTPxDfbdC9
+	LQrg2IUbO5fKyW3IFRtYi1FU9MOCOtqahXKih3bcOMzWyK1UOa9+qBwbyRgxdaTbPzDAPyquXoL
+	2wioISEwah0DhBZOAmIlSoH/ZrFjT7ah4t8e5K1bL+1OjgFPg2L9D26esubjcIFBiQKzAEepTFn
+	lGLcLh04d8KCXHc5RYep9Uh+/dpqq8lvRD7u+7kTJGe+RYZB+R1enwhn9+ZJr3R2aW9DRlLAOHJ
+	DZjI7pNcAyXTGkfJnjDc6FF
+X-Received: by 2002:a05:6830:925:b0:866:6be3:9d08 with SMTP id 46e09a7af769-8668405b124mr3333152a34.27.1797996739731;
         Tue, 22 Dec 2026 19:32:19 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.18
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:32:18 -0800 (PST)
+        Tue, 22 Dec 2026 19:32:19 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 22 Dec 2026 20:31:50 -0700
-Subject: [PATCH v19 08/26] serial: max310x: serialize CTS changes with the
- port lock
+Date: Tue, 22 Dec 2026 20:31:51 -0700
+Subject: [PATCH v19 09/26] serial: zs: serialize modem status updates with
+ the port lock
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -96,48 +96,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-8-40097e38d7bc@gmail.com>
+Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-9-40097e38d7bc@gmail.com>
 References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
 In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>
 Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
+ James Hilliard <james.hilliard1@gmail.com>, 
+ "Maciej W. Rozycki" <macro@orcam.me.uk>
 X-Mailer: b4 0.17-dev
 
-Calling uart_handle_cts_change() without the port lock lets a CTS edge
-race with writes and termios updates and restart transmission with
-stale flow-control state.
+Calling uart_handle_cts_change() without the port lock lets a modem
+status interrupt race with writes and termios changes and restart TX
+using stale flow-control state.
 
-Read the modem status over the sleeping bus before taking the port
-lock, publish CTS under the port lock and wake waiters after
-servicing RX.
+Snapshot the changed modem levels under the SCC lock, release it and
+report DCD/CTS changes under the UART port lock.
 
-Fixes: f65444187a66 ("serial: New serial driver MAX310X")
+Fixes: 8b4a40809e53 ("zs: move to the serial subsystem")
+Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/max310x.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/tty/serial/zs.c | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/tty/serial/max310x.c b/drivers/tty/serial/max310x.c
-index f9898e6f7d59..edd44d5069bb 100644
---- a/drivers/tty/serial/max310x.c
-+++ b/drivers/tty/serial/max310x.c
-@@ -1084,10 +1084,13 @@ static irqreturn_t max310x_port_irq(struct max310x_port *s, int portno)
+diff --git a/drivers/tty/serial/zs.c b/drivers/tty/serial/zs.c
+index 8f92b4129a38..7ac694a3ae50 100644
+--- a/drivers/tty/serial/zs.c
++++ b/drivers/tty/serial/zs.c
+@@ -647,7 +647,7 @@ static void zs_status_handle(struct zs_port *zport, struct zs_port *zport_a)
+ {
+ 	struct uart_port *uport = &zport->port;
+ 	struct zs_scc *scc = zport->scc;
+-	unsigned int delta;
++	unsigned int delta, mctrl;
+ 	u8 status, brk;
  
- 		if (ists & MAX310X_IRQ_CTS_BIT) {
- 			lsr = max310x_port_read(port, MAX310X_LSR_IRQSTS_REG);
--			uart_handle_cts_change(port, lsr & MAX310X_LSR_CTS_BIT);
-+			scoped_guard(uart_port_lock_irqsave, port)
-+				uart_handle_cts_change(port, lsr & MAX310X_LSR_CTS_BIT);
- 		}
- 		if (rxlen)
- 			max310x_handle_rx(port, rxlen);
-+		if (ists & MAX310X_IRQ_CTS_BIT)
-+			wake_up_interruptible(&port->state->port.delta_msr_wait);
- 		/*
- 		 * TXEMPTY latches on the FIFO becoming empty, so a stale
- 		 * interrupt cannot pump data during an RTS setup delay.
+ 	spin_lock(&scc->zlock);
+@@ -668,23 +668,23 @@ static void zs_status_handle(struct zs_port *zport, struct zs_port *zport_a)
+ 		zport->brk = brk;
+ 	}
+ 
+-	if (zport != zport_a) {
+-		delta = zs_raw_xor_mctrl(zport);
++	delta = zport != zport_a ? zs_raw_xor_mctrl(zport) : 0;
++	if (delta) {
++		mctrl = zport->mctrl;
+ 		spin_unlock(&scc->zlock);
+ 
+-		if (delta & TIOCM_CTS)
+-			uart_handle_cts_change(uport,
+-					       zport->mctrl & TIOCM_CTS);
+-		if (delta & TIOCM_CAR)
+-			uart_handle_dcd_change(uport,
+-					       zport->mctrl & TIOCM_CAR);
+-		if (delta & TIOCM_RNG)
+-			uport->icount.rng++;
+-		if (delta & TIOCM_DSR)
+-			uport->icount.dsr++;
+-
+-		if (delta)
+-			wake_up_interruptible(&uport->state->port.delta_msr_wait);
++		scoped_guard(uart_port_lock, uport) {
++			if (delta & TIOCM_CTS)
++				uart_handle_cts_change(uport, mctrl & TIOCM_CTS);
++			if (delta & TIOCM_CAR)
++				uart_handle_dcd_change(uport, mctrl & TIOCM_CAR);
++			if (delta & TIOCM_RNG)
++				uport->icount.rng++;
++			if (delta & TIOCM_DSR)
++				uport->icount.dsr++;
++		}
++
++		wake_up_interruptible(&uport->state->port.delta_msr_wait);
+ 
+ 		spin_lock(&scc->zlock);
+ 	}
 
 -- 
 2.53.0
