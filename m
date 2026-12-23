@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999295;
-	b=EXAbUs9xIV13YM6l8xS89utXs9FkBEckdL1UrIkKYpmEc+EDqmKJhSSqltH9C72qL1pF
-	 OFKMFfH9oy5xLFTMloCt+YEuZwOpsN+DjBDKpQnlQteE+304mMCwnkiPU+6ix1sjazkCQ
-	 E++FB2vh9sqvYZZpedtz8tJ/WFn0HhgHpePzoinO6k1AXde/MArh4x3s90opqMbE/+e7E
-	 jwYQBRYWtRZX41psb+pv1MeNOTXeYErNO+JH350dH7Y0sk3HBLqKwcpqCu9OR3862qkMm
-	 LrSr0F+ZuEFVzpR2V5GZv0OCbthNLWQ4clGKTpJaRNaxWX3DXQB7x74bMgcF4vYl70A==
+	t=1797999302;
+	b=q4b5wLjqtyg1bnvUpFpUdYpC8bONYhQI3SS77XNvZg2uNiG7/C/HlRyUka3rUDOQ2W7n
+	 FZnxhGFY/J4mKQJGbK8femkDN7b00fp7S3ZQhaX82QQ0pkOKRFfpI/e9r5YDm8S38K8TU
+	 0KoDAQSOF8RHXbl/cOik5iAdS+mCJAUPVuQHFz3OpKndBIsXnGSANmCTFYQIN6FW+FplU
+	 ZJrd+77HaYzKwwW80L+YtnJIQHshWtO/TB5hx+PgPhgPAMc0bRExoGF5OaLD3HGO0F/zh
+	 HzvwzXUMHzEyrAR+h0IViONED2vww7L79gWebfWG6BwecSDx9CpSLKqHUMKMqIl73zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999302;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kGUMF8j23U+VPm0wcmrTpsqrRVfI9wcDRjXmpHLtNec=;
-	b=fvlYKuuYtJvO31C1K74lqoJ1tsIDhQKaJn+z/qBV2HJWOsLKEV0rQtV+Y6nIGV5Iz6RK
-	 bq+2eGQSgTwxf5H5NnAwFS9kpnOpakjVwxj3j4zKOiR8Xtr06a2RJV253eVdDGMQSJyPM
-	 YIzhJoxykXssQ+hyf0qeoI/YCDexNc6MS+9JDWqPUhJUwxvE4iE5s5YeYyDnZDz0bfDwr
-	 9RBOuy7QqYm5SsI3ua38/CPnSVMCR2X1DYfpcFETQnIHwWqSud2FmPvgIiXf0hF8PE3Sw
-	 wcEweUhGLVU9U+e8InHFG4H94MxZDj3/RM8FQQrtJYAtQd63wnJ5UWIHevXG2mvtI9Q==
+	bh=4XJvSD+SDIQ1e0Mtc36hzVpGbgACv0c+IpxVPI1p7Kk=;
+	b=K6t546D71teUJrPcKEGZwGeXnst+TF433q8FsIF8gopamA7JVQf/eaUfU5slwPxQEFZY
+	 z5R3IaA/mGdTr8zS4r3t4SHGaqQQhkJ0QG8y1ByAGr7bd1Ogk1rXOhNhSruddXSh4Iy5K
+	 lorLwxy6DCx1+OZXEhorQd2jt9cM+TKOLiTHvAo4hV/MWdvG/yC0oM51RczgN69AMQ9+J
+	 Y+ezGzz+2En2yqCGd/QQX72Rvn+VqAXlK7RmSCsiLFb6/mupsrRcNsQIkQYpDlGQMHKK1
+	 7hBPwyv1FmpWpCRgEcRO5xhiLxOQET6JAZKe5LhI7/yntSExYwMe22DnzVHPuG42YKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TFtBQsL/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQ16UA8o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957B5606A31A
-	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 04:14:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA85606A333
+	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 04:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFtBQsL/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EC9B1F000D9;
-	Wed, 23 Dec 2026 04:14:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQ16UA8o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58EAA1F000D9;
+	Wed, 23 Dec 2026 04:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797999295;
-	bh=kGUMF8j23U+VPm0wcmrTpsqrRVfI9wcDRjXmpHLtNec=;
+	s=k20260515; t=1797999302;
+	bh=4XJvSD+SDIQ1e0Mtc36hzVpGbgACv0c+IpxVPI1p7Kk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TFtBQsL/CyV6NrR8BvJLf0+xrrr1OQCiNAbPWNH8z7JWq8FSFSZcOnXpvKHny2WVw
-	 TKUfhubkjjKTNwIkyLi8SV7uzsx/4Rt4XH9ybLEAJ2ypfTQF8cqO0pa3lvKhDbPuJW
-	 ZGXQVtJqnnBfXlzXNWjlwttY5vOFMfiB0PJM0fab9GAcy/1GTDU8bOAlO0aR+csXZm
-	 HU/II1jt28Jw3QCsqg/bNKPFO25SjKlPhfPab16nOEkfyp634fu0YOEIqD8Zx2TZm5
-	 r8WysYheE1f5zZxg2Q/SJgkswqp52v8ZH0M4CYzvARI6y8xviK1lxXwBSUgOcrYr6R
-	 v+SRcshjXEy1g==
-Message-ID: <sashiko-outbox-285460@kernel.org>
+	b=bQ16UA8oNVEFh+a/ojJ1eSlzYX47tY1hRuixJuN9thdRoICKU8M5O+2SppTYD+5co
+	 HI18pcm+pgZChlp9/UDd/+VAA6+vKteybxPQI5UBX7xm8ckcYjrfFLuz/HybM/ZoM3
+	 j1jWy6RyS1fKVzIM6g3ahjJkbnbsDqOHYDa3qQUNWhLZNdt/DwBSACs0eDVnyT6Qa9
+	 CyZ4XZnu6TB1U16OgYpZefaZZnpJByIbB/M0Q94GCbDh+xgmzRlLUICY0+cgkqI1fG
+	 r7aZJ1GrjC8Pffe18TBNaP2D7ZSZixVY0LOEGopFW5kykByJ3yVgWjdnWIcf3kntFi
+	 tF80RkYko2VMw==
+Message-ID: <sashiko-outbox-285461@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 20/26] serial: 8250_omap: retire canceled K3 and
- SDMA RX transfers
+Subject: Re: [PATCH v19 22/26] serial: 8250: centralize RX DMA callback
+ entry in 8250_base
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-20-40097e38d7bc@gmail.com>
+In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-22-40097e38d7bc@gmail.com>
 References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
- <20261222-submit-serial-8250-dma-cancel-v1-v19-20-40097e38d7bc@gmail.com>
+ <20261222-submit-serial-8250-dma-cancel-v1-v19-22-40097e38d7bc@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,243 +61,190 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:14:55 +0000
+Date: Wed, 23 Dec 2026 04:15:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] serial: 8250_omap: omap_8250_rx_dma_flush() stalls and drops K3
-  in-flight RX
-- [High] serial: 8250_omap: K3 checkpoint leaves periodic EFR2 timeouts
-  firing when idle
-- [Medium] serial: 8250_omap: SDMA/EDMA RX timeouts defer DMA re-arm to
-  workqueue
-- [Medium] serial: 8250_omap: omap8250_runtime_suspend() always bounces
-  via -EBUSY on K3
-- [Low] serial: 8250_omap: Fixes trailer cites unrelated locking cleanup
-  789898416749
+- [Medium] serial: 8250_mtk: open() latches RX DMA ring before
+  tcsetattr() PIO fallback
+- [Medium] serial: 8250_mtk: submission-time rx_discard lags and inverts
+  CREAD changes
+- [Medium] serial: 8250_mtk: silent APDMA-to-PIO RX demotion on
+  IGNBRK/BRKINT/PARMRK/INPCK
+- [Medium] serial: 8250_mtk: mtk8250_shutdown() latches
+  MTK_UART_DMA_EN_TX without clearing
 --
 
-commit 995dbe743699e96420f3752a7b68dc586b2cc5a0
+commit 2a6ae258b56db536809d935a6d784b10a709f02c
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-> serial: 8250_omap: retire canceled K3 and SDMA RX transfers
->
-> When an OMAP K3 or SDMA receive transfer is flushed on timeout,
-> suspend or shutdown, reusing the receive buffer before the canceled
-> callback retires can corrupt incoming bytes, and on K3 reading the
-> buffer while DMA writes are still in flight can deliver stale memory.
->
-> Hook OMAP into the generic RX flush, retirement and recovery workers
-> via flush_rx_dma, rx_retired and rx_recovered. On K3, deliver new
-> bytes and resume the descriptor on timeout when no writes remain in
-> flight; during a full flush retain the committed prefix on timeout,
-> deliver the tail once counters settle and refuse runtime suspend while
-> failed-flush recovery owns the receiver.
->
-> Retire descriptors even if DMA_COMPLETE races before the callback,
-> restore RX interrupts and apply the K3 empty-timeout workaround on
-> PIO fallback, and rearm SDMA on active ports while leaving suspended
-> ports to resume.
->
-> Fixes: 789898416749 ("serial: 8250: 8250_omap: Move locking out from __dm=
-a_rx_do_complete()")
-> Cc: Tony Lindgren <tony@atomide.com>
-> Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-> Cc: Peter Ujfalusi <peter.ujfalusi@ti.com>
-> Cc: Vignesh Raghavendra <vigneshr@ti.com>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+serial: 8250: centralize RX DMA callback entry in 8250_base
 
-[Severity: Low]
-Does the Fixes tag point to the right commit?  789898416749 ("serial:
-8250: 8250_omap: Move locking out from __dma_rx_do_complete()") only
-hoisted rx_dma_lock out of __dma_rx_do_complete() without changing DMA
-teardown or in-flight byte handling.  The asynchronous termination
-without callback retirement and the bounded in-flight poll were
-introduced by:
+This commit routes generic, OMAP, and MediaTek RX DMA descriptor submission
+and completion callbacks through 8250_base, and reworks MediaTek's RX ring
+lifecycle, error reporting, and termios handling under the port lock.
 
-  Fixes: 7cf4df30a981 ("serial: 8250: 8250_omap: Terminate DMA before pushi=
-ng data on RX timeout")
-  Fixes: 4bcf59a5dea0 ("serial: 8250: 8250_omap: Account for data in flight=
- during DMA teardown")
-
-> diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/825=
-0/8250_omap.c
-> index 4387a9fced38b..54debccfe786e 100644
-> --- a/drivers/tty/serial/8250/8250_omap.c
-> +++ b/drivers/tty/serial/8250/8250_omap.c
+> diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250=
+/8250_mtk.c
+> index 4763679be1522..83dc1db1b6027 100644
+> --- a/drivers/tty/serial/8250/8250_mtk.c
+> +++ b/drivers/tty/serial/8250/8250_mtk.c
 
 [ ... ]
 
-> @@ -1184,44 +1235,89 @@ static void __dma_rx_complete(void *param)
+> @@ -125,41 +134,133 @@ static void mtk8250_dma_rx_complete(void *param)
 
 [ ... ]
 
-> +	/*
-> +	 * K3 pauses the peer, not the outstanding writes to memory. Keep
-> +	 * the descriptor and retry from work until the counters agree.
-> +	 */
-> +	if (state.in_flight_bytes) {
-> +		/*
-> +		 * K3 residue counts memory writes. Keep the committed prefix
-> +		 * even if outstanding peer bytes never drain before timeout.
-> +		 */
-> +		if ((priv->habit & UART_HAS_EFR2) && state.residue <=3D dma->rx_size) {
-> +			dma_rmb();
-> +			omap_8250_rx_dma_deliver(p, dma->rx_size - state.residue);
-> +		}
-> +		return -EAGAIN;
-> +	}
-> +	ret =3D dmaengine_terminate_async(chan);
-
-[Severity: High]
-Can returning -EAGAIN before dmaengine_terminate_async() stall K3 RX for
-a second and drop in-flight bytes?
-
-On K3 UARTs, PDMA buffers short RX bursts internally and reports them in
-state.in_flight_bytes until teardown runs.  udma_pause() only sets
-UDMA_PEER_RT_EN_PAUSE; flushing those buffered bytes to memory requires
-UDMA_PEER_RT_EN_TEARDOWN in udma_stop(), which is only invoked by
-dmaengine_terminate_async().
-
-When an RX timeout sees non-zero in_flight_bytes,
-omap_8250_rx_dma_checkpoint() calls serial8250_rx_dma_flush().
-Returning -EAGAIN leaves PDMA paused, so serial8250_rx_dma_flush_work()
-retries with RX masked for a second, then times out and drops the tail.
-
-[ ... ]
-
-> @@ -1395,8 +1496,7 @@ static bool handle_rx_dma(struct uart_8250_port *up=
-, unsigned int iir)
->  	case UART_IIR_RLSI:
->  	case UART_IIR_RX_TIMEOUT:
->  	case UART_IIR_RDI:
-> -		omap_8250_rx_dma_flush(up);
-> -		return true;
-> +		return !serial8250_rx_dma_flush(up);
->  	}
->  	return omap_8250_rx_dma(up);
->  }
-> @@ -1405,8 +1505,17 @@ static u16 omap_8250_handle_rx_dma(struct uart_825=
-0_port *up, u8 iir, u16 status
+> +static int mtk8250_rx_dma(struct uart_8250_port *up)
 >  {
->  	if ((status & (UART_LSR_DR | UART_LSR_BI)) &&
->  	    (iir & UART_IIR_RDI)) {
-> +		bool running =3D serial8250_rx_dma_running(up);
+> +	struct mtk8250_data *data =3D up->port.private_data;
+>  	struct uart_8250_dma *dma =3D up->dma;
+> -	struct dma_async_tx_descriptor	*desc;
+> +	struct dma_async_tx_descriptor *desc;
+> +	unsigned int delay;
+> +	int ret;
 > +
->  		if (handle_rx_dma(up, iir)) {
-> -			status =3D serial8250_rx_chars(up, status);
-> +			/*
-> +			 * DMA may have drained the last byte. Refresh DR, but
-> +			 * retain errors cleared by the IRQ handler's LSR read.
-> +			 */
-> +			if (running)
-> +				status =3D serial_lsr_in(up) | (status & UART_LSR_BRK_ERROR_BITS);
-> +			if (status & (UART_LSR_DR | UART_LSR_BI))
-> +				status =3D serial8250_rx_chars(up, status);
->  			omap_8250_rx_dma(up);
->  		}
->  	}
-
-[Severity: Medium]
-Will routing SDMA and EDMA RX timeouts through serial8250_rx_dma_flush()
-defer DMA re-arming to a workqueue and fall back to PIO on short bursts?
-
-Both omap-dma and edma implement device_synchronize via
-vchan_synchronize(), so serial8250_rx_dma_flush() leaves
-dma->rx_terminating set and queues dma->rx_retire_work on
-system_freezable_wq.
-
-As a result, the omap_8250_rx_dma(up) call right after handle_rx_dma()
-always fails with -EIO.  On framed traffic shorter than the 48-byte
-trigger, every RX timeout wakes a kworker to run tasklet_kill() and
-demotes incoming traffic to PIO until omap_8250_rx_retired() re-arms DMA.
-
-> @@ -1439,20 +1548,31 @@ static void am654_8250_handle_rx_dma(struct uart_=
-8250_port *up, u8 iir,
-
-[ ... ]
-
->  	} else if ((iir & 0x3f) =3D=3D UART_IIR_RX_TIMEOUT) {
->  		/*
-> -		 * Disable RX timeout, read IIR to clear
-> -		 * current timeout condition, clear EFR2 to
-> -		 * periodic timeouts, re-enable interrupts.
-> +		 * Acknowledge the timeout with RX interrupts masked. A
-> +		 * resumed descriptor still needs DMA timeouts for the next
-> +		 * short burst while RHR interrupts are suppressed.
->  		 */
->  		up->ier &=3D ~(UART_IER_RLSI | UART_IER_RDI);
-> -		serial_out(up, UART_IER, up->ier);
-> -		omap_8250_rx_dma_flush(up);
-> +		serial8250_out_IER(up, up->ier);
-> +		if (omap_8250_rx_dma_checkpoint(up))
-> +			return;
->  		serial_in(up, UART_IIR);
->  		serial_out(up, UART_OMAP_EFR2, 0x0);
-> +		if (up->dma->rx_running)
-> +			serial_out(up, UART_OMAP_EFR2, UART_OMAP_EFR2_TIMEOUT_BEHAVE);
->  		omap_8250_enable_rx(up);
->  	} else {
-
-[Severity: High]
-Can re-enabling UART_OMAP_EFR2_TIMEOUT_BEHAVE while up->dma->rx_running
-is set trigger a continuous RX timeout interrupt storm on an idle K3
-port?
-
-With UART_OMAP_EFR2_TIMEOUT_BEHAVE set, K3 UARTs fire periodic
-UART_IIR_RX_TIMEOUT interrupts even when the RX FIFO is empty.  After a
-short burst under 2048 bytes, omap_8250_rx_dma_checkpoint() resumes the
-descriptor with rx_running still 1, so this handler re-arms EFR2 on every
-timeout.
-
-While the line stays idle, each periodic timeout re-runs the checkpoint
-for zero new bytes and calls pm_runtime_mark_last_busy() in
-omap8250_irq(), permanently blocking runtime PM autosuspend.
-
-Moving the UART_OMAP_EFR2_TIMEOUT_BEHAVE write into omap_8250_rx_dma()
-also triggers the same idle timeout storm when omap_8250_unthrottle()
-calls rx_dma() on an idle K3 port.
-
-[ ... ]
-
-> @@ -2104,13 +2230,10 @@ static int omap8250_runtime_suspend(struct device=
- *dev)
+> +	lockdep_assert_held_once(&up->port.lock);
+> +	if (data->rx_status !=3D DMA_RX_RUNNING || dma->shutting_down || up->rx=
+_stopped)
+> +		return -EBUSY;
+> +	if (dma->rx_cookie > 0)
+> +		goto enable;
+> +	/* The workqueue clears pending before the worker takes the port lock. =
+*/
+> +	if (data->retry_armed)
+> +		return -EBUSY;
+> =20
+>  	desc =3D dmaengine_prep_slave_single(dma->rxchan, dma->rx_addr,
+>  					   dma->rx_size, DMA_DEV_TO_MEM,
+>  					   DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
+>  	if (!desc) {
+> -		pr_err("failed to prepare rx slave single\n");
+> -		return;
+> +		ret =3D -EBUSY;
+> +		goto retry;
 >  	}
 > =20
->  	/* Never reset the UART while RX DMA may still own the FIFO. */
-> -	if (flush_rx && up->dma->rx_running) {
-> -		omap_8250_rx_dma_flush(up);
-> -		/* The flush consumed the completion that would unmask RX. */
-> -		if (priv->habit & UART_HAS_EFR2) {
-> -			serial_in(up, UART_IIR);
-> -			serial_out(up, UART_OMAP_EFR2, 0);
-> -			omap_8250_enable_rx(up);
-> +	if (flush_rx && (up->dma->rx_running || serial8250_rx_dma_recovering(up=
-))) {
-> +		if (serial8250_rx_dma_flush(up)) {
-> +			uart_port_unlock_irqrestore(&up->port, flags);
-> +			return -EBUSY;
->  		}
->  	}
+> -	dmaengine_desc_set_callback(desc, mtk8250_dma_rx_complete, NULL, up);
+> -
+> -	dma->rx_cookie =3D dmaengine_submit(desc);
+> +	ret =3D serial8250_rx_dma_submit(dma, desc);
+> +	if (ret)
+> +		goto retry;
+> =20
+> +	data->retry_ms =3D 0;
+> +	/* A termios change cannot split bytes already owned by this ring. */
+> +	data->rx_discard =3D !!(up->port.ignore_status_mask & UART_LSR_DR);
+>  	dma_async_issue_pending(dma->rxchan);
 
 [Severity: Medium]
-Will omap8250_runtime_suspend() now always fail its first attempt with
--EBUSY on an idle K3 port with an active RX descriptor?
+Can sampling data->rx_discard at submission time cause CREAD toggles to lag
+by a full RX transfer and drop valid data after CREAD is re-enabled?
 
-In omap_8250_rx_dma_flush(), K3 unconditionally sets
-dma->rx_pause_pending =3D true even after a clean flush, so
-serial8250_rx_dma_try_flush() returns -EINPROGRESS and queues
-dma->rx_flush_work.
+Because mtk8250_rx_dma() pre-submits an idle descriptor and skips updating
+data->rx_discard when dma->rx_cookie > 0, clearing CREAD via tcsetattr()
+leaves the already-armed descriptor with rx_discard false.  Unwanted bytes
+received while CREAD is clear then complete that descriptor and are deliver=
+ed
+to the TTY, and the rearm submits the next idle descriptor with rx_discard
+true.
 
-Every idle-to-suspend transition therefore bounces through
-system_freezable_wq and a second autosuspend cycle, rather than refusing
-suspend only during failed-flush recovery as the commit message says.
+When userspace later re-enables CREAD, mtk8250_rx_config() -> mtk8250_rx_dm=
+a()
+hits dma->rx_cookie > 0 and leaves rx_discard true, so mtk8250_rx_drain()
+silently discards up to MTK_UART_RX_SIZE (32 KiB) of valid RX data.
 
-On SDMA and EDMA ports, if a flush returns -EAGAIN during suspend,
-omap_8250_rx_recovered() also immediately submits a new RX descriptor
-right before serial8250_rpm_put() retries suspend.
+[ ... ]
+
+> +static void mtk8250_rx_config(struct uart_8250_port *up)
+> +{
+> +	struct uart_8250_dma *dma =3D up->dma;
+> +	struct uart_port *port =3D &up->port;
+> +	struct mtk8250_data *data =3D port->private_data;
+> +
+> +	lockdep_assert_held_once(&port->lock);
+> +	if (data->rx_status =3D=3D DMA_RX_START || data->rx_status =3D=3D DMA_R=
+X_SHUTDOWN)
+> +		return;
+> +
+> +	/*
+> +	 * APDMA cannot report a live prefix. Once the ring owns RBR,
+> +	 * switching to PIO could deliver newer bytes before its callback.
+> +	 * Select PIO for per-byte status only before the ring starts.
+> +	 */
+> +	if (!dma->rx_ring && ((port->ignore_status_mask & UART_LSR_DR) ||
+> +	    (port->read_status_mask & (UART_LSR_BI | UART_LSR_FE | UART_LSR_PE)=
+))) {
+> +		data->rx_status =3D DMA_RX_PIO;
+> +		cancel_delayed_work(&data->rx_retry);
+> +		data->retry_armed =3D false;
+> +		data->retry_ms =3D 0;
+> +		return;
+> +	}
+> +
+> +	data->rx_status =3D DMA_RX_RUNNING;
+> +	mtk8250_rx_dma(up);
+>  }
+
+[Severity: Medium]
+Does open() latch dma->rx_ring before userspace has a chance to select PIO
+via tcsetattr()?
+
+During open(), uart_port_startup() calls uart_change_line_settings() with t=
+he
+default tty_std_termios (CREAD set, and none of INPCK, PARMRK, BRKINT, or
+IGNBRK set).  That invokes mtk8250_rx_config() -> mtk8250_rx_dma(), which
+sets dma->rx_ring =3D true before open() returns.  A subsequent tcsetattr()
+requesting per-byte error reporting then sees dma->rx_ring already true and
+stays on APDMA for that open.
+
+[Severity: Medium]
+Does checking UART_LSR_BI | UART_LSR_FE | UART_LSR_PE in read_status_mask
+silently demote APDMA RX to byte-by-byte PIO on reopen?
+
+Previously, mtk8250_dma_enable() enabled APDMA RX regardless of c_iflag.
+With this change, tty_save_termios() persists INPCK, BRKINT, PARMRK, or
+IGNBRK across close/reopen, so on the next open serial8250_set_errors_and_i=
+gnores()
+populates read_status_mask while dma->rx_ring is still false.
+mtk8250_rx_config() then leaves the port in DMA_RX_PIO, forcing every RX
+interrupt through serial8250_rx_chars() while the 32 KiB APDMA ring sits
+unused, increasing interrupt overhead and risking RX FIFO overruns on
+high-speed links.
+
+[ ... ]
+
+> @@ -217,8 +326,13 @@ static void mtk8250_shutdown(struct uart_port *port)
+>  	int irq =3D data->rx_wakeup_irq;
+> =20
+>  #ifdef CONFIG_SERIAL_8250_DMA
+> -	if (up->dma)
+> -		data->rx_status =3D DMA_RX_SHUTDOWN;
+> +	if (up->dma) {
+> +		scoped_guard(uart_port_lock_irqsave, port) {
+> +			data->rx_status =3D DMA_RX_SHUTDOWN;
+> +			serial_out(up, MTK_UART_DMA_EN, up->dma->tx_pio ? 0 : MTK_UART_DMA_EN=
+_TX);
+> +		}
+> +		cancel_delayed_work_sync(&data->rx_retry);
+> +	}
+>  #endif
+> =20
+>  	serial8250_do_shutdown(port);
+
+[Severity: Medium]
+Can this leave MTK_UART_DMA_EN_TX latched in hardware after shutdown?
+
+When tx_pio is false, mtk8250_shutdown() writes MTK_UART_DMA_EN_TX even if
+mtk8250_dma_enable() never ran, and nothing clears MTK_UART_DMA_EN to 0 aft=
+er
+serial8250_do_shutdown() releases the TX DMA channel.  If a later open falls
+back to PIO because serial8250_request_dma() fails in serial8250_do_startup=
+(),
+up->dma is cleared and mtk8250_dma_enable() is skipped, leaving TX DMA
+enabled in hardware while the driver attempts PIO TX.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-submit-ser=
-ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D20
+ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D22
