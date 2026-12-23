@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998101;
-	b=AbVubdKuo/TudNWexkOWb/JyvN6N9C5BSD6Jbj/84i3ukl5158m3mOek3Vg3FgQ/Fy2c
-	 3EnEtlkSDls8XcXfY5sfjfd9aBr+rVPCN/2nnHqne13gDFI8CJQER9NHDRqbtCIIeohBo
-	 vceEoMbzlVNyda0D5T8cTH4tkO6XR6+Ci8ohy1BNWlpDQo1oFaN6xjwnAbvqLp9iiYSXn
-	 6g5AE8caj8BgtbMaR4HPNca3NI1PYEDgYq93xJ78ZglSfUBKR+zOn3M1OK6NxKn/BJjmT
-	 eWrlBGi43Kkm2SR7ztsgYtgtK0t8kVeA7XiswTnppIOUtUFpec/UqxmbwfniPBanttg==
+	t=1797998128;
+	b=Rn5N2inGCBudlxcD4bLvISSwkFjqaZnhQkvbEay4lJjA+CpiZ/QjX+9agid14e3pPiAo
+	 6CWM8PuKFyv63CeRFjCYb5xWV5IYsszwVPiB9UC0tFM5uMUlj9qRx11XhuAhVdySRJw5M
+	 VbSPWmJldvekGYE1BDwwFtUw2QM1LPFgiPVAinjxZoyApjPfulrBwhXc0RLIgmAoQJtbc
+	 jhvjNgyyytkTXeMtErr2k2d4sr8asakvYOTl84MyzKDm9YWlnRPWzOGKbfBKZc5FTyklC
+	 kpWSDAxPOkaakdDrvOjeIuCTJfTNP1I+TmjxyXoQp+LNENAnVtaMRuiBOTAZlwNq/6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998128;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eiFh7uBPSWfnqrr86zUFR/z7TQNPUR8pe5zRxFIqtJ8=;
-	b=WGaSKsWvs1q+vHGGs81lsy0LagTOP1ljV5FQ11j9eVl1o8IzML4aOnHtQBdIDcieb60D
-	 0PRt8+2ddnj/Yz/0f+uRc9KURdi61Mig1cu/lLKYLZ9L0/ui/7roBEGDfqXZ6HL+3lUU6
-	 37/jKzAC6Jebx+HOeusPW4Cyqthreu4aKDNJYFV5c4w2nFx8VcMl5Rm8Gt6jgsVyfI9yC
-	 HFRZKWTVGCO7775wDKau1jWEtuN+XFyubM+yHD8pUmwL5zC8Lwjpxbk+ZYdSeau8D1/GW
-	 sitrQs9NqeYEP355+ka0pNmq7IPdtsfoNJCFET8e25SNaNy7lLj63e52VCIGZKuHF8w==
+	bh=QtGyXk96iBI+eZNBozHK+ZsaR6VShcri2l8GCqlXusg=;
+	b=I0+Zor/ioc/Hdr0L3LlyDGz8WAmHfNr1DoNgkjyDn0zXveJDmpUu8FS17DTJ7c1KF2SV
+	 eeIq2aQTLAPMYx/85Vwv9XvVHMNKZwYWsx3h7yIJVYWo+b2bJ2EAXLtVrS+IIYjq1KDHl
+	 /t21LEp8Ffu4/0mOfOo7zkDSJBBbyK84nvtoOfzc1JtvRhU6jpB+IqkeDzX31sWP5AvzG
+	 /PYbM/56g6IVADDR039cees3Tmt5uklczm/0kzk1phjjQ9tqhPNRQ46J6muTVswMoZUnA
+	 njF7Plix+s4/LzF7m1w3+LLsiGGQVlrrZj79/MSfsnB1XcmPzO4DzSzLF/UFUUBvQpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me7wbxtw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9uXmXwb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74553606A334
-	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 03:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3CE606A31A
+	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 03:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me7wbxtw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AE251F000DA;
-	Wed, 23 Dec 2026 03:55:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9uXmXwb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC5E71F000D9;
+	Wed, 23 Dec 2026 03:55:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797998101;
-	bh=eiFh7uBPSWfnqrr86zUFR/z7TQNPUR8pe5zRxFIqtJ8=;
+	s=k20260515; t=1797998127;
+	bh=QtGyXk96iBI+eZNBozHK+ZsaR6VShcri2l8GCqlXusg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Me7wbxtwqcvn+674NKBynwZG19MZ3WcjUA/OcvsRbhAIdPsQJLfHACZr9V+/x7kud
-	 nD64NF5Hj2l4WmzNNmTu1p09dKxDdQSX70UfJAUver//j+frX3ozIdSUp7U/z3SveI
-	 2C6RtO8z8cYEzKoNHP7G834E24h9zxorW06Z1Wa6xAZUkPGqBSK3RcBjp/aP0d/p3T
-	 LYtMgIrQ5D1QDiyjNaguaOBvCzTx8JAk4hXgdhAHlVc7YH883XbpMQlo+OU5pWC/wg
-	 XzntB2kjT33xsi1Zn2KcERs+BKFpQg4VsqIOgmW17GAahtZ29LNq5dNTTkDVt04pf5
-	 abyqO7hI5OkQQ==
-Message-ID: <sashiko-outbox-285418@kernel.org>
+	b=R9uXmXwbC7YtsNRjwpVhOV4hlMgltBvRReYpfxnka19Sh/j1DQAlYcV/c1ahxeqLX
+	 zUYQvqSE+dxpGy2+eznX37nc6E9TnENc0QNO91/NqiT0BKlDBWo+0p3wupikFpdd0p
+	 yeT2zR1mPxG6hURoV25batMhPwnG0qdVfhqzS+WXqDMyDvfl7CS/Wsx053IWljk5TP
+	 Id4pTT5ITn7290bV4tloPpRHKVXQBYZgN3qtOoeO41VEsbfsCPO6aOpm1Yw2nxt2g2
+	 NFMUbLnztzkt8gCuJogfU/LSKTM7KBl97y0iGNUidEMWsngLNgQ8zcL1DTQHNSyqt4
+	 2mAljH5bZ5Ngw==
+Message-ID: <sashiko-outbox-285419@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 05/26] serial: 8250: release the transmit PM
- reference on shutdown
+Subject: Re: [PATCH v19 06/26] serial: 8250: share TX DMA submission and
+ completion with OMAP
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-5-40097e38d7bc@gmail.com>
+In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-6-40097e38d7bc@gmail.com>
 References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
- <20261222-submit-serial-8250-dma-cancel-v1-v19-5-40097e38d7bc@gmail.com>
+ <20261222-submit-serial-8250-dma-cancel-v1-v19-6-40097e38d7bc@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,108 +61,63 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:55:00 +0000
+Date: Wed, 23 Dec 2026 03:55:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] serial: 8250: TIOCSRS485 disable returns EBUSY after
-  tx_empty()
-- [Medium] serial: 8250: skipped RS-485 drain when start_tx_timer active
-  on shutdown
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250_omap: omap_8250_dma_handle_irq() leaves tx_err
+  set after PIO
 --
 
-commit c7264430dee5b1b57af3a32299ba09ad2149bada
+commit 3e3c5f5d5470008f4f0750f48ae0e624fd1ad971
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: 8250: release the transmit PM reference on shutdown
+serial: 8250: share TX DMA submission and completion with OMAP
 
-This commit quiesces 8250 TX and freezes RS-485 hrtimer state on shutdown
-and suspend, drains the FIFO and shift register before returning RS-485 to
-receive and resetting the FIFO, and releases any remaining transmit runtime
-PM reference.  It also refuses disabling software RS-485 while TX or a
-turnaround timer is active, and hangs up a port before freeing its RS-485
-state on removal.
+This commit extracts serial8250_tx_dma_submit() and shares
+serial8250_tx_dma_callback() between the generic 8250 DMA code and
+8250_omap.  It also syncs the TX buffer before dmaengine_submit(),
+handles dma_submit_error(), and uses tx_err to defer PIO fallback to
+the next THRE interrupt when OMAP writes a kick byte and DMA
+submission fails.
 
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 608f4250bfbbd..92df792a2f927 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-
-[ ... ]
-
-> @@ -630,6 +631,12 @@ int serial8250_em485_config(struct uart_port *port, =
-struct ktermios *termios,
->  	if (rs485->flags & SER_RS485_ENABLED)
->  		return serial8250_em485_init(up);
-> =20
-> +	/* The stop timer owns direction and the TX PM reference until idle. */
-> +	if (up->em485 && (!up->em485->tx_stopped ||
-> +			  hrtimer_active(&up->em485->start_tx_timer) ||
-> +			  hrtimer_active(&up->em485->stop_tx_timer)))
-> +		return -EBUSY;
-> +
->  	serial8250_em485_destroy(up);
->  	return 0;
->  }
-
-[Severity: Medium]
-Can this -EBUSY check break userspace that waits for tcdrain() before
-disabling RS-485 via TIOCSRS485?
-
-tcdrain() (via uart_wait_until_sent()) and TIOCSERGETLSR rely on
-serial8250_tx_empty(), which only checks !serial8250_tx_dma_running() and
-the LSR empty bits.  It does not check em485->tx_stopped or active RS-485
-turnaround timers.
-
-When delay_rts_after_send is non-zero or UART_CAP_NOTEMT is set,
-serial8250_tx_empty() returns TIOCSER_TEMT while stop_tx_timer is still
-running.  A subsequent TIOCSRS485 disable then fails with -EBUSY, leaving
-userspace with no standard way to wait for turnaround completion.
+> diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/825=
+0/8250_omap.c
+> index 649db95daa9cf..b88e0db5718ac 100644
+> --- a/drivers/tty/serial/8250/8250_omap.c
+> +++ b/drivers/tty/serial/8250/8250_omap.c
 
 [ ... ]
 
-> +/* Call after stopping TX IRQ and DMA, before disabling the FIFOs. */
-> +void serial8250_em485_finish_shutdown(struct uart_8250_port *up)
-> +{
-> +	struct uart_8250_em485 *em485;
-> +	ktime_t stop_time =3D 0, deadline;
-> +	bool drain;
-> +
-> +	scoped_guard(uart_port_lock_irqsave, &up->port) {
-> +		em485 =3D up->em485;
-> +		if (!up->tx_shutdown || !em485 || em485->tx_stopped)
-> +			return;
-> +
-> +		/*
-> +		 * Keep the original stop deadline. With neither timer active
-> +		 * shutdown beat the last TX interrupt. Reconfiguration cannot
-> +		 * overlap TX, so a cancelled start has sent nothing.
-> +		 */
-> +		if (em485->active_timer =3D=3D &em485->stop_tx_timer)
-> +			stop_time =3D hrtimer_get_expires(&em485->stop_tx_timer);
-> +		drain =3D !em485->active_timer;
-> +		em485->active_timer =3D NULL;
-> +	}
+> @@ -1339,7 +1302,8 @@ static int omap_8250_dma_handle_irq(struct uart_por=
+t *port)
+>  	serial8250_modem_status(up);
+>  	/* RS-485 can leave THRI enabled until the shifter is empty. */
+>  	if ((status & UART_LSR_THRE) && (up->ier & UART_IER_THRI)) {
+> -		if (uart_tx_stopped(port) ||
+> +		/* Give a failed DMA submission one full PIO refill before retry. */
+> +		if (up->dma->tx_err || uart_tx_stopped(port) ||
+>  		    kfifo_is_empty(&port->state->port.xmit_fifo)) {
+>  			up->dma->tx_err =3D 0;
+>  			serial8250_tx_chars(up);
 
 [Severity: Medium]
-Can skipping the drain when active_timer =3D=3D &em485->start_tx_timer trun=
-cate
-in-flight bytes from a prior transfer?
+Can the else branch of omap_8250_dma_handle_irq() leave up->dma->tx_err
+set after running serial8250_tx_chars()?
 
-uart_set_rs485_config() calls port->rs485_config() without draining ongoing
-TX, and serial8250_em485_config() unconditionally runs
-serial8250_em485_init() when SER_RS485_ENABLED is set.
+When omap_8250_tx_dma() fails without writing a kick byte (for example
+on ports without OMAP_DMA_TX_KICK, or when port->x_char is pending), it
+sets dma->tx_err =3D 1 and returns an error.  The else branch then
+immediately calls serial8250_tx_chars() without clearing up->dma->tx_err.
 
-If RS-485 with delay_rts_before_send > 0 is enabled while a prior non-RS-485
-transfer is still draining, serial8250_start_tx() can arm start_tx_timer
-while those bytes are still in flight (the same overlap __stop_tx()
-handles).
+On the next THRE interrupt, up->dma->tx_err is still set, so the handler
+runs serial8250_tx_chars() a second time instead of retrying DMA.  When
+CONFIG_PM is disabled and that first PIO pass empties xmit_fifo,
+__stop_tx() clears THRI with up->dma->tx_err stuck at 1 across idle.
 
-An immediate shutdown or suspend then skips serial8250_em485_drain() and
-delay_rts_after_send, deasserting RTS early and clearing the TX FIFO while
-the prior bytes are still transmitting.
+Clearing up->dma->tx_err when falling back to serial8250_tx_chars() in
+the else branch would avoid both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-submit-ser=
-ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D5
+ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D6
