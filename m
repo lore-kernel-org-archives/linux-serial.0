@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797998477;
-	b=YEEyIrBujhmTeHVvzpB06T36cSoCJ0YXb9Eiah6JvAKT0M73/QDbEGYlhgSNLbe0tjqb
-	 6zUeI0gOQRTAMqUU1If+/JXVbY9FRNPQil09NmYgX6QV7zLPATgLRv6pU59ArgDIaCw56
-	 yWv4kIc9or38rH2iQbw3Nf/RAHeuMPuzJyjSFxu1V8owr1FiiiOy9a+uQbPh/ymtNVky6
-	 d2UkmdFIz1PeOKoK1w1hNIGGDAfFeS2pOTYOB2/e8OOL5CL1kxaRSTEMeNL3nmhyi/kes
-	 gMb483u6B+K+oC7MZfGvSMCLFJL729ouaD8G9dUHu1F2JYPRKbG6+Zk1P2GpGTFWWeg==
+	t=1797998785;
+	b=aVZkgKOzNptjtcMHhgsgCzp9m1aBfIIwsYuwaVxnyDda/FTqmEy7bbvHKnS3uGjd6P4o
+	 GtIv425GVgumuAet+SeDM9vExAe5rwYCM4tjHXSj/oPHajtX/jQOsLGFVvBSFS29u9svv
+	 TDArEXv6m1G2mIMPgxu9LM1wHUjSjPacRP2vDaEBo6gtA1i4BC0VJDlVf5i1vyretHTfT
+	 uZQa4aWPw/7bA2N7d2KBjxVXHVjHA8UegMyRnPv3M2rxqmbbIn/e4iY1RCtnMvtSl7NBd
+	 x8CuMVrDHBArZo/6FXfKZCn/DiV4/9ANXoQ4zJ0hTsUlTCu+FLHZiBETRsvpd3eioSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797998477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998785;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=urgP1ozbVdc8ggS2f3ZRulba29WiXXHODeoFaNpSjbs=;
-	b=RkC64Fy6g4mCx2w84zpuBsgv7TklAVWPTY5imW4ynKnng8Z65HjgBABbVnhvE+2mDmi9
-	 NO+HD6E9NklzwH/khS16Beus+EDqUQXYCa1ErSNGbvZRrmSVpWRLZ7TckNXuJeAyaMJdS
-	 IX1KgFABPsEwdk8ItaQQW7C9d7Rt5yNnN7Ao2T6ETDEeVdhAKzTjTYWp02z4dM+XxsI6s
-	 JXUys0aPmyYYR/egg4fgaL1Mhn1kjJFuIWnwu5Tw+009w2GY3x4LmFs6upBYFEsb1YSYg
-	 5jR2qwk0t/iPVs7hRFfmiK/IL69CtJ7XT/aeY965UxiVNhm34ca2DR2AfIdoaJJuQGA==
+	bh=ixRBRUMxBCeqNt0ubTiqEnu1l35XeEpBophl6fmTFuY=;
+	b=wz/BC0VGFYApgkx3a3Hl2BpWbIEouIohmmxLaNbjddmzeastgHvZo23LrG709IOapWNA
+	 X9sl3X4EQoY4had6FWilGFxqAjv5W4CmHyo8gMNKLAJINiCRu0WnWBWgIW1Y9NJqWXIe0
+	 o2uNwTpGOQF/iymwF4bS2Qj7L5WFft9r3SqSeB41VPs8c44Xrycr+aFARugdfW0s3x4Ld
+	 VY4dR2OJGa//yGWXe5red8YoZcqB9vR4Mdmd/+UXQb6O9t7Z/4TtPSrM8fJiz+VInndaX
+	 MJyyErs0F1hWlNvMiBgQswS183PewUmxw6DdRiF37wELXW1THHh0pOjbsi5PJ1ETuvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQNpnXKf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaIFruMT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA74606A33D
-	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 04:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B991606A31A
+	for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 04:06:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQNpnXKf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4DD11F000DC;
-	Wed, 23 Dec 2026 04:01:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaIFruMT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6AB71F000D9;
+	Wed, 23 Dec 2026 04:06:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797998477;
-	bh=urgP1ozbVdc8ggS2f3ZRulba29WiXXHODeoFaNpSjbs=;
+	s=k20260515; t=1797998784;
+	bh=ixRBRUMxBCeqNt0ubTiqEnu1l35XeEpBophl6fmTFuY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YQNpnXKfRJWDKSNuAXcG6Md0lfpyTQD4XuLaRdnDR7Aer8ko7/fzHBNld2rySYihM
-	 Tt8Up8rDJ+fhIfEqU6Cag9v4OUg7G+jm4BZ8qLUNBOdCOViX0vmhRCF6guzmoB/V3P
-	 evtXHT/UfDjEs3N+Bjr3unp2JyrBZX9iXQi49GWAXWNHtGOamJOm4AAUzHe9a5i3ki
-	 j20LSKffkHnimJmuclHE+IqtiAif8zWst3X5GNvQn1TauuNxE9hRwpa29Pj/2S0fXC
-	 ktqo0ljBkA6j/OUOb8kwbXejTbCQbobyTm6AeiRxitRRWLuEDJ6qzDCS3r10QQgEi8
-	 SQkHXuu/eBTmA==
-Message-ID: <sashiko-outbox-285431@kernel.org>
+	b=IaIFruMTQ1HWdzSTsxuCY+Ty1n38AXLhk3FyhW5iuP03xTMdYJPe5FoduW8ccVxhd
+	 iHc/eISZ3B1PAr/AMFYySyY8yguPI0md7aF7rIZ8VGAktfo6lz3kVJIOQb8Rr6FnDQ
+	 KcTi7O1Zb7fHIrydU11v/j95Btp4Xs5rMpLiAn0M9r0Q9cXIGgjsIeLoCfPtKs1gZd
+	 yhJemGy8/NsPZN5pWCTOESrpsOBfyZnTOo2TOX6aqD0BK+aRMWlpGayLRaaB0WWl72
+	 oSH6MURNncg2yFgx7r/aqERLh3P4m3eMAgSar8fw67Eaj2ULsARkXnieipMZubKGNC
+	 yEzaWfEoQy2aw==
+Message-ID: <sashiko-outbox-285435@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 07/26] serial: atmel: serialize modem status and
- bound interrupt work
+Subject: Re: [PATCH v19 16/26] serial: 8250_omap: bound automatic CTS
+ transfers by free FIFO space
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-7-40097e38d7bc@gmail.com>
+In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-16-40097e38d7bc@gmail.com>
 References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
- <20261222-submit-serial-8250-dma-cancel-v1-v19-7-40097e38d7bc@gmail.com>
+ <20261222-submit-serial-8250-dma-cancel-v1-v19-16-40097e38d7bc@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -61,219 +61,196 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:01:16 +0000
+Date: Wed, 23 Dec 2026 04:06:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] serial: atmel: irqsave port lock across DMA/PDC tasklets and
-  shared IRQs
-- [Medium] serial: atmel: hardirq re-entry storm from unmasked RXRDY in
-  atmel_interrupt()
-- [Medium] serial: atmel: atmel_tx_chars() ignores port->x_char when TX
-  is stopped
-- [Low] serial: atmel: atmel_rx_from_pdc() re-enables IRQs despite
-  tasklet reschedule
+- [High] serial: 8250_omap: bounding CRTSCTS TX DMA causes severe
+  IRQ/DMA regression
+- [High] serial: 8250_omap: unimplemented UART_OMAP_TX_LVL read on
+  OMAP2/OMAP3
+- [Medium] serial: 8250_omap: unconditional serial_lsr_in() drops RX LSR
+  error flags
+- [Medium] serial: 8250_omap: retry_dma clears pending dma->tx_err PIO
+  fallback
 --
 
-commit bdbd7ae31862a88ee9f346ba88fd482773ed42db
+commit f465d864f006fb4a318119835b5c0f5770056108
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-serial: atmel: serialize modem status and bound interrupt work
+serial: 8250_omap: bound automatic CTS transfers by free FIFO space
 
-This commit replaces lock_suspended with the uart port lock across the
-Atmel interrupt handler, tasklets, and suspend/resume paths so modem
-status updates are serialized.  It also bounds RX and TX PIO/PDC work
-per pass, updates cyclic DMA ring draining, and switches SysRq handling
-to uart_prepare_sysrq_char() with an irqsave check-sysrq guard.
+This commit limits TX DMA descriptors to free TX FIFO space when
+automatic CTS is enabled, returns -EAGAIN to retry on THRE without
+falling back to PIO, and re-reads UART_LSR after modem-status handling.
 
-> diff --git a/drivers/tty/serial/atmel_serial.c b/drivers/tty/serial/atmel=
-_serial.c
-> index 3888e59cfda91..e90a23991e8fb 100644
-> --- a/drivers/tty/serial/atmel_serial.c
-> +++ b/drivers/tty/serial/atmel_serial.c
+> diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/825=
+0/8250_omap.c
+> index f32d60c6a0d0f..d109703ee13f8 100644
+> --- a/drivers/tty/serial/8250/8250_omap.c
+> +++ b/drivers/tty/serial/8250/8250_omap.c
 
 [ ... ]
 
-> @@ -836,10 +837,10 @@ static void atmel_tx_chars(struct uart_port *port)
->  	bool pending;
->  	u8 ch;
-> =20
-> -	pending =3D uart_port_tx(port, ch,
-> +	pending =3D uart_port_tx_limited(port, ch, ATMEL_PIO_BUDGET,
->  		atmel_uart_readl(port, ATMEL_US_CSR) & ATMEL_US_TXRDY,
-> -		atmel_uart_write_char(port, ch));
-> -	if (pending) {
-> +		atmel_uart_write_char(port, ch), ({}));
-> +	if (pending && !uart_tx_stopped(port)) {
->  		/* we still have characters to transmit, so we should continue
->  		 * transmitting them when TX is ready, regardless of
->  		 * mode or duplexity
-> @@ -849,7 +850,7 @@ static void atmel_tx_chars(struct uart_port *port)
->  		/* Enable interrupts */
->  		atmel_uart_writel(port, ATMEL_US_IER,
->  				  atmel_port->tx_done_mask);
-> -	} else {
-> +	} else if (!pending) {
->  		if (atmel_uart_is_half_duplex(port))
->  			atmel_port->tx_done_mask &=3D ~ATMEL_US_TXRDY;
+> @@ -1301,37 +1302,35 @@ static int omap_8250_tx_dma(struct uart_8250_port=
+ *p)
+>  		 * Let serial8250_tx_chars() finish a PIO retry, switch
+>  		 * RS-485 direction or release the TX runtime PM reference.
+>  		 */
+> -		if (dma->tx_err || p->em485 || (p->capabilities & UART_CAP_RPM)) {
+> -			ret =3D -EBUSY;
+> -			goto err;
+> -		}
+> +		if (dma->tx_err || p->em485 || (p->capabilities & UART_CAP_RPM))
+> +			goto retry_dma;
+>  		serial8250_clear_THRI(p);
+>  		return 0;
 >  	}
+> =20
+> +	/*
+> +	 * With automatic CTS the FIFO may stop draining at any time. Fit
+> +	 * the whole transfer, including the kick, in the space available
+> +	 * now so that completion can apply a request to disable CTS.
+> +	 */
+> +	if ((priv->habit & OMAP_DMA_TX_KICK) || (priv->efr & UART_EFR_CTS)) {
+> +		unsigned int used =3D serial_in(p, UART_OMAP_TX_LVL);
+> +
+> +		if (used >=3D p->tx_loadsz)
+> +			goto retry_dma;
+> +		if (priv->efr & UART_EFR_CTS)
+> +			count =3D p->tx_loadsz - used;
+> +	}
 
-[Severity: Medium]
-Can this strand port->x_char with TX interrupts disabled when TX is
-stopped?
+[Severity: High]
+Can this read an unimplemented UART_OMAP_TX_LVL register on OMAP2 and
+OMAP3?
 
-Because atmel_pops has no .send_xchar callback, uart_send_xchar() sets
-port->x_char and calls atmel_start_tx() even while uart_tx_stopped(port)
-is true.  uart_port_tx_limited() checks ATMEL_US_TXRDY before sending
-port->x_char, so if ATMEL_US_TXRDY is clear on entry (for example in
-ISO7816 mode when ATMEL_US_NACK or ATMEL_US_ITERATION in tx_done_mask
-triggers atmel_handle_transmit() while a byte is still shifting out),
-the loop exits with port->x_char still set.
+Previously UART_OMAP_TX_LVL was only read when OMAP_DMA_TX_KICK was set
+(AM335x/AM437x).  Legacy OMAP2/OMAP3 UARTs (MVR scheme 0 in
+omap_serial_fill_features_erratas()) do not implement TXFIFO_LVL, yet
+ti,omap2-uart and ti,omap3-uart enable SDMA in-tree and set UPF_HARD_FLOW
+in omap8250_probe().  Enabling CRTSCTS will read past CFPS and either
+return a bogus level (stalling TX in a THRE loop or overfilling the FIFO)
+or trigger an interconnect error.
 
-Since atmel_handle_transmit() already masked tx_done_mask in
-ATMEL_US_IDR, skipping ATMEL_US_IER leaves TX interrupts disabled and
-stalls software flow control until TX is unstopped.  Checking
-port->x_char || (pending && !uart_tx_stopped(port)) avoids stranding
-port->x_char.
+Gating the UART_OMAP_TX_LVL read on MVR scheme 1 and falling back to
+UART_LSR_THRE on legacy ports would avoid accessing the missing register.
+
+>  	if (priv->habit & OMAP_DMA_TX_KICK) {
+>  		unsigned char c;
+> -		u8 tx_lvl;
+> =20
+>  		/*
+> -		 * We need to put the first byte into the FIFO in order to start
+> -		 * the DMA transfer. For transfers smaller than four bytes we
+> -		 * don't bother doing DMA at all. It seem not matter if there
+> -		 * are still bytes in the FIFO from the last transfer (in case
+> -		 * we got here directly from serial8250_tx_dma_callback()). Bytes
+> -		 * leaving the FIFO seem not to trigger the DMA transfer. It is
+> -		 * really the byte that we put into the FIFO.
+> -		 * If the FIFO is already full then we most likely got here from
+> -		 * serial8250_tx_dma_callback(). And this means the DMA engine
+> -		 * just completed its work. We don't have to wait the complete
+> -		 * 86us at 115200,8n1 but around 60us (not to mention lower
+> -		 * baudrates). So in that case we take the interrupt and try
+> -		 * again with an empty FIFO.
+> +		 * Writing the first byte triggers DMA. Wait for THRE if fewer than
+> +		 * four bytes fit in the FIFO, or use PIO for short writes.
+>  		 */
+> -		tx_lvl =3D serial_in(p, UART_OMAP_TX_LVL);
+> -		if (tx_lvl =3D=3D p->tx_loadsz) {
+> -			ret =3D -EBUSY;
+> -			goto err;
+> +		if (count < 4) {
+> +			goto retry_dma;
+>  		}
+
+[Severity: High]
+Does bounding every automatic-CTS transfer to p->tx_loadsz - used cause a
+severe DMA and IRQ regression during normal CRTSCTS traffic?
+
+Even when CTS stays asserted and no termios restore is pending, this turns
+a single 4 KiB hardware-paced DMA transfer into <=3D64-byte chunks.  When
+the completion callback restarts TX against a full FIFO and returns
+-EAGAIN, OMAP_UART_SCR_TX_EMPTY forces THRE to wait until the entire FIFO
+drains, causing a DMA completion IRQ, a THRE IRQ, and a wire-idle gap
+every 64 bytes.
+
+In addition, because the count < 4 check is gated on OMAP_DMA_TX_KICK,
+other SoCs such as AM654, OMAP4, and DRA7 can submit back-to-back 1-3 byte
+DMA descriptors whenever a few bytes shift out during callback latency.
+Each submission also syncs the full UART_XMIT_SIZE buffer in
+serial8250_tx_dma_submit(), though even with a narrower sync range the
+descriptor, IRQ, and wire-idle overhead remains.
 
 [ ... ]
 
-> @@ -1396,8 +1394,8 @@ static irqreturn_t atmel_interrupt(int irq, void *d=
-ev_id)
->  	struct atmel_uart_port *atmel_port =3D to_atmel_uart_port(port);
->  	unsigned int status, pending, mask, pass_counter =3D 0;
-> =20
-> -	spin_lock(&atmel_port->lock_suspended);
-> -
-> +	/* Reading CSR clears modem change bits, so sample only under the lock.=
- */
-> +	guard(uart_port_lock)(port);
->  	do {
->  		status =3D atmel_uart_readl(port, ATMEL_US_CSR);
->  		mask =3D atmel_uart_readl(port, ATMEL_US_IMR);
-> @@ -1410,16 +1408,17 @@ static irqreturn_t atmel_interrupt(int irq, void =
-*dev_id)
->  			atmel_port->pending_status =3D status;
->  			atmel_uart_writel(port, ATMEL_US_IDR, mask);
->  			pm_system_wakeup();
-> -			break;
-> +			return IRQ_HANDLED;
+> @@ -1342,15 +1341,20 @@ static int omap_8250_tx_dma(struct uart_8250_port=
+ *p)
+>  			goto err;
 >  		}
+>  		skip_byte =3D c;
+> +		count--;
+>  	}
 > =20
->  		atmel_handle_receive(port, pending);
->  		atmel_handle_status(port, pending, status);
->  		atmel_handle_transmit(port, pending);
-> +		/* RXRDY is level triggered. Leave any further bytes for the next IRQ.=
- */
-> +		if (pending & ATMEL_US_RXRDY)
-> +			return IRQ_HANDLED;
->  	} while (pass_counter++ < ATMEL_ISR_PASS_LIMIT);
+> -	ret =3D serial8250_tx_dma_submit(p, &sg, 1, UART_XMIT_SIZE);
+> +	ret =3D serial8250_tx_dma_submit(p, &sg, 1, count);
+>  	if (ret)
+>  		goto err;
 > =20
-> -	spin_unlock(&atmel_port->lock_suspended);
-> -
->  	return pass_counter ? IRQ_HANDLED : IRQ_NONE;
->  }
+>  	dma->tx_err =3D 0;
+>  	serial8250_clear_THRI(p);
+>  	goto out_skip;
+> +retry_dma:
+> +	/* No transfer was attempted; let a fresh THRE retry DMA, not PIO. */
+> +	dma->tx_err =3D 0;
+> +	return -EAGAIN;
 
 [Severity: Medium]
-Does returning with ATMEL_US_RXRDY still unmasked defeat the new PIO RX
-budget and starve tasklet_rx?
+Can clearing dma->tx_err at retry_dma discard a pending PIO fallback from
+an earlier failed DMA submission?
 
-When sustained PIO RX traffic keeps ATMEL_US_RXRDY asserted past
-ATMEL_PIO_BUDGET (256) reads in atmel_rx_chars(), atmel_rx_chars()
-schedules tasklet_rx and atmel_interrupt() returns IRQ_HANDLED without
-masking ATMEL_US_RXRDY in ATMEL_US_IDR.
+After serial8250_tx_dma_submit() fails on an OMAP_DMA_TX_KICK port,
+out_skip writes skip_byte, leaves dma->tx_err set, and enables THRI so
+omap_8250_dma_handle_irq() will run one PIO refill via
+serial8250_tx_chars().  If a follow-up start_tx() arrives before THRE
+while the FIFO is full or has fewer than 4 free bytes, jumping to
+retry_dma zeroes dma->tx_err, causing THRE to retry DMA instead of PIO
+(and the earlier dma->tx_err branch at the top of omap_8250_tx_dma() has
+the same effect).
 
-Because ATMEL_US_RXRDY is level-triggered and __do_softirq() re-enables
-hard IRQs before running tasklet_rx, the UART immediately re-enters
-atmel_interrupt() on the same CPU.  After four 256-byte bursts fill the
-1024-entry rx_ring, atmel_buffer_rx_char() silently drops incoming bytes
-without incrementing port->icount.overrun while tasklet_rx is starved.
+Leaving dma->tx_err untouched at retry_dma would preserve a pending PIO
+retry when no transfer was attempted.
 
 [ ... ]
 
-> @@ -1585,6 +1587,7 @@ static void atmel_rx_from_pdc(struct uart_port *por=
-t)
->  	struct tty_port *tport =3D &port->state->port;
->  	struct atmel_dma_buffer *pdc;
->  	int rx_idx =3D atmel_port->pdc_rx_idx;
-> +	unsigned int budget =3D ARRAY_SIZE(atmel_port->pdc_rx);
->  	unsigned int head;
->  	unsigned int tail;
->  	unsigned int count;
-> @@ -1643,10 +1646,12 @@ static void atmel_rx_from_pdc(struct uart_port *p=
-ort)
->  			rx_idx =3D !rx_idx;
->  			atmel_port->pdc_rx_idx =3D rx_idx;
->  		}
-> -	} while (head >=3D pdc->dma_size);
-> +	} while (head >=3D pdc->dma_size && --budget);
+> @@ -1469,6 +1473,8 @@ static int omap_8250_dma_handle_irq(struct uart_por=
+t *port)
+>  	}
 > =20
->  	tty_flip_buffer_push(tport);
-> =20
-> +	if (!budget)
-> +		atmel_tasklet_schedule(atmel_port, &atmel_port->tasklet_rx);
->  	atmel_uart_writel(port, ATMEL_US_IER,
->  			  ATMEL_US_ENDRX | ATMEL_US_TIMEOUT);
->  }
-
-[Severity: Low]
-Should ATMEL_US_IER only be written in an else branch when !budget did
-not reschedule tasklet_rx?
-
-When both 512-byte PDC buffers are full, the loop exits with budget =3D=3D =
-0,
-reschedules tasklet_rx, and still unmasks ATMEL_US_ENDRX |
-ATMEL_US_TIMEOUT immediately.  Any pending or arriving ENDRX/TIMEOUT
-event then fires a spurious atmel_interrupt() that takes port->lock,
-masks ATMEL_US_IDR again, and redundantly reschedules the already-queued
-tasklet_rx.
-
-> @@ -1700,10 +1705,8 @@ static void atmel_tasklet_rx_func(struct tasklet_s=
-truct *t)
->  							  tasklet_rx);
->  	struct uart_port *port =3D &atmel_port->uart;
-> =20
-> -	/* The interrupt handler does not take the lock */
-> -	uart_port_lock(port);
-> +	guard(uart_port_lock_check_sysrq_irqsave)(port);
->  	atmel_port->schedule_rx(port);
-> -	uart_port_unlock(port);
->  }
-> =20
->  static void atmel_tasklet_tx_func(struct tasklet_struct *t)
-> @@ -1712,10 +1715,8 @@ static void atmel_tasklet_tx_func(struct tasklet_s=
-truct *t)
->  							  tasklet_tx);
->  	struct uart_port *port =3D &atmel_port->uart;
-> =20
-> -	/* The interrupt handler does not take the lock */
-> -	uart_port_lock(port);
-> +	guard(uart_port_lock_irqsave)(port);
->  	atmel_port->schedule_tx(port);
-> -	uart_port_unlock(port);
->  }
+>  	serial8250_modem_status(up);
+> +	/* A CTS restart may have filled the FIFO after the earlier LSR read. */
+> +	status =3D serial_lsr_in(up);
+>  	/* RS-485 can leave THRI enabled until the shifter is empty. */
+>  	if ((status & UART_LSR_THRE) && (up->ier & UART_IER_THRI)) {
 
 [Severity: Medium]
-Does holding an irqsave port lock across schedule_rx() and schedule_tx()
-regress hardirq latency across DMA and PDC work?
+Does this unconditional serial_lsr_in() discard RX line-error and overrun
+flags?
 
-In atmel_rx_from_dma(), local hard IRQs are now masked across
-dmaengine_tx_status() (where at_xdmac_tx_status() busy-waits on the
-hardware DMA FIFO flush AT_XDMAC_CIS_FIS), two 4KB
-dma_sync_single_for_cpu/device() cache syncs, and the flip-buffer copy.
-Likewise, atmel_tx_dma() and atmel_tx_pdc() now run
-dmaengine_prep_slave_sg() and 4KB dma_sync_single_for_device() sweeps
-with hard IRQs disabled.
+serial_lsr_in() reads hardware UART_LSR on every DMA interrupt even when
+UART_IER_THRI is clear, clearing latched OE/PE/FE/BI bits into
+up->lsr_saved_flags.  However, the earlier LSR read in
+omap_8250_dma_handle_irq() uses raw serial_port_in(port, UART_LSR), so
+up->lsr_saved_flags is never merged back in.
 
-On UP systems, masking hard IRQs across atmel_rx_from_ring() also
-prevents hardirq atmel_rx_chars() from preempting it, increasing the
-risk of hardware ATMEL_US_OVRE overruns on 1-byte-RHR ports.
-
-In addition, because atmel_startup() registers atmel_interrupt() with
-IRQF_SHARED, taking guard(uart_port_lock)(port) before checking pending
-adds unconditional port->lock contention to unrelated shared interrupts
-(such as AT91 DBGU sharing the SYSC line with timer/RTC/PMC/WDT).
+On AM654/K3 (UART_HAS_EFR2), am654_8250_handle_uart_errors() never reads
+or clears up->lsr_saved_flags, so an overrun latched between the two reads
+bypasses serial8250_clear_and_reinit_fifos() and UART_OMAP_RESUME and can
+leave the UART stuck in an IRQ storm.  On non-AM654 DMA ports, saved error
+bits are missed by the initial check in omap_8250_handle_rx_dma() and
+later attributed to an unrelated character.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-submit-ser=
-ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D7
+ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D16
