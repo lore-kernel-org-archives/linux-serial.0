@@ -1,83 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035385;
-	b=1Urc/rlPz45d616soPFXuy3f+GoZp9lShatTLWRRb6H2CkO+MF+/NIuw3qvWkReoevW3
-	 t/MszuGDzBBnCqUes94FJg5aN21uD4ebg6y9crXhycxlK51KBq1snmaT+0ir7xGPL6Pvj
-	 R6LwIvwxW3xLTg5g8oSe5GEWpK/Wx5l2I9kSgyEKKf0gP+sj4+2qgxO0Ekm6GPxd77ZME
-	 NdrGi9zzwurVsHvFj70jpNuaFXlbQNtvYcOWBoM0873MKRFlAPtnJ8xcR21U16Wgk4ikd
-	 bhfoWxtDMILWgUCKE/NGdNYXkswJex3e8UFtoNSBPRRUQ0wWvkO+WOxEJWMU2uP1xTQ==
+	t=1798049214;
+	b=hKYGMFisSsfhc2Xhpmmm/BE86g7SCYv//7CwP1J3D8a4cjqMDto7PB6E4cjPjDJWserZ
+	 V94ZksP2CePVfUFISBcpZZy+sfJz7pVceJy5pRoLUnKLaNfIV9CUM7cuSeyJfVLR+kkn4
+	 Io4Shbbg3+H6JJi3Z9Jr3brAjhHhFw98FdhcCDA88+M9h5nXw75y303wovzuc2Xg+S9K9
+	 QyzjQIuw+7L8anlAOzo3MSW7ryhg+ILIjmxoI/vZd1ICIiwyqi+U7UathDaDW+sKnYVS4
+	 wivYvBqPV49JKdc5m9iZm8zNoJpEfDkjqVl5QiLPkRX+hBuFjJUlJXlSTnLEEvSa5sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035385;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=FgYzzsd9sGtgSe2vyMwQqoH9IobPBOiZ3+2+AQ5UmjM=;
-	b=l2cv3Xz2IHCuFS3xRNSjNTFjUufA/GH4wB+hAqjoDJ9cg86Tb7SccYvl95u9ilEqSwrv
-	 SUG/JVAPDVKGmrrG4vhUQsOZvARG7COqsKPtbOoq3TI0T2zswYf+80HuKVVaGjE6gl8xE
-	 OHSKgYdY1uI8WetAD37ENsfxQqYSInG/TaoBpCDTkj+dfuL2njJqgLDLHcl1CFgawfkrf
-	 O43dgsNAKJgSEKPZK4hka1hGhfKnA8R1VIgpgVlkBNfjZcMDxxGFoJ/e2MT9gFKXcaLvR
-	 sgt0oYsZriWLpQBmNyoX9zvH5P4xTBNFEi9+cJGQERLnKzw8qjJU2gQKk2FbOwXkq6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798049214;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LG+bkKqoclHTc3PfDawJJlCltT4PYbEP2nhUlttwc8g=;
+	b=0GklSyPVletUKG6quVPB1mEe092+ANBfYSNckIiWfvi6ww4hmB+Dhc/GIWFUEcpsCY+J
+	 n+l+xQ+sudwQrjDKAr43dLsoZ3S7X+WFGtdJ4XYGZ+2y1loKqifmXG/VqZdeObsDy/Rm5
+	 JnC1oBF+jHjJobm4DIPshJFbs2MPgJACzPXyX4yULLS7kbHZRwMp/bt0RlABZvZRgzPVZ
+	 w+zT6Q43IYVIspGAHmu8JC4iTKWtDpskIqfWuCXmE8C+JWxITc4EgQfYRrIcEQRG2C3Ad
+	 PCTncBqLVmSjMGVnVqM4/W3QpTFz4wLrSLAMQVKohFGnQU57IYMOEFB5P2qs6Nns/CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wn1htZ64;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="w99Kd/lE";
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B4A606A31A;
-	Wed, 23 Dec 2026 14:16:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87B4A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6A4606A31A;
+	Wed, 23 Dec 2026 18:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wn1htZ64
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798035385; x=1829571385;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=FgYzzsd9sGtgSe2vyMwQqoH9IobPBOiZ3+2+AQ5UmjM=;
-  b=Wn1htZ642s8M88xZ4KPyWtAh7ssbPwUfOw0MYbfuMmugCQ8y7g4d2t69
-   wWZ01MCC2ORuyJjWpVkJyuNVfZE/IP1sgKfhWUeEPXJxhJdhXc62nadgD
-   wXyu9uiIwPH2djdOKA3mglkk26rxejWVQf2wXwTeSy7MGt/XDCTKrQRS2
-   63S/aG6H862aUNNIV9HWu/ecrTID08DLIY827KLoXxT3tUCueYnEhrgpg
-   /ljVGvmORkMWGtcX5IldcvjlwbIyj68qW67EcJGJ7MQ+lqlgTrYXOFlxE
-   Z8oYpB5n5KwXUE2eo3ahbhADQphKPxEJ1R4otnqX20qNrXiAd6hBiynJR
-   g==;
-X-CSE-ConnectionGUID: riBwT+QnTvqunriDCbEsIQ==
-X-CSE-MsgGUID: V874Ky2xTS+delFhAXLqBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7290361"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7290361"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:16:24 -0800
-X-CSE-ConnectionGUID: DzxllRmoSJuzkC9xyLgKmQ==
-X-CSE-MsgGUID: E9ekJKy7TKGnpA1FlmHzgQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19188408"
-Received: from zzombora-mobl1 (HELO localhost) ([10.245.244.189])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 06:16:21 -0800
-Date: Wed, 23 Dec 2026 16:16:18 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	John Keeping <jkeeping@inmusicbrands.com>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Tony Lindgren <tony@atomide.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Subject: Re: [PATCH v19 02/26] serial: 8250: keep RS-485 direction through TX
- DMA completion
-Message-ID: <ayvXsiqBVerHj2yx@ashevche-desk.local>
-References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
- <20261222-submit-serial-8250-dma-cancel-v1-v19-2-40097e38d7bc@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=w99Kd/lE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798049201; x=1798308401;
+	bh=LG+bkKqoclHTc3PfDawJJlCltT4PYbEP2nhUlttwc8g=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=w99Kd/lEo3sy6ERBuy9dO/hgHFSPgdPMvOyQPe7uprYkPAc19iNnLFv3zWTM3CdR9
+	 DxnEDwH6FOdjqfk+hFFcr8k1dYZBDEYh0IcwuWM8Wy1ryhWgWqmkjHq15Tkf2y55PL
+	 pMPRtSxVjKarkx1eDkQwU+9mabf4w9ptuX0ygZgUqzOajzQWCVPXBv5fD29UZ7T9NG
+	 3TUHU55jhAocBpbvEC7XVH6t1/zV0YATxf9BNoR7wqlFdOAXZWVnEM5mhxsRP53w5H
+	 rRRXl1ChERt5FcBq9dvTZ+LDAqQ7I5VFV19TYpfjvc1JxgKTCO9GfKYZF/Gwd3Fi/I
+	 djjIuP4NIBqyw==
+Date: Wed, 23 Dec 2026 18:06:32 +0000
+To: Praveen Talari <praveen.talari@oss.qualcomm.com>
+From: Saga <saga-fjall@protonmail.com>
+Cc: konrad.dybcio@oss.qualcomm.com, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, chandana.chiluveru@oss.qualcomm.com, mukesh.savaliya@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: qcom-geni: Clear pending IRQs while suspended
+Message-ID: <20261223180604.1337647-1-saga-fjall@protonmail.com>
+In-Reply-To: <20261021-ack-interrupts-on-suspended-port-v1-1-2747a58ca7cb@oss.qualcomm.com>
+References: <20261021-ack-interrupts-on-suspended-port-v1-1-2747a58ca7cb@oss.qualcomm.com>
+Feedback-ID: 243791294:user:proton
+X-Pm-Message-ID: e97966106f199b5778c6ab8d1ace02c209e40ec6
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -87,53 +64,44 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-2-40097e38d7bc@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 08:31:44PM -0700, James Hilliard wrote:
-> A flow stop can switch an RS-485 port to receive while TX DMA is still
-> refilling the UART. Conversely, DMA completion with an empty software
-> FIFO can leave the port in transmit mode if no interrupt finishes the
-> turnaround.
-> 
-> Wait for TX DMA to finish before checking the transmitter and arming
-> the post-send delay, and do not extend an active stop timer on
-> repeated stops. Route restarts through start_tx() so new data respects
-> direction and pre-send delay, and arrange a final THRE interrupt when
-> nothing remains to send.
-> 
-> On DesignWare, save and restore the live modem control register
-> (idle_mcr) across loopback isolation so an active RS-485 RTS level is
-> preserved. On OMAP, request that final interrupt for software RS-485
-> even without runtime PM, apply deferred register updates without
-> dropping RTS back to idle, let THRE send a pending x_char ahead of DMA
-> and drain the IRQ with disable_irq() while clearing delayed_restore on
-> shutdown.
-> 
-> Fixes: e490c9144cfa ("tty: Add software emulated RS485 support for 8250")
+On Wed, 21 Oct 2026 09:19:37 +0530, Praveen Talari wrote:
+> When uart_suspend_port() marks a port suspended, an interrupt may still
+> be pending before TX and RX are stopped. Returning IRQ_NONE before taking
+> the port lock leaves those interrupt status bits uncleared and can cause
+> the interrupt to be retriggered.
 
-> Cc: John Keeping <jkeeping@inmusicbrands.com>
-> Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
-> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-> Cc: Tony Lindgren <tony@atomide.com>
-> Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+I tested this on a Fairphone 6 (milos) and it fixes a Bluetooth failure
+after suspend.
 
-No, please move these Cc to be after '---' line below. This will reduce a noise
-in the Git history while keeping the rest working as expected (the message will
-be sent to those people).
+The Bluetooth controller (WCN6750) is on a GENI UART in DMA mode. Without
+the patch, the UART interrupt sometimes storms during suspend until the
+kernel disables it:
 
-Same for the rest of the patches.
+  irq 190: nobody cared (try booting with the "irqpoll" option)
+  Disabling IRQ #190
+  Bluetooth: hci0: command 0x0c01 tx timeout
 
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
+After that, Bluetooth stays dead until a reboot.
 
--- 
-With Best Regards,
-Andy Shevchenko
+I ran suspend/resume in a loop with rtcwake on 7.3.7 with the milos device
+support patches. The same build was used with and without this patch, and
+both had two upstream hci_qca fixes backported (7e0167159385 and
+c81ab223fd9d):
 
+  without this patch: failed at cycle 9
+  with this patch: 1000 cycles without a failure
+
+Three earlier runs without the patch, on the distribution kernel, failed
+after 149, 202 and 421 cycles.
+
+I did not test FIFO mode, or suspending while Bluetooth is transferring
+data, so I can't say anything about the two points in the automated review.
+
+I used Claude Opus 5.6 to investigate this, and checked the scripts and
+results myself.
+
+Tested-by: Saga <saga-fjall@protonmail.com>
 
