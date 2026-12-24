@@ -1,100 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798080226;
-	b=FLNDAk4IBZKvLuJ1EfoMXMqFSuy4ROMu01lMZzZ8GbscD/PvHI97430ITZyqfmiA1gPA
-	 7id2UGdB87gihWIhsOGE2xU8dxtjGGg+E+FxvBDBdR/PchNTit3C82MNlE3pWlt/TU+A7
-	 a9CTMmqQXHf5ydJ91wyDHMMc9Qpr0+JHuxYvJqliabXGwI2jT9P9+XAeqwgKEzeB9c/8x
-	 piFMqZSjnZJCAxkW5W9ofg2oMGPJmALf0Say4T0rj57JqGpIHklyKohJNBr0VKVjnQ0Mh
-	 IrDWJZdvJSNUkwqv/3T6/OyheunWTc6tI2zkVdjLoUsP13WqJC9jWFx88yVVBHHy9Yw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080226;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798101479;
+	b=ox4Gr01XPeJ/jOrbk/Cvo/kWKKpVvA6SN21Ju9x/ZPu77Xj5ple/FQ8uRqDrSx8s0b6E
+	 A52lj7PEowGbnbb8DCaXZVjFvcsX5+p/1plIM8xB02VogiScvNLKoVhjnwwlJb+kmdfDX
+	 siAc8SDmV7+Cc7yxMMkAwKfwqIs61OHCujWwL38SNY1HL8qURGuzj91jM8B4ENf9oU+RM
+	 C6sUgnYGfDvyBmVwFMnwUB1Fy2kFremDi8qi4YZipoBM9aVv4189jz9qinLUshsVdd+r1
+	 VFv47bg+WPIGGPoVXasN+bq7Jo6Peg+NpBXf/mAxgTYXuc1noxpFkyLWKcuNGxn5lDA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101479;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=45z7acVsrQGJXvwOF8XNCxkGZKxLzZKynfyDhI27UAk=;
-	b=PeCNeMRRNqEWRsHnNRtWuw/OTp6+kuVkdfZ7NbwkHXRGkMOHeuQjkc0EsYf1ij+hEfBH
-	 cUgGg24s76fxnArQnjyR/INoU2/71jAyg+0THMLA7DBmKY9fA6c/HLwaUxz1oTpoaZp7B
-	 ykEM0KcORWOLtnWXvBC5UaT9wBux7ixPBUfGdu4HYlz5oslj/lFKP8I1vmyAIewG4xOnk
-	 2GoYKpG4CIFoJlVl9dyksJl64S7+OJVkR1d22CEmt53PQPDAF/wwIY3oTJhGckkMvgjdQ
-	 IxtZGaY5IJ6Y0NRgv4iUcNaegLqdcPQBGeY9t1QZO97GHKpc8rHy0oNsAT6NFsgHKGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=h7XBp4zC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4TV7jJyJVXwduXckhxGhuREq7kv2jH9N26hPBEdn1NE=;
+	b=XAdYLtjdQPLxWaTI86DyEL9xdbliZGuOCQJMt94U4sugLGoIPUQ9BiL6levpNvXrSHq9
+	 Log9okQ+gUYw2+fkKzjMyCmwoeEfiuJZlWPUY9siNaEv97vqDeqKB/pNJtfZ4ukgzlkS8
+	 xTV0/U3DBqCIuZHY/FRe8Gpq/7rv/Ho1HWCyiBipWRawUjBN2om/sAiGvRuYaUHd/Eew1
+	 i3GslyKtG//jdg9jkNx6SrprtFO0DnLB0p8MkcLkUyl2JXdbP0pf3akw1KRtW1D0oj9dC
+	 nHWVpxP254xM7y61XiuQyNT+CHDTpGHPAQ5sYIajAj2lHofJBo3FunAWqb8IEMZLOow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nl4rQj04;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C5FE606A338
-	for <linux-serial@vger.kernel.org>; Thu, 24 Dec 2026 02:43:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C5FE606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC77606A322
+	for <linux-serial@vger.kernel.org>; Thu, 24 Dec 2026 08:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC77606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=h7XBp4zC
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-866668b9765so1147685a34.3
-        for <linux-serial@vger.kernel.org>; Wed, 23 Dec 2026 18:43:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798080224; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gAiURde/Zo0/NqqMNDo1kjidoLzF9zLvAL4tvrVN3vED+vkMe1VJ/8RvxBCL38OUVA
-         ttghtFDeIeIdRMrW3LBEYB1fuYpYkq0byTlJiEo82Mwj0xA/LwvSzFsK5+XT4rQ4FP7P
-         foCN7PFAOcb74e7bNMsNalhTkbLqiHyMp8t2N3zcscPyX+AbqWJ4//JxIrYvxvInyeTP
-         /rxxp2bbMGGpXT2m5UiMM1ZEIWmNiz2AauyVT3TbSYXWmVwdfZ8VaKCgqjkc4yhqbcRl
-         UvgGBzOzUYzxgGSrR0Cr7R4c5UDJSOlfINFfY7r/dZ29EUlyGBX2c0Qrj/mcF0TyYmHL
-         KC4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=45z7acVsrQGJXvwOF8XNCxkGZKxLzZKynfyDhI27UAk=;
-        fh=wxvBsgkicXIWLOPyJZOZB7WwpCHFYm6M9I40ef5tHnA=;
-        b=EDvYvWAI8FYNoA0x+sCjqwTEOmbvnYdqpBrB68rHxDySJVR6ixti1LMuYhjJS+NEHH
-         mxm8LXLncoYwiBSwzfHwBrlvG8Cmmsqz+pav+elz553JbOrgxQ0ea4noW0rejf5YB0em
-         cy7dcdSW7h18Uyp3ohXf5VRIMLc0GiBBYI7buKLs47R9kgiUJTMDoAw/CibX7gD8F037
-         QNOKVOmHK56lwHzt8u6uTbJjmSoseZ32nUBlxumO1EIGLz4KaUH08JqaZkfx8slSOjO1
-         Zfia/PZhqk6vmO73CUDW3gsNRGB3epCRe4FMoYqv1EFIicyuOkylJ/1mt3Oj+e1GhuJp
-         t/rw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nl4rQj04
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b8b7405d17so973195a91.0
+        for <linux-serial@vger.kernel.org>; Thu, 24 Dec 2026 00:37:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798080224; x=1798685024; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=45z7acVsrQGJXvwOF8XNCxkGZKxLzZKynfyDhI27UAk=;
-        b=h7XBp4zCBaw57mQ5wLl7gTclyxG5v/KtcApyDsCoZX96qSZTeppSnTgIQgqPJ1TxZz
-         lMIvn7UoxD8UYl8083PSOJ303+xy+RixLPjmGsgvM/T35ATlbWdPb8BwiVKpj1BAtRK+
-         KiTd8vVJuwY39FHwANlzpHw3HuljjfQmGf/l0qZ32cTfdNCuADjPriLu4KDluyxT7WkO
-         iEItg+wErq1Bjc283K2DZynqVHXXMjg748J3joekpyYQ2mn5yLVM8pBQCNy8JdZEkSTd
-         nAyaUEOoUDdD053Piv9XwZDoVYRfhBAN2FAV1i053yBExPVQtQQ9p9qjuy+jWxcbEYQy
-         KOyA==
+        d=gmail.com; s=20260707; t=1798101478; x=1798706278; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4TV7jJyJVXwduXckhxGhuREq7kv2jH9N26hPBEdn1NE=;
+        b=nl4rQj04Io5zqkO8Cg87EXawr14p42jFdtmWcRZBYX1kv3bSvJNYe53HKOeaMyfL/M
+         vme/ZFhEuCT5hE70QPU6dqIj03+cp2KJtNWNH1etJozStta09V625Gz8hvAu9VV2q2WM
+         IA7Ei7XBAuC2HKeAtaSMVNyKmuS4fYylUxplxCXl/f53ZeBahnEde0iR816hKVdsrmcx
+         lv+Un+xvT5Ppy5s2lZSZ9/jfyaA94V8waO4gI552Or7KFS9dqSDYNsQICHQkjejSE0IB
+         gHFfNhyn3ADNwTaKGUb0QQ9iPpVnQpu1ueEFHFfi/Tfb29VaCsYchgdEy8/4Lh1/XpKS
+         uTLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798080224; x=1798685024;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=45z7acVsrQGJXvwOF8XNCxkGZKxLzZKynfyDhI27UAk=;
-        b=fgH0fxLcugXHyNOUH/I4lrmg2IPSqXyP4udtOfbKINYadyaOQCsJggxD2cjUXJ60TQ
-         h88PhMk7TqcjPJDk0oark9xur6FRuPLD/GIYfRP5pKogsq9DtRZMeaVjEC4+BZEMKqSe
-         xfyQ0i7KKkYgndiqNlGdHq71ZlGLsIpL/LpBRTLAwRWQwrKIcAk3L8IfXSbFjIs8V8Kp
-         aW8zeDAc849g7X6bbvs+pi0aJvJbyQAK08CfBredRq3AyZirQItusmxXE7wFQnYsKYRG
-         oRlTkUW+P68cLOhCAEGZ0wtTTpTMmpzdx/gmtGBc6/wzYXGeQ/U+pT5Hj0lu+m+yCuyf
-         KCRA==
-X-Forwarded-Encrypted: i=1; AL+hErEfve2a7sjcjXRTsYNb2TONN1/uLYm4vLfL8wfB2sJRJbA71xooiJccM/tfagNL9Jh66e/wGnPdAx5ffSY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvYy0lF63Hsatn16xbVNOA0pv2s/N3oUQ79b/+ByGtTweWG+wb
-	XtA/eFKVgzEDsFK/pKFFdnOIdpTLR7QynXcOrU4qUg8TkYjrq81NfN8ubTjtL+PpqwTFTsB/nvv
-	Z3VB3miu8HAxggZ9lZdDEN6lDbWEVCIqNeu+5SQQv3A==
-X-Gm-Gg: AZFdTZc5wEk/qsoaCb4WAxjTROxrZT8XQt2F9A7URxF28J9EQmyrm3hwLqRh8aFhcNK
-	nuDv0gjIsLgKnRYPw3nQUZaWbgRe4yZasaLtM4197SqiXl2kfFIKyU17aePLsnOHFQGahNCKQRX
-	XKFafcxncZuDgGZQNzgb6NQFTXCH40EVC4DT9EEifRR0sCZmV4NTOIUJfqEJ/N10we+Jcmj3RRf
-	/6/ioAPz3TuJp5/m2q3PirWSsK211Uf+R9IKjhw+1meZTCdM0PlOrt/S2aqG1A1f/kUpzSQkcqE
-	Uk4ztcTXCAB5PLKdFtuTiuT+5EcmWWqbE0bf75lx/Wz8i9GgaDwOaVBCjh1p73Y9G+/GgOV5yVt
-	mhwktcs3pfBktD4pDw/46ppdmRYiWaAsLjyZFKTkrUkOU2hGA5JteKa+Aa4NW
-X-Received: by 2002:a05:6830:2316:b0:863:588:fd47 with SMTP id
- 46e09a7af769-86684039ef3mr7322371a34.16.1798080224346; Wed, 23 Dec 2026
- 18:43:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798101478; x=1798706278;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4TV7jJyJVXwduXckhxGhuREq7kv2jH9N26hPBEdn1NE=;
+        b=cYvqFbrI8g6K42u6/j4oe4Yz2Wzd456umrDpp1farXoYZgHK4iY4OyG329Xv4B2EwI
+         zda+xCMM5elGRFrpY3fIpyslKywMZdwWo212C+HKrHrXlIwbsUqtoCegNPNyxgcBurFm
+         AXBEkboX6fXKJA1uDMpWK1ulnj/LviqfqLobT1fVADtPCf2kobLD/iwJqZ5t5MHYQUWe
+         PVEZawvizziep1DS2hS96oqlVjwRr9OtoOyXL4FYSQ/vpDnPc58IY/I0zbvTcOZ7ehbD
+         f3I3T+HShC3yLCXLM4GwNiJcl3mE3xNJEa4Fee9Y6VxtWx8u0hHLcYfkV+B/i++a11kn
+         IhBQ==
+X-Forwarded-Encrypted: i=1; AL+hErFL9mqopKBYQImbblJDgNBe8pxio0TUZdA1uZaKxYUhvX7A7AJ850qYUCfyDorzoKgXGEthTGqQTuAnKPM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2h7CNmNe7dkTWiBjUVJMHjfZTCOFMxWBESYU2HjQXKdateg4N
+	Wu2YdeD3o4oFrPZChRQRm6QLLoVUvif7licWRQiPiujKkQ1v9tYd95KE
+X-Gm-Gg: AZFdTZfNP2wGqjCM8Qftz6rhthhDHD/hqu3ldETxC2u1B/Rqbis1JZLFqqPL2bhEJRk
+	nH7r1jakJnFOIYsga4ZXAZBmCtxWyGHMLxWWESsSsQalrEoTe1YM/2v5HfkPmZyNrRQdtZ7NjNX
+	ZdMPrq79osQ8FS5kr06neZYl2YU8kINoFA9rd+2rLbV5eGhAA7kVI9BwuxnK/SoQu029oNgIjdr
+	exfxc224gslLcvavJ9sL/aa+R5rgIgOTNtrX/EVHa5E5w17xzTVeKJfkDf6CelZQdjUHMtxj6gy
+	fhjZTicQzxvFORjZR4LoWpbtPo31CNMXzRxCce2hzTrC8xZCAjTNUIb/+W3TLCiL3jlxTRSaw7a
+	CIvTQsF6YGWGcO1m/05ciV/bD+bAdignlNaopxpSiMKfWiLdv9UiRKgSbrj0NL4p56T506mkZI4
+	2UqBzG49icgFWkD04E6EgmzO+T7qOn3NIPchcMu8nJRxdKKN2ju6GOk7xS3EQBqO4E/nBzzt7nz
+	2ta6MVXnV1+7DM5ytAU4Gxpbuwa37X+NL0bbScWAISJd5XPOrLbe6YAGVtQLGhqbmVRm5oqzuMm
+	kjl9DhSm84PPrGyFdM++8vzy4AvHzNFdQ7kV4V+T7XPXtcmI+UyxYT7ycLkLsK3T7CH0F21eK8z
+	MGM5nXvWKqYeU8nyL04ZqPdFlofSV5jSraa5qV2vI+tHjKik3idxZJRZg1ZVYc/Xtccvq4wVDwN
+	ZOcLDwl9rnrQIFOwAS04087uIcmWT7rGKZ5Z+gDRXO
+X-Received: by 2002:a17:90b:3c02:b0:3b9:736f:d6ed with SMTP id 98e67ed59e1d1-3bbbaed25acmr5672402a91.2.1798101478011;
+        Thu, 24 Dec 2026 00:37:58 -0800 (PST)
+Received: from localhost.localdomain ([76.91.113.9])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm17623786a91.4.2026.12.24.00.37.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:37:57 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>
+Cc: Alexander Mikhalitsyn <alex@amutable.com>,
+	Jan Kara <jack@suse.cz>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hungyu Lin <dennylin0707@gmail.com>
+Subject: [PATCH v3] fcntl: store the thread group's pid as the file owner
+Date: Thu, 24 Dec 2026 08:37:26 +0000
+Message-ID: <20261224083726.13969-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -104,84 +116,168 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222120842.67051-1-yangyang.8776@picoheart.com>
-In-Reply-To: <20261222120842.67051-1-yangyang.8776@picoheart.com>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Thu, 24 Dec 2026 10:43:32 +0800
-X-Gm-Features: Aa3M54pK3vVqyEBzXwj3EV4eO5hp2rk2suVHXROO7OpcbvZJueM12qcpp7K_1mY
-Message-ID: <CAEEQ3wnbwmYiZMhGZZxT3+CGihWsyaeEjez1YV9ty1uEQas9ZQ@mail.gmail.com>
-Subject: Re: [External] [PATCH] serial: 8250: Clear and disable FIFO before
- clearing interrupts to avoid PSLVERR on reading empty RX FIFO
-To: "yangyang.8776" <yangyang.8776@picoheart.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, John Ogness <john.ogness@linutronix.de>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Petr Mladek <pmladek@suse.com>, Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>, linux-kernel@vger.kernel.org, 
-	linux-serial@vger.kernel.org, yang.yicong@picoheart.com, 
-	geshijian@picoheart.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Yangyang,
+F_SETOWN accepts the ID of any thread and stores it as PIDTYPE_TGID,
+and F_NOTIFY and F_SETLEASE store task_pid(current) as PIDTYPE_TGID.
+Signals then go to the whole process, but the owner is still that
+thread:
 
-On Tue, Dec 22, 2026 at 8:09=E2=80=AFPM yangyang.8776
-<yangyang.8776@picoheart.com> wrote:
->
-> In serial8250_do_startup(), serial8250_initialize() writes LCR.
-> For DW UART, when the UART is busy, LCR writes can be silently dropped.
-> dw8250_check_lcr() retries the LCR write up to 1000 times until the UART
-> becomes idle. This retry path calls dw8250_force_idle() ->
-> serial8250_clear_and_reinit_fifos(), which programs FCR to 0x81 and
-> enables the UART FIFO early.
->
-> The second serial8250_clear_interrupts() call within
-> serial8250_do_startup() then unconditionally reads RBR.
-> On DW UART with PSLVERR_RESP_EN=3D1, reading RBR while RX FIFO is empty
-> (LSR.DR =3D 0) triggers PSLVERR. This causes a RISC-V badaddr exception
-> and kernel panic.
+  thread 2 (not the leader)          thread 1 (the leader)
+  fcntl(fd, F_SETLEASE, F_RDLCK)
+                                     fcntl(fd, F_GETOWN)
+                                       returns 0
+  pthread_exit()
+                                     another process opens the file
+                                     for writing: the lease is broken,
+                                     no SIGIO
 
-The DW UART issue appears to be independent of the CPU architecture.
+Since commit cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead
+owner task"), f_getown() and f_getown_ex() report the owner only if
+pid_task(pid, pid_type) finds a task. For PIDTYPE_TGID this finds a
+task only when the pid is a thread group ID. So F_GETOWN, F_GETOWN_EX
+and SIOCGPGRP return 0 for such an owner, which says that no signal
+will be sent. But send_sigio() and send_sigurg() look a PIDTYPE_TGID
+owner up with PIDTYPE_PID and keep sending signals to the process.
+Once that thread exits, send_sigio() finds no task, and the process
+gets no more signals from the file although the lease or the dnotify
+watch is still in place.
 
-Please also take a look at the FIFO handling issues Sashiko flagged.
-https://sashiko.dev/#/patchset/20261222120842.67051-1-yangyang.8776%40picoh=
-eart.com
+Store the thread group's pid instead. f_setown() replaces the pid of a
+thread with the pid of its thread group, and so does f_setown_ex() for
+F_OWNER_PID. F_NOTIFY, F_SETLEASE, tty and tun use task_tgid(current).
+Commit 019191342fec ("signal: Use PIDTYPE_TGID to clearly store where
+file signals will be sent") already noted that task_tgid would be
+appropriate here.
 
-Thanks,
-Yunhui
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead owner task")
+Cc: stable@vger.kernel.org
+Suggested-by: Alexander Mikhalitsyn <alex@amutable.com>
+Reviewed-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+Changes in v3:
+- F_SETOWN_EX(F_OWNER_PID) with the ID of a thread now uses the pid of
+  its thread group, as F_SETOWN does, instead of failing with -EINVAL
+  (Pavel)
+- Link to v2: https://lore.kernel.org/r/20261218103344.46366-1-dennylin0707@gmail.com
 
->
-> Fix it by calling serial8250_clear_fifos() before clearing interrupts,
-> which disables the FIFO so empty RBR read will not trigger PSLVERR.
->
-> Fixes: aa05931abcfb ("serial: 8250: extract serial8250_clear_interrupts()=
-")
-> Signed-off-by: yangyang.8776 <yangyang.8776@picoheart.com>
-> ---
->  drivers/tty/serial/8250/8250_port.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
-0/8250_port.c
-> index 36b2b0a2c05c..df1097707adb 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-> @@ -2382,10 +2382,14 @@ int serial8250_do_startup(struct uart_port *port)
->         serial8250_initialize(port);
->
->         /*
-> +        * Clear and disable FIFO before clearing interrupt registers.
-> +        * This guarantees subsequent UART_RX reads happen with FIFO disa=
-bled,
-> +        * preventing invalid read side-effects such as PSLVERR.
->          * Clear the interrupt registers again for luck, and clear the
->          * saved flags to avoid getting false values from polling
->          * routines or the previous session.
->          */
-> +       serial8250_clear_fifos(up);
->         serial8250_clear_interrupts(port);
->         up->lsr_saved_flags =3D 0;
->         up->msr_saved_flags =3D 0;
-> --
-> 2.39.5 (Apple Git-154)
->
+Changes in v2:
+- Store the thread group's pid when the owner is set, instead of changing
+  the lookup in F_GETOWN(EX) (Alexander)
+- F_SETOWN_EX(F_OWNER_PID) with the ID of a thread that is not a thread
+  group leader now fails with -EINVAL
+- Link to v1: https://lore.kernel.org/r/20261209112917.29044-1-dennylin0707@gmail.com
+
+ drivers/net/tun.c           |  2 +-
+ drivers/tty/tty_io.c        |  2 +-
+ fs/fcntl.c                  | 24 ++++++++++++++++++++++--
+ fs/locks.c                  |  2 +-
+ fs/notify/dnotify/dnotify.c |  2 +-
+ 5 files changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index b381e5c194f9..94709e42b400 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3625,7 +3625,7 @@ static int tun_chr_fasync(int fd, struct file *file, int on)
+ 		goto out;
+ 
+ 	if (on) {
+-		__f_setown(file, task_pid(current), PIDTYPE_TGID, 0);
++		__f_setown(file, task_tgid(current), PIDTYPE_TGID, 0);
+ 		tfile->flags |= TUN_FASYNC;
+ 	} else
+ 		tfile->flags &= ~TUN_FASYNC;
+diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+index 71db0a15b298..3db4f5d8b19e 100644
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -2224,7 +2224,7 @@ static int __tty_fasync(int fd, struct file *filp, int on)
+ 			pid = tty->ctrl.pgrp;
+ 			type = PIDTYPE_PGID;
+ 		} else {
+-			pid = task_pid(current);
++			pid = task_tgid(current);
+ 			type = PIDTYPE_TGID;
+ 		}
+ 		get_pid(pid);
+diff --git a/fs/fcntl.c b/fs/fcntl.c
+index d83c3f929bc6..4ee4656a141b 100644
+--- a/fs/fcntl.c
++++ b/fs/fcntl.c
+@@ -150,6 +150,21 @@ void __f_setown(struct file *filp, struct pid *pid, enum pid_type type,
+ }
+ EXPORT_SYMBOL(__f_setown);
+ 
++/*
++ * F_SETOWN and SIOCSPGRP name a process, but have always accepted the ID of
++ * any of its threads. Use the thread group's pid instead, so that the owner
++ * stays valid for as long as the process lives, and F_GETOWN reports the
++ * process ID.
++ *
++ * Must be called under rcu_read_lock().
++ */
++static struct pid *f_owner_tgid(struct pid *pid)
++{
++	struct task_struct *task = pid_task(pid, PIDTYPE_PID);
++
++	return task ? task_tgid(task) : pid;
++}
++
+ int f_setown(struct file *filp, int who, int force)
+ {
+ 	enum pid_type type;
+@@ -177,6 +192,8 @@ int f_setown(struct file *filp, int who, int force)
+ 		pid = find_vpid(who);
+ 		if (!pid)
+ 			ret = -ESRCH;
++		else if (type == PIDTYPE_TGID)
++			pid = f_owner_tgid(pid);
+ 	}
+ 
+ 	if (!ret)
+@@ -250,8 +267,11 @@ static int f_setown_ex(struct file *filp, unsigned long arg)
+ 	pid = find_vpid(owner.pid);
+ 	if (owner.pid && !pid)
+ 		ret = -ESRCH;
+-	else
+-		 __f_setown(filp, pid, type, 1);
++	else if (pid && type == PIDTYPE_TGID)
++		pid = f_owner_tgid(pid);
++
++	if (!ret)
++		__f_setown(filp, pid, type, 1);
+ 	rcu_read_unlock();
+ 
+ 	return ret;
+diff --git a/fs/locks.c b/fs/locks.c
+index 9968ad600756..b00e4d81a5b6 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -592,7 +592,7 @@ lease_setup(struct file_lease *fl, void **priv)
+ 	if (!fasync_insert_entry(fa->fa_fd, filp, &fl->fl_fasync, fa))
+ 		*priv = NULL;
+ 
+-	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
++	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
+ }
+ 
+ /**
+diff --git a/fs/notify/dnotify/dnotify.c b/fs/notify/dnotify/dnotify.c
+index 9fb73bafd41d..862960cd0cec 100644
+--- a/fs/notify/dnotify/dnotify.c
++++ b/fs/notify/dnotify/dnotify.c
+@@ -366,7 +366,7 @@ int fcntl_dirnotify(int fd, struct file *filp, unsigned int arg)
+ 		goto out;
+ 	}
+ 
+-	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
++	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
+ 
+ 	error = attach_dn(dn, dn_mark, id, fd, filp, mask);
+ 	/* !error means that we attached the dn to the dn_mark, so don't free it */
+-- 
+2.43.0
+
