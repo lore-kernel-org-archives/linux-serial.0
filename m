@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798102264;
-	b=ooHCt49oVlq8qRMKFvDd98ZzYLcFe8UaQ174RHsvj5XjGbQzQcMn1eB83Yjvvtn7EhOm
-	 K0Ub57RxpkbWilltWng13o6EoZuuyZaZD4mYBZhoBFvhjTVK/b/TZKy7WfDtYmjMp2epj
-	 MaXtD2KcQ3qMGyoLmHU3yHP4wy6vb72WEYjYoDo8cDJF1m7WIUN4OARcfHgLET9HGYBHm
-	 DWDha4+Y064hVef++7HjnHFnFuwhA+Qbr+cssID3PGrJTxVsszbLmJlNQOgijI6oqjBFN
-	 +CWiwbMzp6m9tNMFIVJyBYFQd0WM6t7A/2JCnD/Rf4h3hcXTr3Z5cIRIpuJnt7llcWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102264;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=/WZaemQ5Nd/ZaiYkRZCGBpYl1s9vs2NZhYYJ8kDPrfE=;
-	b=GZtJedzpSTL5uAYFDWHfUb+K+T3hbeQhrj7/83BQrqfd7v+5M3E6n7I8mI0+1Wrg/zWm
-	 lKW9ODsxoQpd0YRL71Sb2nV36WN89D2aya26t5rAu7/0fgPKjiIJ9jX+M9iSdPcmldSiF
-	 QAiUed2OaAs5c6FJ1EuDNHvk0adW/EfGEim8EB5Mg2Lvek1YjI6UzfkxNkz42gaxrt6pC
-	 D4CcEIRj/nqCohpjhnJwD6Xj2n4DFGbHDBqB8e/VcQVNCaaRLcWfBXQtr7+WyWuGzDf3b
-	 GQcLlpOIkFp58qR1kxM6iQc7eMGFHeENTZGURcPVGkXaiuUzouUAYoX8xvhvF4RfpSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R1e6T1CS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.75
-Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798187887;
+	b=e5SRaUCSNwhFgMTe+4Hw+PVxUYNyqhkGrzepCNoN/sKk30YRvFot9G68fsaGKRsROMuj
+	 L8Kq599ORJxX2RlK2amPQhJ0pZMxMDFhriE12i0A3PqxJDjAqLutSN1jJb8PmhMBVC5Dh
+	 Z+VF+MQo6v52Hpw6aHOJ8mj7H2P2N68NGhR2d6EyqekQ1PoXy/sAOOZiL5IUhCcuv6OA8
+	 QNs3lmd4qqzEvHi665M9sj1iZNtTSTdZIx1T5KXClBa+5seN/LhRVAdEmuegjf3Inilki
+	 fJfY2E6n3vgrH39Bht+knCDdtNpjqqRJHItvtUZcL4UElbmroLa6ebUu7blOp/J1XTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798187887;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=76U+GZc1FkEDb5t/BYQqW7iC93eHWmY4V3hsXWqT3nc=;
+	b=YmLkO/BOrV0hNpKuHFHT2WhpqcxSWo2P7JSYTvOnISTKuFjFpiTlnT+e7VI6W0WmxK1o
+	 4ZDT5B2wX/XkWG9OHglaz7eW6qj0tOBvWBNDNjBNNWhK9g+DvZQnDt9Z5F2K+XlYHf1Ho
+	 1+8poKU/6ELtiFFQgGrPyh542+zmT3sWm7f2Jkaza2T64aYNBBvms4qDeSwFdJWo3LMjo
+	 kaD++NfwVi7fg+lJlTP+9Wj5Y+LWr9JmBU7uu7edv3x0NxlWAKrWvPe8/wWFU/HnwkjRb
+	 m4hQ1yQSPkGIt+wusVOZZ2XRhOr/buPZmAeileJyDIuGrsD9GbQeuaWrfZmd2OKzx6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fBAHmQq/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F600606A31F
-	for <linux-serial@vger.kernel.org>; Thu, 24 Dec 2026 08:51:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F600606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED48606A31A
+	for <linux-serial@vger.kernel.org>; Fri, 25 Dec 2026 08:38:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R1e6T1CS
-Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-4511f6a63edso434881fac.1
-        for <linux-serial@vger.kernel.org>; Thu, 24 Dec 2026 00:51:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798102263; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E8upzs4DMzi9yDWBR2gIkmO9yeeLArhuRDAZisMcThbV9Pr3psppeal/oyv5USUA6Q
-         iBoecg34ZjY22k+bwI/N1IDmXCetzjabr3fUPTica3/JBbo/vRFAvwCh09QGED/YByR4
-         Zt53kfhOzIrC8R/ZgGwSDVkmibOaptBXJDxYNxImu1pn5802nAMYJIMdVDDkOK6qtvmb
-         f+HdlV0wCIQt/1cv0KhLtB5sKdmkqIPhlm0HDPMuvbv6cKUarVV51JqNTxVplAJRbhgq
-         9m+pXQYwuPe3zcjzXiQ3Zhf1xpTCHhsfHLGeIxlskI4eUSne9KdqpNyjSXVP235yxb+U
-         Si1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=/WZaemQ5Nd/ZaiYkRZCGBpYl1s9vs2NZhYYJ8kDPrfE=;
-        fh=xDfIvNRww8uBGoVoIgF02XP/BZiijy5ofo+LoqdcyNI=;
-        b=BboBXcihALAN8BQxopd5QQD1RwAEhkPf6VDw4XeD7wffPT1tuLIMUZDgWqjZbBrNRZ
-         epVRgZNaQ01OBXNLopHPkpG94RoXDrjSAhM5RJRysweaKQUG8t2017hTXfghiIYYwZpz
-         Kg17gcs+jgeOB5geUdGzjjz1U+Td6LakQ4ju4n7IGuszclh0U0YLR2r1VQOZNPhr7aB3
-         B+seM/2GjnWzOqmOhhzsr3HQorP+25kvcBn95FHXY4VO9kf6Pl6LDKSYgCx4dKnTD74a
-         MruF2KPfp5eILGsGFYllqnPzcTeZ4eWOWrDTITeyc7pG58uncJv3Ukm3DsEGIkzOAdby
-         GubA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798102263; x=1798707063; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/WZaemQ5Nd/ZaiYkRZCGBpYl1s9vs2NZhYYJ8kDPrfE=;
-        b=R1e6T1CS4jce9Xs/gH2vq+rX3OIsEduUe8imrFE2uQloDAubUkxVvCJ7dWQ774hWlQ
-         sdWs/s5keMjBScqjnRolbaPCcj+onCVZZaqnJTWpT4mir1SFZ+dZcTySNAeQnyAhabXf
-         8IFwvpkU92Z/BmSPWMoJOf//7loE6Tr9JCi1extSpn6B7KMtAwfBPgq7iEwetxFcC7Ks
-         Mida3/fcWo/54e4z0oaWpl+1OLdAG53NNMYcM1O7T7n6YU27RIj4waPegZ8dpzrcJ2nD
-         YctTdJlgiiL9CcyLu/rxVP1dAzgBlfgQZcY7XTB2qh0grSOrMe1PurSQ8Fdujg5GRyta
-         nJJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798102263; x=1798707063;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/WZaemQ5Nd/ZaiYkRZCGBpYl1s9vs2NZhYYJ8kDPrfE=;
-        b=jh/8DWmITakEMe1XJ7HSTqlj2+gNq576DHPLcvhpuURwAn1EjIzDwmeLineza5a0iV
-         ZGkiRMRlHW7G+cbhabglwI87rUMwy+t4iz+HEb96LvQT2itV6SVP4kHvSIA/aXz8vUBM
-         vciEk/F1rLX02B5DMXQKbdMRrlCW5bZUvcBw1De6n+AxOmrbDHxPeWUgM2bjMmJsd96S
-         5c+AcgcuO3X8t3dFA1pJNcgrL196nXZBxgJgDtrIFTXF0tAphj5U3DCOkLq5yn6SOkQc
-         uN30VI66f6squ1X558Xqo8HMJaPOBKZQnZ6ExS661uIYPVWvwLVnXYFKdfXLGnGyPl5X
-         LK1g==
-X-Forwarded-Encrypted: i=1; AL+hErEiAMQzss+OCL5skNF+EOyl+5wMRaWVZVCpxYxW1Y7gi2NuuYlbfPYWxjnVrbOF7IDqCerevLGll8fd++o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExWTocbYOn5y4p7i895y5cWa6cTZ748SlIuMLIBrxZmQElzNX1
-	Lj8UNbaRk/pFBvwm/HEJQQ4fQUB/PdmNQVVnv4fxKUKHu/0MXKIztLRnYOrLiPduC7DQOL7aB6z
-	f7f1hBIuKhhe7brBLcqLpp1HrnNmSl7g=
-X-Gm-Gg: AZFdTZfgeDlEboySuJ+ei0toC9obzZ7oxQRKNAVMIXGHvCHOKxBYMlh1Th97RR+JY1b
-	+fWq6MruzpkpEpe9FvvSfs+lpUtNU87CgHk29RCSrvyCRczbNr7TFobnyEqSzZdYiEW9ptkwxNK
-	UVJXJxk9tms+OA/c1Q4lkV47a7Ei753QIp0FKo8uwXjvbpKK54y+mf9CK0varDYr973XbX+AWQ/
-	WtMmKw+5364uWnI7UUTmuIW6n7B5orUVKF/eMpC3iTaTdd6y4LSUyK+1kAAwW47dLZah/1onjcT
-	PCG7MqF9DJCUYAUgMYt9K7jmYmMX7WQXNaPwFdFRAi9PBzNyPt+zAMqjviIueO1JtIHj0/mSMOx
-	V816QhJhS3oc6xV8q4n0wH4XRq7GEbWGHub5euhovUJeIP/V+qRiqJ9EB9UzhXqQmOmk296KxCn
-	HVo8DkTYQ0MMw5/7urlHPHHQsxzxDvyRau/6PgPeE304GTNUffYrK2AjlNZ5D2uknBhlAIUCmfj
-	PYY8GBYdX0UuufGpQz+IBYDYHwhouFdobgUZA==
-X-Received: by 2002:a05:6808:5389:b0:4ce:a4fc:a848 with SMTP id
- 5614622812f47-5899b58f129mr7140436b6e.6.1798102263131; Thu, 24 Dec 2026
- 00:51:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBAHmQq/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F38D1F000DA;
+	Fri, 25 Dec 2026 08:38:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798187887;
+	bh=76U+GZc1FkEDb5t/BYQqW7iC93eHWmY4V3hsXWqT3nc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fBAHmQq/A542p6kLxvCSrnWeuZWse3qxhbhkj9t96sZBhyG54nemHHJsyB7Hwdj3/
+	 hdSkQgYhDfNhbdlWyWBqRzF13JLCar8EXxOUfkwQ1UdQ+rnBe+DrOYj5GYM8Q54Fct
+	 vz0DVkJCWU3f+WHBUvLvRB9bD/mFDu42EcUJ6QYIOsnY2Gw1rICKB1JyyQbhloFlZe
+	 A48ZOqmzla7L4q4o6slM4OAIf2OrrUGN9xFOVv/39ZPccgCUnSLlNdQfSsWBaPARvt
+	 NeloLPnfynyJRn5otV5Lr94jZC6wotuTxY60rsJ482FXapgOSj8Brt/FisxJphcMCt
+	 v3DfkD5cYYFMw==
+Message-ID: <sashiko-outbox-288077@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] fcntl: store the thread group's pid as the file
+ owner
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hungyu Lin" <dennylin0707@gmail.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261224083726.13969-1-dennylin0707@gmail.com>
+References: <20261224083726.13969-1-dennylin0707@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -105,38 +60,107 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218103344.46366-1-dennylin0707@gmail.com> <179759561187.979496.369644725618673963.b4-review@b4>
-In-Reply-To: <179759561187.979496.369644725618673963.b4-review@b4>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Thu, 24 Dec 2026 00:50:52 -0800
-X-Gm-Features: Aa3M54qLwJO_MfYUdU7WqMYBZnFXQcFJlayiQ5Ixotby3R4Vx2T_N5cmTUQiPt4
-Message-ID: <CAGEkeHdi8U1Bz0t5+U1To677EK5vdg1WTOF=5M6T7KSgOUKK+w@mail.gmail.com>
-Subject: Re: [PATCH v2] fcntl: store the thread group's pid as the file owner
-To: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
-	Alexander Mikhalitsyn <alex@amutable.com>, Jan Kara <jack@suse.cz>, Alexander Aring <alex.aring@gmail.com>, 
-	Amir Goldstein <amir73il@gmail.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jiri Slaby <jirislaby@kernel.org>, Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
-	Jason Wang <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-fsdevel@vger.kernel.org, 
-	linux-serial@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Fri, 25 Dec 2026 08:38:06 +0000
 
-On Fri, Dec 18, 2026 at 4:07 AM Pavel Tikhomirov
-<ptikhomirov@virtuozzo.com> wrote:
-> Should we have a selftest for it?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] fcntl: f_owner_tgid() races with detach_pid() and can clear
+  f_owner->pid
+--
 
-Yes. I'll send one as a separate patch.
+commit afc50d19b54f772368626b35d213b681eae5f4e7
+Author: Hungyu Lin <dennylin0707@gmail.com>
 
-> This has worked since F_SETOWN_EX was added, so failing now can break
-> existing users, and the patch is marked for stable. Can we also accept
-> thread id here and look up its thread group through f_owner_tgid(), the
-> same as in F_SETOWN?
+fcntl: store the thread group's pid as the file owner
 
-Yes, done in v3.
+This commit updates f_setown(), f_setown_ex(), and internal __f_setown()
+callers so that PIDTYPE_TGID file owners store the thread group's struct
+pid instead of an individual thread's pid.
 
-Thanks,
-Hungyu
+> diff --git a/fs/fcntl.c b/fs/fcntl.c
+> index 3b2fb2fa6a4b7..0ee534f3711e8 100644
+> --- a/fs/fcntl.c
+> +++ b/fs/fcntl.c
+> @@ -150,6 +150,21 @@ void __f_setown(struct file *filp, struct pid *pid, =
+enum pid_type type,
+>  }
+>  EXPORT_SYMBOL(__f_setown);
+> =20
+> +/*
+> + * F_SETOWN and SIOCSPGRP name a process, but have always accepted the I=
+D of
+> + * any of its threads. Use the thread group's pid instead, so that the o=
+wner
+> + * stays valid for as long as the process lives, and F_GETOWN reports the
+> + * process ID.
+> + *
+> + * Must be called under rcu_read_lock().
+> + */
+> +static struct pid *f_owner_tgid(struct pid *pid)
+> +{
+> +	struct task_struct *task =3D pid_task(pid, PIDTYPE_PID);
+> +
+> +	return task ? task_tgid(task) : pid;
+> +}
+> +
+>  int f_setown(struct file *filp, int who, int force)
+>  {
+>  	enum pid_type type;
+> @@ -177,6 +192,8 @@ int f_setown(struct file *filp, int who, int force)
+>  		pid =3D find_vpid(who);
+>  		if (!pid)
+>  			ret =3D -ESRCH;
+> +		else if (type =3D=3D PIDTYPE_TGID)
+> +			pid =3D f_owner_tgid(pid);
+>  	}
+> =20
+>  	if (!ret)
+> @@ -250,8 +267,11 @@ static int f_setown_ex(struct file *filp, unsigned l=
+ong arg)
+>  	pid =3D find_vpid(owner.pid);
+>  	if (owner.pid && !pid)
+>  		ret =3D -ESRCH;
+> -	else
+> -		 __f_setown(filp, pid, type, 1);
+> +	else if (pid && type =3D=3D PIDTYPE_TGID)
+> +		pid =3D f_owner_tgid(pid);
+> +
+> +	if (!ret)
+> +		__f_setown(filp, pid, type, 1);
+>  	rcu_read_unlock();
+> =20
+>  	return ret;
+
+[Severity: Medium]
+Can f_owner_tgid() return NULL when racing with process exit and silently
+clear f_owner->pid?
+
+CPU0                              CPU1
+f_setown()
+  rcu_read_lock()
+  pid =3D find_vpid(who)
+  f_owner_tgid(pid)
+    task =3D pid_task(pid, ...)
+                                  release_task() -> __unhash_process()
+                                    detach_pid(..., PIDTYPE_PID)
+                                    detach_pid(..., PIDTYPE_TGID)
+                                      WRITE_ONCE(pids[PIDTYPE_TGID], NULL)
+    task_tgid(task)               <-- reads NULL
+  __f_setown(filp, NULL, ..., 1)  <-- clears f_owner->pid, returns 0
+
+Neither f_setown() nor f_setown_ex() checks for a NULL return from
+f_owner_tgid().  When force is 1, __f_setown() drops the existing
+f_owner->pid, stores NULL, and skips updating f_owner->cred and
+security_file_set_fowner(), returning 0 instead of -ESRCH or keeping pid.
+
+There is also a data race in task_tgid(), which performs an unmarked read
+of task->signal->pids[PIDTYPE_TGID] while __change_pid() clears it with
+WRITE_ONCE().
+
+Reading task->signal->pids[PIDTYPE_TGID] with rcu_dereference() (as
+get_task_pid() does) and falling back to pid or returning -ESRCH on NULL
+would avoid both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224083726.1396=
+9-1-dennylin0707@gmail.com?part=3D1
