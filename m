@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798191436;
-	b=eyk9qNfXGJ0INgE6dD5pj5qtq71/dsaiAqJg2q9tuGnFPehaewqwZasWuUZi0n42Loe8
-	 HTf8qOsBvwPU0Cg1J4vMl+J9hmQCoyqE3sB12aLMW1PLaUFo03+Ui26OYLmYWzQURDnDc
-	 I0GcQ8oOFH8OkqcEeFiNuDVGRFSSQ6wloj9bEbyrlRW/79r9bvTDEwrdWYHfeMyNQad/y
-	 C/OK7zU+mXNCSv4KyHPo0QwLcRsK3i/IAUL8yPEeYAkymN9RASyT20v3ovS83sRRmapgR
-	 HQhsJ8N0ZG2npXuRcRJzYQ6+0ZZpLQ5YJ+gLro4vpE5RW/Y0wFG+YkgML5cH4gjuTFQ==
+	t=1798234133;
+	b=mIP0Ef83XXQt/6fQcavkGXtQaIsIQh4U3k76gMgqz/Q6vD3/TSDpxGZnI+3n99xL9/+g
+	 thNjGfM5xE7pqBoZhptLCEiOZEJFyme/Hrb7CUVadJ8y/iFZ8Lg0kAMopu/zgViXQbirn
+	 m7/llV8Dqu4ShcbC4Ph3pJNkzwc0byBcjth/OiZ4SEjlFtXG2+uTp+E0reU5DPZcHXaHZ
+	 EYbBSLO2sa0KLX6B1TpkyX6Tt5bE469/JQR7f21QdXBuUyMhSLXA8QF1sXEdvRbDl79Hh
+	 n9VAUNa3tKWXQh9vfTgvxql/q9gIFcba+Y4MGwuiXFE7ZKKSzib4K/TZk9UpHGDHWNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798191436;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IBl99rUbfwydXmeMQBj2qgcRCQPPF4OZDOCPgNeHG8o=;
-	b=neicrbkcf/jF3kqjWSbKrM4iKTpGrEe+JmAGDwd6jrUl1fGwFww+U+6ow+XKe9n2O2T/
-	 OMONI5iuA/gw0R2AowFUmhbwxie0xpx4tn+35z0IETZhCNF8M7+jyLdyQblwd+sqmqUo6
-	 MFPjbbdqZflJFfL1YxOo94qhfDNetRSMSSxmG7CCMyhO0dvTYXqeGBth1BbrCYFY99Zn4
-	 xIHcQAOUf5mJqGrsQWG1yyWX8/oCLJuuX3C3TjKg+FbgVe9e1jlR51Xg0fE2zOFg3Om1K
-	 F4AIXNxP0wfXMGEPJd8CmPDP9L6y+0B/wAPwrZ0oq7yZEcuNB+TbT6PpbozRztcqyqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798234133;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vBFdf6PX1EGcCQ5k68pI5xk6QY5CKbuRSybXMY4Fl8A=;
+	b=AMY5o1PWQvuRV6xivXKf0QX+ObMpOy5zUAUK07iQUuyseCutV90HYnRu2qtOfkolDi2T
+	 tv3nVU/ClOBcMe0ut8EnZV9n7gQ34I2iFb8a7xtqoODqnI0oG/ubr+vLXwv+6lUAbFR7t
+	 MCYjUFNQa5M2rI+HmPwTObQJnflaZ229BXetDV3ZLNObHGKzt1M1Nir+x1hfYqa/vUNwN
+	 IjXMuI0erN148hw50nUoqWOP/FeUzNzOUNl8/YRdWeFgSENtQrP1BlAWbrzCU0P3gB0Hu
+	 r7NmQGX9cbr8vjcSzhOAzdgo7wwLzN+luyJzqysglqDIbXxqueZaSLiT2JY9FahDRfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rra5m3d2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrD6FkZj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDA3606A326
-	for <linux-serial@vger.kernel.org>; Fri, 25 Dec 2026 09:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FE6606A31A;
+	Fri, 25 Dec 2026 21:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rra5m3d2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67A831F000DA;
-	Fri, 25 Dec 2026 09:37:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrD6FkZj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEEA51F000D9;
+	Fri, 25 Dec 2026 21:28:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798191436;
-	bh=IBl99rUbfwydXmeMQBj2qgcRCQPPF4OZDOCPgNeHG8o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Rra5m3d2vF9TkuWPFLX/2T+3pokphqWgxTZW4iMgKizp6yAv8hn3D+9yh2d85gCAB
-	 OFEQrSqDRjATVobJKA9oQ7xyFmKV6iKw/w6bst3Q4Hun8vtsVoKOyMUORgy8EBrPvH
-	 5hJaMPdHw/dc7v3lPLbvuuMaXSv+KdO6BobXwwHjaOqeFLa/dfKcwDaXrp8QvNhHB0
-	 iD37VD/uth3EutxTPWXTUHf/bEhwMo6XIVSHr+I47mtc5ef7BAx9/hWBlZyRp+6wsG
-	 LHdaE5FWRiHxHiN1wpCAHztE98ttupe9moAs0eGqd+cOvPem64MhF6hUG901n4WUCX
-	 GrauEYTcmS5Hw==
-Message-ID: <sashiko-outbox-288114@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 0/3] i2c: add NXP SC18IM704 UART to I2C bus bridge
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Johannes Schneider" <johannes.schneider@leica-geosystems.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261225092235.1647033-1-johannes.schneider@leica-geosystems.com>
-References: <20261225092235.1647033-1-johannes.schneider@leica-geosystems.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798234132;
+	bh=vBFdf6PX1EGcCQ5k68pI5xk6QY5CKbuRSybXMY4Fl8A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RrD6FkZjDVhhlLBjphzDTJ5Uxohyf1KnA4Bvd8k3fkaVmYmPgf4Fk/Uv7g87JxOtN
+	 BlsYXKssgZNp82u/TR+Gf0ESmC3YZp2gBz3J9aMu3yEuhh2AnZtJ+HGTThGSttrLM3
+	 uE8TEl5E6k5cFMPt6RvT6/SKSWCEDl4fqMU/5fsQOeMI8rHbQMxRXBUOZ7IaJprM1q
+	 a3zH9wMtsb8DIQ5DuoN/x5u1e5gJLX3ABybH2MZMASWRhp1yjUbrdxHne4R7nGx+rc
+	 EBgVH6nSGhXw6DoHju6+YARzeRSEl3vkr2MBxklRRFBam2kwYusAsuk0i4UAv1JC+p
+	 Hyh4Z7fOi6Ktg==
+Date: Fri, 25 Dec 2026 22:28:49 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Praveen Talari <praveen.talari@oss.qualcomm.com>
+Cc: konrad.dybcio@oss.qualcomm.com, Sudeep Holla <sudeep.holla@kernel.org>, 
+	Cristian Marussi <cristian.marussi@arm.com>, Ulf Hansson <ulfh@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Mark Brown <broonie@kernel.org>, Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, 
+	mukesh.savaliya@oss.qualcomm.com, chandana.chiluveru@oss.qualcomm.com, arm-scmi@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-serial@vger.kernel.org, linux-spi@vger.kernel.org, 
+	linux-i2c@vger.kernel.org
+Subject: Re: [PATCH v4 0/8] soc: qcom: geni: Derive SE clock configuration
+ from OPP table on SA8255P
+Message-ID: <ay7f0hUqiaMyL-hX@zenone.zhora.eu>
+References: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -59,16 +64,24 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:37:16 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-derive_clk_perf_tbl_from_perf_domain_opp_table-v4-0-7b44d4c13aec@oss.qualcomm.com>
 
-Sashiko has finished reviewing this 3-patch series:
+Hi Praveen,
 
-- Patches 1 and 3: no issues found.
-- Patch 2 ("i2c: add NXP SC18IM704 UART to I2C bus bridge driver"): 2
-  potential issues (2 Medium)
+> Praveen Talari (8):
+>       soc: qcom: geni-se: Populate clk_perf_tbl with SE source clock frequencies from perf OPP table
+>       soc: qcom: geni-se: Add helper to set SE clock rate via OPP
+>       soc: qcom: geni-se: Remove OPP rate reset from resource deactivation
+>       serial: qcom-geni: Use geni_se_set_rate() for source clock configuration
+>       spi: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
+>       i2c: qcom-geni: Vote for SE clock rate using OPP
+>       i2c: qcom-geni: Use common GENI resource initialization helper
+>       i2c: qcom-geni: Use geni_se_set_rate() for setting source clock frequency
 
-A detailed review has been sent as a separate reply to patch 2.
+on the three i2c patches above, Sashiko's reviews make sense, can
+you please check them?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225092235.1647=
-033-1-johannes.schneider@leica-geosystems.com
+Thanks,
+Andi
