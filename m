@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798363062;
-	b=uKmoOCLlZIkuSjBZEyPuiwtdeiS6/n6AAi1qd/MvO2ZjkzRQNlueWGKTjAshiNXIsVvO
-	 GXxsFMgEevguh0yelUT2ysU/57D4c7JlaKacwCUac2KxcfVGgubXXRY06dMeRlXrHGbe/
-	 9rqG73pMAfIe1X9Bt7YEdq/W8jYbrZRxWhA4q0UYqMI3QgjKS2oCoZ5ZDAUAVjog6FpnQ
-	 VOxyTbTya6IxXlyEeXH5xNqfrGKT2rLJTfaX/qe8HgfAsrAvO+DukB64ygyTosyRA1QFp
-	 yaAo4Ty/duJ+7xjvrPymoAh1wwbrP1DsYyPSMJH2GMMieFx7KAI5ANteSan3I1/W3JQ==
+	t=1798374821;
+	b=q99fh74GN2KJPjsRR3miL0ZZXm7dCdmvTRYJrMBANOhB6IrV7yWgD9CEmR81pAS5GXGT
+	 g1CsfPfJX27v4FMDyBZaWkDR/IdoE6Y1AZh1XL7iKM6mrelc3UDvgau4eOqww/th9dPGt
+	 HTAJOV2KHQk14vByFB8guXEn+TO/HXUKpVAmjhMybAAh1CR5gn/CIoCipkuYIfpwMdS7r
+	 RXSpnXeLVup1hn6RuZ3p5K1Dz/jnb1Uwk178M7hACggjzheAbCbYvh8fI5mLOai6L45R2
+	 Tn/hmXiiSHw5mYUDlDpQW1MKjtXhAmeEElRaTB/reuWorK/W5jqH6yOy2aOpbnQ9SAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798363062;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=2/5P4iLevGerS/2AVe5sLQ5ftF+yIV0KDEnRLw66NbA=;
-	b=QFnYmwCoGYStP4triR53cjGXO5SPHAqa/V4Z3xnrkKvsVN3u1W7VbVQpKGgLDZIwaU3A
-	 te7xno3Gws6O+wp6ymx1+a/vR15nprIP0+kDyN1dZKMtTu7PFPqR5TAcz2w+h0N4TLeLf
-	 8WxHlPjaGoXr+oWw9Vp170zqKcV4bFYLzedcTnWutIOv7mit0buKSCZYhnscMp4r/zeda
-	 thXDB13lt/iYjL4mDDNozVFQNc02HiOBqrwyo2P2pztMP/ya5bC1fT1BUBBttYGY3OJ2q
-	 K9EXmoFOrLnZZZ6uwCjdL7kgVsf5LPWnsLRBoRGlMTYzuiEP5FFfbeITqvCsYBy6tmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798374821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XujXstWDeeLXKA46Mr2piQqeXxovP0zfSEx3t0bfOjE=;
+	b=w+06jJk8I4/YJMaZot55R6BJEViSnpkXTMwFU+Hw+AFe8klYnh/Rc8MWkELuApI2h6va
+	 /LfQq87rrNRSpT1B6tM2xO2ZqlIoMYE1vM61TeKCIIMw3i4JmExxVGO8L7ELQgHiyL0gV
+	 FIUDAsSDNmjwcmdQxFsHP4q0ZSl7hBpMJtnApdQkEovQz3qHuRD+uKknW1ThdIrOlSLaG
+	 TfvgB2Uydz+7aoP0sikGHpKVlz6s68CHpfGKV/0Mn8WPVeue9/HQ3zDn0RBOjEvDFlHDJ
+	 ZRyG+sgjPcoA5w6rV+b5nfFRWv11q20DeP1qDlgyHnV1u7j0f8FhlS4g0SLlQoAMpeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.129
-Received: from mail-oo2-f1.google.com (mail-oo2-f1.google.com [74.125.231.129])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l+Gky16u;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F487606A31F
-	for <linux-serial@vger.kernel.org>; Sun, 27 Dec 2026 09:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F487606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f1.google.com with SMTP id 46e09a7af769-865f364f920so2125997a34.0
-        for <linux-serial@vger.kernel.org>; Sun, 27 Dec 2026 01:17:42 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E429F606A321
+	for <linux-serial@vger.kernel.org>; Sun, 27 Dec 2026 12:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E429F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l+Gky16u
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso4141986f8f.1
+        for <linux-serial@vger.kernel.org>; Sun, 27 Dec 2026 04:33:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798374819; x=1798979619; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XujXstWDeeLXKA46Mr2piQqeXxovP0zfSEx3t0bfOjE=;
+        b=l+Gky16uLDSybTTAf5T4A4/l0QdBjjmQRTnTNt7XU+O+jp50kcIxxGtejFVMRse/ba
+         /dE2CCxT8RMNeQK9+KjTp0gdfU+ZqzZcKZU8+BF3q1x6lb5CZqJCWbJZ5L6pB06wZRxh
+         Ucsg5CERGmGj0ayymYdv01Xxo4isH03rgNPXM7MYjMAyK8lvdXcwT0EzwwIHHFHTKhn1
+         wmIMPdWqncrQP3KOkZr7xgVaczY/vOnbhrydGfFMs1sySJ8CFkPFIS1Zd25ZvcIcgHUi
+         zohevob+AQcMQR0nRd/u8Ko+anTzO0FTv52q6N4eLwPvivePjCHmLSkjGnqYwcSBUSbU
+         wJpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798363061; x=1798967861;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2/5P4iLevGerS/2AVe5sLQ5ftF+yIV0KDEnRLw66NbA=;
-        b=KmDy5Nae2SeCSwAY+4Fc9TlL3VMKzkNQb1LMAUshPK/xU5OgiNatFgCw//+oWFLYmp
-         1GAMLGil1f5idmyz0Y8Mm8Y6b5TMmAxXx8BgiQeejYhxYyKTQGP3xUeJSaLCrLe/0cqM
-         tZM0Xav2XH99jlR9vlJGdyuTyQYdJmSY7RdvBHGTvjuVQo+/B598LCDCAAgs3D8oSKKh
-         6LJ1q0CIHHuDu/obXSy3W7f7Y4DXN4r8QfWSrCH6En+K37nDUM4Wh/VUKxraWtLVIS7a
-         FcUVCCrSSQtWv9d4ViF/3uGCWhBPGPZ8zNwBuNqf5CoMaRU47Q+tTcCjBAl/meDlSQzE
-         YqJg==
-X-Forwarded-Encrypted: i=1; AL+hErHuW4yihxxkKmNQBufufGvscVyEaxJWczGxU3X8ijBIZQnzbTEI4HGwMX1vx4upcAz7oYdrSvtWi1WPs04=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6GKjk7TCnyKV3N+lYy3q+9HCX/6SMHRwWm2WP53V4NVuk7sA0
-	ATSzjGl+VhyLulx4nIU+Y6NH7Q+Y1qJz3EB9+xStQFTxnXNtpe6N3L8SjVAvrSrAPQV67GEL5GQ
-	/fA0GRjiNYJaEMJcPN2mZQzPzRawVHtmrcq7otQOCdfq/vaARGhcMJ/51Lvg=
+        d=1e100.net; s=20260707; t=1798374819; x=1798979619;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XujXstWDeeLXKA46Mr2piQqeXxovP0zfSEx3t0bfOjE=;
+        b=TP1vdM8dvH5HIpRvovyzDpluMunsjHbZBHh0RSIDZmc4FPIHjP1dV10Hykb0y/XIL7
+         bAZoB0t3SFXs2HKKilgZomCSrxHk36LrmriUUHLeJy+FHdbUenpCvUIwHU+sL/7thvYX
+         fllaJBiuzbWpJ/WfmEZrC2yCvaghWbSENhGK2CfRosuthR3nngWHA+A21zPr7U26yOzs
+         CpWfMNSEZZfMhBhfEIb7Wiq0/4lSG8oKRGyzsI+tCkmFYF3TylMLzl8hKi4Te+lHMHeE
+         ogqD85e9pMpyhBX+r26ar8mF9auw+TvZzAU8iNRSpvk/izQsBPp1PQa4hlgOXxU9RvQG
+         BsJA==
+X-Forwarded-Encrypted: i=1; AL+hErHw0lMPcQWKvJLPJSpryOn1mLZ0FQPNtpF7iOEUg1VywQ1EVAern4MTVj2V8ExMoWqgd+KlYV5ACCvZQlc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE64l/jNRnduLqQPXQGQ0hNDoXRCkSFDlo57YTRTjtIu8vUDd9G
+	0dKjc8Qo8k7G04cFuxjOXa/qlpbQCocLf1KA+H1p83bJ8AZG1O6YmhK9
+X-Gm-Gg: AZFdTZeO/JJb94SWh58brn6sbZNEd6R7vbN4isY8tdbGgn2Mp1Q0/kahO7nU/F3FFhS
+	dtfB56KEzIJ/9lNvhmkJeSVKeRkyx73h/DHQy7xvywyI3uEW7p2IRhZe+7hxKVyZdQkeA/JjrPQ
+	XyyDOAzRgtka7ukhf0+3gJ9Jd0diVQwyF4oVc9ZXU2PB1Hy35Sg9Qj+IF4/W+NPuCsNInX3eDRL
+	sOfnok4CTmtnveh+OV0UcizfeIt8HLbHAZtz8COdw9WuMAgd3ZFN7KQQNhv9xqTlxT7wgK9CAA2
+	Unv5PZI3og6u7VjQ0FJTWBJq9egG65gveyB98fx0Xl6LKoNGHz30CAlasCG5ykSHy6rpeXVa7Wy
+	GzZC9EojO3Xi4wqpPq+rOM4eirDTjj9d31ZB6c6xrM/s8DsKqWbbW2t8a9r1WG1dCZP8VDwVI79
+	ERXKsUkN/g3nsKBqOmSWoyXfYhJaW4S/RHqGOe+Nwao+ekVUgcgzNmhHrTgISy5AWNQNzlJVDn7
+	raAof0oT+ah2CzyCqyIeinPf64g8Hvwe0T+vYquznOKMTVqANYP7MSO7PiQivookmniox8tgCd/
+	GlVfJfymMnBLgIScZL/xhdg5k5lBKmEJPbZI7zGSTg4gd1je75NKKfjC5rhFeEOCZo9LqLqJaAm
+	mwbwVXVl/8S4grosc
+X-Received: by 2002:a05:6000:2285:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4effe8c38e0mr26028336f8f.11.1798374819139;
+        Sun, 27 Dec 2026 04:33:39 -0800 (PST)
+Received: from DESKTOP-C7CH80I.localdomain ([154.121.80.47])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm36183308f8f.33.2026.12.27.04.33.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 04:33:38 -0800 (PST)
+From: Mohammed Benachir <hacenbm144@gmail.com>
+To: gregkh@linuxfoundation.org,
+	jirislaby@kernel.org,
+	krzk@kernel.org,
+	peter.griffin@linaro.org
+Cc: alim.akhtar@samsung.com,
+	linux-serial@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] tty: serial: samsung: Allow baud rates up to 4 Mbaud
+Date: Sun, 27 Dec 2026 12:33:17 +0000
+Message-ID: <20261227123318.615-1-hacenbm144@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -58,134 +101,50 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:159f:b0:589:6b54:fa89 with SMTP id
- 5614622812f47-5899cabde2dmr13897079b6e.37.1798363061409; Sun, 27 Dec 2026
- 01:17:41 -0800 (PST)
-Date: Sun, 27 Dec 2026 01:17:41 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b30d7b5.c835f8c0.2fdb71.001f.GAE@google.com>
-Subject: [syzbot] [serial?] KMSAN: uninit-value in n_tty_lookahead_flow_ctrl (3)
-From: syzbot <syzbot+a580c604e6bcb6ca4001@syzkaller.appspotmail.com>
-To: andriy.shevchenko@linux.intel.com, gregkh@linuxfoundation.org, 
-	hugo@hugovil.com, ilpo.jarvinen@linux.intel.com, jirislaby@kernel.org, 
-	john.ogness@linutronix.de, linux-kernel@vger.kernel.org, 
-	linux-serial@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+The Bluetooth controller of the Broadcom BCM4389 in the Samsung Galaxy
+S22 Ultra (Exynos 2200) runs its UART at 4 Mbaud. The driver limits the
+rate to 3 Mbaud since commit ec18f48bbc41 ("tty: serial: samsung:
+Increase maximum baudrate"), so a request for 4 Mbaud is not honoured.
+The controller has already switched to the new rate at that point, and
+the download of its firmware stalls.
 
-syzbot found the following issue on:
+Raise the limit to 4 Mbaud. The UART is clocked at 200 MHz on this SoC,
+for which the driver already computes an exact divisor (UBRDIV 2,
+UFRACVAL 2). The value is only an upper limit, ports that use lower
+rates are not affected.
 
-HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=1319fe4b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e827de4d0c646b4
-dashboard link: https://syzkaller.appspot.com/bug?extid=a580c604e6bcb6ca4001
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+The limit was found and this patch and its text were prepared with the help
+of an AI coding assistant (Claude). The test below was done on the phone.
 
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/8ab3b45173a6/disk-204d9a62.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/e76b1142288d/vmlinux-204d9a62.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/1520606c3d42/bzImage-204d9a62.xz
-
-AI-generated root cause summary:
-KMSAN detected an uninitialized-value read of `*cp` in
-`n_tty_is_char_flow_ctrl()` (`drivers/tty/n_tty.c:1196`), called via
-`n_tty_receive_char_flow_ctrl()` and `n_tty_lookahead_flow_ctrl()`
-(`drivers/tty/n_tty.c:1492`) from `lookahead_bufs()`
-(`drivers/tty/tty_buffer.c:435`) on the `ttyS-serial_8250` workqueue. The
-uninitialized byte originates from the unzeroed `kmalloc_flex()` allocation of
-`struct tty_buffer` in `tty_buffer_alloc()` (`drivers/tty/tty_buffer.c:187`),
-meaning an unwritten byte inside `tty_buffer::data[]` was exposed within the
-committed unread range `[head->lookahead, head->commit)`. Static inspection of
-`tty_buffer.c`, `tty_port.c`, `n_tty.c`, `serial_core.c`, `8250_core.c`, and
-`8250_port.c` verified proper acquire/release ordering on `commit`/`next`,
-bounded `rcvd <= count` in `n_tty_receive_buf2()`, initialized `ch`/`flag`
-values in `serial8250_read_char()`, and `port->lock` locking on the inspected
-`serial8250` RX paths, leaving the exact trigger that produced the unwritten
-hole inconclusive. Notably, `MIN_TTYB_SIZE` (256-byte) buffers are recycled via
-`port->buf.free` while retaining their initial `kmalloc` KMSAN origin, and
-`tty_insert_flip_char()` (`include/linux/tty_flip.h:74`) performs an unlocked
-`tb->used++` before storing `ch`, which relies strictly on caller-side
-serialization.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a580c604e6bcb6ca4001
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+a580c604e6bcb6ca4001@syzkaller.appspotmail.com
-
-=====================================================
-BUG: KMSAN: uninit-value in n_tty_is_char_flow_ctrl drivers/tty/n_tty.c:1196 [inline]
-BUG: KMSAN: uninit-value in n_tty_receive_char_flow_ctrl drivers/tty/n_tty.c:1217 [inline]
-BUG: KMSAN: uninit-value in n_tty_lookahead_flow_ctrl+0x36a/0x6a0 drivers/tty/n_tty.c:1492
- n_tty_is_char_flow_ctrl drivers/tty/n_tty.c:1196 [inline]
- n_tty_receive_char_flow_ctrl drivers/tty/n_tty.c:1217 [inline]
- n_tty_lookahead_flow_ctrl+0x36a/0x6a0 drivers/tty/n_tty.c:1492
- tty_port_default_lookahead_buf+0x146/0x200 drivers/tty/tty_port.c:59
- lookahead_bufs drivers/tty/tty_buffer.c:435 [inline]
- flush_to_ldisc+0x8b7/0xec0 drivers/tty/tty_buffer.c:505
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Uninit was created at:
- slab_post_alloc_hook mm/slub.c:4785 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- __do_kmalloc_node mm/slub.c:5600 [inline]
- __kmalloc_noprof+0x71f/0x1510 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- tty_buffer_alloc drivers/tty/tty_buffer.c:187 [inline]
- __tty_buffer_request_room+0x3d7/0x7a0 drivers/tty/tty_buffer.c:280
- __tty_insert_flip_string_flags+0x14d/0x7a0 drivers/tty/tty_buffer.c:316
- tty_insert_flip_char include/linux/tty_flip.h:77 [inline]
- uart_insert_char+0x2fe/0x920 drivers/tty/serial/serial_core.c:3508
- serial8250_read_char+0x1af/0x670 drivers/tty/serial/8250/8250_port.c:1681
- serial8250_rx_chars drivers/tty/serial/8250/8250_port.c:1698 [inline]
- serial8250_handle_irq_locked+0x87d/0xbe0 drivers/tty/serial/8250/8250_port.c:1868
- serial8250_handle_irq+0x187/0x6f0 drivers/tty/serial/8250/8250_port.c:1889
- serial8250_default_handle_irq+0xfe/0x2a0 drivers/tty/serial/8250/8250_port.c:1907
- serial8250_interrupt+0xcb/0x3e0 drivers/tty/serial/8250/8250_core.c:87
- __handle_irq_event_percpu+0x11e/0xf10 kernel/irq/handle.c:209
- handle_irq_event_percpu kernel/irq/handle.c:246 [inline]
- handle_irq_event+0xe0/0x2a0 kernel/irq/handle.c:263
- handle_edge_irq+0x2aa/0xaf0 kernel/irq/chip.c:859
- generic_handle_irq_desc include/linux/irqdesc.h:188 [inline]
- handle_irq arch/x86/kernel/irq.c:209 [inline]
- call_irq_handler arch/x86/kernel/irq.c:-1 [inline]
- __common_interrupt+0x9d/0x180 arch/x86/kernel/irq.c:280
- common_interrupt+0x4c/0xb0 arch/x86/kernel/irq.c:273
- asm_common_interrupt+0x2b/0x40 arch/x86/include/asm/idtentry.h:665
-
-CPU: 1 UID: 0 PID: 12152 Comm: kworker/u8:24 Tainted: G             L       syzkaller #0 PREEMPT(lazy) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Workqueue: ttyS-serial_8250 flush_to_ldisc
-=====================================================
-
-
+Signed-off-by: Mohammed Benachir <hacenbm144@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Tested on a Galaxy S22 Ultra: the function from v6.17 with this change sets
+the port to 4000000 baud (UBRDIV 2, UFRACVAL 2), the firmware download of
+about 780 kB completes and Bluetooth starts. Built and tested on v6.17 only;
+v7.4 has the same code here. Not tested on other SoCs.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+A 4 Mbaud limit was proposed in 2012 and not applied:
+https://lists.infradead.org/pipermail/linux-arm-kernel/2012-February/083151.html
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+ drivers/tty/serial/samsung_tty.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
+index 7ce8f2f..285e2b9 100644
+--- a/drivers/tty/serial/samsung_tty.c
++++ b/drivers/tty/serial/samsung_tty.c
+@@ -1485,7 +1485,7 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,
+ 	 * Ask the core to calculate the divisor for us.
+ 	 */
+ 
+-	baud = uart_get_baud_rate(port, termios, old, 0, 3000000);
++	baud = uart_get_baud_rate(port, termios, old, 0, 4000000);
+ 	quot = s3c24xx_serial_getclk(ourport, baud, &clk, &clk_sel);
+ 	if (baud == 38400 && (port->flags & UPF_SPD_MASK) == UPF_SPD_CUST)
+ 		quot = port->custom_divisor;
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.43.0
