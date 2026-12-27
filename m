@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798375330;
-	b=4GII2ecJ4hfCDDKRjgImcWrP7VnfdQkOtoNyVu4FmcSETcC+ME/xx42sM10bKLiMGsT5
-	 G6PAkELe5u09Gtz+XRiduiaVx+MqlPpPtHDi0ksM4A46aJC8FU5W62Ltzjl6YMuT7SzpM
-	 4hGdqEcLXjlWnNSVfG3+7xBuIlwW79uS8qVBA/J8pwdh7mowwHW/o+oTOGIM+COf4LbFS
-	 ISslUaAkfspDrACy4oeRZj4r8p8s84OYyVmd05EOGdl24FHXBL8zwDVfgX9Uwjx2bisij
-	 7/nLRovAGpSBOUEYHfpD64El6s5bVKryMyshBKXOnz9Es3IS62TxZ/X6jJE4BZyEyvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798375330;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=A4bPLItiGFXmUlTF4HHaR4yy6vQjCodYgjKsCJSr+eg=;
-	b=uiVKEi6WK+ChoE5FTXfHIiP8sY2NIbqTKOnG3v8wWltJbthTX2uH0ToKkbLRmMqgHnxr
-	 ozV6WXpJOUa7cU1OSTFCMaKOAKZjVhDHJ2MeZK/WXg3K/EoONhaim2RE+Pi54RHa1G14N
-	 uuS2R+AlfGf6nQZ33kqdlXeu4dktM1iwrDSIUSrc/D/ERtNwwusvZ9ZIqzst0hfyhfFFS
-	 TUm1FI3dP8kDXU++y+vxpyspearbqJU32FDrIOnM5+V1z4lsiWlyZ2dPex3kE6Se1RHV9
-	 sH44jvwPjEEIyq94a39ZjIFLSgFwsz3tqXhn615r2DHoaQ0//RhOHgKEsfsNx6s1LqA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1eHCBMd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798377082;
+	b=atuXthF/ChT4DEmGA0mjCYOy8z/CGN9oXCQTCuUrz5zbYnwMzg6Ylxw+ExdHCOS82q//
+	 IKwuaZbEzph3bb6nVyeYwbpcHgxx7HAZ88AVlv4JIec9zunptscnWrUlvFaDEZ/nAd7bH
+	 ON4P/Pyr8lZRdzV4Q8LfvUUKKiMAbcatsmt7QwDFENW7vnH1fKRoWgJphnW9FUgcRVnX0
+	 IKoMMHhadST6PE1aKOF5ohQGgHHdtfD86k4Di2fGtdXCRTwe2YQvDX5PdjIOerTgMBX1E
+	 Ke6QFQrvpYIE4sVVx4gssNwyLqIQYgW+HvmEHvklgA2i0c3kCaSlPBtGDH8rxjOHRzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798377082;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=12jJFXIR7dJxhUrHasrSyTXHEjgw639hZfLQOZoqENQ=;
+	b=xStJstkgmsUYoLw/wgVwq+V09O5jp04K2gMK8cGeuW7KuPw0RI3eaSu/1O7g2c0XH1Eq
+	 xZQnDt1fJrSy9I7flOodrTdoqEFy5gGLEBo5TQEmCnN+C4vMjTS/Ub12YYt00CuoG5WaK
+	 W/uHKaFPVezMDHfDEBODFBy9V6UCGK7k1cZcKzBh6fft7kcklveRPuIXq48pQHxXTL78g
+	 bfRp2koOI3czXDGj3qErD1tD8XIdzspeon0Xfkf9qSVykwvhhRL94tHzZKQay5ujs+qE4
+	 mqUMvgqXU8H9OpGsWwqrp4iROGmCS5MuLhT+rlODefSoDqGMHr0yxTNkj6WbS0afdRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D/lqq8QT";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE9F606A31A
-	for <linux-serial@vger.kernel.org>; Sun, 27 Dec 2026 12:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F90606A320
+	for <linux-serial@vger.kernel.org>; Sun, 27 Dec 2026 13:11:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0F90606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1eHCBMd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CB9A1F000D9;
-	Sun, 27 Dec 2026 12:42:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798375330;
-	bh=A4bPLItiGFXmUlTF4HHaR4yy6vQjCodYgjKsCJSr+eg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g1eHCBMdkTzdmq6z4v62en6tSeor8Bd3IZXqClF9pIzej5dDbTh81KaxMapCiI4e/
-	 Tb1uYsspnKUyd8bY5pP4EYjvkh2yiIffLbT3Au6XBNeiUJU5D8yhG5710MfDuSaU05
-	 73RmjCiltDiIIW5M6utiK7W4buQXmCwR7bPuYKKFcYNM5dQN/2PQuVOJ+T5WV0K0d+
-	 Lsr0AwPeYuz+mLdUEXoPYnr8n+Hysq/Kg8Mn0aIHlTrM+h5Usk8TANnxCiKBbePrgV
-	 6kJKva4VAEQrZn/PTHQxes+1W8kkEDpYw0k9o9uAKoEaCn/mOcNhKBSbD4440H+eHQ
-	 h10ACifjoUeYg==
-Message-ID: <sashiko-outbox-289579@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tty: serial: samsung: Allow baud rates up to 4 Mbaud
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mohammed Benachir" <hacenbm144@gmail.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261227123318.615-1-hacenbm144@gmail.com>
-References: <20261227123318.615-1-hacenbm144@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D/lqq8QT
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-92683777baeso1808206d6.2
+        for <linux-serial@vger.kernel.org>; Sun, 27 Dec 2026 05:11:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798377081; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L4ifTy5TxBjvcYUjsg6Gas3CPye1BYdEhD+XZ4m84K7XAllVwg9w9gRIa3V8cOoab4
+         swxT2P/OOY+11D2L4Kr0fH1bfKlY2WyBGFCUWm/B4gN46BET2XW1nbUFIz7x5FDMlgy0
+         we0ChXuCU1IUvgJ/TIa7b2fWHYswOSSy3khGtPGFSc4hRqvK+eKU4Tpu6MMkO08au3hM
+         21+t871X494UUPMhcNhPhhKfSX+bQazqflKQuDfFo0LyoHWwk70pfRfBQBn0CbMjk1+z
+         JDZf61tJabXr1qLGBiEo5ndWOaB3A6em8EpcVGUgkWBYjyJkS9UFRXW0CPO/ra8IlAQ6
+         CshA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=12jJFXIR7dJxhUrHasrSyTXHEjgw639hZfLQOZoqENQ=;
+        fh=/QP+n2O4Hyc4wPS4zFFRlhIZQ4uvqm/l12+HjjpmfsY=;
+        b=oidFwKHcy44kaigVlA8jNyAlx0jpjIF9dFDkyGcnIG8wQlpqJIO7sqXvB5P6H4renr
+         tYsmkOCUTMw7qCmsgxNSt6fbVrVnBT2KT/leu32V1LsW6C0lCf3jqQK0S2IR5szty3dj
+         bATloS237yaOa0wT1DyqMOxxwG9LHK9fsuTrBnJUoqJtd5JbzrW03n4CmnoDlEF3yGBf
+         I8p7csES+xRVTNnJeT2O/MASvxPknqHejWpPiTc5DiZ4tfgKGLshizN4hPxA5ycZg/q2
+         8pD38ASHIzizIiNoXwkj3rL+glY0onwQyyaX9iPoua7Ckrm583yjCnGriMPX4mrzVN3Y
+         Om2w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798377081; x=1798981881; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=12jJFXIR7dJxhUrHasrSyTXHEjgw639hZfLQOZoqENQ=;
+        b=D/lqq8QTHUv15cIM7SEWFQyHdB6VXCFxuOOnscapAtBCeTm7PcnOspgKeSJivOeZBr
+         2bunWF+LClNwa+bkYTkTxIDjEdHHj6hp+/Ir7cnfT251/BCg2sDZfxkPnIoY8jTxsFfc
+         +98iHgUkSU6RsKc6YlIXCyMHP/teO2qrvxZpYAFUWYUnntqKq68R9BDxT7rPnISrdC9e
+         HDOPo9YFkjQLd3jLZxGqFPqAAzMef6avW3XKaxoYg5rk7XCRHS5VwbEg0VoVtuHa/10V
+         iXHHXiI9HK/r4BWjiVwys3IOmxwzsShIUHmkBEjFWo8FXzlUAwsf/UbBmRzW9mJn9Fyk
+         JNBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798377081; x=1798981881;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=12jJFXIR7dJxhUrHasrSyTXHEjgw639hZfLQOZoqENQ=;
+        b=lBaA0yP73zhBgF5Dd6cK+5+ivJoF7nycNfEPS8PllPnUPAPZmydXIW2h1kyfFcbneS
+         cUkelqyeDTxLxoopaxPTi5Jpndp0hHPpYJleBa8Vrq3TJ1zVdGcEHlEUguDWFlXgENZs
+         di8rSqOcmBi3DG9fxRjl7mwfPWyr9SC51pPQAesOOeEP4FJlzwMx90qQX4Ww89LmpsF1
+         SjDE3wWBxHdPi2S5XmTgviUy+/5O0bv9TCbWlo99iAxzgReVxFUv0CVIGzAUII0w/Uru
+         TzTksd6B0hWEO3TumvbEEzoPXDvlRmlEfnasqRWRjGm5tWjXAWWtAZxUgU1QxvMJaBdy
+         dmfg==
+X-Gm-Message-State: AB4q+uFeO2G3KxJZ+xzTZYYr6/myBelDe2+eGVNcYWXU8EHGXea0ejBb
+	mwEFFWzpyP0cYrOPrOLnMYx/6yxKWujFUMfqpKf9xaeg3VkEscdzDfrScOyA9igcz6Oz8lRuRbZ
+	GKHRSPbmnq6YPfbTew8AdLV0a4yIJpCSMZ+Sg11w=
+X-Gm-Gg: AZFdTZd2NdpwWH4Q8Xhnj6WRGzcwWc/uoHoc3n402MTNwsymmcx28zw/P6ViEC3KYJ1
+	XzOqlSd2aN8q2BCi3n9/ZsVGMRsaldOr9caf1Yj+OXhUQGx9MlUK2vbomLL2eShtdBwOWJXTSNg
+	I5p2tuzm/O2ZyqVd7Vi4elchQrK+RHDDG3BvnDVoglbGP1bxy82QwGvzFMXq4wipMyUsqR6P6o8
+	iX5pXov60VYCdNkI/8MxmdW8pJLlTWPVmcN8jvLjulxhAGozjGviRK2tYQwCNhyucsasPYjb/tE
+	iOMzYl1iIs0XeXFSL95HwONdKnO7h1EM5kayk8p5PtBeUx9Ypjv7Uwowtqas+keSUk0cR8KCB9q
+	JkH0ICjnVzdxcKtvmGJKXACg43dNvwLCrZ4iHQqOq2Q+CO3BxHrkIwZnHJWZ5it8j9Q21Kd49U+
+	TtsrfQKAHJCIZ/CHQ0oKGbH1jXPIZHGDKRj93WQIrHBb0Kt3KTihrUkiO1iqFq
+X-Received: by 2002:a05:6214:3215:b0:924:6951:1013 with SMTP id
+ 6a1803df08f44-9249fc8309bmr302642116d6.26.1798377080795; Sun, 27 Dec 2026
+ 05:11:20 -0800 (PST)
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -59,72 +103,31 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 12:42:10 +0000
+References: <20261227123318.615-1-hacenbm144@gmail.com> <sashiko-outbox-289579@kernel.org>
+In-Reply-To: <sashiko-outbox-289579@kernel.org>
+From: hacen BM <hacenbm144@gmail.com>
+Date: Sun, 27 Dec 2026 13:11:09 +0000
+X-Gm-Features: Aa3M54q2tsp-NaGn5eRzVpi5AZruJTiZPNIW-yh-r5o2pojj3RURR7E-7JuVc64
+Message-ID: <CACxOQYTS8sSxBqx9MaQpEsMGoDapH9e5FSVYUrW550o+KLBWFg@mail.gmail.com>
+Subject: Re: [PATCH] tty: serial: samsung: Allow baud rates up to 4 Mbaud
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-serial@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] tty: serial: samsung: div-by-zero/underflow in
-  s3c24xx_serial_getclk()
---
+On Sun, 27 Dec 2026, sashiko-bot@kernel.org wrote:
+> Can raising this global limit to 4 Mbaud trigger a division by zero and
+> an unsigned underflow in s3c24xx_serial_getclk()?
 
-commit ec34798dac700cc4eea4da78031d28d20fe03360
-Author: Mohammed Benachir <hacenbm144@gmail.com>
+Yes, I agree. I ran the function with a 24 MHz clock: without divslot,
+3 Mbaud still works and 4 Mbaud divides by zero. With divslot the
+underflow is already there today for clocks below 48 MHz.
 
-tty: serial: samsung: Allow baud rates up to 4 Mbaud
+I will send a v2 with a first patch that skips clocks which are too slow
+for the requested rate, and the new limit after it.
 
-This commit raises the maximum baud rate passed to uart_get_baud_rate()
-in s3c24xx_serial_set_termios() from 3 Mbaud to 4 Mbaud.
+Please do not apply this version.
 
-> diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsun=
-g_tty.c
-> index 7ce8f2f993e21..285e2b9665ebd 100644
-> --- a/drivers/tty/serial/samsung_tty.c
-> +++ b/drivers/tty/serial/samsung_tty.c
-> @@ -1485,7 +1485,7 @@ static void s3c24xx_serial_set_termios(struct uart_=
-port *port,
->  	 * Ask the core to calculate the divisor for us.
->  	 */
-> =20
-> -	baud =3D uart_get_baud_rate(port, termios, old, 0, 3000000);
-> +	baud =3D uart_get_baud_rate(port, termios, old, 0, 4000000);
->  	quot =3D s3c24xx_serial_getclk(ourport, baud, &clk, &clk_sel);
->  	if (baud =3D=3D 38400 && (port->flags & UPF_SPD_MASK) =3D=3D UPF_SPD_CU=
-ST)
->  		quot =3D port->custom_divisor;
+The check and this reply were prepared with the help of an AI assistant
+(Claude).
 
-[Severity: High]
-Can raising this global limit to 4 Mbaud trigger a division by zero and
-an unsigned underflow in s3c24xx_serial_getclk()?
-
-drivers/tty/serial/samsung_tty.c:s3c24xx_serial_getclk() {
-    ...
-	if (ourport->info->has_divslot) {
-		unsigned long div =3D rate / req_baud;
-		...
-		quot =3D div / 16;
-		baud =3D rate / div;
-	} else {
-		quot =3D (rate + (8 * req_baud)) / (16 * req_baud);
-		baud =3D rate / (quot * 16);
-	}
-	quot--;
-    ...
-}
-
-Apple S5L UARTs (s5l_serial_drv_data, where has_divslot is false) share
-s3c24xx_serial_set_termios() and use a 24 MHz baud clock.  Requesting
-B4000000 via TCSETS from an unprivileged user with an open tty computes
-quot =3D=3D 0, dividing by zero in rate / (quot * 16).
-
-When division by zero does not trap (as on arm64), quot-- underflows to
-0xffffffff and gets written directly to S3C2410_UBRDIV.  On has_divslot
-variants clocked below 64 MHz, div =3D rate / req_baud falls below 16 and
-hits the same quot-- underflow to 0xffffffff.
-
-Deriving the uart_get_baud_rate() upper bound from the port's available
-baud clocks (max_rate / 16) and skipping candidates with div < 16 or
-quot =3D=3D 0 in s3c24xx_serial_getclk() would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227123318.615-=
-1-hacenbm144@gmail.com?part=3D1
+Mohammed
