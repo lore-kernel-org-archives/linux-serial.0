@@ -1,95 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798452562;
-	b=3YtzCHYOb91a+qMDE220fwHGWX2z3hvSHX4BSDcbzduzrirW0hqOUy6sCniRNmWRK2ST
-	 1LAcmoi5xMi2Tg01Qqr28yIhFSTtEWTmaK5qjGUXOaQ/vlFy7gRl5cVbIYc/V23ug8+pD
-	 K5EnsuAJa+6uzDcg5BHNXqU7/JN4awXENcCRUwDdgUBqKeH4XlrmB8j0BXxf06t7mPdk9
-	 CJdnNRvZpPAB7z/rEQ81ET7F/pnYSceN85fXuHWE9gXgZ535Kjnawrmdd+tkc48ojPNKd
-	 o0he0xQgFvTvydcykWGOrpVr9aBi67xq8fC035gpMTqYlAEJyCLLInPeogkM77InZrw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=FFlUliMltaLxrfXoSG2QtLUj6r4TsWvmT35Kz0X/f/c=;
-	b=IJj9IBH9SrkQNw5fcjd/s59cz6U3ZvZtjZPQpHHKJ2no4V5nI21F2yLou4NfgvLv2ooS
-	 2PizNaak7Mob01hSBppnKLb9dQH/0K+hxpR6B671oh7tqY9YvF+z69tA0aS3kEgvmcmrd
-	 KX3qy58LCkXgTvXz23XtLQfI0vdY9PgqKY+3Pg8gddJ5jDWV6q1kZXItuTFdtw41ivPj+
-	 B6TB7K9kOwYBmAjnOHE9ppmxff+Yz2/Q3p+SLIX4qlodZ872+bs2Ckz+FRi3OIMYc3FbT
-	 PpystjbM2NPhdb+DxXPLKewAyxPheaq1UE9916bcWRezg8aLn9bI5qyBMeYnh6e4hMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SmMt9aBv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798465735;
+	b=SjHbMW11nwLzdI1TOzrsqLRHP7L7hxXSvyEp7CWF05LSdYKgPMK8faLfkxw7RmLugUj5
+	 1MOucUOmwYLOWyK25sqIvUDeUQhPs1wuhzRyrvv/CeLX4ErEdEx6DIby0GiGDKv4VubmE
+	 LP2qPqPYEIfRlM6VoMBdj0Pow0K/cEhLhzqS5aY0HgVvUxY81qXaVfySqBWCgoJrFdJEc
+	 Dp7JfmBXBRz9T0nDs+0mImZIZVwM8o863IZtav6sTto4tQAn1MvySxRXjyunm+/JLyuUX
+	 p06wyYcG1CUfl2XHhWZc9+C+zeKG2B9BB+EyBFu4HzRgPOiApX4CMwH3kBot6Xig3uA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798465735;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=FaWH9m8hBQLkhHKj2F3XNgTrOsmZUZunaxKnAvK6IIo=;
+	b=tjWmVzUu5a0eHjAI9TzGF+5jsRPeS0R/nXOX4PqYYz+2UnVubfVsRpnXbdF+05xM9WC9
+	 3u/AlghCf0krb7F8PTLWMLiQT8ktEZWlFr866AkD8L7Jqn5v0MdoZhExVyTTcjueEC35j
+	 3YcSeGavJ9+VC9ZuAkFw8Rp7ibY6LfP8+lqwS1eSZK6fmAy7wqbQ73VS/nAJNK2FtFehQ
+	 /HIKpiQyaJ35Ur4XVgOWX8R6qi16k4fyRyv1Sr/KI9P///p/g0cYVJXbZIs7P01R+Bn3d
+	 m/6HIzpvMoT2Cs7QjGmnEnnyOXrCNLY75dipkA/dBfp2u0q0kRm/yAEQrvfwjHTcNXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXEzjSxL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55207606A31F
-	for <linux-serial@vger.kernel.org>; Mon, 28 Dec 2026 10:09:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55207606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E57CA606A682;
+	Mon, 28 Dec 2026 13:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SmMt9aBv
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-924a08243a5so34038016d6.1
-        for <linux-serial@vger.kernel.org>; Mon, 28 Dec 2026 02:09:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798452560; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XoNLuaqh5oWeABBLCnFzpJ71xmqGMNf/bn1/DJOqrc3yoXXBvqqp0esqRy/fIlT2ga
-         XKF1f5I9+8aj4ozdLP4j8cDgxBQgQ+tBl5fdaTPg+nVOikbZ3XLoIZbyp2Ml58Uhyndu
-         OA+gRjc5sLF/65z/KmOWyu4aiT5jGiIz5k4ZkTZfQ0abBLBWsT1V+RXI6LC+2tBnn+Sl
-         pcBCNO0pe5OAq2bIhNeAzFJP9MG5uu9aBPShoxosCiUUSaJIvBbQY9xQIYLw7/8pOZDb
-         H17igVD03lpLMQuTIZJS9/GZ/8McknhlCLJ+g+e6tIYbzSxfJepHVmPJuTVqUQ1wbO9W
-         jnAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=FFlUliMltaLxrfXoSG2QtLUj6r4TsWvmT35Kz0X/f/c=;
-        fh=3xwkVqf7pOGEVxIfFiioFsp8V5pHuGMuOEVeglcpJ3A=;
-        b=qmdrP1W+jzmvu2kIy7Drsn/MTAfz6UP4JDtXICKW4ZtPicX5NtHy6yFdPCoZWeV3Bz
-         XyFMzvvaNYOZsxXbPMzYwKlAy3bmLKmFNfjDdQ+cpaA9+Xhzb5r3hDicP7Cz1KpXgujM
-         yjZJmRIHpeaR/H1ZJM4vizZhJb2z0f6Xx5X2m/jG0uW5pJKVSP8/UZ1XkQfU7YnQ98hh
-         9xRykYmMgn3CF/7zEnH1UFff034XZx2J7e+E2g5ZMBB0yGj9TTJ4p1lxcFELyiR/Mhbr
-         HR7ihAI+VrXuX8zmr0ZN7GRUp+ZYIybaRbv9Xaqoeq3uGfUeWPp3EIehLbKVTbARSM0A
-         Muaw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798452560; x=1799057360; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=FFlUliMltaLxrfXoSG2QtLUj6r4TsWvmT35Kz0X/f/c=;
-        b=SmMt9aBvYojY3Hwxay4olWKrXFyneZlC5hKuWsVrHfHEWkzNREsSTz3+qYuYmtfa8L
-         RD8Dk5nv4/lo8dK69aB7iyXjcfpNXtmhgFLADncGsVK6BISdvT6CC38luNcar/RozWEE
-         fH4RuwGkxcT2DlvbR8dutxElSnnG2dCwEasByZOMe010FoNRDPW/NiFSa+0nGaeGzVl5
-         JJs+62mHnpUebYZZDBG1oUyEp3F8e5FX8NujjpD3tNNVI80ICyIiUnMXt02mxEbD4eMT
-         OiRLL8rkZfqdbyK7tptnHxmk0arch4QS7YfZoU+br3hy7TXjHhoAhqmfMCj7mAQvGOuH
-         pjYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798452560; x=1799057360;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FFlUliMltaLxrfXoSG2QtLUj6r4TsWvmT35Kz0X/f/c=;
-        b=ZWwIdcAv/NQ2zac4x2z/XF0n6J5VnINg6JSit29VZ3qzGIdBadupyQQPe4oT50bOKe
-         X11tWb7Ql+KbQbPlDTQKEZso50gAHhUTvmwdoMOsoIkbn+I+Cva8Ey9MMfxkw3ykSJ8y
-         R8gWzuS5S4axgqRHG/4IM+nalaoEfDWLA6AaHqSdC3EFDrMWvHSiIM38gCM8wVIEKYbe
-         uoqeQ/k/gtUjubcslVBdiN674hwja8wwrWn5EfewQBhRjfVfC+XAIc6W6pS3ZGYMzMj6
-         Y9Jv6qyonHkS6KadMgCNWtDnHub3so32OOtm6jHInQ1Qc3A8puvA1UnvsfENv2OxRF4d
-         YFjQ==
-X-Gm-Message-State: AB4q+uH+ZuDhe/f0yy1pQdhLVmAxnzFVPhgHIGdHiAu/H7q8SrFH7rT6
-	VuIVZ56n81r/+5Epg1jGj8LqTcTDkLh157QAHTTG5IuL2FyeHThQT0BVqve62qZhcfJjQ3reLsX
-	vofz5VB5KkLedZ1cHt9B0zaIIwzm4DIep5kLT
-X-Gm-Gg: AZFdTZfjXGoHppHJ7Gkr35AKqhtpVYALTEzO5kkzwM6NRE0/psaT8g70yzfUpK4upAW
-	NB9CDBbPGomukVrGF43fYVLD7N5cxcngWv/Tv/OKHlTTdNfuCF2eDZLvn+/xCRoFcAceEQWUIPR
-	wW3rGEJoKHWst7CGrn9+ismgN91keXrrDTNQu2mFYuTWVTbcT0EAHUl59gF/xK1RFAka7Gbie+w
-	tDDX0V5Bg+1Wp8wMbvkYM5jf2wmbirc4gv6BJ2whmC1/wBp4AJT84RrjJ5gDoYk9NFtvKq4PXY/
-	kmMeh0mzLPr+1IX14Z5HGJwADru7jtcNNgs8id5oVYKhm6a4O+aMJIqzQnnUsCuAwAAo00QFX3R
-	R3ae3PL6Y/ZKqjxhgjExNFDNdveifF2Q+3V4pIAYZ2EwH3LzSizOihiY=
-X-Received: by 2002:ad4:5d48:0:b0:924:41dd:1459 with SMTP id
- 6a1803df08f44-9249fe66181mr328368776d6.36.1798452560200; Mon, 28 Dec 2026
- 02:09:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXEzjSxL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC631F000DA;
+	Mon, 28 Dec 2026 13:48:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798465734;
+	bh=FaWH9m8hBQLkhHKj2F3XNgTrOsmZUZunaxKnAvK6IIo=;
+	h=Date:From:To:Cc:Subject;
+	b=uXEzjSxL3L4NSPVNzdU1lqr6BuSaUTu6V1ZioYMlqHIoVYKLuvh23lm1Oyxrq92oN
+	 qYPTJ0uIgJqnXbAOAsllhKpXKVrfaPHYuvCmMw9dEYdKox7wZri9msUUrUvId/OYM8
+	 ENlkEB7eD75KYBmeNz2UavfiguPhzb9ohrvFj1kY=
+Date: Mon, 28 Dec 2026 14:49:28 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Jiri Slaby <jslaby@suse.cz>, Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: [GIT PULL] TTY/Serial driver changes for 7.5-rc1
+Message-ID: <azJo6H6vYmw1nzN2@kroah.com>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -99,89 +53,588 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Andrew Kroll <xxxajk@gmail.com>
-Date: Mon, 28 Dec 2026 05:09:09 -0500
-X-Gm-Features: Aa3M54oYuIymsKWKbDgBDc9SSvkngjgC2v7KM-fTJesbanq9sTIulIeFW4x-lQ8
-Message-ID: <CAGhYp1CDCh9rWxgi_DkmykPtTB=R72_guSPwtvOHEdOjMdBPWg@mail.gmail.com>
-Subject: 27+ year old bug in serial drivers.
-To: linux-serial@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-It's been a long time since I did any back and forth with kernel devs
-(I'm an old guard dev...) but here's the problem.
-There's a bad assumption that has caused broken RS-232 usage on Linux
-for decades.
-It's been there since pretty much the beginnings of UART support in
-the kernel, caused by hard coding values instead of using such values
-as a MAX value.
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
-The 8250 driver sets tx_loadsz to the full FIFO size for each chip.
-On UARTs with FIFO but without AFE there's NO AUTOMATIC hardware flow control.
-That means the UART dumps 16, 32, 64, bytes of data into the TX FIFO
-and assumes the other end can take it.
-If the other side can't keep up, you "just" lose characters.
-No error, no retry, they're dropped, and the data is useless, so you
-"just" wasted time, your networking breaks, your screen is all
-garbage, users complain the communications program is buggy/junk, etc.
-Character pacing can't fix this either, and that's if the software you
-have has the option.
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
 
-This bites hard on any asymmetric link.
-Some examples:
-A UART with a big FIFO talking to a UART with a small one.
-A UART talking to a machine that has no RX FIFO at all.
-SLIP or PPP (Yes this is still a thing!) to a slower box and the above
-hardware limitation, good luck getting the SYN packet through!
+are available in the Git repository at:
 
-The basic rule for data transmission (especially serial) is:
-You don't assume the other end has buffering unless you have flow
-control of some kind telling you it's safe to send.
+  git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tags/tty-7.5-rc1
 
-The core problem is ALL the drivers assumes it is safe, and pukes the
-entire buffer.
-AFE was designed to fix this, without it, you simply do the correct
-thing manually.
+for you to fetch changes up to c8b3ebc879ac946457c9c316eec02c249f79c07d:
 
-I posted a patch about this in 2000, then later in 2006 against
-2.6.16.20. I also placed a copy of it back then on my personal site.
-It's still up here:
-http://dr.ea.ms/~oldfart/linux/patch-2.6.16.20-serial-ajk.diff
-The header comments hopefully explain the hardware reasoning pretty clearly.
-I've been carrying the fix locally on every kernel update since about
-2000, have tried for decades to explain and nobody seems to understand
-the need for fixing an obvious wire protocol violation. You fix it,
-because it's incorrect, and breaks the contract of data flow control
-that's been around since the 1960's at least.
+  serial: 8250_dw: configure RX trigger thresholds for Octeon (2026-12-17 20:27:36 +0100)
 
-As a Fun fact/taunt for me, the sysfs attribute already exists. You can read it:
+----------------------------------------------------------------
+TTY/Serial driver changes for 7.5-rc1
 
-    $ cat /sys/class/tty/ttyS0/xmit_fifo_size
-    16
+Here is the big set of tty and serial driver changes for 7.5-rc1.
+Included in here is:
+  - kiocb work on the tty layer by Jens to get rid of some old
+    O_NONBLOCK restrictions that we have had.  Included in here are
+    tests for one of the first major changes we have had to the tty
+    layer in years.  Seems to be holding up under testing so far.
+  - locking reworking in the tty core and many drivers by Jiri, driven
+    by the static analysis tools that are digging deeper into our
+    callpaths, always a good thing
+  - many tiny bugfixes found by Sashiko and flushed out by Lee Jones.
+  - James Hilliard's relentless use of LLM tools, while annoying and a
+    pain to dig out from the reviewer side, due to the many different
+    changes all floating around at once, produced some very good fixes
+    and cleanups for the 8250 drivers that are included here.  Hopefully
+    more will be coming from them in future kernels, and they learn to
+    make patch series simpler to apply :)
+  - Hugo's relentless work to fix up the crazy baud rate handling that
+    we still seem to have in the serial core and some drivers.
+    Hopefully one day all of this will finally be resolved, but given
+    the fact that people are still coming up with new UART designs, odds
+    are it will never actually end...
+  - Johan fixed up even more tty hangup bugs that we have always seemed
+    to have, but always had a hard time to reproduce.
+  - rust serdev bindings finally landed from Markus, after a zillion
+    different tries.  Even then it caused some merge conflicts that I'll
+    discuss below...
+  - lots and lots of other smaller sets of tty and serial driver updates
+    and fixes all over the drivers/tty/ and device tree directories.
 
-But because it is read only, it is useless. Someone built the read
-side and never built the write side.
-So the kernel will show you the default value it chose for you, but
-you can't change it to what it SHOULD be or want it to be.
+All of these have been in linux-next for a while, with some merge
+conflicts in a few places, that I'll respond in a followup message for
+how to handle.  After the merge conflicts are resolved, no runtime
+issues have been reported.
 
-What I'm asking for is just making that attribute writable, and
-possibly a kernel/module option to select safe defaults of 1 for the
-UARTS without AFE.
-Validate it's between 1 and the chip's fifo_size, done, should be easy.
-If you want to go further, default it to 1 for non-AFE chips since
-that's the safe assumption, and/or no kernel or module option?
-You guys decide, I'll take any solution for a real fix to not having
-to patch so my bits and bytes stop spilling on the floor without me
-having to patch for another decade or more. :-) Other OSes let you set
-this. Serial terminal software in the 80s let you set this. It's
-nothing new, someone simply forgot or didn't understand the
-implications.
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-If you want background on the hardware side, throw that 2006 patch at
-whatever LLM you're using for code review these days and ask it to
-analyze the patch
-The comments are written so that a model should find it easy to get a
-summary out of the diff. (yep a diff, I'm old LOL!)
+----------------------------------------------------------------
+Alexander Letuchiy (1):
+      dt-bindings: serial: mediatek,uart: Add compatible for MT6895
 
+Alexey Charkov (6):
+      serial: core: Add uart_console_port()
+      serial: core: Allocate a free line for UART_LINE_AUTO ports
+      serial: vt8500: Look up console ports with uart_console_port()
+      serial: vt8500: Drop the port index bitmap
+      serial: vt8500: Use devm_clk_get_enabled()
+      serial: vt8500: Handle uart_add_one_port() failure
 
--- 
-Visit my github for awesome Arduino code @ https://github.com/xxxajk
+AngeloGioacchino Del Regno (1):
+      dt-bindings: serial: mediatek,uart: Add compatible for MT8196
+
+Anubhav Gupta (1):
+      serial: 8250: always disable IRQ during UART_BUG_TXEN startup test
+
+Arina Kharlamova (6):
+      serial: owl: Disable the clock when uart_add_one_port() fails
+      serial: uartlite: Undo clock and runtime PM setup on probe failure
+      serial: uartlite: Disable the clock after the port is removed
+      serial: pic32_uart: do not free an IRQ that failed to be requested
+      serial: pic32_uart: do not disable the clock in remove
+      serial: pic32_uart: unmap the registers in release_port
+
+Arnd Bergmann (2):
+      serial: 8250: remove hub6 multiport support
+      serial: 8250: remove obsolete PORT_RSA support
+
+Au Dang (2):
+      serial: sh-sci: Skip TDxE clear when hardware clears it automatically
+      serial: sh-sci: Toggle TE when restoring SCSCR in console write on SCI
+
+Austin Schlegel (3):
+      serial: tegra: fix RX DMA descriptor use-after-free
+      serial: tegra: fix TX DMA descriptor use-after-free
+      serial: tegra: ignore stale DMA completion callbacks
+
+Biju Das (2):
+      serial: sh-sci: Drop TE disable at end of transmission on SCI
+      serial: sh-sci: Keep TX enabled on TEI while data is pending
+
+Binbin Zhou (2):
+      dt-bindings: serial: 8250: Document Loongson-2K3000 UART compatible
+      serial: 8250_loongson: Add Loongson-2K3000 UART support
+
+Birk Skyum (1):
+      serial: qcom-geni: Set the serial engine up again after hibernation
+
+Bramuel Barack (8):
+      serial: 8250_pci1xxxx: remove unused linux/circ_buf.h include
+      serial: ip22zilog: remove unused linux/circ_buf.h include
+      serial: pxa: remove unused linux/circ_buf.h include
+      serial: sdio_uart: remove unused linux/circ_buf.h include
+      serial: sunhv: remove unused linux/circ_buf.h include
+      serial: sunsab: remove unused linux/circ_buf.h include
+      serial: sunsu: remove unused linux/circ_buf.h include
+      serial: sunzilog: remove unused linux/circ_buf.h include
+
+Bramwel Barack (1):
+      tty: serial: mvebu-uart: use device_get_match_data()
+
+Breno Leitao (1):
+      serial: amba-pl011: touch the watchdogs in write_atomic()
+
+Changyul Lee (1):
+      serial: mps2-uart: Remove the ports_idr entry when probe fails
+
+Charlie Jenkins (1):
+      tty: serial: samsung: Use clk_is_match() in set_termios()
+
+Cheng Yongkang (1):
+      tty: n_hdlc: fix duplicated prefix on partial writes
+
+Christian Brauner (1):
+      tty: don't spin in set_termios() when a signal is pending
+
+ChunAn Wu (3):
+      serdev: handle devices without an ACPI or device tree node
+      platform/x86: dell-uart-backlight: Bind through normal serdev matching
+      platform/x86: lenovo-yoga-tab2-pro-1380-fastcharger: Bind through normal serdev matching
+
+Cunhao Lu (1):
+      dt-bindings: serial: snps-dw-apb-uart: Add RK3572
+
+Daan De Meyer (2):
+      tty: n_tty: don't fail IOCB_NOWAIT writes on signals
+      selftests/tty: test that io_uring doesn't sleep on a pty
+
+Dan Carpenter (1):
+      serial: amba-pl011: Fix divide by zero in pl011_console_get_options()
+
+Daniel Palmer (2):
+      dt-bindings: serial: snps-dw-apb-uart: Add MStar MSC313
+      serial: 8250_dw: Add MStar MSC313 quirk
+
+Danish Khateeb (1):
+      selftests/tty: tiocsti: expect the privileged parent to succeed
+
+Diogo Ivo (4):
+      serial: rsci: Enable transmit end interrupt in rsci_stop_tx()
+      serial: sh-sci: Do not kick TX from sci_er_interrupt() on RSCI
+      serial: rsci: Simplify rsci_transmit_chars()
+      serial: rsci: Clear TDRE once per TX FIFO refill
+
+Dmitry Baryshkov (2):
+      serial: qcom-geni: Select the sleep state before requesting the wakeup IRQ
+      pinctrl: qcom: Warn if requesting an IRQ remuxes the pin
+
+Emanuele Ghidoli (1):
+      serial: qcom-geni: allow the console on any serial alias
+
+FUJITA Tomonori (1):
+      rust: serdev: use Delta<Jiffy> for timeouts
+
+Frank Li (4):
+      tty: serial: amba-pl011: use dmaengine accessor API functions
+      tty: serial: pch_uart: replace chan->device->dev with dmaengine_get_provider_device()
+      tty: serial: 8250: replace chan->device->dev with dmaengine_get_provider_device()
+      tty: serial: use dmaengine_desc_set_callback()
+
+Geert Uytterhoeven (1):
+      coccinelle: of_table: Update Keywords for SPI device ID tables
+
+Greg Kroah-Hartman (2):
+      Merge tag 'kbuild-mod-devicetable-deprecation-cont-7.5' of ssh://gitolite.kernel.org/pub/scm/linux/kernel/git/kbuild/linux into tty-next
+      Merge tag 'v7.4-rc7' into tty-next
+
+Hugo Villeneuve (7):
+      serial: icom: fix off-by-one in baud rate table lookup
+      serial: core: fix division by zero if old termios is present but has invalid rate
+      serial: core: clip out-of-range baud rate to min/max, not min+1/max-1
+      serial: core: always return in-range baud rate even in case of failure
+      serial: core: avoid redundant baud assignment without any UPF_SPD_* flags
+      serial: core: refactor uart_get_baud_rate() for readability
+      serial: max310x: simplify clock management with devm_clk_get_optional_enabled()
+
+Hyunjung Ko (1):
+      serial: pic32_uart: don't enable clock with interrupts disabled
+
+Ian Rogers (2):
+      pps: clients: ldisc: Fix uninitialized info.echo in pps_tty_open()
+      tty: sysrq: Fix missing SYSRQ_ENABLE_DUMP mask on 'q' and 'd' keys
+
+James Hilliard (27):
+      serial: 8250_dw: preserve BUSY-safe fractional divisor programming
+      serial: 8250: stop at the first unused RX trigger entry
+      serial: 8250_dw: allow port setup to report errors
+      serial: 8250_mxpcie: bound the RX trigger by the hardware FIFO size
+      serial: 8250: clear divisor callbacks when removing a port
+      serial: 8250: replace both divisor callbacks on registration
+      serial: 8250: clear RX trigger callbacks when removing a port
+      serial: 8250: replace both RX trigger callbacks on registration
+      serial: 8250_mid: lock RX DMA timeout flushing
+      serial: 8250: account for partial receive DMA delivery to TTY
+      serial: 8250: check DMA channel configuration errors
+      serial: 8250: calculate TX length before preparing DMA flow control
+      serial: 8250: limit peripheral-controlled TX DMA to one block
+      serial: 8250_omap: let serial core shut down the port on removal
+      serial: 8250: ignore stale RS-485 timer expiries
+      serial: 8250_dw: select port setup through platform data
+      serial: 8250: widen RX trigger byte counts to 16 bits
+      serial: 8250: share the RX trigger conversion helper
+      serial: 8250: expose RX trigger controls for custom callbacks
+      serial: 8250_dw: derive RX trigger thresholds from the FIFO depth
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner H616
+      serial: 8250_dw: configure the Allwinner H616 UART
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner A523
+      serial: 8250_dw: discover Allwinner A523 FIFO depths through FCC
+      dt-bindings: serial: snps-dw-apb-uart: add Allwinner D1
+      serial: 8250_dw: configure the Allwinner D1 UARTs
+      serial: 8250_dw: configure RX trigger thresholds for Octeon
+
+James Lee (1):
+      tty: Correct tty_operations @remove description
+
+Jens Axboe (4):
+      tty: pass the kiocb to the line discipline read and write ops
+      tty: turn the line discipline read op into a read_iter
+      tty: honor IOCB_NOWAIT like O_NONBLOCK on read and write
+      tty: set FMODE_NOWAIT on tty files
+
+Jiayi Zhang (3):
+      vt: drop console_lock before calling __do_SAK() in vc_SAK()
+      vt: keyboard: take a tty reference in fn_hold()
+      vt: let the console port hold a reference to its tty
+
+Jiri Slaby (SUSE) (31):
+      tty: amiserial: do not start up a hung up port in set_serial_info()
+      tty: speakup: release the tty if opening it fails
+      tty: tty_mutex: drop unneeded includes
+      tty: speakup: do not call tty_ldisc_flush() in spk_ttyio_release()
+      tty: amiserial: eliminate tty_lock()
+      tty: introduce and use tty_close()
+      tty: vt_ioctl: use list_for_each_entry()
+      tty: introduce and use tty_kopen_finish()
+      tty: rename tty_lock() & co. to tty_lock_ref() & co.
+      tty: introduce tty_lock() & co. without a reference, add a guard
+      tty: use tty_lock() where no reference is needed
+      tty: make tty_lock_ref() & co. private, drop tty_lock_interruptible_ref()
+      tty: introduce tty_current guard
+      tty: serdev: use guard()s in ttyport_open()
+      apparmor: use guard()s in revalidate_tty()
+      selinux: use guard()s in flush_unauthorized_files()
+      tty: audit: use guard()s
+      tty: hvc: use guard()s
+      tty: tty_buffer: use guard()s
+      tty: tty_io: use guard()s
+      tty: tty_io: use guard() in tty_kopen()
+      tty: tty_io: simplify __tty_fasync()
+      tty: tty_jobctrl: use guard()s
+      tty: tty_ldisc: use guard()s
+      tty: vt_ioctl: use guard()s
+      serial: 8250: use guard()s in do_serial8250_{get,set}_rxtrig()
+      serial: 8250_pci1xxxx: use guard()s
+      serial: kgdboc: use guard()s
+      serial: lantiq: use guard()s
+      serial: txx9: use guard()s
+      s390/fs3270: Use guard()s
+
+Joas Antonio dos Santos (1):
+      serial: 8250: fix use-after-free of IRQ action name on port removal
+
+Johan Hovold (4):
+      tty: n_hdlc: fix missing write() hangup check
+      tty: n_hdlc: fix read() hangup race
+      tty: n_hdlc: fix read() hangup check
+      serial: core: fix use-after-free after driver module unload
+
+Josef Bacik (1):
+      serial: 8250: don't report a wakeup to a closed tty
+
+Joshua Crofts (5):
+      serial: 8250_omap: remove redunant pm_runtime_dont_use_autosuspend() calls
+      serial: fsl_lpuart: remove redundant pm_runtime_dont_use_autosuspend() calls
+      serial: xilinx_uartps: remove redundant pm_runtime_dont_use_autosuspend() calls
+      serial: port: remove redundant pm_runtime_dont_use_autosuspend() calls
+      serial: uartlite: remove redundant pm_runtime_dont_use_autosuspend() calls
+
+Joshua Rogers (1):
+      serial: 8250: pericom: validate port offset against BAR length
+
+Kohei Otsuka (2):
+      dt-bindings: serial: 8250: add Microchip Core16550
+      serial: 8250_of: add Microchip Core16550
+
+Kryštof Černý (1):
+      dt-bindings: serial: Move rs485.yaml reference to serial.yaml
+
+Lee Jones (10):
+      serial: ma35d1: Validate serial alias index in ma35d1serial_probe()
+      serial: ma35d1: Set and validate uartclk for port 0 in probe
+      serial: ma35d1: Hold port lock across IRQ handler and fix sysrq
+      serial: ma35d1: Remove __init from ma35d1serial_console_setup()
+      serial: 8250: Clear uart->gpios on unregister and registration failure
+      serial: arc_uart: Implement remove callback and clear membase on failure
+      serial: arc_uart: Avoid storing ERR_PTR in port->membase
+      serial: 8250: Hold hash_mutex across serial_link_irq_chain()
+      serial: fsl_lpuart: Serialise lpuart_ports[] lifetime across probe and remove
+      serial: 8250: Annotate hash_mutex helpers with __must_hold()
+
+Long Zhao (2):
+      dt-bindings: serial: snps-dw-apb-uart: add ambarella,cv75-uart
+      serial: 8250_dw: add Ambarella CV75 quirks
+
+Louis-Alexis Eyraud (1):
+      dt-bindings: serial: mediatek,uart: Add compatible for MT8189 SoC
+
+Markus Probst (4):
+      tty: serdev: Add mutex lock
+      tty: serdev: Export functions to pause receive_buf callback calls
+      rust: serdev: Replace `active` mutex with receive pause
+      rust: serdev: Simplify callbacks
+
+Michael Glembotzki (1):
+      serial: imx: disable TX interrupts when already stopped
+
+Michael McAllister (1):
+      serial: qcom-geni: Set UPSTAT_AUTOCTS for hardware flow control
+
+Nicolai Buchwitz (3):
+      serial: amba-pl011: end an RS485 transmission when TX is flushed
+      serial: amba-pl011: finish a transmission still running when RS485 is enabled
+      serial: amba-pl011: keep RS485 transmission running on reconfiguration
+
+Nicolas Pitre (3):
+      vt: don't make VS16 widening depend on earlier screen contents
+      vt: add DEC private mode 2027 to control VS16 widening
+      vt: add DECRQM support to report mode states
+
+Nicolas Schier (1):
+      Move struct cpu_feature to a <linux/device-id/cpu_feature.h>
+
+Olivier Louvignes (1):
+      dt-bindings: serial: ingenic: Add the X1600
+
+Otavio Salvador (1):
+      serial: imx: keep the CPU out of deep idle while an RS485 port is open
+
+Patrick Fischer (2):
+      serial: tegra: Fix overflow in tegra_get_tolerance_rate()
+      serial: tegra: Fix overflow in tegra_check_rate_in_range()
+
+Pengpeng Hou (2):
+      serial: pch_uart: allow DMA channel lookup with modular PCH DMA
+      hvc_vio: fix CONFIG_HVC_OLD_HVSI ifdef guards
+
+Phil Rosenthal (1):
+      serial: core: Shut down a suspended port on removal
+
+Rob Herring (Arm) (1):
+      dt-bindings: serial: 8250: Allow unconnected interrupts
+
+Rosen Penev (1):
+      serial: arc_uart: Use platform IRQ helper
+
+Rui Cao (1):
+      dt-bindings: serial: mediatek,uart: Add MT6833
+
+Rui Wang (1):
+      serial: 8250_dw: Handle fractional divisor rounding carry
+
+Samarth Narang (1):
+      tty: serial: samsung: use dmaengine_terminate_sync() in release_dma
+
+Sasha Levin (2):
+      s390/pkey: Include <linux/device-id/ap.h> for struct ap_device_id
+      Fix build failure after merge of the tty tree
+
+Sebastian Alba (2):
+      serial: sifive: fix NULL pointer dereference in probe IRQ window
+      serial: sifive: avoid division by zero in the clock notifier
+
+Sherry Sun (5):
+      tty: serial: fsl_lpuart: fix the RTSWATER field mask
+      tty: serial: lpuart: deassert RTS while reconfiguring in set_termios()
+      tty: serial: lpuart: disable hardware flow control in lpuart32_startup()
+      tty: serial: core: fix synchronous external abort in uart_tiocmget() for runtime-suspended ports
+      tty: serial: lpuart: Add port lock for registers read in lpuart32_set_termios()
+
+Shubhrajyoti Datta (1):
+      serial: xilinx_uartps: fix runtime PM race during probe
+
+Tapio Reijonen (3):
+      serial: max310x: do not advance the TX fifo past a flush
+      serial: max310x: re-check the TX queue before the after-send hold
+      serial: max310x: release RTS when a flush leaves nothing to send
+
+Thorsten Blum (1):
+      tty: use isdigit() in tty_find_polling_driver()
+
+Uwe Kleine-König (3):
+      serial: sc16is7xx: Drop usage of <linux/mod_devicetable.h>
+      serial: sc16is7xx: Drop unneeded __maybe_unused
+      serial: Drop __maybe_unused for device_id array
+
+Uwe Kleine-König (The Capable Hub) (2):
+      devicetable-offsets: Include the needed device-id headers instead of the catch-all
+      file2alias: Include the needed device-id headers instead of the catch-all
+
+Xiangwu Lai (1):
+      serial: sc16is7xx: Fix clock leak on invalid clock frequency
+
+Yadu M G (1):
+      dt-bindings: serial: Add compatible for Qualcomm Seca SA8787P SoC
+
+Yige Jiang (1):
+      tty: serial: fsl_lpuart: avoid releasing DMA channels twice
+
+Zhan Xusheng (1):
+      tty: sysrq: clear the old reset sequence when reset_seq changes
+
+Zhenwen Liang (1):
+      serial: core: take the port lock when setting DTR in uart_set_options()
+
+liutong (1):
+      serial: earlycon: bail out on zero progress in SBI DBCN write
+
+ Documentation/admin-guide/kernel-parameters.txt    |  10 +
+ Documentation/devicetree/bindings/serial/8250.yaml |   3 +-
+ .../devicetree/bindings/serial/8250_omap.yaml      |   1 -
+ .../bindings/serial/atmel,at91-usart.yaml          |   1 -
+ .../devicetree/bindings/serial/cdns,uart.yaml      |   1 -
+ .../devicetree/bindings/serial/fsl-imx-uart.yaml   |   1 -
+ .../devicetree/bindings/serial/fsl-lpuart.yaml     |   1 -
+ .../devicetree/bindings/serial/ingenic,uart.yaml   |   3 +
+ .../devicetree/bindings/serial/maxim,max310x.yaml  |   2 -
+ .../devicetree/bindings/serial/mediatek,uart.yaml  |   4 +
+ .../devicetree/bindings/serial/nxp,sc16is7xx.yaml  |   1 -
+ .../bindings/serial/qcom,sa8255p-geni-uart.yaml    |   8 +-
+ .../devicetree/bindings/serial/serial.yaml         |   2 +
+ .../bindings/serial/snps-dw-apb-uart.yaml          |   7 +-
+ .../devicetree/bindings/serial/st,stm32-uart.yaml  |   1 -
+ MAINTAINERS                                        |   1 +
+ arch/loongarch/kvm/main.c                          |   2 +-
+ drivers/accessibility/speakup/spk_ttyio.c          |  25 +-
+ drivers/bluetooth/hci_ldisc.c                      |   7 +-
+ drivers/input/serio/serport.c                      |  10 +-
+ drivers/net/ppp/ppp_async.c                        |   6 +-
+ drivers/net/ppp/ppp_synctty.c                      |   5 +-
+ drivers/pinctrl/qcom/pinctrl-msm.c                 |  63 +++-
+ drivers/platform/x86/dell/dell-uart-backlight.c    |  18 +-
+ .../x86/lenovo/yoga-tab2-pro-1380-fastcharger.c    |  25 +-
+ drivers/platform/x86/x86-android-tablets/core.c    |   2 +-
+ drivers/power/sequencing/pwrseq-pcie-m2.c          |   2 +-
+ drivers/pps/clients/pps-ldisc.c                    |  12 +-
+ drivers/s390/char/fs3270.c                         |  60 ++--
+ drivers/s390/crypto/pkey_cca.c                     |   1 +
+ drivers/s390/crypto/pkey_ep11.c                    |   1 +
+ drivers/tty/amiserial.c                            | 103 +++---
+ drivers/tty/hvc/hvc_console.c                      | 188 +++++------
+ drivers/tty/hvc/hvc_vio.c                          |   4 +-
+ drivers/tty/n_gsm.c                                |  15 +-
+ drivers/tty/n_hdlc.c                               |  85 +++--
+ drivers/tty/n_null.c                               |   6 +-
+ drivers/tty/n_tty.c                                | 258 +++++++++------
+ drivers/tty/pty.c                                  |   5 +-
+ drivers/tty/serdev/core.c                          | 118 ++++++-
+ drivers/tty/serdev/serdev-ttyport.c                |  96 ++++--
+ drivers/tty/serial/8250/8250.h                     |  36 +--
+ drivers/tty/serial/8250/8250_core.c                |  48 +--
+ drivers/tty/serial/8250/8250_dma.c                 |  33 +-
+ drivers/tty/serial/8250/8250_dw.c                  | 204 ++++++++++--
+ drivers/tty/serial/8250/8250_dwlib.c               | 158 +++++++++-
+ drivers/tty/serial/8250/8250_dwlib.h               |   6 +-
+ drivers/tty/serial/8250/8250_hub6.c                |  60 ----
+ drivers/tty/serial/8250/8250_loongson.c            |   7 +
+ drivers/tty/serial/8250/8250_lpss.c                |   6 +-
+ drivers/tty/serial/8250/8250_mid.c                 |   8 +-
+ drivers/tty/serial/8250/8250_mtk.c                 |   3 +-
+ drivers/tty/serial/8250/8250_mxpcie.c              |   5 +-
+ drivers/tty/serial/8250/8250_of.c                  |  12 +
+ drivers/tty/serial/8250/8250_omap.c                |  13 +-
+ drivers/tty/serial/8250/8250_pci1xxxx.c            |  27 +-
+ drivers/tty/serial/8250/8250_pericom.c             |   3 +
+ drivers/tty/serial/8250/8250_platform.c            |  15 +-
+ drivers/tty/serial/8250/8250_port.c                | 144 ++++-----
+ drivers/tty/serial/8250/8250_rsa.c                 | 209 -------------
+ drivers/tty/serial/8250/8250_tegra.c               |   2 +-
+ drivers/tty/serial/8250/Kconfig                    |  26 +-
+ drivers/tty/serial/8250/Makefile                   |   2 -
+ drivers/tty/serial/Kconfig                         |   4 +-
+ drivers/tty/serial/amba-pl011.c                    |  97 +++++-
+ drivers/tty/serial/arc_uart.c                      |  36 ++-
+ drivers/tty/serial/atmel_serial.c                  |   8 +-
+ drivers/tty/serial/clps711x.c                      |   2 +-
+ drivers/tty/serial/earlycon-riscv-sbi.c            |   2 +-
+ drivers/tty/serial/fsl_lpuart.c                    | 112 ++++---
+ drivers/tty/serial/icom.c                          |   2 +-
+ drivers/tty/serial/imx.c                           |  45 ++-
+ drivers/tty/serial/ip22zilog.c                     |   1 -
+ drivers/tty/serial/kgdboc.c                        |  29 +-
+ drivers/tty/serial/lantiq.c                        | 132 ++++----
+ drivers/tty/serial/ma35d1_serial.c                 |  33 +-
+ drivers/tty/serial/max310x.c                       | 101 ++++--
+ drivers/tty/serial/mpc52xx_uart.c                  |   3 +-
+ drivers/tty/serial/mps2-uart.c                     |   8 +-
+ drivers/tty/serial/msm_serial.c                    |   6 +-
+ drivers/tty/serial/mvebu-uart.c                    |  11 +-
+ drivers/tty/serial/mxs-auart.c                     |   6 +-
+ drivers/tty/serial/owl-uart.c                      |   4 +-
+ drivers/tty/serial/pch_uart.c                      |  12 +-
+ drivers/tty/serial/pic32_uart.c                    |  18 +-
+ drivers/tty/serial/pxa.c                           |   1 -
+ drivers/tty/serial/qcom_geni_serial.c              |  62 +++-
+ drivers/tty/serial/rsci.c                          |  37 +--
+ drivers/tty/serial/sa1100.c                        |   2 -
+ drivers/tty/serial/samsung_tty.c                   |  17 +-
+ drivers/tty/serial/sc16is7xx.c                     |  20 +-
+ drivers/tty/serial/sc16is7xx.h                     |   2 +-
+ drivers/tty/serial/sdio_uart.c                     |   1 -
+ drivers/tty/serial/serial-tegra.c                  |  71 ++++-
+ drivers/tty/serial/serial_core.c                   | 242 ++++++++++-----
+ drivers/tty/serial/serial_port.c                   |   1 -
+ drivers/tty/serial/serial_txx9.c                   |  45 +--
+ drivers/tty/serial/sh-sci-common.h                 |   4 +
+ drivers/tty/serial/sh-sci.c                        |  84 +++--
+ drivers/tty/serial/sifive.c                        |  32 +-
+ drivers/tty/serial/sprd_serial.c                   |   3 +-
+ drivers/tty/serial/stm32-usart.c                   |   6 +-
+ drivers/tty/serial/sunhv.c                         |   1 -
+ drivers/tty/serial/sunsab.c                        |   1 -
+ drivers/tty/serial/sunsu.c                         | 102 ------
+ drivers/tty/serial/sunzilog.c                      |   1 -
+ drivers/tty/serial/uartlite.c                      |  14 +-
+ drivers/tty/serial/vt8500_serial.c                 |  89 ++----
+ drivers/tty/serial/xilinx_uartps.c                 |   8 +-
+ drivers/tty/sysrq.c                                |   7 +
+ drivers/tty/tty.h                                  |  26 ++
+ drivers/tty/tty_audit.c                            |   7 +-
+ drivers/tty/tty_buffer.c                           |  25 +-
+ drivers/tty/tty_io.c                               | 345 +++++++++++----------
+ drivers/tty/tty_ioctl.c                            |   5 +-
+ drivers/tty/tty_jobctrl.c                          | 183 +++++------
+ drivers/tty/tty_ldisc.c                            |  38 +--
+ drivers/tty/tty_mutex.c                            |  48 ++-
+ drivers/tty/vt/keyboard.c                          |  10 +-
+ drivers/tty/vt/vt.c                                | 121 +++++++-
+ drivers/tty/vt/vt_ioctl.c                          |  75 ++---
+ include/linux/console_struct.h                     |   1 +
+ include/linux/cpufeature.h                         |   3 +-
+ include/linux/device-id/cpu_feature.h              |  23 ++
+ include/linux/device-id/serdev.h                   |  19 ++
+ include/linux/mod_devicetable.h                    |  15 +-
+ include/linux/serdev.h                             |  19 +-
+ include/linux/serial_8250.h                        |   2 -
+ include/linux/serial_core.h                        |   9 +-
+ include/linux/tty.h                                |  35 ++-
+ include/linux/tty_driver.h                         |   2 +-
+ include/linux/tty_ldisc.h                          |  16 +-
+ include/uapi/linux/serial_reg.h                    |  51 ---
+ net/nfc/nci/uart.c                                 |   7 +-
+ rust/kernel/serdev.rs                              | 217 +++++--------
+ scripts/coccinelle/misc/of_table.cocci             |  16 +-
+ scripts/mod/devicetable-offsets.c                  |  64 +++-
+ scripts/mod/file2alias.c                           |  67 +++-
+ security/apparmor/file.c                           |  19 +-
+ security/selinux/hooks.c                           |  41 +--
+ tools/testing/selftests/tty/.gitignore             |   1 +
+ tools/testing/selftests/tty/Makefile               |   4 +-
+ tools/testing/selftests/tty/config                 |   1 +
+ tools/testing/selftests/tty/tty_io_uring_test.c    | 296 ++++++++++++++++++
+ tools/testing/selftests/tty/tty_tiocsti_test.c     |  17 +-
+ 145 files changed, 3226 insertions(+), 2318 deletions(-)
+ delete mode 100644 drivers/tty/serial/8250/8250_hub6.c
+ delete mode 100644 drivers/tty/serial/8250/8250_rsa.c
+ create mode 100644 include/linux/device-id/cpu_feature.h
+ create mode 100644 include/linux/device-id/serdev.h
+ create mode 100644 tools/testing/selftests/tty/tty_io_uring_test.c
