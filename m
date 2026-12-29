@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554120;
-	b=peVfzkArGPASt+4gn/gPpwejzPPqBDZh/5MP+SlK8yLHlwO2VKVcOFCivkow9V6EUmPe
-	 RY6MvLXa4fveE6detjX+VKkyda6f9U4YWX4eXkQTSqeyI8UxjHL1tJc/M+Yy9nJaQDT3n
-	 LUrVUahckY+NchLHESi0BgBPV0pIW3W7puJov+EZu8e+RYjCOVz3h3lTRIK4CIiciLhO3
-	 nZz3YTK4TNQ8mP38Q6DC1xINNf0An0TmCztleFZh4CeTa2zAgsihTdffQ8zo6G59jFh1N
-	 wwsldOB+MKn/j1SHg1VHCQYa98MyWV//o9yjQCk4IjLZMDQitk9KrjJjmhMrEeLKVvA==
+	t=1798554348;
+	b=Nv+REqxxxSLkg9ZVQRZ4xdedMYIECM81I9DUl7zZS9DNnvUReA4fnt8KVAWg1g3dxg6a
+	 QnAz9o+5oeRg/SQFqKgrvLUISbsuYmY4zHQcTUhRF4Yknn5xbnsa051IcWw3FizbPYshb
+	 icz8usOwW0qrlMS0YQ2TWXCRSQa229yHKlrt3PU2PqEbE3WWwcB/D9XHioLidWfbWj8Fv
+	 xIc9Z5uXf1cd4Q0ZGQhmoaIyVQXm2EOZ7Y+AWCs9+Tz2ZTRwE7s/O5YtgAXhN4bYA9WFf
+	 9eqWq8YgCucyWaQ0ZQcRDX7YTnp7qan3UEHyRaK45pAW5130d1rRvHFIizdPRe+L5wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554120;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=i4N204wVLSKH7AyXYQ3rCM36behqn6MQYFi/7u7sag8=;
-	b=YxTHALy60rCZWleauorgLVL0AZS2Mr4lmeEEyuH4lsI+lM/s2205fCrhD2YWuL3p8kUX
-	 Ri/0nq8cEz+s+9OwimVQTmYjbPtVp16ODRt+KQ6EmQZSOYPENC1UnWrq4DuNy//j8HGGn
-	 huT/ZIV393ErnMKlJO5yuKaIdNzJ6n/Ju6Sl6IWjavR1hagUc25rXpuMPKlhE/Xy7XPFz
-	 PUyW8+xXgE0LYgVs+eal53k05i6DCQoOZPHOk08OnvnX8KNN8JVF68L3SZEd9xOOYQW50
-	 oDgt+Z04S3VQUHJR8w3lWHClu+ko1YPbtnUq7fumjtWQU3pLgmcHsU4M51w8ZI+W7DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554348;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7az9RcKD8q7AGeoegoq6deJQCXuYAtfDcXodKsto6nw=;
+	b=AroHwaXyiw10jAo7qbJc0ptrZQEPuV1Q+tSJZt8c2b/YErYe7S7KVDI6pKFry1PJ+IoR
+	 58cDQuW7KEzT3FFLSv04FMK29V+djUcnJhVMJIP95MncO9cNRhZh1B45OdsKEa2iHwBaQ
+	 CMareG//C4JCkvxxnRhMOLKWAiGkLVTLig2rsxyLgldGaYjn0pD0uzhUxeT9aeVZ3U7m/
+	 xPxmMmpHlDaUTlI+kj23TR2Q0LUjRArnmxAjCNN8Fu5EwSauwC3NOzUn/agnLqEG0/flB
+	 xHkvjtrNPyFTf39+I2Jrirf4u0Wrh9Sj4degtkjuDknPZcF7CU5UecetkBXTipDISqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sCKJaLe9;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYGpXgt4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A720606A31F
-	for <linux-serial@vger.kernel.org>; Tue, 29 Dec 2026 14:22:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A720606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE1B4606A31F
+	for <linux-serial@vger.kernel.org>; Tue, 29 Dec 2026 14:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sCKJaLe9
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so43716965e9.2
-        for <linux-serial@vger.kernel.org>; Tue, 29 Dec 2026 06:22:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798554119; x=1799158919; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i4N204wVLSKH7AyXYQ3rCM36behqn6MQYFi/7u7sag8=;
-        b=sCKJaLe9poOFMS0YznguhgG4rslxMf/nOUJRH72HZpmizIE3PAbgC6yYXJ9pdlS4CG
-         RvQJk/tX67J7aVSKTSbX/8hR7SLM0RidRCuzDZB0Rzr81DemL6jNRaZlhJpLYjPB6Et2
-         hU+QNv7X3MNL81Jtx4XH211HVpiG7SR5459xP1v57mCSZGRMNqGZb1YMkId7EO6X8liC
-         tCLjULx9h6R378M2scy896EO70J9QOMYQkALWqyFGSvK8l4RkYz3UNGmMSvVPkISiMqU
-         cTNc3uKFFXBMEDd7KZBiGtjeWK+1tNu2qK3KtLL9+wf9eaSdAlsJO7Z0B425TDpN56Sy
-         bR6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798554119; x=1799158919;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i4N204wVLSKH7AyXYQ3rCM36behqn6MQYFi/7u7sag8=;
-        b=CoE+BBHr1fuJAnRgZFpvMfx2+YFfjrnc+jNWUo6+ChSP+1oNh9b6ZUgbmvnujbEWhW
-         6+DKWUWqUnh0rx3gdnGVoo4TTNhNcJK0VdQ87oY1wI4Bzenlq4Ihf5AdcjBYkcNFNAXc
-         Z8SF4iIPjGUUXYP1RYTQ1Z5EdyVaLqu6+VCzK+kG7PCzItWy63vykM/ZZipyqRZ4H9Zd
-         D5jcv9pYzgGzVkYiAuqu3p6y3VVrizhN1cRvQq9LfeYGBtzNyqBxSx793/0E9PnTeWC+
-         ZVcpI8nyVJ3egre8HiOcA/eLh//luywXaNG3ZTpqj16Hec/WQWUvrdEmhyWA+yYzldno
-         pDcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFs7flx760+W1uZRj5ToIbcSl2HCguf/IEEfJuTP1SMM+G9TS3RctMyorYbNtBqzi2szDWxsGcU2BtAQfY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9Fd8WV5zrBQRN0DiFty/05iyZFKOJjeC5K83mkwx5GLILa2NR
-	ZSwMpTe3pBbACRtHwOWcB1mEbroT2f7TDxbKxbkT2Eiprt9zSTst8KKi
-X-Gm-Gg: AZFdTZcsX3+823r3Wur9+cY2myYjPxQZeDY4t5hfvMKwpEqnXAZHUUlTFJ8y9q/U0t6
-	DJHzwvXApt/jBGKinR8JZjH+IBmDaUsTpvygxmsujEdX8QXjfJX5BtFz48I0FNx0CBfkFALLXvP
-	Ld9xfq3Hmb46iYuY8OPbh7H0S4qZu1FZWdi8fjJFKbIY5HiMmNa+4Y6tFJTLi3J6vW/WjcXt26W
-	nYsQbdRWtXXcLhU3xDLrtjzanjYLuokzqAxsOl954YHLwbj18+5p87XEOF1cWiSzv7v+/Mg2n32
-	IBPeDBz9XJxBhghyDAXX0d6VvZKRlCaLETpXDWIBOA+M5ERofce61DBm22IjVPFzTUY/CoDWQ4U
-	kH5d/tp2P9CfjkMefo/aK86KOPuI1OBFpsF0/cNABJQ8lZaTTXpMdkg9j+zsAPaIj3xiVYh5z5V
-	UM2MT572wPf8Ahcbi/OF1Uo2DHn6KR+TvxLwV8X20FvOVnjjZI69lM7uRLFCdE/Bw9q7wBAIGfu
-	YUjEooTQ38fx26fOqxcY4eQtgzpo0KGOFflZ/O3ZTWIHhoFcE4+GHh3YPwCHpTfXlgOLFfAs9PZ
-	AKIxBqnuIcIDZfY9Vk2WiVk9SLqQvxJpzLHUT9X7s84JO6DH0UUbRt536uiIaZMAPAMzasM9eTO
-	WB+WpYKCjADVOSWOAI1GvasR8AnDsP660fPmC0kUIFmiooBlnpuj+GvtI+w9GAGSn2+CFkV6YMW
-	PV7zcGijvm7klq+u5INv1e5rHVz3ZhAfZLHTA5
-X-Received: by 2002:a05:600c:8709:b0:4bd:cf90:1525 with SMTP id 5b1f17b1804b1-4bdcf9018eamr375336325e9.13.1798554118757;
-        Tue, 29 Dec 2026 06:21:58 -0800 (PST)
-Received: from MYL150-3871.blob.core.windows.net (57.11.28.93.rev.sfr.net. [93.28.11.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm40947614f8f.39.2026.12.29.06.21.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:21:57 -0800 (PST)
-From: Nicolas Thibert <nithibert@gmail.com>
-To: Michael Uray <code@uray.io>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Heiko Schocher <hs@denx.de>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
-Date: Tue, 29 Dec 2026 15:21:47 +0100
-Message-Id: <20261229142147.941313-1-nithibert@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261220212704.5dc4517e43a9@uray.io>
-References: <20261208152059.1280771-1-nithibert@gmail.com> <20261220212704.5dc4517e43a9@uray.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYGpXgt4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3730D1F000D9;
+	Tue, 29 Dec 2026 14:25:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798554348;
+	bh=7az9RcKD8q7AGeoegoq6deJQCXuYAtfDcXodKsto6nw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MYGpXgt4Usazi0VmG84BrH47OJGcKNV1CMDx7nDmDP+aUvlD79+aOtGv7d86HM8ij
+	 gE8QJ1Q5flVQ4Ax6GDfATjFBC4v08Od2EfFTWWuUG8E6dEwO4AvmzAlRuOWWDJvPsj
+	 F5WpqrDaHb+shaPlqcHMMt5ljRQtjH6GSaVyzhzgNeAjIWCrDsNkp1vRDEAEjhJkkf
+	 jFdsx1MHF0b8jzCON8N9HYakBujSprI06oCveL2A8AjJ1zCk8+aAx2GHqbjUY0y1RH
+	 Gd5jT9xZWE4UHpYdj9kdukD7whyBwL78J4QG0RrbCHOAgvofla4y+LMfyZS2hwa6iJ
+	 YEjkqPgKYgMVg==
+Message-ID: <sashiko-outbox-291640@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/2] serial: 8250: add serial8250_type_capabilities()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nicolas Thibert" <nithibert@gmail.com>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261229141946.941129-2-nithibert@gmail.com>
+References: <20261229141946.941129-1-nithibert@gmail.com>
+ <20261229141946.941129-2-nithibert@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -103,31 +60,60 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 14:25:47 +0000
 
-Hi Michael,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] serial: 8250: export serial8250_type_capabilities() in
+  SERIAL_8250 namespace
+--
 
-Thank you for testing v4 and for the detailed report.
+commit 436db172285e617e9b8c9edc9f2614cb6712dc50
+Author: Nicolas Thibert <nithibert@gmail.com>
 
-The Sashiko review is right: serial8250_rpm_get() reads up->capabilities
-without the port lock, so v4 must not change it on a live port. I have
-sent a v5 that sets UART_CAP_NOTEMT in the probe, before the port is
-registered, as in your variant. Instead of setting UART_CAP_FIFO for
-PORT_16550A only, it starts from the defaults of the port type through a
-new helper, serial8250_type_capabilities(), so other port types keep
-their defaults too. You are in Cc of v5 [1]. As the code changed, I did
-not carry your Tested-by: a test of v5 on your board would be very
-welcome.
+serial: 8250: add serial8250_type_capabilities()
 
-On the missed deadlines with a console on the UART: I could not
-reproduce them with the console on ttynull. With v5, 15000 requests out
-of 15000 at 9600 8N1 were answered within 180 ms, the longest write plus
-tcdrain() took 31 ms, and the direction GPIO was low after every
-transaction. Your 256 ms write plus tcdrain() looks like the request
-itself was held back before it left the UART, rather than a late release
-of the direction line.
+This commit adds serial8250_type_capabilities() to return the default
+capability flags for a given 8250 port type so drivers can build on them
+before registering a port.
 
-Thanks,
-Nicolas
+> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/825=
+0/8250_port.c
+> index 36b2b0a2c05cd..685ba93314226 100644
+> --- a/drivers/tty/serial/8250/8250_port.c
+> +++ b/drivers/tty/serial/8250/8250_port.c
+> @@ -3272,6 +3272,23 @@ void serial8250_set_defaults(struct uart_8250_port=
+ *up)
+>  }
+>  EXPORT_SYMBOL_GPL(serial8250_set_defaults);
+> =20
+> +/**
+> + * serial8250_type_capabilities - default capabilities of a port type
+> + * @type: port type (PORT_*)
+> + *
+> + * For drivers that add capabilities to a fixed type port before it is
+> + * registered: serial8250_set_defaults() keeps the capabilities set by t=
+he
+> + * driver and only applies these defaults when none are set.
+> + */
+> +unsigned int serial8250_type_capabilities(unsigned int type)
+> +{
+> +	if (type >=3D ARRAY_SIZE(uart_config))
+> +		return 0;
+> +
+> +	return uart_config[type].flags;
+> +}
+> +EXPORT_SYMBOL_GPL(serial8250_type_capabilities);
 
-[1] https://lore.kernel.org/r/20261229141946.941129-1-nithibert@gmail.com
+[Severity: Low]
+Should serial8250_type_capabilities() be exported with
+EXPORT_SYMBOL_NS_GPL() in the SERIAL_8250 namespace?
+
+Its declaration and the UART_CAP_* flags it returns are private to
+drivers/tty/serial/8250/8250.h.  Since commit 8324a54f604d ("serial: 8250:
+Add serial8250_handle_irq_locked()"), new internal 8250 exports use the
+SERIAL_8250 namespace, which 8250_of.c already imports.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229141946.9411=
+29-1-nithibert@gmail.com?part=3D1
