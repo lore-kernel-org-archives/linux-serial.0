@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.16.19.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798564983;
-	b=mNgpJwubQFHzhEf3mDsUyRebCZ90ijDOZ9+uz/H6YzCyePFQM4nA4Zr5NA5KGXFa7VKJ
-	 9yl6BSjw0LK70dWG2ByjDk3A03LkYfmQ2Fe9R3sLYA/m3aci06LRhdMsR+eVOTC5h2ATI
-	 YpE/3+JfkuAkvkhvqifuQZHdpoaPVUw5aufGgTCQl4ZlaPc1l6vYXV4Hb8JSiCs8g3NsJ
-	 8cmooSQTcUmfh02WrDgmOQo7vNngvVmVEPxFYVyu3Xt+lL3XdIAcFfyhGmyOTxLuvll4c
-	 CIBs7dxsH1sbCJ4hMYYddjoYxdTgEUWL1zF7IUgAGq79Bk6uppdDZFlCSIUT1mz/6pw==
+	t=1798567781;
+	b=U3G91FlErONPnfjdEAamwTnTjV6H7+a7osorY9z/IlToPmnUm3nVkRHrV7/aE/s79Gag
+	 SJvA5juS/WQtbG1PRVGIvcHDrujewbpWDrbv1A1uP/w5Ybflk//7dtI60ecQcCQ7xJc3p
+	 e3mRMkK7LmzifbXnls8kFdETWh8IpY1PB44g6mQOVt+5WwF/WhZFbu9/U99+kdpIQ3ND0
+	 brQOB+4SLan5u4paZVyVBzOczCQwHpzeUOdStG8bdtuWFQWeKIuY9SACzKkz/ynSetJuI
+	 27qAsMIP3x93gL6bXA1VFFOCIBTkXQ9t1ZmXyTHkEzmRlXp0Mj5WxuNVDrrQhtccp2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798564983;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=RuA/Fwu6gLKWUkzIF3VoeI84VRitKHpFFQU3heRe5Mc=;
-	b=rLrBan8IPXfomvWkeDIoP8BrRWSHBgKhPAl3JXl0VMyIcaiAKujcnzb3gogU01cejnRM
-	 f/oRiRNRjjzRMrXGsc1Z77Nn7dohvZy9dmJ+wNuWUwi5mGfGptwAt0kFzFTCNlvhnI0IW
-	 N9NC9Hlm9ZwPV8vp1vxYRvmQjnWFW+186uoXkkK9aHFrwMhhWOSwE7A0ppNX4JxwlkZ2Z
-	 hQSxHPYIyPALwFmJRL9t24AxdwW/z8FUrGrZleC3nkO5nEYv6Bxh3oSziE0IE9rjokvTu
-	 CS0NSLD0tN1IqTeM6jAt7kBuwBxfoEUV2rPqpAJmzAy+7g/OW6I2bppgeKg17gUOXWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567781;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:Content-Type:
+	 X-Last-TLS-Session-Version;
+	bh=K2g9sek4XkFROhSvvwFnYmS/scnOvcfq6/5F48Ue4IM=;
+	b=OGQCl+wZgGZZ++tmfp7dTck1rEpUlJjMpRiImSOwV3AIchuvF8Dh3RWVM5lFPSwS7buI
+	 TKIHXKBvpQM3kRlmQ5eqTepjPdZOxktY3RlRQN/zwymccq4MzUvoIGCGKVFaF8UYfQZ2h
+	 A3oHjJt8viy2J0tF2djYOtpdAjX/QU/sVJ6HPhHkQend6hKijBUxz0i2aWg6pHxCPOsEp
+	 RGqykPirQQiDO5JVGBADnFS7n0f938NmSUCVwcmov8wNblO9PsxwRCqUL/CtmgBH2Bm8G
+	 B+WWIwu4+KoQqY72iFBDm45HxtyR0j3Y3uEEATo+H541kALM0J7otHph7P84BHuyVDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjOu2mWC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=uray.io;
+	spf=pass smtp.mailfrom=uray.io;
+	dkim=pass header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b="XhgsFy/7";
+	arc=none smtp.remote-ip=81.16.19.15
+Received: from mail.uray.io (mail.uray.io [81.16.19.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12466606A31F;
-	Tue, 29 Dec 2026 17:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF5B606A683;
+	Tue, 29 Dec 2026 18:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF5B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uray.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uray.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjOu2mWC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3226C1F000D9;
-	Tue, 29 Dec 2026 17:23:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798564982;
-	bh=RuA/Fwu6gLKWUkzIF3VoeI84VRitKHpFFQU3heRe5Mc=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ZjOu2mWCKdsnmzqkAqcrROV6Js6RdJbWMnpTWBQdkiiHZZQKwjrE7B953gpFaxRSt
-	 pONoYP9a02nPBahuTdXBV6cg7vg2KD3eoPuwm4Yzy5/caXX7ClgG8n7yVD3fjnxIeL
-	 LgHTyoFCDksmBQFGfd/aYEN77TGXNgLLdWkFVfND4xEFwi9wAC/tjXdpDrOYUv3510
-	 JgtgvAdovVHoPAfdY4ypyNLxENaKVMt8qG8VG2mznWshU92LAfwo/hQJmO6Wyu2JnG
-	 9gt+o6UvCuf0yfsZK3EszPH5UCAKg9QkL0yXPJxyFFobuCSUdZnpFULL5Jt29QEXJr
-	 zWG8j524GzJYw==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8E0A8198003A;
-	Tue, 29 Dec 2026 12:23:00 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Tue, 29 Dec 2026 12:23:00 -0500
-X-ME-Sender: <xms:cewza48TxM3WbTN7RLDk9kR40QLJoGjN9A03HVYuzfKjk3GNxc8iiQ>
-    <xme:cewza7ihcaulF9XI1k6IeQvdTUnza9m1TlKj3I8Bba6A28yYGEoDLPcyfkEOQMJW8
-    VUghI_P2vl73TF74YNXhcM69Zq7bs4y8uVKEOYg2chUd8ZL2IXAEyda>
-X-ME-Proxy-Cause: dmFkZTFoPw7g/g6HV6domt/7qxIfW4sRk93MWphwH2h2KcJ1l5QPx9WQowy6dawvOX5GfQ
-    YbB5v6Z7O2USNWeUHtYC5rEmdU5hevBDh7uH+cr2ynfZ6kJkEBSlQVMXzKVz+wJmlTWGqU
-    CVnLumdlFfhjcblrmffsCB+X4yKBAbMheZB+X2XggCptDFi62Verzgq3xlTmBReqsslgft
-    osNztkpGZGyBheTrSu2nQuMZDq9yJ3IpHG7Fq9kj73igtsWaTn8hz+wDdtUwM4NO8WfSmp
-    iGlxnHVCbyy34JTz6RAkEesGcuvRWwOSElZfvHc9+jKzwtGXWBANQXnfxB7lHTFBLzXAqe
-    TFkEPsU8Ls7Cssw9f545su3Y0HGjGth123GNN+oDOiAWq2o9m36uEupINUjXOY+Vwzdk26
-    L+uxK5dbXxk9/Z2/yQAZqu5EsT/ipCs5Qu0Y6uS5S4L66j6JuglwIHEHBe5XoHNhlTNHim
-    HYCLuwIBndlebogavSMR7o8YZcOCAk+MWY3Hqiuw0W8NgFOedxWGbWm6bhc8qw3VU4D783
-    OFusNg0x8kM0vznIeGcQ7LFF686OJ1Lj2eqcZHGG+Cx6pyQf1zHiKPZuZLK9IvZlfhyYVT
-    TOy//0UrXVlIvmDJ3BjhH/S4E9z/5c5UYiNe3eozukM/kMHK/tgsolqltETw
-X-ME-Proxy: <xmx:dOwza7g0GzrZd33kcSwymEbbtlyqWnaIKcMKcyZyj5aJhiE1RtF3Lg>
-    <xmx:dOwzawPTBBss-9rc2Uonqdsnr7xd9Qm_w6_OGslfyjgMPqaxtIIKow>
-    <xmx:dOwza2pM4YCrx7Xq1f7YAQNdqhITbLikfP_NxkTOnOcVy8Sehbj5DQ>
-    <xmx:dOwzay5LxQoDhspKBz2K6qvBdJwopbevsxv1Qhvcb7jWrhuE4see8w>
-    <xmx:dOwza0iaQgFlf3a0N3Vy5ILC-S1rsUzuPm16o5WEpjqIr8T2pNveoPf3>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CEAA32F8005A; Tue, 29 Dec 2026 12:22:57 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b=XhgsFy/7
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1228EA21D3;
+	Tue, 29 Dec 2026 19:09:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uray.io; s=dkim;
+	t=1798567772; h=from:subject:date:message-id:to:cc:content-type:in-reply-to:
+	 references; bh=K2g9sek4XkFROhSvvwFnYmS/scnOvcfq6/5F48Ue4IM=;
+	b=XhgsFy/79BuUHiyqMvAMqxnjn4ystGhoDYNfGGqq+1WBX3wA0CVmlyYxliP+Vp7crWi+2I
+	yPSXctX/9+v+odSm5Z4Zz4IquwOJi8CfgjOjVIXJuV3FEDzZIujysOmSpiACOsUdbu5Pcz
+	ewwqFUN2RvRZyPqxVK0LOtbQ/Y9xGOG/qOALbB6HbnC+I8cmT4AQWUGZ0OIt42Nv5PFH1L
+	8Gj5umxKB1bSw2r2ANmfx6RddtfITmx97TEbx2qzYL/edgb+BWn6jJMnLd3k1jJ+yeoYgy
+	6vrjLOD8Sfgy+GtuElbBN6c3MVnqUm6SLDnO5y/3gnWupMtELDO63adPR9TPWA==
+Date: Tue, 29 Dec 2026 19:09:31 +0100
+Message-ID: <179856777125.3973996.965430780445936474@uray.io>
+From: Michael Uray <code@uray.io>
+To: Nicolas Thibert <nithibert@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Heiko Schocher <hs@denx.de>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v5 0/2] serial: 8250_of: set UART_CAP_NOTEMT
+ for the RS485 emulation
+In-Reply-To: <20261229141946.941129-1-nithibert@gmail.com>
+References: <20261229141946.941129-1-nithibert@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-Last-TLS-Session-Version: TLSv1.3
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -76,75 +65,43 @@ List-Subscribe: <mailto:linux-serial+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 22:22:06 +0500
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: sashiko-reviews@lists.linux.dev, "Petr Mladek" <pmladek@suse.com>,
- "John Ogness" <john.ogness@linutronix.de>
-Cc: "Steven Rostedt" <rostedt@goodmis.org>,
- "Sergey Senozhatsky" <senozhatsky@chromium.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Esben Haabendal" <esben@geanix.com>,
- "Samuel Thibault" <samuel.thibault@ens-lyon.org>, printk@lists.linux.dev,
- linux-serial@vger.kernel.org
-Message-Id: <c4183bfe-d5f6-4c65-abba-572b334a8cca@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-291542@kernel.org>
-References: <20261229124402.30726-1-kaloz@kernel.org>
- <20261229124402.30726-2-kaloz@kernel.org> <sashiko-outbox-291542@kernel.org>
-Subject: Re: [PATCH 1/2] printk: make the braille write path work without CONFIG_PRINTK
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 29, 2026, at 17:52, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] printk: nbcon_can_proceed() !CONFIG_PRINTK stub still returns
->   false
-> --
->
-> commit b44cd00d6e234b065ca2c37bd2d5868738867699
-> Author: Imre Kaloz <kaloz@kernel.org>
->
-> printk: make the braille write path work without CONFIG_PRINTK
->
-> This commit updates the !CONFIG_PRINTK nbcon stubs in include/linux/console.h
-> so that braille_write() can acquire an nbcon console, populate the write
-> context, and enter or exit unsafe sections.
->
->> diff --git a/include/linux/console.h b/include/linux/console.h
->> index b5f42844f1a43..db69fdec28b3c 100644
->> --- a/include/linux/console.h
->> +++ b/include/linux/console.h
->
-> [ ... ]
->
->> @@ -690,21 +690,33 @@ static inline void nbcon_cpu_emergency_enter(void) { }
->>  static inline void nbcon_cpu_emergency_exit(void) { }
->>  static inline bool nbcon_can_proceed(struct nbcon_write_context *wctxt) { return false; }
->>  static inline void nbcon_write_context_set_buf(struct nbcon_write_context *wctxt,
->> -					       char *buf, unsigned int len) { }
->> -static inline bool nbcon_enter_unsafe(struct nbcon_write_context *wctxt) { return false; }
->> -static inline bool nbcon_exit_unsafe(struct nbcon_write_context *wctxt) { return false; }
->> +					       char *buf, unsigned int len)
->> +{
->> +	wctxt->outbuf = buf;
->> +	wctxt->len = len;
->> +}
->> +
->> +/* Without printk there is no console ownership to lose. */
->> +static inline bool nbcon_enter_unsafe(struct nbcon_write_context *wctxt) { return true; }
->> +static inline bool nbcon_exit_unsafe(struct nbcon_write_context *wctxt) { return true; }
->
-> [Severity: Low]
-> Should nbcon_can_proceed() also return true without CONFIG_PRINTK?
+Hi Nicolas,
 
-It has no callers in the tree, so I left it alone. Braille output only
-depends on the stubs changed here.
+v5 fixes the stuck direction line on my QCA9531 board. I backported
+both patches to Linux 6.12.112 and 6.18.68 and tested at 57600 8N1
+with ttynull0 (rx_trig_bytes 8). DE was low after every tcdrain()
+and at the end of all 7200 transactions. A passive receiver on the
+bus saw 7200/7200 valid replies.
 
-Returning true would be consistent with nbcon_enter_unsafe() and
-nbcon_exit_unsafe(), though. Petr, John, if you prefer that, I can
-change it in a v2.
+Reading the replies on the board itself wasn't quite as clean. Both
+kernels passed 300/300 reads, but with a 180 ms deadline the longer
+runs gave:
 
+  6.12.112: 2995/3000 valid, 3 timeouts, 2 partial replies
+  6.18.68: 2997/3000 valid, 1 timeout, 2 partial replies
+
+I also had one partial reply in 300 reads with v4 on 6.18.68, so
+this isn't new in v5.
+
+The v4 misses also occurred with ttynull. I can't separate write()
+and tcdrain() for the old 256 ms case. On 6.12.112 with v5 I saw
+a similar miss: write() took 0.069 ms and tcdrain() 264.483 ms.
+A passive USB receiver saw the request and the start of the reply
+in the same read, with the full valid reply 16 ms later. The
+request timestamp was within the usual range relative to write().
+That argues against a delayed send in this case. USB buffering
+and clock offset limit timing accuracy.
+
+In a separate 300-read run per kernel I disabled and re-enabled
+RS485 via TIOCSRS485 every ten reads. All 29 first reads after
+re-enabling failed my length check on each kernel (29 or 30 bytes
+instead of 28). The other 271 passed on each. I haven't isolated
+the cause.
+
+I've left out a Tested-by until I understand the extra bytes.
+
+An LLM assisted with the backports, tests, analysis and this reply.
 
 Thanks,
-Imre
+Michael
