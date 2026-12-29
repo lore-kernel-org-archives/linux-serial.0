@@ -1,58 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548752;
-	b=XO2wCpLlwsGF3MgXJ69vvqDb7vlSNmytO2YmLv3IWYDGSZLY9VkM5J1thJw4p5zE0INw
-	 P/0bItw3fLFKcLHbksOX5Rp9e2pceMX9Ue6Rtt3v40LjflRuy7UQ+ObRwHRQXLVEiMa2I
-	 qieMTQSBguWTVJRy4DQTGCVY3GD3RjQoF/ar1f3ak7Q2xkgoXT9ujLQaJ7rK25QL9e1dk
-	 q1s1OMuT/h201Ygwros7J+SdzFR1TCjR/Npqz+B1/DkOM8E/K4l0NEGvLjutDiX0sX//P
-	 YpTtKsGUL+/WktvDICP65+jL1tZ6r6H3WfAHcMB5Dy5TT7JoBZb+ounwSSGLzY9J0pQ==
+	t=1798548930;
+	b=CKC68+4MGvqgYrwyqbNMYcZS/YsPH9C69RVll+Ub6CtIAM6YUk4/VVyV4GGkeWm2FyVD
+	 QLRF59Rj0+dl7+e8W3s8kmhq37Ltb9/WFZKdtU9Y9ePvR6ApbW0gCWoYgBgkM/xp73+W6
+	 iamuV7aNLq5hpcR7s3Q+6udrDM8QWeN2cbahdDg16tiJBY0MmXf0SZhcxbZh1S40PYHFn
+	 cnljMB7kqP6xW4grCS99RGYpUbBTuAlfqtvPfLs1sOk77KwXsiJuQ60FAKicMG+nCHyPX
+	 2R0eEZ4+i8rDKBb78J0jPpkSs3mHV6MnGx3CqLIShQ5I5GPzm5fpU78tFOR0Pq5R2Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548930;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=j4kGNjS/nM3ty4X1ZE9L5SkW2IqDA/E2GCprjhl/E1w=;
-	b=MOmJ2tUlPn8hZgFIi11hS8qnlkzz98g9IqGWa9zf/xzqqXXwrh7cPmMy8XfNzL0z5mUg
-	 5ok6KmRfW/kya7VTJ7b4WxtA7Be1hGbnkVbFm6VDjxhvlN0m8TO1EptywA9m2zzq2fN2v
-	 3niEMOsdq+bD5zXsaMFalH9HMMUDEBXiiweWAGh/pnMk9rEF9JEQ4pGtsAyygYKE9BXBz
-	 4xyCD1ADSs4YKobxUV9dd39/U4wSi4tR9R+nlx7TJSNCjFw4sQs0bR9Btu6TSEl0zLxrV
-	 y5ei93uDIy+IgdBM1pSGs9kUbaP3v1ha3ub+LQBHNPmLhqV2tlgnvrUeF+4kTPi5hkQ==
+	bh=9r28aZfVSUcpNJipNwtKkI6rGZh7SLMNG+7G0z35J5c=;
+	b=XsqW0wJWLoJ364jvOC5wKoEFFqr35UxVk0q5fzyOwpcE+mFNhqIEqi8M6Nu2mCzAIP1y
+	 cII5EsIp9Az2fJ2kNhwgMc2qXYNxszI32i1qJTqOU3E4lBd+/1GQvuFCMOGYzeRO9U0Cc
+	 wfXdWQbDB8ifhDEYzJ5NaU3t6lHfAq0feh6UfiiWB0xl3hTs+WkaJZGofKWN7gsSrIUsk
+	 raflRvzJaoPMhICGWoxENwSphvO7o4/dkDNqVJ3lydrhEp4LEYtSGH8Ctv7OeD9jEFr/3
+	 PMsLSuaM5Jz3PyZGNES92dPFPGX/tLsF7+LujkDelrKSzsxTUGvzzaX98xTJjdi1gOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfmTM6Sg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YG3s3xlc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC269606A31F;
-	Tue, 29 Dec 2026 12:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC8E606A31F
+	for <linux-serial@vger.kernel.org>; Tue, 29 Dec 2026 12:55:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfmTM6Sg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2306C1F000D9;
-	Tue, 29 Dec 2026 12:52:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YG3s3xlc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC9091F000D9;
+	Tue, 29 Dec 2026 12:55:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548752;
-	bh=j4kGNjS/nM3ty4X1ZE9L5SkW2IqDA/E2GCprjhl/E1w=;
+	s=k20260515; t=1798548929;
+	bh=9r28aZfVSUcpNJipNwtKkI6rGZh7SLMNG+7G0z35J5c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VfmTM6Sg0lsJhnZRdgyAQy7Kg46iXA/8ZSozp9HlhWL1S8lTvfQBnE4X0x+uBWMmV
-	 qAlS3t3RbKT57LGiNxJvyQbKDwe38mLaPDyvB6ooOWDZ6SFX0QBLgo0ST6zoLy/3Xp
-	 aQKvXedNZvOJ7V7YZBsjdX1mnopwaU1D2ZZR8BBqtr+ZJeX+OgROGxAIKQ7j0FRmNZ
-	 HbyYqt7htRIRGDysFDb/LCyShmkeucPhR58uKjPpzBZ579QeyJl9qMT/Iknmn0YlID
-	 bHCzhUdT/U70a7j0Sgo/491mqa68kqq5b4SBDMANI5oY8qu6x2CFPx5zQ3RQp6DYD4
-	 VvzjRQHQow3gA==
-Message-ID: <sashiko-outbox-291542@kernel.org>
+	b=YG3s3xlclhQntjy0yxI9ZMi8UypVsj6cT9YpRCvNsliWhw2+hQ5Nt/MKWFgDN2NE9
+	 tqJ/pwWnDhx0mWp5OTKQ+pKOySGogrxgEuZHE+Yw22A8I/WzPruELxmvC5sAbhkh1E
+	 2c1txWG2oBFApAYR8IxyXMVd805dmJ0jtvkpSDzFLYDMn88acroZHT6r+mXhbqSBpc
+	 1dLo1PerdG246N/Jb8p6HgRbtJeIj/qOWYAFDTFUNz8YgFFrDhaCH768VfyrfN82N3
+	 ZZuI9y9xF3JVj2fFk3RIQJm4FXHHS/9Xl+CXrMZUNdp+u62Wh/aIH1ae7AfPYEK8s6
+	 4fLiUvhrW3P0Q==
+Message-ID: <sashiko-outbox-291545@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] printk: make the braille write path work without
- CONFIG_PRINTK
+Subject: Re: [PATCH 0/2] printk: serial consoles without CONFIG_PRINTK
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Imre Kaloz" <kaloz@kernel.org>, "Petr Mladek" <pmladek@suse.com>, "John
- Ogness" <john.ogness@linutronix.de>
-Cc: "Steven Rostedt" <rostedt@goodmis.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Esben Haabendal" <esben@geanix.com>, "Samuel
- Thibault" <samuel.thibault@ens-lyon.org>, printk@lists.linux.dev, linux-serial@vger.kernel.org
-In-Reply-To: <20261229124402.30726-2-kaloz@kernel.org>
+To: "Imre Kaloz" <kaloz@kernel.org>
+Cc: linux-serial@vger.kernel.org
+In-Reply-To: <20261229124402.30726-1-kaloz@kernel.org>
 References: <20261229124402.30726-1-kaloz@kernel.org>
- <20261229124402.30726-2-kaloz@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -64,64 +59,16 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 12:52:31 +0000
+Date: Tue, 29 Dec 2026 12:55:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] printk: nbcon_can_proceed() !CONFIG_PRINTK stub still returns
-  false
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit b44cd00d6e234b065ca2c37bd2d5868738867699
-Author: Imre Kaloz <kaloz@kernel.org>
+- Patch 2: no issues found.
+- Patch 1 ("printk: make the braille write path work without CON..."): 1
+  potential issue (1 Low)
 
-printk: make the braille write path work without CONFIG_PRINTK
-
-This commit updates the !CONFIG_PRINTK nbcon stubs in include/linux/console=
-.h
-so that braille_write() can acquire an nbcon console, populate the write
-context, and enter or exit unsafe sections.
-
-> diff --git a/include/linux/console.h b/include/linux/console.h
-> index b5f42844f1a43..db69fdec28b3c 100644
-> --- a/include/linux/console.h
-> +++ b/include/linux/console.h
-
-[ ... ]
-
-> @@ -690,21 +690,33 @@ static inline void nbcon_cpu_emergency_enter(void) =
-{ }
->  static inline void nbcon_cpu_emergency_exit(void) { }
->  static inline bool nbcon_can_proceed(struct nbcon_write_context *wctxt) =
-{ return false; }
->  static inline void nbcon_write_context_set_buf(struct nbcon_write_contex=
-t *wctxt,
-> -					       char *buf, unsigned int len) { }
-> -static inline bool nbcon_enter_unsafe(struct nbcon_write_context *wctxt)=
- { return false; }
-> -static inline bool nbcon_exit_unsafe(struct nbcon_write_context *wctxt) =
-{ return false; }
-> +					       char *buf, unsigned int len)
-> +{
-> +	wctxt->outbuf =3D buf;
-> +	wctxt->len =3D len;
-> +}
-> +
-> +/* Without printk there is no console ownership to lose. */
-> +static inline bool nbcon_enter_unsafe(struct nbcon_write_context *wctxt)=
- { return true; }
-> +static inline bool nbcon_exit_unsafe(struct nbcon_write_context *wctxt) =
-{ return true; }
-
-[Severity: Low]
-Should nbcon_can_proceed() also return true without CONFIG_PRINTK?
-
-Under CONFIG_PRINTK, nbcon_can_proceed() is an exported driver-facing
-ownership check with the same semantics as nbcon_enter_unsafe() and
-nbcon_exit_unsafe().  Leaving it returning false means any nbcon console
-driver calling it from write_atomic() or write_thread() would treat
-ownership as lost and abort braille output when CONFIG_PRINTK is disabled.
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229124402.3072=
-6-1-kaloz@kernel.org?part=3D1
+6-1-kaloz@kernel.org
