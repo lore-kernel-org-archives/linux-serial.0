@@ -1,82 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543035;
-	b=t6DZ3g0mJnTrT9dYNX7CXayqdl6X85ix+RFKpo7XHVXp1n9zoa6dLcRRfnV8SI3CsTJc
-	 MubDMBlG35wD1M8gX7vb6/pMkJ3dmDJw0sZW314yPyCk5UtDjW2LcJjJ9IKs0BBQ78ZZN
-	 lLUBZ2Ko7aPzgOr24Wd2WmwYyQb/UwkWMye9snGNDfHGHHoaDW+8wweCDLFL09022iDL7
-	 PwBNdMYywkOBJ49AW7IErYe9AewsuUhGieKSxOtlgelPFtFvlDxZ5T1mslXqDKdKGthEk
-	 17KLRltib270GHK2/MPCFLJX0Ts8Bkdm/JN7lXgwpew6BF99eClOKT5xBxFQjuvCnrw==
+	t=1798548249;
+	b=FI6gX3SfeiDsJqipS4sVYf/sl7EzTrk1DBgsmkRR9aGSOb8tEslB6I0UwXg2rSRnDbkG
+	 Mrl4wgQXpQqm9VmvSoaS6F6q68iJt7D9Ml1SDk7QyYajfjGjoGyRnl/kJNZmD7qfM1T74
+	 Fzm12R2Iyg0mKvqXOZZTAbXr6j5FprCLVPfAm/S3mplN5tnCnyuUoA3cmQ9NAbswtCem8
+	 CA3UirYoVvWv5XKUUQtqB9pTZWwpkpd6PFOPWa54J241YZHKXJ6KZTo6mrly6CUYU70cp
+	 yUuNpZ1yqIsEuvDLQeEHJU3OvuAj/IOnjH1Xy/OHUOWMzdQf/oLR4Jkqng7YBswXGUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543035;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=CNtWUxJ3OO6ciFJ9/HABe6YpYA7ilT1iXFmBNO0wMqc=;
-	b=powE/59pCgko7Vqw4FixydB7BC82P5A6IjBzHMNGqdxuzCDqonuLjZZTgnPSpzDNXnff
-	 NkDEUJGyZ7evfVGVq70Q0d6NfUhGGLGmtPgpTfKeqJvsY8dVBtSknWn75dyXEtBFXIYBV
-	 HaoW/5dxbYODVk86PaFN0t2U4XNbpaS1lrvjkFNKmD6fq5cl6MGJ+G/OnyddmBgmp2tNG
-	 DcDaAzZgPJcF5Pe0iGzC9hDkpUumqlJ/XXPVizCTG8Tqfo2p8jc2Dk4ZEq4VunIECKvGM
-	 vtLaXTqQq3aj2RbJbUkGzVSMDVQqqrHDiWljf37j+C0ztPG3DVFLZ1dWuqZMn3WUh6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548249;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rJ7wUeR19tndxCJmxDiKpwY6Tm45n+xiCzld1R1a0o8=;
+	b=eS+bfGR72blzmtds1baaK+uXcluT5hH4N4JQ45BxQngRMZ6vhIJxg7QV3flNa1i0IBHZ
+	 f+X3WYtv343rjz35kIbD0DzuSkV7jBg325hA3GLbxnDviONsyznizhKn0Pcp0p6jLIIPV
+	 61dzRb3GOG71ae80Q1wI/lG/uLZ/x9x80b+olXDI/7Ur4oTAMM0cANPBKq5anMS0QmUcT
+	 xiX5f+BcoSAENkiTG4HYw4ZUCMVJiPqXG5XKyou4fa2bQuztSytWS4W4/nuh2E8vTtLv5
+	 TRQknm0sxDGUwFYLIcg+4e82eOiEmm4rT4SpTTs58FqvOmFanJkITItJSKnmO27CAmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Idyy87wV;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E2ap1/hU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA6D606A31F;
-	Tue, 29 Dec 2026 11:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA6D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30105606A31F;
+	Tue, 29 Dec 2026 12:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Idyy87wV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798543035; x=1830079035;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=CNtWUxJ3OO6ciFJ9/HABe6YpYA7ilT1iXFmBNO0wMqc=;
-  b=Idyy87wVL8r4b8droSzayR+HuTgsNrmuSLmh+tWWt+cAcj1XNIJ6U3TD
-   6WpvAK0yIAxY7KUUOjl7Sxo/bIuF8tE45cussmyhZ/8AA+yqE+rUXOJwF
-   1w62iy+ErW2qJIX9FMloTj+9LeI9GlHtaCsZFZ4WCMDGuyPek+8eKezWC
-   PDhYHrQ5znSxTYHZgQordeCkqZC+nglL932MoP6B4bH2Tee4CILvI5/03
-   gCgZki1wLM90XOnO/BviK9OcaaiJSG11IE4p3NayhioC9aAwiVgUajgjk
-   FnuX9G3LuiW6sMyF72LnmYGhSK/cJrdx0CEekyUEBSnUTUj0E8XinPvIe
-   g==;
-X-CSE-ConnectionGUID: DydBCX4rQvyr4lur0zQhUQ==
-X-CSE-MsgGUID: qI+Tb96SRKibNNBrAhKm+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7360358"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7360358"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:17:14 -0800
-X-CSE-ConnectionGUID: fALSng+5SXy2NM8W1kjYlA==
-X-CSE-MsgGUID: lQaQHa9hSmq3kcUGoWVEHQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20770603"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:17:09 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 29 Dec 2026 13:17:05 +0200 (EET)
-To: "yangyang.8776" <yangyang.8776@picoheart.com>
-cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-    Jiri Slaby <jirislaby@kernel.org>, 
-    Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-    John Ogness <john.ogness@linutronix.de>, Petr Mladek <pmladek@suse.com>, 
-    Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
-    Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
-    LKML <linux-kernel@vger.kernel.org>, 
-    linux-serial <linux-serial@vger.kernel.org>, yang.yicong@picoheart.com, 
-    geshijian@picoheart.com
-Subject: Re: [PATCH] serial: 8250: Clear and disable FIFO before clearing
- interrupts to avoid PSLVERR on reading empty RX FIFO
-In-Reply-To: <20261222120842.67051-1-yangyang.8776@picoheart.com>
-Message-ID: <e43592d0-1aec-b137-221a-880bb05aa21b@linux.intel.com>
-References: <20261222120842.67051-1-yangyang.8776@picoheart.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2ap1/hU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7F01F000DA;
+	Tue, 29 Dec 2026 12:44:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798548248;
+	bh=rJ7wUeR19tndxCJmxDiKpwY6Tm45n+xiCzld1R1a0o8=;
+	h=From:To:Cc:Subject:Date;
+	b=E2ap1/hUsvCXkT3uyL1+BfQ+oZkvcQxYEDhD36RvpyiDPdMh3gxwPa02F21ReYH5j
+	 cIe5QtZds7SxOBH564NctODVg1fJE/M8reS3DrS+vY4+jiYc52+XLoqDIRQ8ntQeAT
+	 l9fVfraIdP3iqp/UlO8wZJOTJaLUAzCO7A2CON7h5v58rc87nXZQ/ebFGK4FOSElTC
+	 4Z9wavu/vjGl5VEgfuIbBGTVb9PLBDvG40fgn28B7Syzl94KPe6OgHmhxHgbQqfIC1
+	 T8x3MhYvqMUlOk/tuQcDSsIzNbMFYrBykdqv/hN2CT6arPOjQyepdFYAVXkdrwyagF
+	 p8Nx4UJS6VS7Q==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Petr Mladek <pmladek@suse.com>,
+	John Ogness <john.ogness@linutronix.de>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Esben Haabendal <esben@geanix.com>,
+	Samuel Thibault <samuel.thibault@ens-lyon.org>,
+	printk@lists.linux.dev,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] printk: serial consoles without CONFIG_PRINTK
+Date: Tue, 29 Dec 2026 13:44:00 +0100
+Message-ID: <20261229124402.30726-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -86,65 +63,37 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026, yangyang.8776 wrote:
+Without CONFIG_PRINTK the nbcon_alloc() stub fails, so serial consoles
+which use nbcon do not register. If there is no other console,
+/dev/console gives -ENODEV. This affects i.MX since v6.13 and 8250 since
+v7.3.
 
-> In serial8250_do_startup(), serial8250_initialize() writes LCR.
-> For DW UART, when the UART is busy, LCR writes can be silently dropped.
-> dw8250_check_lcr() retries the LCR write up to 1000 times until the UART
-> becomes idle. This retry path calls dw8250_force_idle() ->
-> serial8250_clear_and_reinit_fifos(), which programs FCR to 0x81 and
-> enables the UART FIFO early.
+Patch 1 prepares the stubs for a braille console, which would hang
+otherwise. Patch 2 lets the consoles register.
 
-What?!?
+Patch 2 also applies to v6.13 up to v7.2. With it, a braille console on
+an nbcon driver crashes there, as it already does with CONFIG_PRINTK.
 
-NAK for this. It's based on some older version,
+Tested in QEMU with 8250, pl011, i.MX and sifive, on v7.4 with 8250, and
+patch 2 alone on v6.13 and v6.18.
 
-$ git grep force_idle drivers/tty/ | wc -l
-0
-$
+Without CONFIG_PRINTK the kernel still ends up tainted by a warning
+about the flush type. "printk: Don't warn about the flush type on
+!PRINTK", sent separately, fixes that.
 
-> The second serial8250_clear_interrupts() call within
-> serial8250_do_startup() then unconditionally reads RBR.
-> On DW UART with PSLVERR_RESP_EN=1, reading RBR while RX FIFO is empty
-> (LSR.DR = 0) triggers PSLVERR. This causes a RISC-V badaddr exception
-> and kernel panic.
-> 
-> Fix it by calling serial8250_clear_fifos() before clearing interrupts,
-> which disables the FIFO so empty RBR read will not trigger PSLVERR.
-> 
-> Fixes: aa05931abcfb ("serial: 8250: extract serial8250_clear_interrupts()")
-> Signed-off-by: yangyang.8776 <yangyang.8776@picoheart.com>
+Imre Kaloz (2):
+  printk: make the braille write path work without CONFIG_PRINTK
+  printk: register nbcon consoles without CONFIG_PRINTK
 
-Your Signed-off-by does not meet the requirements, please use your real 
-name (like you would be signing a contract or a document).
+ include/linux/console.h  | 34 +++++++++++++++++++++++-----------
+ include/linux/printk.h   |  3 ++-
+ kernel/printk/internal.h |  3 ++-
+ 3 files changed, 27 insertions(+), 13 deletions(-)
 
-> ---
->  drivers/tty/serial/8250/8250_port.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-> index 36b2b0a2c05c..df1097707adb 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-> @@ -2382,10 +2382,14 @@ int serial8250_do_startup(struct uart_port *port)
->  	serial8250_initialize(port);
->  
->  	/*
-> +	 * Clear and disable FIFO before clearing interrupt registers.
-> +	 * This guarantees subsequent UART_RX reads happen with FIFO disabled,
-> +	 * preventing invalid read side-effects such as PSLVERR.
->  	 * Clear the interrupt registers again for luck, and clear the
->  	 * saved flags to avoid getting false values from polling
->  	 * routines or the previous session.
->  	 */
-> +	serial8250_clear_fifos(up);
->  	serial8250_clear_interrupts(port);
->  	up->lsr_saved_flags = 0;
->  	up->msr_saved_flags = 0;
-> 
 
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
- i.
+2.47.3
 
