@@ -1,50 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=138.2.182.238
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643789;
-	b=pRYBBR8+/XDt79TeuHWEKar3voSTi7ETxuvF8WDJZEsLJxoGCP4GV7lZratmVKHHMGUa
-	 YXLgcCnjGIRH2j3ynD0cSfKXWYuG0+zNyYfLGAreOdLYlK4lH1GRUUcN/Wc7Bv/UmizOF
-	 VVx3p2qAxfZCRTRREusCcLpfQXiQhYjX54rh7ehNdAm41K98/7QvDuvj8WY9UE8EUOx4d
-	 Ak9tbhaT+IXVBJveUiwkUhfMmgIsuCHohR/ujYYb0C22G2Sf+LXmQ5wX09/vu9j/Lb9KL
-	 oqX5OkLJ4OedjUbp0OFlMD2nepmxNJjZkMa2iL//sWTwRDtYhH40oArig+zre9O1law==
+	t=1798647985;
+	b=Dyq29hIRGXtVw0073Mt8jBd891pKJUWkZxhjo05zSkctFVpstv3QlDC7RR9PalhKvwQO
+	 PbtnSNxymKTx4gPijMft3jM2SmvTL/TN9BTliBiXT4yp+hAXtLyTLbG7Kpj1r7h6tR7qR
+	 ZqiuIPsBLmqSXXULiIxguKbPKhqf05FgHIX4RulsuykkqjHheVSLnEk4yWsAjBHACV37f
+	 s7BsOaYhc9kov74br6mUY1cNeNgwjZqmoyFxp5/6SDpSBCCU5YWfceaTcl91lVWPHobow
+	 rSqFBXZ8by0P84f8N1MyV2kH6ZMGqrDiiL+S198EtDGh3m2ceDyNwi0hzKJgzkI6Gzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643789;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FY7sO08aO2TOkizfxMj5z2jNyeZ+KKMqqmc0idbReNE=;
-	b=sRvhFKETrfGfkmSFkUjGtyLW+BYPF9pq6b8p/2sx7l3WB0q3Qitsb15XWhwHb5V9mfeK
-	 o9QmtwvrxICpPkUJmBMUWICxSHv4h02OEZinxGisgvN7CFm4Q5OzX2pMU+N3HqXED6LBT
-	 vgtSoZWZkUDK08Jcs2fhNHCRjc1nMWtOrWMIpMdn3bCEF4Wp0Dt2/46+zVktWywbDKMTC
-	 PgyHvfrO28tDWRmWyZT6ioHdiq6V2tdPc2YKgaAQZ3aPxb/cIo2s4uVTWVaWGPCtZGCfT
-	 +IofNdKs/PARSM1k7YdAJHJUoyu0jkRRP3VETTcrl7+XWFZD1oIYrM407wM6KBiBh+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647985;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ZKOCw/PuxY4lQMHC+7ti/a5tcavQ9f16YXJRipwPW5Q=;
+	b=W2ZZeGlWf9kTDV41gKVK7MfhNM9WYfIr6aAqKhqiJ7aK/LKO5VM1nZP8pHDd/a/aFd/4
+	 nfjFFhFfqhQuq5iuDVxATifg6Si7N/IL9Wq2GV57v2yOw/nFy6+OzGYbrGW4xHux5uDG1
+	 2fu5UUEUpGTRtRmtT/8+eMqb3lV+wfZZXFozkPaHSqAVryEV+K60VPwW49WiyeuIp5l5D
+	 oZNj3wMnRtn27x6O5O0EBKTyDncKOs5I/bWbpR90BzsrWdjIsdUr08bwrmgqyRtT+x4vd
+	 jIhBIZJs/+29pGw22f4eHwlQH/kl7x5NV21KyPjosWzFJYk6KQZPeb+VPuyG7ycbsCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xRhJ0VwF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE4C606A693;
-	Wed, 30 Dec 2026 15:16:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xRhJ0VwF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96C561F000DE;
-	Wed, 30 Dec 2026 15:16:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798643789;
-	bh=FY7sO08aO2TOkizfxMj5z2jNyeZ+KKMqqmc0idbReNE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=xRhJ0VwFO8axWuiMxZn8pRSE7qNE3i/2HuUbh9JyAKvp3Dw/PMEsNVyJ2ZZtkhNuz
-	 +O9q6+KscAHBIJTokuEHMwWNCM8BQEhqkW5vTgr8mcyhFxcil4Es/fGtLOY/A3PJSH
-	 fyu+IRMu8YsPgp+ZntCT1cl0W4UBrotU1ti1TB1E=
-Date: Wed, 30 Dec 2026 16:17:01 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: zengwenzheng@ncti-gba.cn
-Cc: jirislaby@kernel.org, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, teel4res@gmail.com
-Subject: Re: [PATCH] tty: pty: Send flow control characters while output is
- stopped
-Message-ID: <2026123013-bluish-blurb-94bb@gregkh>
-References: <20261230-pty-xchar-v1-1-4204734223e0@ncti-gba.cn>
+	dmarc=none header.from=ncti-gba.cn;
+	spf=pass smtp.mailfrom=ncti-gba.cn;
+	arc=none smtp.remote-ip=138.2.182.238
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [138.2.182.238])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2AA98606A31F;
+	Wed, 30 Dec 2026 16:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA98606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ncti-gba.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncti-gba.cn
+Received: from kevin-virtual-machine.localdomain (unknown [120.230.113.226])
+	by ud-1 (Coremail) with UTF8SMTPA id MgGowEDm75WNMDVrSaIDAA--.8965S2;
+	Thu, 31 Dec 2026 00:26:06 +0800 (CST)
+From: Zeng Wenzheng <zengwenzheng@ncti-gba.cn>
+To: gregkh@linuxfoundation.org
+Cc: jirislaby@kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	teel4res@gmail.com
+Subject: Re: [PATCH] tty: pty: Send flow control characters while output is stopped
+Date: Thu, 31 Dec 2026 00:25:43 +0800
+Message-Id: <20261230162543.2295092-1-zengwenzheng@ncti-gba.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <2026123013-bluish-blurb-94bb@gregkh>
+References: <20261230-pty-xchar-v1-1-4204734223e0@ncti-gba.cn> <2026123013-bluish-blurb-94bb@gregkh>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -54,47 +51,52 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230-pty-xchar-v1-1-4204734223e0@ncti-gba.cn>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:MgGowEDm75WNMDVrSaIDAA--.8965S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrtw17Cw45WFy7WF1UtrWrXwb_yoWfJrgE93
+	y8CryrWa4kJa18Kr98Ka1rursxtr93ua4UtrWrtryxtryFyF9xZFsruwn5Kr43X392gry5
+	Ca45X3y7Awn3ZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbxxYjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r1j6r4UM28EF7xvwVC2z2
+	80aVCY1x0267AKxVWUJVW8JwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1DMxkI
+	ecxEwVAFwVWUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWU
+	twCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUVm
+	hFUUUUU
+X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwATAms0s+wEzAAHsd
 
-On Wed, Dec 30, 2026 at 10:03:48PM +0800, zengwenzheng via B4 Relay wrote:
-> From: zengwenzheng <zengwenzheng@ncti-gba.cn>
-> 
-> After tcflow(fd, TCOOFF), TCIOFF and TCION succeed on a PTY but the
-> peer never receives the STOP or START character, even after TCOON.
-> 
-> Without a send_xchar callback, tty_send_xchar() tries to restart
-> output before calling pty_write(). TCOOFF prevents start_tty() from
-> restarting output, so pty_write() returns zero and the character is
-> lost.
-> 
-> Implement send_xchar for both ends of UNIX98 and legacy PTYs. Push
-> the character directly into the peer's flip buffer without changing
-> the flow control state or allowing ordinary writes to proceed.
+Hi Greg,
 
-Are you sure that those ptys are supposed to do this?  What changed to
-cause this to show up now?
+> Are you sure that those ptys are supposed to do this?  What changed to
+> cause this to show up now?
 
-> 
-> Developed with assistance from OpenAI Codex.
-> 
-> Reported-by: Cheng Yongkang <teel4res@gmail.com>
-> Link: https://lore.kernel.org/r/20261115163638.226086-1-teel4res@gmail.com/
-> Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+I missed the exception for pseudo-terminals in POSIX tcflow() [1].
+PTYs are allowed to omit both STOP and START.
 
-Full/real name please.
+I looked into this because of the report below. I haven't found a
+recent regression. The same tty_send_xchar() fallback and stopped
+output check in pty_write() were already present in v4.19.
 
-> ---
-> I tested both ends of UNIX98 and legacy PTYs in x86_64 QEMU.
-> With output stopped, the peer received neither character before
-> the change and both characters afterwards. Ordinary nonblocking
-> writes still returned EAGAIN until TCOON.
-> 
-> This addresses the PTY part of the report only.
+Please disregard this patch.
 
-What "report"?
+> Full/real name please.
 
-thanks,
+My full name is Zeng Wenzheng (family name Zeng). I'll use that spelling
+in future submissions.
 
-greg k-h
+> What "report"?
+
+I meant Cheng Yongkang's November 15 report covering both PTYs and VTs:
+https://lore.kernel.org/r/20261115163638.226086-1-teel4res@gmail.com/
+
+[1] https://pubs.opengroup.org/onlinepubs/9799919799/functions/tcflow.html
+
+Thanks,
+Zeng Wenzheng
+
