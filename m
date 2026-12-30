@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619601;
-	b=pNTMQeToy1pzHRLw7nwaGIGrxDrCF9kestKO6bx2uS35Z3spqo11o4g+MS3XIAZlnLGg
-	 zxxJK/ziTYzXIhgV6/74uraqgrV/DkMOU5x1lgtxjvc8Pw9ULqMo31d8ONuk7omb3KpyB
-	 ndD/qP8AN074r/Y1fyEUagPzqRONQhTUjtkmkjKvn1n9px8/xBNqoY/VwDLHLA5w/Y1xJ
-	 2KtujrJNHvqQlkEzfDCRNJz1E36O07iTgyRBGINtKoWGgAlKXA7Ib+P+tDC/xJzI57Hsx
-	 wcya1h7uSNwNMHfFpRQRwabUsCKvFRYXsjdj8za5isnzttnqiCNLwmYpbWvjcxZwJ0A==
+	t=1798634016;
+	b=WuygL3QP4qXP87aZXk6vsit+ahK8yfKXUVZqJssDJllRJ/TzR5xP+7vq1ZTK7t8du9ru
+	 Z7827OasAyuVxZEcYm1TqkMnhemLoOwmCd/xVFk0558xwVhtyqTZaxslWIb+x37SfH+63
+	 1njN2AjM1F4iCTRBPOIPDOOX4HGoKPHicJ9FlvzcAiZC6lRj3H+VqGsxP+69GasOLJcD+
+	 QZZJtD+wfMwT4LHKRVq34XgeI6Lp8/MKDzOFguMWVMOznh68cYzdcKCYwRRNGN+XiXL64
+	 urnXBU/a7H/YdvsNpepawos++qGExjud9h57AtOebIbc+6Lr21SAONFBExyAUjX9fhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619601;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=S8yBiJ4QlkFsH+96jfqcOVfg02jd5fUUSuP5c/yBPLI=;
-	b=r5Kh7vGifWWdSLKsKbC1kV/FUNS+nOrPhlh4lvazmnmSaFnS+i/UVHKGXzruKho/4iTt
-	 PxUt1pBxYGW9v/SuNOfsk7ZOIKhV/F7xbsP93NXg7xot/46ilUDMrm+bEpthbMq4zqapT
-	 2gS/ZGgLyKKSQuZ333A+/JjFVOhJ90e8YuxjrRachgEF9fXLfMKAiwht96TWwF/ogIizF
-	 rUUPcJkxyAs2befQFWsxTDGV4gGFC8SUabWhx5PzR6CB+tWphd2zJAPal6/rxncbSvZSz
-	 2D8tj1Hp8abTlDnlmi/2JhLTb196LLzjilzO1CHz7Vnv2KGxVUL3t/zgM93mLw8XW1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634016;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=7atWYEMqrqe9foP07S6UbPXrj9h0PajjrR0z34aDsNw=;
+	b=mL8JtiLDppy4RAHxKDEKVqiz4s4xzOiFH2qWM3xMk/K+/O1MlI+JEnSZiBCLtiBfosZ6
+	 iPPZO2uLRE/jyoyOVRGW1aTqfXhH+CwQI7bwkhjpnJDqG3TI+wAs8pmfUiqNT8xKVpmbD
+	 RMhkp4eS03R3XzqnTFRzDZalfFZcrbU4wyOg9kGJs5BaL+jCOmNPw5HS/uk4cgQYu0AE4
+	 3SXew+23qjM0wd9Bc56UGAfwjRaSrwGX1aPrs7gsUVI37q8tX75SDfdIvQbyQr/z593Vn
+	 guoAjTZ15nS+joGPEM8vpRznDzE8LX1O5ytpgd6dADPf6e6TGbdgvD+BmoXMMuneOLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF1LNpLt;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCDD606A335
-	for <linux-serial@vger.kernel.org>; Wed, 30 Dec 2026 08:33:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CCDD606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF1LNpLt
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so45225985e9.1
-        for <linux-serial@vger.kernel.org>; Wed, 30 Dec 2026 00:33:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619600; x=1799224400; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S8yBiJ4QlkFsH+96jfqcOVfg02jd5fUUSuP5c/yBPLI=;
-        b=wF1LNpLtYnlqHvteeKuR/91TArqMY4RrV3SxQ5bwHHl0ZnlwYbLLTOjRUEodI39Dv+
-         gAJmmkApj8NPwt8MMvr6Rql5MhluvqTs8ZcYDjrzGh6k1SE1Fn2rRccukTIfHuD/T5KT
-         EMeXzHmoU12Qm/ng4yUYQBzm2Rvlh31XuxEHbDyHEt39u7dePhOq6BIOO6ZdHBiXc9Av
-         +EjU3aOnNZh+XuB5AnQAvzB3YRgUXX+Uej9/q2SFsKaD4mOGupBMRrlLcMvOyxmKXxhR
-         N0nG36sCm9OLMljbQdmqfeM/1Tnrhnwmm9oNqWZLLjCPtaHHob/dA8ppEGxDHNY3mKLU
-         xg+A==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793C4606A683
+	for <linux-serial@vger.kernel.org>; Wed, 30 Dec 2026 12:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793C4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-5804260511fso6896483b6e.1
+        for <linux-serial@vger.kernel.org>; Wed, 30 Dec 2026 04:33:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619600; x=1799224400;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S8yBiJ4QlkFsH+96jfqcOVfg02jd5fUUSuP5c/yBPLI=;
-        b=LFB+HDalyEqiJjkW+BX16W1upId157DXj8+T/UCWyaLuWYcB3VP1RTjfe50FpFzmRQ
-         Ok4OV5nf9hEHTTRQDBJWqeitMYfTjLTcY38C7DBjzYVu6m6jN5SzAUavX2UrWuERZ+GH
-         pXydMnxTIJggV6Ene/aBSMlDqUgVpUiPh04bUehCIEkQrBf1/xILK/VuUXuQxE18POUc
-         sCDZmVfAK/7mht/fZQEoAeFuskgGpTgwn9QEHCRwImrnAl1P6pG8rSDjclG/RtrQgJHC
-         6VkADGr/H7lfcss9W1Qu09E0OAGd9fifYfJx1NWtv+NsffmJY4+q4Egc8Ryy32CHv88M
-         jTkA==
-X-Forwarded-Encrypted: i=1; AL+hErFsi/jkej2sgoydP4FmP2O3kLqZfA1JAdGuoJIH8XfwH3B6kYOEFCmI+Pd9WKIBGQca27UgQ/EQ365Dyww=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaL1r8bLYI8c1vIX0S5HVxN7yL9MLtrPBO/ws6vVHG8cv5IcpB
-	rN1gKiYOGDVq+9mmGsC9/WfffXI4AKnTB0Km8fFuoBBnvLlW2OlAQnhC
-X-Gm-Gg: AZFdTZfqP4tyFEFoKS0pnzkkuAZWQYK5Zze9QMRL0BVXnscT4KeipOtGtrIWwtlVR/9
-	vdRvaojrQf0my7gItzgTbi6U6QRkFiJf6100p+Q/znybQwZE8snFfQWUEBcociBfz1od+JrHvOn
-	LYU1CAEhwNt3oXovdwO9u9tAPVI045tPFw4ECFA3ZBHtk/qAaQCN06B2EQMvvTE1NBuYNevu8BZ
-	cJDB+75wq35QQRjJZVjBz06cOWouDAaxhR+soXxgIoHO0TYhxJBCivXi6BVRRigyoKkbjirg6WT
-	rglsGZT9QlXC8pM95v+FThpAMwe6LEhGNOZ/+G2TeUCS7Bt83p6NV+1uxD423O3sJZLB6dTpFCf
-	R+BZVWNFUSJmNNIL0Ey2qLXxg0Gn+roCdhCntEiJyz3BkGXTsuKP0zpGA/IW/Vqe2yuytCkuM/l
-	4v13BWvJ6iYgJsfW6PGikIW3bb1KUa3VQRDx+H63Qkj+M3Xd8aQOFc5J77Uw55kMYUcGMZvgD5k
-	p1Uk1YUl+jxBpdT9EoeLq1OJ0ciF7B09R4zb3kX6nA5jqJGanS9YMpqWprX5YdnzkTpW27mq0EH
-	W6KalZ597zvJK+3P3hM14kv6X/Yd9M11l46G2dAx06yOcM7f9VIhah5umB4Om0+Dd7USdZatplH
-	OCZG4a9iNo/3qidTL4gXeAppKzxRi7+tr35uMyP0W1o/uU7NpsqI7K7A6SLYja9nAwYxf+pe7is
-	L/94UAucuckJFNUHwWfCUP0HU=
-X-Received: by 2002:a05:600c:1d02:b0:4bd:d20f:7991 with SMTP id 5b1f17b1804b1-4bdd20f7c8dmr376269655e9.2.1798619599859;
-        Wed, 30 Dec 2026 00:33:19 -0800 (PST)
-Received: from MYL150-3871.localdomain (57.11.28.93.rev.sfr.net. [93.28.11.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm843782205e9.5.2026.12.30.00.33.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:33:18 -0800 (PST)
-From: Nicolas Thibert <nithibert@gmail.com>
-To: Michael Uray <code@uray.io>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Heiko Schocher <hs@denx.de>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 0/2] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
-Date: Wed, 30 Dec 2026 09:33:04 +0100
-Message-Id: <20261230083304.1393-1-nithibert@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <179856777125.3973996.965430780445936474@uray.io>
-References: <20261229141946.941129-1-nithibert@gmail.com> <179856777125.3973996.965430780445936474@uray.io>
+        d=1e100.net; s=20260707; t=1798634015; x=1799238815;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7atWYEMqrqe9foP07S6UbPXrj9h0PajjrR0z34aDsNw=;
+        b=VAZ7+WVzGDKlAhYDwhgIAbkai8+YYaB8apmBLXi32xswQVgHR7DFSxkuOG7d5YoGkD
+         58Cnea4d0/ll7KkzDWD+SPAnbJZG00b3UOWPhknmNDwlz/pxa82lzLp2Fq777yzcik5z
+         U/LQTlRigi+Uu5KYvY4Yqcx6nadN/P4+BIdlg8kyrHYVXlDXeu9kA8y9TukxjdZNmxS0
+         kjBIFe/Rti1l9Fgq3Rl4XjpRhwNHqFA1+9He7CRVdncPgg7DaAx4T8y/G2FYfL7JZ5yy
+         g0BLSOxyNkVfSeo9IBy4xmCI7VrnElTc+uW7jp3lbDOJzPfqET9wzDQUmgtwquIv1rda
+         80OQ==
+X-Forwarded-Encrypted: i=1; AL+hErEDeui/cINI6WZ6PIaP5MzOq7VWJE3eeuEkNZ9pd9/Q7k9axNuU2aQyT/8EYogcVAPCGZaNevAdN/bQByo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFj9YrE04rbyf77bGt2fTaEMHZD42iT31sM165lF9d7KBnDt2GB
+	I0bXhU6GGEffJN6Nlvcs1WscWQNKdSMd2SuLbefj5mswmIcC9lxXOWhBU1bItF+JXCUW0fETkT/
+	XTY3r8Iz3RKjGal/L5tUb5iiGQVCEgiLNz1a4B3fqDNKZv+doS4UK8Zkkir4=
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -103,36 +58,48 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:5395:b0:53c:7298:3591 with SMTP id
+ 5614622812f47-589a04966fcmr22286600b6e.1.1798634015609; Wed, 30 Dec 2026
+ 04:33:35 -0800 (PST)
+Date: Wed, 30 Dec 2026 04:33:35 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b34fa1f.2bb10d91.2b21c9.0277.GAE@google.com>
+Subject: [syzbot] Monthly serial report (Dec 2026)
+From: syzbot <syzbot+listec893f07133178a1b3a9@syzkaller.appspotmail.com>
+To: gregkh@linuxfoundation.org, linux-kernel@vger.kernel.org, 
+	linux-serial@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Michael,
+Hello serial maintainers/developers,
 
-Thank you for testing v5 on two kernels.
+This is a 31-day syzbot report for the serial subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/serial
 
-On the extra bytes after re-enabling RS485: when RS485 is disabled with
-TIOCSRS485, uart_set_rs485_config() restores the modem control lines
-with set_mctrl(port, port->mctrl). With the port open, RTS is set in
-mctrl, so the direction GPIO goes high and stays high while RS485 is
-disabled: the transceiver drives the bus. Enabling RS485 again drops it.
-On my board I see exactly that (GPIO low, high after disabling, low
-after enabling), but no extra bytes, even without tcflush() before the
-requests: 300/300 with RS485 disabled and enabled every ten requests.
-There, DE and /RE are tied together, so the receiver is off while the
-driver is on. If /RE is tied low on your board, your receiver stays on
-while DE toggles, and the edges on the bus may be read as one or two
-bytes in front of the next reply. Could you check how /RE is wired, and
-what the extra bytes are? A tcflush(TCIFLUSH) after enabling RS485
-should remove them. Either way, this path does not depend on
-UART_CAP_NOTEMT, so it should be the same without this series.
+During the period, 1 new issues were detected and 3 were fixed.
+In total, 5 issues are still open and 56 have already been fixed.
+There are also 2 low-priority issues.
 
-On the missed deadlines: I could not reproduce them here. With v5 on
-6.12 at 9600 8N1, 3000 requests out of 3000 were answered within 180 ms
-without tcflush(), write() took at most 0.2 ms and tcdrain() at most
-29 ms, and 1000 out of 1000 with flash writes running in the background
-(tcdrain() at most 27 ms). As your passive receiver saw the request and
-the full reply on time, the direction line was released, and the time
-was lost on the board before tcdrain() returned. Running the test with
-chrt -f 50 would tell whether it is scheduling latency.
+Some of the still happening issues:
 
-Thanks,
-Nicolas
+Ref Crashes Repro Title
+<1> 3897    Yes   KMSAN: uninit-value in n_tty_receive_buf_standard
+                  https://syzkaller.appspot.com/bug?extid=559c7fe4b8bac56d38c2
+<2> 4       Yes   memory leak in gsm_activate_mux
+                  https://syzkaller.appspot.com/bug?extid=b5d1f455d385b2c7da3c
+<3> 3       No    KMSAN: uninit-value in n_tty_lookahead_flow_ctrl (3)
+                  https://syzkaller.appspot.com/bug?extid=a580c604e6bcb6ca4001
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
+
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
