@@ -1,56 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.16.19.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639941;
-	b=k5CSY/SM0j/2ZR7N6tmfosudVJHAtCn6wsn5VS/ffesp9CiAcGau1xYrqJIvkZj3lgS/
-	 RnSQE2pfSdDWiozSZGlqF0UK/E3k3UtySLQd5BwpYn0Qsg5ufi8fj7hdLjiVRyOYVSK5A
-	 8F7iRvB9pgk98Oo2arCzlsxIp1WZ9x/g3vpMilm4dTt0UeeFuFo6MQH01jbhTXdcRjHyN
-	 lXVfyxL5XfSXpRdVXRGKP0T3QVQsmNxUdfDsSbcpa72g0QPIiMSC7XHm/TvVty7qwEDbZ
-	 yMN/hNwSjLzoPAO0W3ZRgZJBR3gyRoGXVavL9VEWw4ulrtd0XxBqP7GPiPpm8nm2FTg==
+	t=1798641595;
+	b=nA/G+dCPByQxzbj31HY1IWSXb9Y+kOT/fIVWJ1CMZxYPLGrF+hrIxZ9hMPFiitJOcpsO
+	 HwxuHWtllI6F5w7XYqEdpcQ3NwXTW/tBqIAgvMayRuI6/PV5JhXpssoFWKZwFB97GTK2V
+	 7nW9idNZfjJPU0PbuKjdF+TcJ3ryk6JFUlQDsAd8t31YoNBc4zMaRXvum5urxPZ1gth3i
+	 jqkHqsyAMWykUKDSF5mW4eQzU3D1Y+f2yfYsy7SnYO0Ncx7eilFChESRK6e+n/HU0s31B
+	 UOMPTsyA9FycDOrADUCVcR7nfa0aXjF5rekzx2PnuMy/aO5QaAv7mTYrJH79LnQ4AQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639941;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sGRoGd9QFvsRO6GhMJuv0qpoxhJOQ7yiP+2ki0+Roc8=;
-	b=AhGisvdxF9Y71ofr3ZaIDLOIbQcfvM3oBP95JQGEIdjwEBfnNd6Xslv91gi+dlORU8oX
-	 Jw3zkwOSBtdahDIO1uDVY9OEPRBi1n4Y8PSdyMfGEf2OaJ5cJdlLGe0EW2PSi2jw2xTiG
-	 93WFXsnuXcB7pDGwQrIb6RTRraVDlKRLjSdSeLfAftXLgKV50SJJhmkvdr4kRpexWl2D9
-	 tJqS+4ynshLL5ji21kNk9n2OHIdW+7SGkKvpSzjxy6lWvKtaTAjVMajfEqH0EGqaIbOs9
-	 YPAykhOEUl6mT+gFEyCYEhIGQ6keQXgiSYIqxpa8AXbGqV1esNfcR6XxdLjlwItiRWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641595;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:X-Last-TLS-Session-Version;
+	bh=8TfZWJFoVMJYpGEZ2X/kQ5UYYXXzW8iOT8WoxSkFbK0=;
+	b=p9yPkkTxChH9O58MzpO18ZR6wQAL1Xo5OryrV1TQxwYrB5GQHI+qOP94UqJwOwcpPcVT
+	 RsXUgg3O5BjjVwtBFpwj3EefLvQF7FLGTazJeZk1+SA8/WcmoCV3UynbS4C5WJw5znTvQ
+	 t0thMoWPOrHzZeZVR5U171jHI/ai1j9+o/Wh7Re9eylvcQhyzAs3SEoudm0ORoZeeUSyw
+	 2LSV/JgQZmzvroh6JmnpEsssw4RK+SWWGeW/9qkuBVcjFeSEORlAk0orUvehs8NrmbOgH
+	 GZSiBM1bvVO2TLkuIoBzYesUhdjBPzuie9CycOomY2QJSvHQpl10j32l87rjOZZB+Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fClXCYsM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=uray.io;
+	spf=pass smtp.mailfrom=uray.io;
+	dkim=pass header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b=PG25zaHt;
+	arc=none smtp.remote-ip=81.16.19.15
+Received: from mail.uray.io (mail.uray.io [81.16.19.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF51606A31F
-	for <linux-serial@vger.kernel.org>; Wed, 30 Dec 2026 14:12:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09D3D606A685;
+	Wed, 30 Dec 2026 14:39:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09D3D606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uray.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uray.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fClXCYsM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B0181F000D9;
-	Wed, 30 Dec 2026 14:12:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798639941;
-	bh=sGRoGd9QFvsRO6GhMJuv0qpoxhJOQ7yiP+2ki0+Roc8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fClXCYsM26XfSpGjsi2zrfHtaMNJMpj7jJoxGV10WyErYLgClDuI9dzIK+ilTq9Kb
-	 hzvPxvm1ioOPpFnIOcDnVu9MTP22vPNL5LlWgC5SMwR524YduWp+i4m0j01kiHR59E
-	 SuNruLC9+MbkUOnsWe4DUzxFwuloYHl3AzNe8IWjCu6fNmNFUAZ+u/rZsUmMRFKf+K
-	 vV+pvBDDkypTm/lAnLhbW/dELNQDxwzLtWeNFfjyDX7FlFyQNYJnnuV55p+mQNM8vl
-	 UdZ9g2594dQnQWM3NT54WROq8fU8ekiTXxMBTNaVcYn3qDmR4B8o7wrUg+DZtgrDGR
-	 d4gs3O+Nw3yWg==
-Message-ID: <sashiko-outbox-292915@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] tty: pty: Send flow control characters while output is
- stopped
-Reply-To: sashiko-reviews@lists.linux.dev
-To: zengwenzheng <zengwenzheng@ncti-gba.cn>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261230-pty-xchar-v1-1-4204734223e0@ncti-gba.cn>
-References: <20261230-pty-xchar-v1-1-4204734223e0@ncti-gba.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b=PG25zaHt
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1211EA1F66;
+	Wed, 30 Dec 2026 15:39:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uray.io; s=dkim;
+	t=1798641592; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=8TfZWJFoVMJYpGEZ2X/kQ5UYYXXzW8iOT8WoxSkFbK0=;
+	b=PG25zaHtN4Yg/YyzCvmWn1tvpycyD5Ha7qWS9xxUyZDo1NrvSSdNEpq0WOnD0xbGxndQ6B
+	QpCN8nnf9RjTYL2UrSVVbUluILlEgiuMS4QqxYLuNDdcvjNTIWLVXcHPJbCypS8yFzcOZH
+	s2sSfNR51bvpSEM8KFSsPjmPjFBaRViZePEU1hUh/wpvvG6LSeoWIn7VMGqJ+wwY9NyhCp
+	aCXjIUqmyieRMsL3GziBIiazH15083AoLFpKx0MTSITY9Rsi1xEmDU5ixC2iuS0s0kptpk
+	/18Vqk3Hk8R4H87MHgLJC1MshmFfcFl6V55swAd5GT9awvTEypdgylKZSGQWvg==
+Date: Wed, 30 Dec 2026 14:39:51 +0000
+Message-ID: <179864159135.270552.9106120588161656140@uray.io>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,31 +55,59 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 14:12:21 +0000
+Content-Transfer-Encoding: 8bit
+From: Michael Uray <code@uray.io>
+To: Nicolas Thibert <nithibert@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Heiko Schocher <hs@denx.de>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v5 0/2] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
+In-Reply-To: <20261230083304.1393-1-nithibert@gmail.com>
+References: <20261229141946.941129-1-nithibert@gmail.com>
+ <179856777125.3973996.965430780445936474@uray.io>
+ <20261230083304.1393-1-nithibert@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-Last-TLS-Session-Version: TLSv1.3
 
-> From: zengwenzheng <zengwenzheng@ncti-gba.cn>
->=20
-> After tcflow(fd, TCOOFF), TCIOFF and TCION succeed on a PTY but the
-> peer never receives the STOP or START character, even after TCOON.
->=20
-> Without a send_xchar callback, tty_send_xchar() tries to restart
-> output before calling pty_write(). TCOOFF prevents start_tty() from
-> restarting output, so pty_write() returns zero and the character is
-> lost.
->=20
-> Implement send_xchar for both ends of UNIX98 and legacy PTYs. Push
-> the character directly into the peer's flip buffer without changing
-> the flow control state or allowing ordinary writes to proceed.
->=20
-> Developed with assistance from OpenAI Codex.
->=20
-> Reported-by: Cheng Yongkang <teel4res@gmail.com>
-> Link: https://lore.kernel.org/r/20261115163638.226086-1-teel4res@gmail.co=
-m/
-> Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+Hi Nicolas,
 
-Sashiko has reviewed this patch and found no issues.
+Thanks, that helped. I was wrong to blame the board for most of the
+misses. All tests below ran on 6.12.112 with v5 at 57600 8N1, with a
+180 ms deadline.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-pty-xchar-=
-v1-1-4204734223e0@ncti-gba.cn?part=3D1
+Against the original controller, 21 of 12,000 requests missed the
+deadline: 12 of 6,000 with normal scheduling and 9 of 6,000 with
+chrt -f 50. 17 of them were timeouts or partial reads on a 28 s
+cycle, and for those a passive USB receiver also saw the reply late,
+after 176 to 208 ms. This points to slow controller replies.
+
+I then replaced the controller with a USB RS485 adapter answering
+from another router. 4 of 12,000 requests failed, without the 28 s
+cycle:
+- two timeouts, with tcdrain() on the board taking 212 ms (normal)
+  and 269 ms (chrt -f 50)
+- one complete but late read after 272 ms (chrt -f 50)
+- one reply with a wrong length and CRC, cause unknown
+
+So the board still has rare delays of its own, and chrt -f 50 did not
+remove them. On a tracing build, the kernel woke a FIFO 50 task but
+did not schedule it for 206 to 266 ms in six cases. Timer interrupts
+continued. I reproduced this by reading uncached SquashFS data.
+The stack showed XZ decompression. During one such read, I saw a
+276 ms gap between UART reads. No such gap occurred on a cache hit.
+
+DE goes low, high, low when RS485 is disabled and enabled again. I
+could not verify how /RE is wired. The extra bytes are c0 00, with
+either peer. An immediate tcflush(TCIFLUSH) did not remove them
+(30 of 30). After waiting 5 ms and then flushing, only the 00 was
+left (30 of 30). As you wrote, this path does not depend on v5.
+
+I tested v5 on a GL-X300B with 6.12.112 and 6.18.68.
+
+Tested-by: Michael Uray <code@uray.io>
+
+An LLM assisted with the tests, the analysis and this reply.
+
+Thanks,
+Michael
