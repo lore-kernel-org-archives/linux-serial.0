@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619048;
-	b=JxIuek2tNB+xeb4zn3dHmTJvdfXvxfzmGtbG7Dk6+wMJKL1L/j69Ljo4+9LUqGgII87i
-	 AkkdZvMhVUFMn4LdwwuxIZHowb/Y/tfHKvjpcSvMrgjtHoKwUgaIBbG7e0z6R3oLKIHM0
-	 bfvb+2W/d0NiWVrW1z8qqWcdnXlyZh9I5/ABOe7UrfPMuP2qmJ0ficwuyXUBTJp7Rp3Eg
-	 tcuhf3i97cVh5L++mMCaQL6Ah3QuPbzEcZoAKe3reWCMjNJNJ5Hnn6AMrYGfGPgkJ6qlB
-	 VitJ6vEvzjHICT4YQ39CPOgeatQSkoKayP2IYKPR0+htCT2nKERDHDJ4+C5gb3wn0PA==
+	t=1798619601;
+	b=pNTMQeToy1pzHRLw7nwaGIGrxDrCF9kestKO6bx2uS35Z3spqo11o4g+MS3XIAZlnLGg
+	 zxxJK/ziTYzXIhgV6/74uraqgrV/DkMOU5x1lgtxjvc8Pw9ULqMo31d8ONuk7omb3KpyB
+	 ndD/qP8AN074r/Y1fyEUagPzqRONQhTUjtkmkjKvn1n9px8/xBNqoY/VwDLHLA5w/Y1xJ
+	 2KtujrJNHvqQlkEzfDCRNJz1E36O07iTgyRBGINtKoWGgAlKXA7Ib+P+tDC/xJzI57Hsx
+	 wcya1h7uSNwNMHfFpRQRwabUsCKvFRYXsjdj8za5isnzttnqiCNLwmYpbWvjcxZwJ0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619048;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q+aTfM9UzN5JusK2nwBItPSdvRFsCC6e0SbTIM96ypg=;
-	b=Pa77nlh9xdhnVRF1k1bNibvX/5HvRaDlaM4GUD/y6SXS0mwe+jCMjljz1AryQ/hk0ajQ
-	 CAoJqIKSiKFVutCT2Sf4mbYWtrOiIuABqpkTc/6Oeas9hPIsxXz3BJvN775QjRO0690zz
-	 NoQklecQHY8srIBB+g/TEyJPNrBM10OjP+hg+vJA5b51s8M5mqFb8ItPlwMrOvDjtDzrZ
-	 cjiK0YXUQ7R8Gk/n/dH8UdPHpXOEf06xc1FqGu3v9VSn9InV1cKao8JjhDdHV8akdH3Hv
-	 Tqn+eCDRpD78ehIHLZCEC9hjK7cRCPje6f5VxYVj2dpY/dZVwB2kwuNIXLimuUNAxSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619601;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=S8yBiJ4QlkFsH+96jfqcOVfg02jd5fUUSuP5c/yBPLI=;
+	b=r5Kh7vGifWWdSLKsKbC1kV/FUNS+nOrPhlh4lvazmnmSaFnS+i/UVHKGXzruKho/4iTt
+	 PxUt1pBxYGW9v/SuNOfsk7ZOIKhV/F7xbsP93NXg7xot/46ilUDMrm+bEpthbMq4zqapT
+	 2gS/ZGgLyKKSQuZ333A+/JjFVOhJ90e8YuxjrRachgEF9fXLfMKAiwht96TWwF/ogIizF
+	 rUUPcJkxyAs2befQFWsxTDGV4gGFC8SUabWhx5PzR6CB+tWphd2zJAPal6/rxncbSvZSz
+	 2D8tj1Hp8abTlDnlmi/2JhLTb196LLzjilzO1CHz7Vnv2KGxVUL3t/zgM93mLw8XW1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsDTH9hR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF1LNpLt;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 084AD606A335;
-	Wed, 30 Dec 2026 08:24:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CCDD606A335
+	for <linux-serial@vger.kernel.org>; Wed, 30 Dec 2026 08:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CCDD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsDTH9hR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135B71F000D9;
-	Wed, 30 Dec 2026 08:24:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798619047;
-	bh=q+aTfM9UzN5JusK2nwBItPSdvRFsCC6e0SbTIM96ypg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IsDTH9hRxP3RxTrVpAPgsKLP7vZpnaXqR+o17g5Odp2a3BAs7LJDDWG9JxzchNwe7
-	 40nZFL+1nofMC9p9p2BYaRLuSlgbNELY2lhADZp5THpKmQOiF6CBidXDUvogvL8t4N
-	 PzHFpyfFLEIkWRLhTE7Frcs/CFurZhZ8DeCYvqUc=
-Date: Wed, 30 Dec 2026 09:24:40 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rahul Priolkar <rahul.priolkar@asu.edu>
-Cc: Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: Re: [BUG] tty: output can remain stopped after the final TCOON
-Message-ID: <2026123023-triangle-happiest-699f@gregkh>
-References: <6b345f72.0792333c.a44eb.b8f4@mx.google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wF1LNpLt
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so45225985e9.1
+        for <linux-serial@vger.kernel.org>; Wed, 30 Dec 2026 00:33:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798619600; x=1799224400; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S8yBiJ4QlkFsH+96jfqcOVfg02jd5fUUSuP5c/yBPLI=;
+        b=wF1LNpLtYnlqHvteeKuR/91TArqMY4RrV3SxQ5bwHHl0ZnlwYbLLTOjRUEodI39Dv+
+         gAJmmkApj8NPwt8MMvr6Rql5MhluvqTs8ZcYDjrzGh6k1SE1Fn2rRccukTIfHuD/T5KT
+         EMeXzHmoU12Qm/ng4yUYQBzm2Rvlh31XuxEHbDyHEt39u7dePhOq6BIOO6ZdHBiXc9Av
+         +EjU3aOnNZh+XuB5AnQAvzB3YRgUXX+Uej9/q2SFsKaD4mOGupBMRrlLcMvOyxmKXxhR
+         N0nG36sCm9OLMljbQdmqfeM/1Tnrhnwmm9oNqWZLLjCPtaHHob/dA8ppEGxDHNY3mKLU
+         xg+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798619600; x=1799224400;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S8yBiJ4QlkFsH+96jfqcOVfg02jd5fUUSuP5c/yBPLI=;
+        b=LFB+HDalyEqiJjkW+BX16W1upId157DXj8+T/UCWyaLuWYcB3VP1RTjfe50FpFzmRQ
+         Ok4OV5nf9hEHTTRQDBJWqeitMYfTjLTcY38C7DBjzYVu6m6jN5SzAUavX2UrWuERZ+GH
+         pXydMnxTIJggV6Ene/aBSMlDqUgVpUiPh04bUehCIEkQrBf1/xILK/VuUXuQxE18POUc
+         sCDZmVfAK/7mht/fZQEoAeFuskgGpTgwn9QEHCRwImrnAl1P6pG8rSDjclG/RtrQgJHC
+         6VkADGr/H7lfcss9W1Qu09E0OAGd9fifYfJx1NWtv+NsffmJY4+q4Egc8Ryy32CHv88M
+         jTkA==
+X-Forwarded-Encrypted: i=1; AL+hErFsi/jkej2sgoydP4FmP2O3kLqZfA1JAdGuoJIH8XfwH3B6kYOEFCmI+Pd9WKIBGQca27UgQ/EQ365Dyww=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaL1r8bLYI8c1vIX0S5HVxN7yL9MLtrPBO/ws6vVHG8cv5IcpB
+	rN1gKiYOGDVq+9mmGsC9/WfffXI4AKnTB0Km8fFuoBBnvLlW2OlAQnhC
+X-Gm-Gg: AZFdTZfqP4tyFEFoKS0pnzkkuAZWQYK5Zze9QMRL0BVXnscT4KeipOtGtrIWwtlVR/9
+	vdRvaojrQf0my7gItzgTbi6U6QRkFiJf6100p+Q/znybQwZE8snFfQWUEBcociBfz1od+JrHvOn
+	LYU1CAEhwNt3oXovdwO9u9tAPVI045tPFw4ECFA3ZBHtk/qAaQCN06B2EQMvvTE1NBuYNevu8BZ
+	cJDB+75wq35QQRjJZVjBz06cOWouDAaxhR+soXxgIoHO0TYhxJBCivXi6BVRRigyoKkbjirg6WT
+	rglsGZT9QlXC8pM95v+FThpAMwe6LEhGNOZ/+G2TeUCS7Bt83p6NV+1uxD423O3sJZLB6dTpFCf
+	R+BZVWNFUSJmNNIL0Ey2qLXxg0Gn+roCdhCntEiJyz3BkGXTsuKP0zpGA/IW/Vqe2yuytCkuM/l
+	4v13BWvJ6iYgJsfW6PGikIW3bb1KUa3VQRDx+H63Qkj+M3Xd8aQOFc5J77Uw55kMYUcGMZvgD5k
+	p1Uk1YUl+jxBpdT9EoeLq1OJ0ciF7B09R4zb3kX6nA5jqJGanS9YMpqWprX5YdnzkTpW27mq0EH
+	W6KalZ597zvJK+3P3hM14kv6X/Yd9M11l46G2dAx06yOcM7f9VIhah5umB4Om0+Dd7USdZatplH
+	OCZG4a9iNo/3qidTL4gXeAppKzxRi7+tr35uMyP0W1o/uU7NpsqI7K7A6SLYja9nAwYxf+pe7is
+	L/94UAucuckJFNUHwWfCUP0HU=
+X-Received: by 2002:a05:600c:1d02:b0:4bd:d20f:7991 with SMTP id 5b1f17b1804b1-4bdd20f7c8dmr376269655e9.2.1798619599859;
+        Wed, 30 Dec 2026 00:33:19 -0800 (PST)
+Received: from MYL150-3871.localdomain (57.11.28.93.rev.sfr.net. [93.28.11.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm843782205e9.5.2026.12.30.00.33.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 00:33:18 -0800 (PST)
+From: Nicolas Thibert <nithibert@gmail.com>
+To: Michael Uray <code@uray.io>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Heiko Schocher <hs@denx.de>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v5 0/2] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
+Date: Wed, 30 Dec 2026 09:33:04 +0100
+Message-Id: <20261230083304.1393-1-nithibert@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <179856777125.3973996.965430780445936474@uray.io>
+References: <20261229141946.941129-1-nithibert@gmail.com> <179856777125.3973996.965430780445936474@uray.io>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -53,82 +103,36 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6b345f72.0792333c.a44eb.b8f4@mx.google.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 05:33:38PM -0800, Rahul Priolkar wrote:
-> Hello,
-> 
-> We have identified a race in TTY flow control. When TCOON is issued while
-> tty_send_xchar() is handling flow control on the same pty, the final TCOON
-> can succeed while output remains stopped.
-> 
-> tty_send_xchar(), used for TCIOFF on a pty (which has no
-> ->send_xchar()), reads flow.stopped without holding flow.lock, and if
-> that read found flow.stopped set, calls start_tty() and then stop_tty().
-> The start_tty() is a no-op while TCOOFF is in effect. If a TCOON runs
-> after the read and before the final stop_tty(), it restarts output, but
-> tty_send_xchar() stops it again from the stale read, leaving
-> flow.tco_stopped clear, so later TCOONs have no effect.
-> 
-> Starting from TCOOFF (flow.stopped=1, flow.tco_stopped=1):
-> 
->   T1: TCIOFF                       T2: TCOON
->     |                                 |
->     |-- tty_send_xchar()              |
->     |   was_stopped = flow.stopped=1  |
->     |   (unlocked read)               |
->     |   start_tty(): no-op            |
->     |                                 |
->     |                                 |-- TCOON:
->     |                                 |   flow.tco_stopped = 0
->     |                                 |   flow.stopped = 0
->     |                                 |
->     |-- stop_tty()                    |
->     |   flow.stopped = 1              |
->     |   (stale was_stopped=1)         |
-> 
-> A final TCOON then does nothing, as flow.tco_stopped is clear.
-> 
-> We reproduced the issue on v7.4-rc4, v7.4-rc5 (fe6ff8d5d675), and v7.4
-> (87b69755cfd3) using x86_64 KVM guests. On v7.4, output stayed stopped in
-> 344 of 20,000 trials. With the TCIOFF operation omitted, output resumed
-> in all 20,000 trials.
-> 
-> We found the following data race on v7.4:
-> 
-> [   16.257144][ T5052] BUG: KCSAN: data-race in __start_tty / tty_send_xchar
-> [   16.257154][ T5052] 
-> [   16.257157][ T5052] write to 0xffff88801bb76c68 of 1 bytes by task 5053 on cpu 0:
-> [   16.257162][ T5052]  __start_tty+0x64/0x170
-> [   16.257169][ T5052]  n_tty_ioctl_helper+0x119/0x370
-> [   16.257176][ T5052]  n_tty_ioctl+0x116/0x250
-> [   16.257182][ T5052]  tty_ioctl+0x827/0xb60
-> [   16.257189][ T5052]  __se_sys_ioctl+0xd8/0x150
-> [   16.257196][ T5052]  __x64_sys_ioctl+0x4d/0x70
-> [   16.257204][ T5052]  x64_sys_call+0x2472/0x2660
-> [   16.257210][ T5052]  do_syscall_64+0x171/0x590
-> [   16.257217][ T5052]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> [   16.257223][ T5052] 
-> [   16.257225][ T5052] read (reordered) to 0xffff88801bb76c68 of 1 bytes by task 5052 on cpu 1:
-> [   16.257229][ T5052]  tty_send_xchar+0x51/0x2b0
-> [   16.257236][ T5052]  n_tty_ioctl_helper+0x2b8/0x370
-> [   16.257243][ T5052]  n_tty_ioctl+0x116/0x250
-> [   16.257249][ T5052]  tty_ioctl+0x827/0xb60
-> [   16.257256][ T5052]  __se_sys_ioctl+0xd8/0x150
-> [   16.257263][ T5052]  __x64_sys_ioctl+0x4d/0x70
-> [   16.257270][ T5052]  x64_sys_call+0x2472/0x2660
-> [   16.257277][ T5052]  do_syscall_64+0x171/0x590
-> [   16.257284][ T5052]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-> [   16.257289][ T5052]   |
-> [   16.257289][ T5052]   +-> reordered to: tty_send_xchar+0xdd/0x2b0
-> [   16.257296][ T5052] 
-> [   16.257298][ T5052] Reported by Kernel Concurrency Sanitizer on:
-> [   16.257302][ T5052] CPU: 1 UID: 0 PID: 5052 Comm: tty-xchar-tcoon Not tainted 7.4.0 #1 PREEMPT(full) 
-> [   16.257309][ T5052] Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
-> 
-> Could you please confirm this finding in TTY flow control?
+Hi Michael,
 
-Why not send a patch to confirm this on your side, as you have a
-reproducer?
+Thank you for testing v5 on two kernels.
+
+On the extra bytes after re-enabling RS485: when RS485 is disabled with
+TIOCSRS485, uart_set_rs485_config() restores the modem control lines
+with set_mctrl(port, port->mctrl). With the port open, RTS is set in
+mctrl, so the direction GPIO goes high and stays high while RS485 is
+disabled: the transceiver drives the bus. Enabling RS485 again drops it.
+On my board I see exactly that (GPIO low, high after disabling, low
+after enabling), but no extra bytes, even without tcflush() before the
+requests: 300/300 with RS485 disabled and enabled every ten requests.
+There, DE and /RE are tied together, so the receiver is off while the
+driver is on. If /RE is tied low on your board, your receiver stays on
+while DE toggles, and the edges on the bus may be read as one or two
+bytes in front of the next reply. Could you check how /RE is wired, and
+what the extra bytes are? A tcflush(TCIFLUSH) after enabling RS485
+should remove them. Either way, this path does not depend on
+UART_CAP_NOTEMT, so it should be the same without this series.
+
+On the missed deadlines: I could not reproduce them here. With v5 on
+6.12 at 9600 8N1, 3000 requests out of 3000 were answered within 180 ms
+without tcflush(), write() took at most 0.2 ms and tcdrain() at most
+29 ms, and 1000 out of 1000 with flash writes running in the background
+(tcdrain() at most 27 ms). As your passive receiver saw the request and
+the full reply on time, the direction line was released, and the time
+was lost on the board before tcdrain() returned. Running the test with
+chrt -f 50 would tell whether it is scheduling latency.
+
+Thanks,
+Nicolas
