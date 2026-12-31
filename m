@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798758641;
-	b=wTHhNit+qySmdYuTFXNvuL5KM6vCXRmY1yqFm9duQwjcUS+KBYU4g5DbNZorLH91zo9h
-	 m64j/Yu/CyEmjBL4eyNKDL3yyFY1m9b9xhcPDym74en1MI1E7b6saRBFFcIKqoZ5AGEvX
-	 wsZ6lxO6UbEgsafM69IRfY7hPzFVxbkZyzCqiZwTPhbXd4ojtI2NdvyXjHI+TUilO0KEm
-	 hUi+X313oouCFbbJ3D7RWB7qbEs5k73EfKxK9FZVwOG6xnT9c4tMiap/guQJaCyilZz1p
-	 22XRvKIlmNpD/pnZqPfvnBZ/a+l2hoFLodOXr7yHTHYWEn84alMXtvflViYyM2fyXVw==
+	t=1798759142;
+	b=gL1Z6OMx2DLVNyDetO2NOsAUrNfXRAdMLSPEX3ng5fNEIf1R7kYCsXfVNwIDeZWlUwFH
+	 pOQv+hfb3wknnbfb2Yte8rzi7n4PUt/NNcwnxgx/59i7gk7md1NnRGMVjpFq7UdEXZ/wG
+	 8FDqJcgeeHdo2EZCjgi3jbjGwuCgmgmgzW8XqBZOyPcRFSxZf0d4YWeLCvbGkyM83y9Dy
+	 6Y7vfVzYDhn3wTmOCyTXWmPBkhcicOJGugU9A1lvr75p0wYvwOhMwSHeJMND8J7Xzpr05
+	 1WiPDsIXhyR/dmJKz2s6D759Svgi7yBUarmNYzAx5zdEdx1tFtFxKwI2z4E2wq/FGRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798758641;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=it7TZrUxwnPqN5fLNz/m3VsvUpD2h8QJQYA3TqCajAg=;
-	b=gAAYWxUAssLeCRjqtb9k7dzKRQxYnmnnS0DASw+hc6U3dr60dhJHXg/RzxvFOHf+rxVl
-	 lzPQYFO/L/XKdSnmASazLWdhWsCS1GlW7LceiaEBVg+HpLK+Ur+efxX30io7VXieCrdMo
-	 l+BbItEZ9zrBwtJGlD83jQWNEDAaUNspszKvZsWI71frkTsJHyazK5HKVzZxvG71z/BER
-	 jsD/PZdaW6TF74e3MhFKsqXOGpjy/3Z3tSTZOpYZQ3ZfjIZ+iv0bbLDGE43INAetNdcpI
-	 FIZ730RSwRkUjI1CKA3giQMUBqMXEjUucbwBp/b6ebE/sE2Nair1gVAL850/rYjBAMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798759142;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=QPHNMyy/JiimeUt4n453l7irSIEnTW6V6S0yhWNReaU=;
+	b=MpZ7ShOsu/tSUpcJBnDORQ1W1v/LbEY7CQcGXJfIPkTfp5YZMhfQAQlwfG5G8vqD1PoK
+	 Iemsok6UOgi9bBmEzvaSjhcjFf5VzI9hEr2+eJEjN4XOtwqKbt7Z/b5pJRDFqi4zN7NX4
+	 A2ezRnMt5QE0SIxbnSdXjHe6LhUs+jyuoKLLI1tbjUUrkmlQqiNr7upwfR2HIhwlNSkVz
+	 iFBVJl4aRRcH82HkwNKIRI1EpUlhw3JHxFNF7aBmUk5fJCKGq1G8S/ssgclJqRlsi3BWI
+	 Y6IcLy/lvzaDV0WDxlwrKgmcodP/CQgCWrpTl2qGwL9EVnY8QnWGK4Lth9K1vwU5nSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfVAlaoy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kz988XcE;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CF3606A31F
-	for <linux-serial@vger.kernel.org>; Thu, 31 Dec 2026 23:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15AC606A31F;
+	Thu, 31 Dec 2026 23:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F15AC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfVAlaoy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE4A51F000C4;
-	Thu, 31 Dec 2026 23:10:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798758640;
-	bh=it7TZrUxwnPqN5fLNz/m3VsvUpD2h8QJQYA3TqCajAg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SfVAlaoyWCGLb7bCddJrbovck3SVtZnDlXiobLDCoYeaN7KfSORV6OWFSNsPSnw5p
-	 eqGLa51fiuBbRkbUsrdbrliG08JMMLoGPou3/5JY4hywn1SmfmPxbRxGCXBv1Q6BAy
-	 ViM26/b6COF2l+e7NVIzKuwwNvnKCY9i6/fGzZZEiaBSSpvc6SMIncCAF6N4FlFBaL
-	 0bsr5s4HA8HcRcFXT3UAKcGtL3xOEaNeZpbFFA52sJUFjrseG5QzpUC/qqIjC9i5Vy
-	 XxVKtqyG60nzvdhhKFV4E4kpz/paJieuoeCfZtat/ZvKsReIf3VZbbxoCTsOtOR5L/
-	 8EHAJIkLW9i6A==
-Message-ID: <sashiko-outbox-294300@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] serial: core: Resume the port before taking the port
- lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sen Wang" <sen@ti.com>
-Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261231223927.3577062-1-sen@ti.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kz988XcE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798759142; x=1830295142;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QPHNMyy/JiimeUt4n453l7irSIEnTW6V6S0yhWNReaU=;
+  b=kz988XcEF9fQx1fG8MvgqRRKXCo5XsZjctubU+mFsNnhPQN0oEi6ZffH
+   w6JSVt0Aq6/IOjQdGQf+EH+jtix/egUfjiQay0WmubKbcbxaWBdHCuANe
+   UiFljkMKZdY11MdPDChVMPc6SSTQy4B6CSnLAmH1635PGSrfg8s+FEQw7
+   zOaWjrZ2sfa+qPQkuNTWcmj1MIx8yIh45tBmj7j4cwL68seG7iHKl1ym/
+   CZnKaabVZuRqz6SrILa/+kCCJkxHGIMxVMb1yBYxjP34DSTuJv9NDJK8h
+   /vfpaR42qf5wx5dnXLWGi2o0xyXLl6YmKrD3/LzrTBosbca9EjOI2M6Uz
+   g==;
+X-CSE-ConnectionGUID: tXmyfY8ZQx+MUwE6Jc0zXA==
+X-CSE-MsgGUID: JOdIjErCRlCL38b9PkobtQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7602166"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7602166"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 15:19:01 -0800
+X-CSE-ConnectionGUID: +u8LoTP1TZ+6burKQ70+wg==
+X-CSE-MsgGUID: qdXaBGaLQ8adTdVDdyGWZg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="22936243"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.150])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 15:18:59 -0800
+Date: Fri, 1 Jan 2027 01:18:56 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Sen Wang <sen@ti.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] serial: core: Resume the port before taking the port lock
+Message-ID: <azbi4AKayoY9Il-q@ashevche-desk.local>
 References: <20261231223927.3577062-1-sen@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -60,153 +81,54 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 23:10:40 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231223927.3577062-1-sen@ti.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] serial: core: unchecked pm_runtime_get_sync() errors across
-  modified ops
-- [Medium] serial: core: overbroad runtime PM guard defeats sync suspend
-  on teardown
-- [Medium] serial: core: unconditional runtime PM ops contend on shared
-  port->dev lock
-- [Low] serial: core: uart_set_ldisc() resumes port before checking
-  ops->set_ldisc
---
+On Thu, Dec 31, 2026 at 04:39:23PM -0600, Sen Wang wrote:
+> The serial core calls port ops such as get_mctrl() with the port lock held,
+> but doesn't make sure that the port is runtime active. A driver can't
+> resume the port in these ops, since that can sleep or need the port lock.
+> 
+> On a BeagleY-AI with Bluetooth on an 8250_omap port, reading
+> /proc/tty/driver/serial while that port is suspended hangs the board:
+> 
+>   BUG: scheduling while atomic: cat/6987/0x00000002
+>   Call trace:
+>    rpm_resume+0x190/0x668
+>    __pm_runtime_resume+0x58/0xa8
+>    serial8250_do_get_mctrl+0x48/0x100
+>    serial8250_get_mctrl+0x30/0x48
+>    uart_proc_show+0x144/0x4f0
+> 
+> After a bit of digging, this turns out to be a known issue discussed in
+> [1], where Tony also suggested the change to be in the serial core instead.
+> 
+> Furthermore, other similar ops paths have the same problem, replicable in a
+> similar setup when:
+>   - a serdev driver opens the port
+>   - with autosuspend enabled by userspace, and modem control, termios, line
+>     discipline and RS485 changes, TIOCMIWAIT, close and system suspend
+> 
+> They all call get/set_mctrl(), stop_tx/rx() or a similar op with
+> the port lock held, and most of those paths don't hang the board, but do
+> trigger a BUG as below:
+> 
+>   BUG: sleeping function called from invalid context at drivers/base/power/runtime.c:1190
+> 
+> Therefore, resume the port before the lock is taken, and use guard() where
+> it holds until the end of the scope. uart_wait_modem_status() uses explicit
+> calls, since it sleeps until a modem line change.
 
-commit 76fd5ff241db921a157c4404298a921279a2ac9d
-Author: Sen Wang <sen@ti.com>
+Yes, this is the patch to the right direction. I haven't blew off the dust from
+my (very) old series in that area to check if this covers all the places.
+At least we can start from here.
+Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-serial: core: Resume the port before taking the port lock
+-- 
+With Best Regards,
+Andy Shevchenko
 
-This commit resumes the UART port via runtime PM before taking the port lock
-in several serial_core paths so drivers do not attempt to resume from atomic
-context.
 
-Link: https://lore.kernel.org/r/alSv8BPCOiyKvOI2@tlindgre-MOBL1
-
-> diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial=
-_core.c
-> index 0b588273f9471..c706ff83b5ecf 100644
-> --- a/drivers/tty/serial/serial_core.c
-> +++ b/drivers/tty/serial/serial_core.c
-> @@ -184,6 +184,7 @@ uart_update_mctrl(struct uart_port *port, unsigned in=
-t set, unsigned int clear)
->  {
->  	unsigned int old;
-> =20
-> +	guard(pm_runtime_active_auto)(port->dev);
->  	guard(uart_port_lock_irqsave)(port);
->  	old =3D port->mctrl;
->  	port->mctrl =3D (old & ~clear) | set;
-
-[Severity: Medium]
-Should the return value of pm_runtime_get_sync() be checked here and at the
-other modified sites (including uart_wait_modem_status())?
-
-guard(pm_runtime_active_auto)() expands to pm_runtime_get_sync() and discar=
-ds
-its error.  If runtime resume fails (for instance, parent resume returns
--EBUSY or the driver callback fails), rpm_resume() leaves runtime_status as
-RPM_SUSPENDED without setting runtime_error.
-
-Execution then takes the port lock and enters driver ops with clocks or pow=
-er
-domains still off.  On UART_CAP_RPM drivers such as 8250_omap, a nested
-resume call inside the port lock still hits might_sleep_if() and can
-re-enter omap8250_runtime_resume() -> guard(uart_port_lock_irq)(&up->port),
-causing a self-deadlock.
-
-In uart_set_rs485_config(), ignoring a resume failure also skips rolling ba=
-ck
-the RS485 termination and RX-during-TX GPIOs updated just before the guard.
-PM_RUNTIME_ACQUIRE_AUTOSUSPEND() with PM_RUNTIME_ACQUIRE_ERR() propagates
-resume errors while succeeding transparently when runtime PM is disabled.
-
-[ ... ]
-
-> @@ -1120,6 +1122,7 @@ static int uart_tiocmget(struct tty_struct *tty)
->  	    state->pm_state !=3D UART_PM_STATE_ON)
->  		return -EIO;
-> =20
-> +	guard(pm_runtime_active_auto)(uport->dev);
->  	guard(uart_port_lock_irq)(uport);
-> =20
->  	return uport->mctrl | uport->ops->get_mctrl(uport);
-
-[Severity: Medium]
-Will calling guard(pm_runtime_active_auto)() unconditionally in
-uart_tiocmget() and uart_update_mctrl() introduce cross-port lock contention
-when runtime PM is disabled?
-
-Even with disable_depth > 0, __pm_runtime_resume() and
-pm_runtime_put_autosuspend() still take dev->power.lock with IRQs disabled
-twice, update usage_count atomically, and call ktime_get_mono_fast_ns().
-Multi-port controllers such as 8250_pci share one port->dev across all port=
-s,
-so concurrent TIOCMGET calls or RX throttling via uart_throttle() and
-uart_unthrottle() will serialize on dev->power.lock.
-
-Gating the runtime PM acquisition on pm_runtime_enabled(port->dev) (as
-uart_port_start_tx() does) would avoid this overhead when runtime PM is
-disabled.
-
-[ ... ]
-
-> @@ -1680,6 +1686,7 @@ static void uart_set_ldisc(struct tty_struct *tty)
->  	if (!uport || tty_io_error(tty))
->  		return;
-> =20
-> +	guard(pm_runtime_active_auto)(uport->dev);
->  	if (uport->ops->set_ldisc)
->  		uport->ops->set_ldisc(uport, &tty->termios);
->  }
-
-[Severity: Low]
-Could !uport->ops->set_ldisc be checked before guard(pm_runtime_active_auto=
-)?
-Most serial drivers leave ops->set_ldisc NULL, so TIOCSETD will otherwise
-synchronously resume a suspended UART and schedule autosuspend when there is
-no callback to invoke.
-
-[ ... ]
-
-> @@ -1777,6 +1784,7 @@ static void uart_tty_port_shutdown(struct tty_port =
-*port)
->  	if (WARN(!uport, "detached port still initialized!\n"))
->  		return;
-> =20
-> +	guard(pm_runtime_active_auto)(uport->dev);
->  	scoped_guard(uart_port_lock_irq, uport)
->  		uport->ops->stop_rx(uport);
-> =20
-> @@ -2078,6 +2086,7 @@ static void uart_line_info(struct seq_file *m, stru=
-ct uart_state *state)
->  		pm_state =3D state->pm_state;
->  		if (pm_state !=3D UART_PM_STATE_ON)
->  			uart_change_pm(state, UART_PM_STATE_ON);
-> +		guard(pm_runtime_active_auto)(uport->dev);
->  		scoped_guard(uart_port_lock_irq, uport)
->  			status =3D uport->ops->get_mctrl(uport);
->  		if (pm_state !=3D UART_PM_STATE_ON)
-
-[Severity: Medium]
-Does holding guard(pm_runtime_active_auto)(uport->dev) across
-uart_port_shutdown() and uart_change_pm() defeat synchronous runtime suspend
-on teardown?
-
-Drivers such as 8250_dw, 8250_mtk, stm32-usart, and qcom_geni_serial call
-pm_runtime_put_sync() or pm_runtime_put_sync_suspend() in ops->shutdown() or
-ops->pm(UART_PM_STATE_OFF) to gate clocks synchronously.  Because the outer
-guard keeps usage_count above zero, those puts return without suspending, a=
-nd
-teardown is deferred to an asynchronous pm_runtime_put_autosuspend() on pm_=
-wq
-after port->mutex is released.
-
-Scoping the runtime PM guard tightly around only the locked stop_rx() and
-get_mctrl() sections preserves synchronous suspend semantics.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231223927.3577=
-062-1-sen@ti.com?part=3D1
