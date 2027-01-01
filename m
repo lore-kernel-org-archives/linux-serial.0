@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798791540;
-	b=DiUMWKOkW/lD/G9xY9OWcmqTa8v/0Gg4xbfqsBqoJSZk+Z1DrbgkCU8FqF49z1tNaLIp
-	 WPRmmwVFVH38VqwmG5gW4PRc+OSW3Oy7pBB0eE7vmR6Ys6Jko5WcByO5dIzcI9q6g2fbD
-	 7FKRyaIaTyx2QVvMXRRTZt6oplylE5B3moC0S4pUgLzGiRZYsZTt0AQWZVYHaUwAlnTWt
-	 L8+c8MSQEKnQSib49OZTr6cOuqIF/AKpxf90zhddySYhmdNVlnOB3GMCOvu3feMBFeSJZ
-	 1f0qWqYVRkU4KnE2stCPPDEQtCHRLnjrXtNghOGxMynf5fBbrMFMUkfZIFFLJuBGu4g==
+	t=1798791605;
+	b=NKbG4TPaK4cBs1wzhBwKJeQnRT3kTd3+phoV0iC8eRImOsg8LdRDpXMVUBYVyt8w3cR/
+	 KcPL5GqUxSRIfobpr4cSYVBE8MoOvtFAKUWtpKclwEGRx/aCP+4mG5HyDWxOrp3JTE4J6
+	 TmsCUNt9gZy4qb8375rnz1h05rVVHmg2A/fM3ws2uW7OYIuNeZmjEUOxinotAhqm7HPVO
+	 lTK3hjil6tIVX5wdKUuS7UfFaMji2rOMzNSVZ0ahbLw864lsZ5Qhswkd5mQ2K+cn9qJdE
+	 GwOKa4UySLitL1sq9kUGH+cteOyXLu8R9w3QTjhRUWXaoBlysBQyZzAN3vDqU1oweag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798791540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798791605;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lIe6thSFnWL7GNBYFVPLrYcFnELk8Io7++dH4tTPOpo=;
-	b=UVnABMZc34ot+fokTggNC/4r8wO4J4vLoJXbT/UtTKtvLzDqYy4fvvDcnlvvBIVnK1Y1
-	 3X5IJkA9IlL1OSKjAwNsN5L5q6ab/ojj62BiS5p2WnWLfjd4m4xhYhZS+RgU7Eza/lsZk
-	 kyG95DTjwYGSHeXfUKUXbF1jzgz3Fpas8v+uhM3071yYSuJk14ywpUSmLi6qBj1tD1Iro
-	 Ofr0yVZFnd0J9L+vaRZpgC3g1oMGiNcgYOYZwgH3p4b7qNcb6rjh+RDEtsUh3GykAeHEI
-	 /jouKfQS6NtIHIz8qi92QyYZq4iweV1K1kmEJq99sXHuko2Itshj9ri4Zhg2bP/eyLw==
+	bh=mSuKSHsc7ZHz4hwH9QTr8HWATWU5I4fZ24H4wpqxy2M=;
+	b=DlJdzWnH6NHQiJ1KUNHmd1VOcIIupnSTKc2neEEo8pQZv5EGqFUNgrS7/vgdW945Vc53
+	 FPgqXxs9uXpwBhZ5ALlTUzkenPt4+tSCw4S9ReFhgFdbmyXf8NpW6KSFmC+BbeHsYPZDR
+	 QGIfi8mhljj6eMo+PjzOqFoRUhpwuTscjBlvePpe9LvQGFRdH0GbBQwXI887AhJkHO7b+
+	 ppBLb2Chfl2La7mx3xn1CsIp7QTdCuLY2lytWk4606MBuhoHcxzkm43w1Bp/PprklJi+0
+	 ZEESxumIYbTd77Xi3StN/DiTgSBGseaWbHfwTqwCIKqqvQFhU6tVCWWV8oc0JkA1srA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHJMDYKE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R7G9hT/x";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB96606A31F
-	for <linux-serial@vger.kernel.org>; Fri,  1 Jan 2027 08:19:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F736606A31F
+	for <linux-serial@vger.kernel.org>; Fri,  1 Jan 2027 08:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHJMDYKE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66D111F000C4;
-	Fri,  1 Jan 2027 08:19:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7G9hT/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7971F000C4;
+	Fri,  1 Jan 2027 08:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798791540;
-	bh=lIe6thSFnWL7GNBYFVPLrYcFnELk8Io7++dH4tTPOpo=;
+	s=k20260515; t=1798791604;
+	bh=mSuKSHsc7ZHz4hwH9QTr8HWATWU5I4fZ24H4wpqxy2M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HHJMDYKEuJqvOTBo3oIQN3/wNmY7vAvtFT1OIBspM5GTCVsG+ciljCDDCSx165mZk
-	 44adLPKanGnQTbTkIHEmbJzL7RvPJqh8lm+PdGPV0pFJTufKOfBLF1LvrAKcZz+mag
-	 iARG9wCDu1OcnRPpRgL9g9wCex4JsAshMhk7Iqwi9DGCnrq3gZq2W1mTZAtaHg6ajL
-	 jxDMa2zowIHxz6V0Wh2FrpZMXllKzPc2e55QDYzxTuMPBGh5ARAB2WupExSf8p+DNx
-	 tU45xEwGccegX/pqLLolMXe7KeCH6XHRolmMvWTHmbbJpF/6sJ7yh87TkTfBsb963Z
-	 VDFo5RWNU376Q==
-Message-ID: <sashiko-outbox-294563@kernel.org>
+	b=R7G9hT/xIQX3Hh90RPo5eNy/tztcC0/Awv0Ra184R4HplBwNw8L/weF3fWDqrjl5D
+	 TfJ/gilmHIFArIioOhhxwOUgphQJXWbIXJCWD7uyIoQ0iQ9mzzouMfr8yRADkUa4Ku
+	 Vw97nFUM2kqC0W2UDf2KvimjDVNftoSpSy1lIK0xK5/vMmVxJVVntGUoxJN1jXYg1V
+	 fMzyOr5PYRTN6i8LqMwi0+IYtVBUAhgLvmqunDkCbZInrfclUfawifFv1amYbf5v57
+	 3TBPcpY5kNyY3CuFWopMOUSWSQhaNQoIs65YuOaox2W9zJtFQu2v1CeH7BNk6uZAZb
+	 Lzfg94G2wqFXw==
+Message-ID: <sashiko-outbox-294564@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.12.y v2] serial: 8250_omap: set priv->line before
- enabling the IRQ
+Subject: Re: [PATCH 6.6.y] serial: 8250_omap: set priv->line before enabling
+ the IRQ
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiawen Liu" <liu1298662399@gmail.com>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20270101074558.620-1-liu1298662399@gmail.com>
-References: <20270101074558.620-1-liu1298662399@gmail.com>
+In-Reply-To: <20270101074558.634-1-liu1298662399@gmail.com>
+References: <20270101074558.634-1-liu1298662399@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -60,7 +60,7 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 08:19:00 +0000
+Date: Fri, 01 Jan 2027 08:20:04 +0000
 
 > From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 >=20
@@ -91,13 +91,12 @@ rupt handlers")
 > Link: https://patch.msgid.link/3b3a642f7df2285f49a7bbbe5d1c23fa442c7d94.1=
 791873876.git.jirislaby@kernel.org
 > Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> [ jiawen: Assign priv->line before 6.12 startup accesses PM or enables IR=
-Q. ]
+> [ 6.6 backport: Set priv->line before startup runtime PM and IRQ enable. ]
 > Assisted-by: Codex:GPT-6
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074558.620-=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074558.634-=
 1-liu1298662399@gmail.com?part=3D1
