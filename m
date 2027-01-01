@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798800279;
-	b=l2M1eNe32Sdlp16cOaQAfuYcyMXDhVii3y8XTzIdMusUtAOI8AfVzA0zz2SgAuxHPt2L
-	 CRlP/qTSw1+zVcsErp9z+0iO2jzGNkF4iHql0AehkqXyJOMfVfoPs3iW53SFw/q93T7YZ
-	 5EPJjQk0Kjy/kEaflHj9mvQVK2Y6MJIcDwR9W06u9viwMP9jDA13JbdZCMEmgDxPHhUvW
-	 jXKMUOxaBWUwrd0WeRV8x4nJAaJ/l6I91bzkfE1W5cHGdbDombhLFyMyrvofwbdvN1YRv
-	 sGOO5e0GZazUIU1mb2BwAyAUC/YUbv8WIZ2QsDvZ/C874EojSuBSgADS/57d9BgECUg==
+	t=1798801071;
+	b=uVqlFLwTBoSz6C8+53kxNAWrOLR47VjPy21f3jD/SwdIAGAXpawdvAINMkhbzG9DW73x
+	 G63h6MIxdYyVvKB/kkOc3s9ZPawErUjjldDQ4NNxXWPVC3mar4leQmWNneTqG3JjIdVMN
+	 goccxUtVcfZof4p4g87wt5Jap0HRvsHUCbsvcbSoLwTBPx2x8zqq/YQ4GL6Zkc7w+cfHw
+	 KOQFblH6F63EvL1aT2P6jql+C3gmjCaazMiKO9vErqbUMGQAPfyN/rzPbUWR93TKcyWJ0
+	 pj6QiO4YyLq59ab3W4x+eNR2LM/6D+vglCjM3GZr5IL+CHWMLyM7OxOZAyzWmFfUvEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798800279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798801071;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=;
-	b=3pMtEks669Re2pzyG9U0+EGaT4G+pOkUbb9TGeeYhs8XC8T+Edro+nqs2kf8itKIJGpZ
-	 sKkTd34nn9sKTJeKaxbfoBGNM9LEC8ZYUKXvIkZH/IppjM8Fk8e9fVh8X4B0vljuIkwgL
-	 iQ8heRsYfcDbq6bE7GjzEevqA0tA0GwyTxmiDDGjzb8hq4YJuLdi9MML4r9auF17q79Ao
-	 TycyxAvqxzfkniSFRV4BwJd6t3c9HFqw61Gz/Y35JXJfS5acGm7Aobn0fagjwY8dgXAe9
-	 gx/6PoSitva7jM6d70QKGZut2+dWxeCH6Us/QiJwDDA5ZxLsRd2AfP2v0KrRDMamICw==
+	bh=RgrHQL1K20wcCb1hLI3MmM6ZvUnPt1yQsYTzbhaKTB0=;
+	b=qTqngcQhUTOJxfRfZu5eejDCwe/4Z1o0CKTxSjCUq/XR9S9n334StNhGcSYfMsmAfuBZ
+	 g1R8DawoswdC3/4vonqQ1lqn/yiXaKIQ9QApnhYfc2YSIvt/nBvl2uQa3Veu6cnfIw13E
+	 IgB7bMcvOvLHMT1oj6SVok2m5Ahy8kFO+MVArl9UpjyXYrq5tYZiUHhwx4HaDP2Wv+d3e
+	 NPpF1lx6vLjnQO+83oiIdd4xwcW1Szo1cGcVeImACG2YnTEeBjM4NlqAbgyKKacnuETtS
+	 rXU9l9DOgmagvWlAhe8pL/DbEOln+LlVaL6D8wXz2IffmKPN8O/v4xGkdFM71LfW1cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="cAc/Jjwc";
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=QUCKt2vp;
+	arc=none smtp.remote-ip=109.224.244.122
+Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F09606A31F;
-	Fri,  1 Jan 2027 10:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F09606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA0A606A683;
+	Fri,  1 Jan 2027 10:57:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DA0A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cAc/Jjwc
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=QUCKt2vp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798800277; x=1799059477;
-	bh=pN3ZltXyabOfjA9lUCzDMQxEqHh9trhVTVBLci0Yam4=;
+	s=protonmail3; t=1798801069; x=1799060269;
+	bh=RgrHQL1K20wcCb1hLI3MmM6ZvUnPt1yQsYTzbhaKTB0=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=cAc/JjwcAa4iJsLw+jmmUvE3ox0C0DI5oVTjKF5BNn1qjrE2CfaGW4yt5wmLozZh/
-	 4RHBNJo+ZTBhtQMLQuYmQuPzM4ePTfmZfhF8yalSjhJQcTtXT57tvcrlti5dWZvaC4
-	 Y2jJ9uvoYu2j2RXg6KHzcXFoSBKHcHbVZICdZPvhqBQsuTiUf5cosGy0JSDihW5qHs
-	 rN1fxnZ6CIC56JP6pGPY7o2ZL3UWTBufz+Hh3vOPivLTiQg3JbFNGk/os/DzXvIFfX
-	 Hrs70EDIFCLhXz/6EPZU1jotOsvxG6Z9gj9NdOL2pB+K98SwBxlL4wv3U5ewvV6SXc
-	 HX09h0D70o1Bg==
-Date: Fri, 01 Jan 2027 10:44:28 +0000
+	b=QUCKt2vp/ocG6u++7pWJWlzUZJBUQgOidD8lVMKiuRdlUyHkEynSyQfQIQAi9zyAW
+	 DSCi/yeD0kUDD0KzGlbxlB0Cwl9vHmtxh7MOvXpgKquNWmyNYqOtM8Pqs17JtCJ5nQ
+	 fDLXhUqh2DIFeadlKAbBhVh3PrSEpAW8BaoAjPpwEKe5C/NchLE9V46PNtgXKUYURN
+	 j9yzYrKLL8iwJJPMjIQNc1oGkPn4Iak7OrdMvhS/2sfJAYVNvFc6jqpfXPOkVLHyLn
+	 nrghYRzz+W3J9gLMG+VN97Hw+bceRXMjNpxctp9cadIu0Eh6d/uli4O4RzPlgBFVXP
+	 RO3XGqv9iF1NA==
+Date: Fri, 01 Jan 2027 10:57:47 +0000
 To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 From: Roman Vivchar <rva333@protonmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Guenter Roeck <linux@roeck-us.net>, Jiri Slaby <jirislaby@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Sean Wang <sean.wang@mediatek.com>, Thomas Gleixner <tglx@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 00/10] arm64: mediatek: Initial MT6763 and Volla Phone support
-Message-ID: <6hP7cxdaGqn4ueQr8los38kypwxBIhDS77Mc9NCaHtRRIf45QUQM5ddq3EMe5IVWo9aYgmnNQlY1Mtjfa-GxAbjoTDArFDxT6yTV1doDwZo=@protonmail.com>
-In-Reply-To: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
-References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org
+Subject: Re: [PATCH 05/10] dt-bindings: serial: mediatek: Add MT6763 UART
+Message-ID: <JHX4SUdlNlI58Z3aL4LT9gdmLyCl9W0gs93TJbKz2cceQEEGhThGr9iHPQ-Nq2WaL7-qYWZxomPzLXAJD1c9KYgPZn6USlliLgBnA_DXG7w=@protonmail.com>
+In-Reply-To: <20261231-mt6763-initial-v1-5-5511d03af302@erikinkinen.fi>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi> <20261231-mt6763-initial-v1-5-5511d03af302@erikinkinen.fi>
 Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ec6f3d1e585e1cc942fa494dd2c94bbd2707fe29
+X-Pm-Message-ID: 58fa6a68f6a7f7b95321f62da7e1afc52bf18638
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -70,57 +70,16 @@ Content-Transfer-Encoding: quoted-printable
 On Friday, January 1st, 2027 at 1:46 AM, Erik Inkinen <erik.inkinen@erikink=
 inen.fi> wrote:
 
-> Dear Maintainers,
->=20
-> Please consider this series for initial support for the MediaTek MT6763,
-> the Volla Phone (Yggdrasil) and the Volla Phone X (Yggdrasil X). The two
-> phones use the MT6763V. Each board reserves 256 KiB for Arm Trusted
-> Firmware.
->=20
-> Both boards require a bootloader that passes the RAM size and fixed
-> firmware reservations to Linux. The U-Boot revision in [1] imports
-> these from the stock bootloader (LK) and preserves no-map. Older
-> builds that supply only the RAM size can leave firmware memory
-> available for allocation.
+> Document the MT6763 UART with the MT6577 fallback so the existing 8250
+> driver can handle its baud rate generator and register layout.
 
-What kind of older builds?
+Nit: dt-bindings are supposed to not depend on the OS/bootloader. If you
+have to send v2, it might be better to rephrase the commit message.
 
-> The SoC description includes both Cortex-A53 clusters. On the original
-> Volla Phone, the first four CPUs came online with PSCI, but CPU_ON
-> stalled when starting the second cluster. The stock firmware needs an
-> additional cluster power-up operation. The Volla Phone X uses a different
-> firmware call for this operation. Both board descriptions initially
-> expose only the first cluster. Feedback on this restriction would be
-> particularly welcome.
+> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+> ---
 
-Consider using custom TF-A firmware to have proper PSCI.
-
-> Roman Vivchar reported related PSCI limitations on MT6768 [2]. SMP
-> startup worked there, but entering CPU idle caused RCU stalls and taking
-> a CPU offline required an additional SiP call to power down the core.
->=20
-> The first two patches register the Volla and Gigaset vendor prefixes
-> used by several boards. The watchdog binding can go through the
-> watchdog tree. The MT6768 fallback lets the existing driver handle
-> all twelve subsystem resets on MT6763.
->=20
-> I tested both device trees on hardware using an earlier build of my
-> staging tree [3]. Both phones boot from eMMC with working displays,
-> touchscreens and USB networking. The staging kernel uses additional
-> firmware calls to bring all eight CPUs online. With the new CPU
-> description on the original phone, Linux reported a separate 512 KiB
-> L2 cache for each cluster. I also verified PMU overflow interrupts on
-> all eight CPUs.
->=20
-> On the original Volla Phone, I also tested dual-SIM operation, LTE data,
-> Wi-Fi, Bluetooth audio and both front and rear cameras. Incoming GSM
-> and VoLTE calls woke the phone from deep suspend, with two-way audio
-> after resume. The additional firmware calls and peripheral drivers are
-> outside the scope of this initial series.
-
-It would be great if you could mention the difference between Volla
-Phone and Volla Phone X. As far as I understand, the only difference
-is memory type?
+Reviewed-by: Roman Vivchar <rva333@protonmail.com>
 
 Best regards,
 Roman
