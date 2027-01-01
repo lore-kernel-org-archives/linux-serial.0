@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762939;
-	b=3viBK+jhHDIEcWnR84IWSFvckzn4vaqlGIzM5lH6NPh+jqwnQGsL4WVzSfiqqncaid9v
-	 XJHhgi4t4Jz3KhvL5cNKTnbgHqGLOM+UtxZWBRX7CBCYiUy9fhAH5r2u5mPhQhzasL6ie
-	 RhMV/8NDdx1JyGUZEoisS5GId+S80mBhUy9FJw507YzPAU8hYtc9mL1dzzRzl7CUZ6EcO
-	 X0lZc0I+DRgf9Go4QeRpAzfMye6flbwCy9Y9YSts9HKOWQdU/AXlbX02molkPeXG87F1S
-	 6gHfSiFsXdPpwj14ySV+zRKWZCNioE30zzDC/5WipFxleQasrgUUfTBck95ZyPxUb4A==
+	t=1798763011;
+	b=hA5/OgI1ijR887gL8E8upb3dSv7YI2vs4R8tbxHaOWdF3D5vmziCDzRavcH9Fy4M8cP4
+	 L2BKcthUL47N2/Tf6JJc3tXOmRNsaX6lLg2OdkrmaHJyCWGHPYy35Fbpqq2SqWhy70kTT
+	 zjy9NMfS/XWwsufwHeuD+pl2xPOTFEVdzEKvNIy33df4Nj0yBxf1wuWbIrGoOROrPWos7
+	 UXtZrg3uAVHRqlnwDxBs256rRTATc+Gi2XjU0ZQvWPez5CEGORJeiWRivN79+OtTJGqsp
+	 sJVGZo9UZqvEKDh/92tGUsm2JLfyJRfZ8cSj0/gL5BZ58wZ+vJn7La3tRetm5elGqcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763011;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=D7gMtFClIEctaJI/8ZceZumZ1Gc371gicXL4bVDNU1o=;
-	b=cHfeAB90IOQ1BVreX1TmpkE04emO2eXbqFBOWyqgpq1LBsB0+xrJUP7YQ6u7SnUYnfCl
-	 K7u1swG59Hy5n/Qfxe+MZUzDAGhAkV4SC0MPFZ29r8vRgAJgW812L/fagyElZKQRAWCQt
-	 KiRH4sjn3JVn+nQfHO0LaziQhFPKCGa+nrnpdxaJw76VYSmJirVsqXGwhjvetgC/+/6Zj
-	 YabzrVsMnpqJus0OTQsUbxZMuF5hrWjde9kJScjwWJyNuTrx6meA9DGuQeKVb7XBVbyyr
-	 3QE3Ve6CKVPZ0n7VWkfSp0ME98uq6r+2leZ1izt68ALgfw/hOv0n5VSboKlxMaoQhnA==
+	bh=24RoW5gXM3t+rT7dk6E8QiNNE6wV6LH1xBYDhwNbwJo=;
+	b=IRoKgsi6P5xaMVuk0aqwumUgiwgi0gYre7z0mlbdC91SRQGrxRuDrRbYBvkRmypRTa5m
+	 hrMzUNZawymLd1dpcY7XPWLxl/5QXB5tn33S3SJkm4PkQMlJUHqcL/j70a/4cKz+xUakt
+	 VDvdfSaRgDGSeoFKlVo4cKVkc52rn+rE6w6MTIdWidkG9pIonsPLjVSf9o7VUPiLVM8+N
+	 cAeijt6CRb3jOTFQJDFvZzc7Sex72U8qs5ZaeusrDJZmdn1o21x4clOgXPdqReBzGyHVD
+	 HqCCDDMxFISttyO/k88a78PRlXakiq4lF30lIhLt3LKnCO6YV2f9QjXDWhHfnK4YLeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQI1p1rX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j70P8W9v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7DC606A683
-	for <linux-serial@vger.kernel.org>; Fri,  1 Jan 2027 00:22:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C95F606A684
+	for <linux-serial@vger.kernel.org>; Fri,  1 Jan 2027 00:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQI1p1rX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B86181F000C4;
-	Fri,  1 Jan 2027 00:22:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j70P8W9v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449D11F000D2;
+	Fri,  1 Jan 2027 00:23:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798762938;
-	bh=D7gMtFClIEctaJI/8ZceZumZ1Gc371gicXL4bVDNU1o=;
+	s=k20260515; t=1798763011;
+	bh=24RoW5gXM3t+rT7dk6E8QiNNE6wV6LH1xBYDhwNbwJo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BQI1p1rXwA+xV2s/ynB7vj7LNI4vUy/BqjINsXx1TNh5CQI1uGEAyQodyWavJ0JwH
-	 1Z+jsRo7lBj2PdSfAgpHvEQDDvWQUr6hBMzDbjA8q5r5evf+rqttqg89i9WlkLvRSK
-	 l0a6uYdUcr71aiyUs5siEA+4MsKgLBwETkhmtMReburXmi4bYYt7AI+RC0jbJSCAMt
-	 PDiEW5cBurv86mu5tAD2Zy79EjagfjJ6lrQsu7DunrnnTW0Tq2MoDD7peS5C4daDHF
-	 wVoqmO07OPB4/JvsL/lADRIARNpPJC/gXm0pkP5W5gnaM8sUPcTn3DHPdjN6NYrkWt
-	 Kf7dL4qBXVUzQ==
-Message-ID: <sashiko-outbox-294366@kernel.org>
+	b=j70P8W9v7D3IJ5dNxgOARxpUir4GHQcSCZ0pc6qmPciWCJcoXbW5GHeJgZU5mN6iE
+	 X5jSkRay5xa/qNoypl21RQGQ4OGXXdj67TUpme1CIxBJpgg4gQIvPzrudSG6a+87cI
+	 ccqAr5Pv6n2z/6wF0X5xHGcr1MT6bIVuCyfeUceUSMcZ64uHd3KdwxsdBPIxMTyOZ4
+	 ItN170rdTVYjFhXX0oe00kXSjzSuWM/0f60hT1NCcqQBihzI925AKW3+qvR20zKouy
+	 UQMRh1egVMlsfNz9LCHhlD9g3Nvo4EBiklMj9VyOnuOD/ksO44nD8qaCCdYuE3E0KT
+	 nQErVEHmdISVw==
+Message-ID: <sashiko-outbox-294371@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/6] arm64: mediatek: Initial MT6878 and Volla Phone
- Plinius support
+Subject: Re: [PATCH 00/10] arm64: mediatek: Initial MT6763 and Volla Phone
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Erik Inkinen" <erik.inkinen@erikinkinen.fi>
 Cc: linux-serial@vger.kernel.org
-In-Reply-To: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
-References: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
+In-Reply-To: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-serial@vger.kernel.org
@@ -60,16 +60,18 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:22:18 +0000
+Date: Fri, 01 Jan 2027 00:23:30 +0000
 
-Sashiko has finished reviewing this 6-patch series:
+Sashiko has finished reviewing this 10-patch series:
 
-- Patches 1-4 and 6: no issues found.
-- Patch 5 ("arm64: dts: mediatek: Add initial MT6878 support"): 3
-  potential issues (2 Medium, 1 Low)
+- Patches 1-7 and 10: no issues found.
+- Patch 8 ("arm64: dts: mediatek: Add initial MT6763 support"): 2
+  potential issues (1 Medium, 1 Low)
+- Patch 9 ("arm64: dts: mediatek: Add Volla Phone"): 1 potential issue
+  (1 Low)
 
-A detailed review has been sent as a separate reply to patch 5.
+Detailed reviews have been sent as separate replies to patches 8 and 9.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-mt6878-ini=
-tial-v1-0-6f23e4566dd1@erikinkinen.fi
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-mt6763-ini=
+tial-v1-0-5511d03af302@erikinkinen.fi
