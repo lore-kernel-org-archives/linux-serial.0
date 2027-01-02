@@ -1,54 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798874206;
-	b=YZRYNDMrlA7g+si1qLpnGM3of8TyWVSLK24qwXQ16X9Hu8yWTVTIKGeN0hDLxofeLjut
-	 8TxCas7Dc5WuWrqo7Wj6InIVDvmlbjaNbn4PMXN7xjoNmEfJxwZgMm4Od4tZuQkFWIH0Y
-	 Pz0C4oMR09LVixZ+Obdjs10dsTI5oRAYB3M/8cnzt74hrdDrnd7z+q0emg7SGYTXKQ6M4
-	 U4U1bXmELg/8KKTjcMtS5k/kfynmsvsu+Ez9AQaoau2No3Q49eovyjVoSmNy7INWv6r3i
-	 6OmVYYGl1MkGJiH2mWemcYV7h2d7b3D0tepyICc6HbER0EEAyfrnAF1J0S2wVewheUw==
+	t=1798878448;
+	b=HJ7UnUC1ti+u5A9XtZLhXWj22tr9wDRCT+4y/MFUePhg6z4kiBXdR98JoL0x4vAOCGdK
+	 qaZflAwPCoRbYcadEaS3brnuyaAIr/CBQSI1XqxYZ6RAVGxnVuXe5w1UNVZYg3eln6zkF
+	 nALRHSPR3VS9fLDiwf7H4+5VX20tBHlIg2mR6ML58xwV3sMawnWFbnYLPuB8yk6XwWEMV
+	 PnPAB8AGc6SWoshLbHakAbN5u7H/8m1QT9+yN7FtKAquXT20/4mTMt9RWay0ua4GgWYiO
+	 +QfRLlw8Kb00FCHTVDRgdyDakUctUv1xrpjZokFO9/JwIEatDP2QSx7r+ryiRb4McTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798874206;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=W9cYHZ+HChUDLHT+y5GSw5oIR7gsFLcURQKIc1T3JGo=;
-	b=Q9YsVfbjVY301cyZsNs5svJJXRIpwV3lY48OIlVE7FHlCwotIrK+1kKm6m2n0UBnbozp
-	 YyTqBDkplVU3W39OGKMuN/oYH5i7gL3Ol7AHKsG4uDbkIB8TqXdooQYBL3MWe0HbVEzUL
-	 w2KStOu8Y3d6+2qEd63W/Yz8SqvCi9TKiDjCcB06X8oM4Dn6Z4ygKhCLCZqtrMYRC466P
-	 WS5VOPbxfs3EF8+yfcZ8EMWnj5FHNUwZM6Ks/aCoBSSQotoC0HhbIrtwqSY0VmyedIk+r
-	 wgAGkVjFQ7azGT/mUR/QrZNCKe++fAKF9w4/MKq74RGY8UxL8sx7+crs34AVdAwMhTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798878448;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=rr433YB3wTOXIJQGaJiJFXMmKxAF1zlbfY/ViRZpaVU=;
+	b=jW73DJkXMG61HYOordcrhP9XW5rq1ebVJBAt1FtzF2pjx/wF46Rc4xGOvm6bbdyUPyJm
+	 KwmEFQHnWhlTgtx2y0VLRs1K5Db6qyE/XD60ammkK04ZkIxrc54rrWrAWEDorH0BA9C8d
+	 Q6Xx+D+Sx23pENKfyfRhnzkoVI7PGWXsTGtmCKKDBB1M5ekewymq6+ux1UFJERfNAIN6S
+	 GSDjysc+oVu/t+5sy05J+AJ4t/ZJRfDYDCPZxsoTLYIp5bIGpMyOWBtAiTJR9bQ9Mlqon
+	 2R3DoYJS+uKqqYp3DUFj4kLSg8avmtoQ+dldyFq09HVAxrNU3mOjR81g/NPkHaDlLSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=MaABwwuH;
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B99606A683
-	for <linux-serial@vger.kernel.org>; Sat,  2 Jan 2027 07:16:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B99606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-51972b23235so5636008fac.1
-        for <linux-serial@vger.kernel.org>; Fri, 01 Jan 2027 23:16:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798874205; x=1799479005;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W9cYHZ+HChUDLHT+y5GSw5oIR7gsFLcURQKIc1T3JGo=;
-        b=m/W7P2okfA9ZMtFB1HgJlsiHN0ye6n6o5tdw1I3++db2f682r08zHYAOedtVT2TC7t
-         15aheUxKrGJsXw1vGpFXiGtx2bpZJvtWrl6u+X1EBGysNMCJbGVRGzNTLtQvrCrZoTAk
-         CznpmMC6U+xHUfL+IM8m9ZDOjlwZppo8ew+Ti6mPnhXwteYPhC112p/ElyfrXjqDtey7
-         auZld/KkR/vdgCgGUNLkKDv2JatEt2VBTtAkltCjW7kGxBfhHrLvO2fbg9eE29FpryTc
-         /OJoAlfaT17pk3oO8EJUPjIje1STkNfWUi2a4g99yYARbS4Fc+h2S1gxywpnZU8h7qFo
-         2Szg==
-X-Forwarded-Encrypted: i=1; AL+hErF0OtUL5S01MeeHjgTN/pQt8PEH4j1arq/wFR/OTYwarhEJXgEs7ZEci3KsJ6Bh3dSmzmfCWVh1OWODld0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGlGZMFWzeUxitOj/7zWQftWR5Tes86yXXOGmdLflVCDOUDGjcI
-	1fXTc6+9dD+Jmu39P1xugJItVpWudiQAxaDeFn4Om2rx9TGWBIiUaqIyP7mKcCrCmxxmt+8dl2U
-	lZet2HPQGiV96ewidiQ0S0pnscj1wHlDMwYo8OQLnLqUYD/64E6aFXWmVNSM=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3EB606A685
+	for <linux-serial@vger.kernel.org>; Sat,  2 Jan 2027 08:27:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F3EB606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=MaABwwuH
+DKIM2-Signature:  i=1; m=1; t=1798878445;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:UEzgwtQfdA20tczxmzvpyYxnSjNU
+   0rKBN4KaNyc0+fFhlxP+QczQD7T1aoDZChrdH6no40oCqhFkEyJ3t0BwX8wG1sV4DRE/b11Vk6R
+   eyXjD7M4dZpdUXSfN2ya5V03i+eI5C6DRrww6ufLY2yEUAu1RSqStNPxsvn0jk8Dvrxjbu0vwHh
+   /AYE3mEdZvx/dDhd1xVCFIycY7zO2Ihik331soLAt/zMQWZzbKMnxM4+uhNyS8iHztt5Xn/0F2D
+   gnLTdH2JAY6Dn/46GWN3MZyvg/3OuN8hW5ATg1QHErve4yOd/Kf8F0tuyPMnfyeciyHJcl2iD92
+   UmCS2uDYF0xPDg==;
+Message-Instance:  m=1;
+ h=sha256:
+   gZcc/4t9Fr8u0SXGQmllmMYKPnEKeajze5H2Xno88KM=:
+   GfUJvvhxSiPGrIAcTywdx8FRSRhvnWtFRjUuASoRs90=,
+  sha512:
+   RLpkZ7puP+CnQfzhLFPCmHGzDZ6xcBvRe1XydRKPbOuLSRed0LWGB8m4b/fjwftlOLbZYUyh5QtkuFZa7y0+Pw==:
+   eX0C2pj04N8s5m+UzP1KE4UK9DSsHI1p5gqZLQ3U3OSK6YXJSrPum9qzfwayQvf4ex6weKN4UOFVPnRhJKZpyw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1798878431; x=1799483231; i=deller@gmx.de;
+	bh=rr433YB3wTOXIJQGaJiJFXMmKxAF1zlbfY/ViRZpaVU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=MaABwwuHyjQiYasjKZjBx4a1/PB0GKYpWWAySi2HK/qiRpIiyER5fBiZO9XVCQAk
+	 03115zMea+g8ML8hIDY7FgOw+YD3A3motQdPuBq8RhqSDUkESwx2pXz/zsh2jFtF4
+	 EPGdVXhnC4x2OvjmVCTfu7QCfce12sB8LRbCPtvRqIgnhAEBpOwWquAZk87I7/AHB
+	 L2RQBF7vFvp14L3KjMxLhLbR1I/BlJhgJW9+KjFBTinws7px7zKtvlHDFH1hIecPU
+	 4UWQOEKoDq+y8X2+sb6vbofamvmz2wg4yjKXJvZi4Uwq1EyhW/Np+wBYqOERsPvUP
+	 1RGX6mmQaI3eUAW4mQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MEm27-1xVIOr3Afz-00FGzd; Sat, 02
+ Jan 2027 09:27:10 +0100
+Message-ID: <e375563d-b3e1-490a-b2b1-3bbbb91c4556@gmx.de>
+Date: Sat, 2 Jan 2027 09:27:08 +0100
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -58,132 +81,256 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6809:91:20b0:58d:829:c232 with SMTP id
- 5614622812f47-58d0829c807mr14727583b6e.7.1798874204945; Fri, 01 Jan 2027
- 23:16:44 -0800 (PST)
-Date: Fri, 01 Jan 2027 23:16:44 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b38a45c.2d87765f.1a89df.002d.GAE@google.com>
-Subject: [syzbot] [kasan?] [mm?] KMSAN: uninit-value in gsmld_receive_buf (3)
-From: syzbot <syzbot+8f0eb7aef2f8c7fbd983@syzkaller.appspotmail.com>
-To: andriy.shevchenko@linux.intel.com, gregkh@linuxfoundation.org, 
-	hugo@hugovil.com, ilpo.jarvinen@linux.intel.com, jirislaby@kernel.org, 
-	john.ogness@linutronix.de, kasan-dev@googlegroups.com, kees@kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-serial@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] vt: don't draw cursor on a hidden console on font
+ changes
+To: Tyler Ross <ardentsynapse@vinculumcloud.com>,
+ Helge Deller <deller@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Andrew Morton
+ <akpm@linux-foundation.org>, Antonino Daplas <adaplas@pol.net>,
+ Thomas Zimmermann <tzimmermann@suse.de>, linux-serial@vger.kernel.org,
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20270101-hidden-console-cursor-v1-0-d30c9bbfb709@vinculumcloud.com>
+ <20270101-hidden-console-cursor-v1-1-d30c9bbfb709@vinculumcloud.com>
+ <aziIpQXvSy-dWdmk@carbonx1>
+ <cf235c76-6478-4ba2-b019-c52e9659db30@app.fastmail.com>
+From: Helge Deller <deller@gmx.de>
+Content-Language: en-US
+Autocrypt: addr=deller@gmx.de; keydata=
+ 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
+In-Reply-To: <cf235c76-6478-4ba2-b019-c52e9659db30@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:uBeTaTWVtGpXWzD+OPJpf3hzV4QAsDkYx9mrohAvseQsQ1GNPDA
+ 5e88Bo7Jgdl6JJSA3YSev62Dut4SebLIYi+CR2Iq391ETuwEfMUxoZbe6GmZlMjrLOHd87x
+ YRFe2L82DD9q62o6o7dxocsSibrjgxQus13B+eqqqzGqWBtAF1XtB1Y/mwlRNf28FnjM4hF
+ +eX14qeRVxLsaSMlPnD9w==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:/xE9lrY0aqc=;0IkRwQAamT8F7EIxF8imYBhOSyF
+ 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
 
-Hello,
+On 1/2/27 07:44, Tyler Ross wrote:
+> On Sat, 02 Jan 2027 06:18:29 +0100, Helge Deller wrote:
+>> Instead of adding a new function, doesn't this patch has the same effec=
+t: ?
+>>
+>> diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
+>> index 58ccb27d7ea2..0094f8d31c3a 100644
+>> --- a/drivers/tty/vt/vt.c
+>> +++ b/drivers/tty/vt/vt.c
+>> @@ -994,8 +994,10 @@ static void hide_cursor(struct vc_data *vc)
+>>   	if (vc_is_sel(vc))
+>>   		clear_selection();
+>>  =20
+>> -	vc->vc_sw->con_cursor(vc, false);
+>> -	hide_softcursor(vc);
+>> +	if (con_is_visible(vc)) {
+>> +		vc->vc_sw->con_cursor(vc, false);
+>> +		hide_softcursor(vc);
+>> +	}
+>>   }
+>>  =20
+>>   static void set_cursor(struct vc_data *vc)
+>=20
+> Yes, that's a simpler choice, it also covers the 2nd patch because
+> putconsxy() calls hide_cursor(). I tried exactly that at first, however
+> it breaks a single case: redraw_screen() changes vc_display_fg before it
+> calls hide_cursor(old_vc). The old console already counts as hidden and
+> its soft cursor will stay in the text.
+>=20
+> Here's what the LLM says:
+> How it shows with your diff: soft cursor on, and a VT_PROCESS program th=
+at
+> prints before VT_RELDISP. Afterwards the highlighted cell stays on the o=
+ld
+> console, and its character overwrites one on the new console. Mainline
+> handles this case correctly.
+>=20
+> Hiding the old cursor before the switch fixes it. Diff below.
+>=20
+> What was tested: in QEMU only, font change, /dev/vcsa, normal switch and
+> VT_PROCESS switch. The LLM wrote the tests and helped with the analysis
+> and this diff.
+>=20
+> Would you be fine with the moved call, as a single v2 patch?
 
-syzbot found the following issue on:
+Yes.
 
-HEAD commit:    f69035c81d74 Merge tag 'kgdb-7.5-rc1' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=178f585b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=c06bae6d9b981ade
-dashboard link: https://syzkaller.appspot.com/bug?extid=8f0eb7aef2f8c7fbd983
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/50891d3d7887/disk-f69035c8.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/e2500f6fc826/vmlinux-f69035c8.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/0233757a9096/bzImage-f69035c8.xz
-
-AI-generated root cause summary:
-KMSAN reports an uninitialized byte read for `*cp` in `gsmld_receive_buf()`
-(`drivers/tty/n_gsm.c:3615`) whose origin still points to the slab allocation in
-`tty_buffer_alloc()` (`drivers/tty/tty_buffer.c:187`), with no intervening store
-origin chain. The underlying defect is in KMSAN's context tracking:
-`kmsan_get_context()` (`mm/kmsan/kmsan.h:81-84`) shares a single per-CPU
-`kmsan_percpu_ctx` between softirq and hardirq contexts (both have `in_task() ==
-false`), while `kmsan_enter_runtime()` does not disable hardirqs and
-`kmsan_in_runtime()` (`mm/kmsan/kmsan.h:100-107`) only special-cases nested
-hardirqs (`> 1`) and NMIs. When `serial8250_interrupt()` preempts a softirq
-currently inside `kmsan_enter_runtime()..kmsan_leave_runtime()`,
-`__tty_insert_flip_string_flags()` (`drivers/tty/tty_buffer.c:321`) calls
-`__msan_memcpy()` (`mm/kmsan/instrumentation.c:183-205`), which performs the
-real `__memcpy()` but returns early at line 195 without calling
-`kmsan_internal_memmove_metadata()`, leaving `tb->data[idx]`'s shadow poisoned.
-Later, `flush_to_ldisc()` reads that byte in task context and triggers a KMSAN
-false positive. (No producer mutual-exclusion bug or `port->lock`
-reinitialization was found in the inspected `serial_core.c`/`8250` paths, though
-without a reproducer trace the exact preemption timing cannot be definitively
-proven.)
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=8f0eb7aef2f8c7fbd983
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+8f0eb7aef2f8c7fbd983@syzkaller.appspotmail.com
-
-=====================================================
-BUG: KMSAN: uninit-value in gsmld_receive_buf+0x56a/0x5f0 drivers/tty/n_gsm.c:3615
- gsmld_receive_buf+0x56a/0x5f0 drivers/tty/n_gsm.c:3615
- tty_ldisc_receive_buf+0x1f7/0x2c0 drivers/tty/tty_buffer.c:397
- tty_port_default_receive_buf+0xd7/0x1a0 drivers/tty/tty_port.c:37
- receive_buf drivers/tty/tty_buffer.c:451 [inline]
- flush_to_ldisc+0x499/0xec0 drivers/tty/tty_buffer.c:501
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Uninit was created at:
- slab_post_alloc_hook mm/slub.c:4785 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- __do_kmalloc_node mm/slub.c:5600 [inline]
- __kmalloc_noprof+0x71f/0x1510 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- tty_buffer_alloc drivers/tty/tty_buffer.c:187 [inline]
- __tty_buffer_request_room+0x3d7/0x7a0 drivers/tty/tty_buffer.c:279
- __tty_insert_flip_string_flags+0x14d/0x7a0 drivers/tty/tty_buffer.c:315
- tty_insert_flip_char include/linux/tty_flip.h:77 [inline]
- uart_insert_char+0x2fe/0x920 drivers/tty/serial/serial_core.c:3612
- serial8250_read_char+0x1af/0x670 drivers/tty/serial/8250/8250_port.c:1657
- serial8250_rx_chars drivers/tty/serial/8250/8250_port.c:1674 [inline]
- serial8250_handle_irq_locked+0x8d0/0xc30 drivers/tty/serial/8250/8250_port.c:1851
- serial8250_handle_irq+0x409/0x730 drivers/tty/serial/8250/8250_port.c:1872
- serial8250_default_handle_irq+0xfe/0x2a0 drivers/tty/serial/8250/8250_port.c:1890
- serial8250_interrupt+0xcb/0x3e0 drivers/tty/serial/8250/8250_core.c:88
- __handle_irq_event_percpu+0x11e/0xf10 kernel/irq/handle.c:209
- handle_irq_event_percpu kernel/irq/handle.c:246 [inline]
- handle_irq_event+0xe0/0x2a0 kernel/irq/handle.c:263
- handle_edge_irq+0x2aa/0xaf0 kernel/irq/chip.c:892
- generic_handle_irq_desc include/linux/irqdesc.h:188 [inline]
- handle_irq arch/x86/kernel/irq.c:209 [inline]
- call_irq_handler arch/x86/kernel/irq.c:-1 [inline]
- __common_interrupt+0x9d/0x180 arch/x86/kernel/irq.c:280
- common_interrupt+0x94/0xb0 arch/x86/kernel/irq.c:273
- asm_common_interrupt+0x2b/0x40 arch/x86/include/asm/idtentry.h:665
-
-CPU: 0 UID: 0 PID: 48 Comm: kworker/u8:2 Tainted: G             L       syzkaller #0 PREEMPT(lazy) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Workqueue: ttyS-serial_8250 flush_to_ldisc
-=====================================================
+Helge
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+> If so, I'll add you to the Suggested-by.
+>=20
+> diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
+> index e949c84..1bc100c 100644
+> --- a/drivers/tty/vt/vt.c
+> +++ b/drivers/tty/vt/vt.c
+> @@ -997,8 +997,10 @@ static void hide_cursor(struct vc_data *vc)
+>   	if (vc_is_sel(vc))
+>   		clear_selection();
+>  =20
+> -	vc->vc_sw->con_cursor(vc, false);
+> -	hide_softcursor(vc);
+> +	if (con_is_visible(vc)) {
+> +		vc->vc_sw->con_cursor(vc, false);
+> +		hide_softcursor(vc);
+> +	}
+>   }
+>  =20
+>   static void set_cursor(struct vc_data *vc)
+> @@ -1089,9 +1091,10 @@ void redraw_screen(struct vc_data *vc, int is_swi=
+tch)
+>   			return;
+>   		if (!con_is_visible(vc))
+>   			redraw =3D 1;
+> +		/* hide_cursor() skips a console that is no longer visible. */
+> +		hide_cursor(old_vc);
+>   		*vc->vc_display_fg =3D vc;
+>   		fg_console =3D vc->vc_num;
+> -		hide_cursor(old_vc);
+>   		if (!con_is_visible(old_vc)) {
+>   			save_screen(old_vc);
+>   			set_origin(old_vc);
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
