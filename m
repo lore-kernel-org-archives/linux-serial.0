@@ -1,111 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798872309;
-	b=h52/v8JgIDDiL9AYg38laok/6lZHVTZw5E3cWF8CEM7tuHC8rRw9+iW/SAucvzzlDndY
-	 8pOA4g/HdUkWcrZNUH/zpGOvMVRmF1nLXnR5oxV9Mkiy4bdYr68wDE1IjhPsbHJQURUhh
-	 qXYrYI1pU4QpZCFMJH1wMIR5EU2fLNlTTblUQnWvyXTL5zkjbiKptrdUXw9/w0AmnG6G0
-	 AuNoyBOR/1OJ1odXkqnCJNXwLI24ugRyw6ZChViLLaPfHrLuOexks8ICjZ5UMtD8UyTG6
-	 2SKKEUSWpC5EJ600gZkRSO0BY0pljG7+TiFAHLw40k/ztPoZBmU/yC1UWdynjXmkn3g==
+	t=1798874206;
+	b=YZRYNDMrlA7g+si1qLpnGM3of8TyWVSLK24qwXQ16X9Hu8yWTVTIKGeN0hDLxofeLjut
+	 8TxCas7Dc5WuWrqo7Wj6InIVDvmlbjaNbn4PMXN7xjoNmEfJxwZgMm4Od4tZuQkFWIH0Y
+	 Pz0C4oMR09LVixZ+Obdjs10dsTI5oRAYB3M/8cnzt74hrdDrnd7z+q0emg7SGYTXKQ6M4
+	 U4U1bXmELg/8KKTjcMtS5k/kfynmsvsu+Ez9AQaoau2No3Q49eovyjVoSmNy7INWv6r3i
+	 6OmVYYGl1MkGJiH2mWemcYV7h2d7b3D0tepyICc6HbER0EEAyfrnAF1J0S2wVewheUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872309;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=BpcRcUBfF0iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=;
-	b=X4TETeKzKFt8OWnVz5/g1VcEVF1x9jVilncXrM+EqPk93BLoKjbIFC4M9IzoYPWxPLjH
-	 +6/s8VzT6vMMADd3YZ6Xz168bc9ZR3airbKNdCVdPZ5IPlnId/wfSfaWb8B+A7/IrDeZ5
-	 icd8SrLa8rJOC7CRwkR/S6cgQIdBzL6+RwQn1ea6DBS4df7/4An1Hmxu8Vv/ZeJ7fDhYX
-	 XH+Gv/SgNnX7yYMOjjM+gSk3NwL9mVPZiaMzOfIbqPUck3ntqOf0WA91Rr4w5iYbUfBpj
-	 M5zWrfDvuylQliPCw1rfv13VziQAOXMMBS5npb+2XczZTT1Te+snHXmansfwtBcpvUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798874206;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=W9cYHZ+HChUDLHT+y5GSw5oIR7gsFLcURQKIc1T3JGo=;
+	b=Q9YsVfbjVY301cyZsNs5svJJXRIpwV3lY48OIlVE7FHlCwotIrK+1kKm6m2n0UBnbozp
+	 YyTqBDkplVU3W39OGKMuN/oYH5i7gL3Ol7AHKsG4uDbkIB8TqXdooQYBL3MWe0HbVEzUL
+	 w2KStOu8Y3d6+2qEd63W/Yz8SqvCi9TKiDjCcB06X8oM4Dn6Z4ygKhCLCZqtrMYRC466P
+	 WS5VOPbxfs3EF8+yfcZ8EMWnj5FHNUwZM6Ks/aCoBSSQotoC0HhbIrtwqSY0VmyedIk+r
+	 wgAGkVjFQ7azGT/mUR/QrZNCKe++fAKF9w4/MKq74RGY8UxL8sx7+crs34AVdAwMhTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=vinculumcloud.com;
-	spf=pass smtp.mailfrom=vinculumcloud.com;
-	dkim=pass header.d=vinculumcloud.com header.i=@vinculumcloud.com header.a=rsa-sha256 header.s=fm3 header.b=Z+D0PkgW;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CKAL8gmO;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.72
+Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBAC5606A31F
-	for <linux-serial@vger.kernel.org>; Sat,  2 Jan 2027 06:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBAC5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=vinculumcloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinculumcloud.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vinculumcloud.com header.i=@vinculumcloud.com header.a=rsa-sha256 header.s=fm3 header.b=Z+D0PkgW;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CKAL8gmO
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 28B0D140026E
-	for <linux-serial@vger.kernel.org>; Sat,  2 Jan 2027 01:45:07 -0500 (EST)
-Received: from phl-imap-06 ([10.202.2.83])
-  by phl-compute-06.internal (MEProxy); Sat, 02 Jan 2027 01:45:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	vinculumcloud.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1798872307; x=1798958707; bh=BpcRcUBfF0
-	iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=; b=Z+D0PkgWaC6gOEwq539k1BJo64
-	nAboo0TBIHTfd/xoalwNK+EfL2rXMVswmPx3e+cBDsKvLIpwcn66PIMcBe+rKa2A
-	xhYZV+e4LZsWATdK+kltWOaLJBuR8aLiAqCMJ955Zm8J+o6eovc5r4tvfW59Lezg
-	zhZXURH+nJ7jYaijehG1fQTKWqLoQEJeAmAFRr9pFoifHQQi0BsG1hWBDHhj5fNb
-	oGHtNqqc9o+YogGTvIBQ8iwz0w5c62K6Wh/tgANTerGaFYG5h2ZTpNOMLPvz4a24
-	L6sZ4BjqsxFZNvhTsC6fiNhmLbkiP7FTrWSp4GQdHPbSL2L+cW0kXo0VJAew==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798872307; x=
-	1798958707; bh=BpcRcUBfF0iCl1yEkCfH6Ew26eT3Ek319vgKNP0idpM=; b=C
-	KAL8gmO13RR2wI37CB8n2gmYVqG7iXuBjRNU1mMdgU+cldNiOXKERMrrhVhVf+t7
-	C7ylzrjNM7tqO8WalSDxKojGfzxr4J+r/hhYF7WjzsPNF1pOUJX6Hg0sHEI/l6Ll
-	btMZTW5zsdwShaYAvGlnaGV9i2Hacv4YY/qdl8NO8IslfvOs5etIrnUBAj4dpfqP
-	0/9bBkaMW6GrlQIEnOAWNuUGfcIHySF+QlVS11JnfcyRfuthl0tg2+2VoQd806af
-	3mNangW2v5S9HN55PV2SOkhqdB3ur5+GUz+eYmkYLs6FTxH4kSJ2bj061P5xL4zf
-	3o7WYzEl6sKDUp9eCchcQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=vinculumcloud.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798872307; d=vinculumcloud.com;
-	mf=PGFyZGVudHN5bmFwc2VAdmluY3VsdW1jbG91ZC5jb20+;
-	rt=PGxpbnV4LXNlcmlhbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:yP4SXjtRauWTn+auvnwjR4MTmyojRrlur2GWWPgBNylWZ0b
-	wWoLcMSZ48dv5qAv9p942X1qBx2+X3qTKF9ejTIVcnaX0rj0WTp6p7fblCGQkXz0
-	chwc1dnqvlW4hSKQln14/MZs4d8JvS6lVc2R58DkblRnba7PYrwTpcEpao09m22w
-	4o88Pgh5ZqhUoYbtIZscL3tk/vlmNGFIB9VWHYcIXWFV0L4SaIwFSI11Wj+7YaAE
-	yNm6ImwlwPffwPxzU6+sfFgmzT8TViWcR39mDSGEwkIXjj1AZc+ofV74jLdjVeK6
-	X9Cf2awBnCNUzIdXr68XfkXsyczV/1BohEXlSQQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:4jrJJ31DNxOyPt6VMcXr5wVcOy6Ii0iklGGZ3jxPwEo=:a3hpomfCK0wmWvDXGutorXEBXzKXxGTmhaSS9zvSOo8=;
-X-ME-Sender: <xms:8pw4a0kriAouaPEjyIiWd5U8ojJwvdTDUbJ4-BLofFURvwx2WtJD7w>
-    <xme:8pw4a-rXuOMIniEPXHXxT6aqve96VvGLE-1CC_PA0o3Uam4V5txxTE_mSg1ioJAyB
-    RicspdBfY2QKOVySUalYpYO5GSLmlneq8YxUu5j4_fsyziIsCS5jFE>
-X-ME-Proxy-Cause: dmFkZTEBq87C6m6ztmUcw5s97AyKO+ip3lfiGLRYheUyTe9HPnvDNXMWSgCZ35ZC4nNz6l
-    hDMg3ofX1747TeB92czNi5hCnO4Qcl93cfAoFrVIzVjhkfvZIiAhBbuXQTgriWxHP2KaIp
-    D09Fuk3Luezski4q6ccaZvUCPqs6m76+Gs54YjGuQnpvAP9YnYdKVweLnYxmHbQ1tkXHji
-    Q+8lGdUZaIk5RjGHryGjJ2YnvXabk+1wrU7z13IuQsvKq+ULtSZHOBoovza6KboBFMjlU1
-    bKa23TmsTz4+j1GcENpo7Cpr6IM3fNlkt8LfQnch+AFecata7GzDJk1DQzMc/LwwRYgmN2
-    OGRK1jxzPSsnpfqOsKl3jDfwUNQU9rfn1T58jF611ZL5bQqzG+ByYq0FDAVioPXXXNhPt3
-    ivqbS+ZlZi3ckomORu+Kfwl3QFZwn1gtD4Bdo7ew6n8WJnkS5jlNMQyiV8hzpfoIRtj6uo
-    nex13UUiVymVVwVEDRpxlJE0LADI1yzqLyBScpKmonY0ya3oy79Wdyu5WqBt0i0iMO5tsi
-    3DBzkCpvATEZPHif9+y+0tFubfD0cNF+zWQGpYv3K3cYCFwZ1/I8hFaP998aSuCTgtMkr2
-    beM1R7o1GT0OhhyMBcUsF9jlmqVmz7BSkWrcRIexruUwNG6jiWixlPCRgQ8Q
-X-ME-Proxy: <xmx:8pw4awKnjST-yxAH1hV_cqvQGtv1P_gyTviaG0E_4R0wJKZUi68pJA>
-    <xmx:8pw4axsl4rjaFXfOcrLvB3L8KCY-2m88WR9WESxkUfCSDmcHP968QQ>
-    <xmx:8pw4a_-kDssEX0X51h9qvkxXi9zFxHOw9huuIJThqELqtpXl3fttmg>
-    <xmx:8pw4az0sjAUTklh8xTLdz9VVZRVbO_WnCojn23rcLVMdKSao_NGGOg>
-    <xmx:85w4a2wmDL4sNLEL9g6PsnH8c45D0QU7MX2XIJW5DtW4LI26HAuUTtN7>
-Feedback-ID: if74e4a91:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 77EB42400098; Sat,  2 Jan 2027 01:45:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B99606A683
+	for <linux-serial@vger.kernel.org>; Sat,  2 Jan 2027 07:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B99606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-51972b23235so5636008fac.1
+        for <linux-serial@vger.kernel.org>; Fri, 01 Jan 2027 23:16:45 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798874205; x=1799479005;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W9cYHZ+HChUDLHT+y5GSw5oIR7gsFLcURQKIc1T3JGo=;
+        b=m/W7P2okfA9ZMtFB1HgJlsiHN0ye6n6o5tdw1I3++db2f682r08zHYAOedtVT2TC7t
+         15aheUxKrGJsXw1vGpFXiGtx2bpZJvtWrl6u+X1EBGysNMCJbGVRGzNTLtQvrCrZoTAk
+         CznpmMC6U+xHUfL+IM8m9ZDOjlwZppo8ew+Ti6mPnhXwteYPhC112p/ElyfrXjqDtey7
+         auZld/KkR/vdgCgGUNLkKDv2JatEt2VBTtAkltCjW7kGxBfhHrLvO2fbg9eE29FpryTc
+         /OJoAlfaT17pk3oO8EJUPjIje1STkNfWUi2a4g99yYARbS4Fc+h2S1gxywpnZU8h7qFo
+         2Szg==
+X-Forwarded-Encrypted: i=1; AL+hErF0OtUL5S01MeeHjgTN/pQt8PEH4j1arq/wFR/OTYwarhEJXgEs7ZEci3KsJ6Bh3dSmzmfCWVh1OWODld0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGlGZMFWzeUxitOj/7zWQftWR5Tes86yXXOGmdLflVCDOUDGjcI
+	1fXTc6+9dD+Jmu39P1xugJItVpWudiQAxaDeFn4Om2rx9TGWBIiUaqIyP7mKcCrCmxxmt+8dl2U
+	lZet2HPQGiV96ewidiQ0S0pnscj1wHlDMwYo8OQLnLqUYD/64E6aFXWmVNSM=
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -115,95 +58,132 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ALdB7peliSfN
-Date: Sat, 02 Jan 2027 00:44:46 -0600
-From: "Tyler Ross" <ardentsynapse@vinculumcloud.com>
-To: "Helge Deller" <deller@kernel.org>
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@kernel.org>, "Helge Deller" <deller@gmx.de>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Antonino Daplas" <adaplas@pol.net>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, linux-serial@vger.kernel.org,
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Message-Id: <cf235c76-6478-4ba2-b019-c52e9659db30@app.fastmail.com>
-In-Reply-To: <aziIpQXvSy-dWdmk@carbonx1>
-References: 
- <20270101-hidden-console-cursor-v1-0-d30c9bbfb709@vinculumcloud.com>
- <20270101-hidden-console-cursor-v1-1-d30c9bbfb709@vinculumcloud.com>
- <aziIpQXvSy-dWdmk@carbonx1>
-Subject: Re: [PATCH 1/2] vt: don't draw cursor on a hidden console on font changes
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6809:91:20b0:58d:829:c232 with SMTP id
+ 5614622812f47-58d0829c807mr14727583b6e.7.1798874204945; Fri, 01 Jan 2027
+ 23:16:44 -0800 (PST)
+Date: Fri, 01 Jan 2027 23:16:44 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b38a45c.2d87765f.1a89df.002d.GAE@google.com>
+Subject: [syzbot] [kasan?] [mm?] KMSAN: uninit-value in gsmld_receive_buf (3)
+From: syzbot <syzbot+8f0eb7aef2f8c7fbd983@syzkaller.appspotmail.com>
+To: andriy.shevchenko@linux.intel.com, gregkh@linuxfoundation.org, 
+	hugo@hugovil.com, ilpo.jarvinen@linux.intel.com, jirislaby@kernel.org, 
+	john.ogness@linutronix.de, kasan-dev@googlegroups.com, kees@kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-serial@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 02 Jan 2027 06:18:29 +0100, Helge Deller wrote:
-> Instead of adding a new function, doesn't this patch has the same effect: ?
->
-> diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-> index 58ccb27d7ea2..0094f8d31c3a 100644
-> --- a/drivers/tty/vt/vt.c
-> +++ b/drivers/tty/vt/vt.c
-> @@ -994,8 +994,10 @@ static void hide_cursor(struct vc_data *vc)
->  	if (vc_is_sel(vc))
->  		clear_selection();
->  
-> -	vc->vc_sw->con_cursor(vc, false);
-> -	hide_softcursor(vc);
-> +	if (con_is_visible(vc)) {
-> +		vc->vc_sw->con_cursor(vc, false);
-> +		hide_softcursor(vc);
-> +	}
->  }
->  
->  static void set_cursor(struct vc_data *vc)
+Hello,
 
-Yes, that's a simpler choice, it also covers the 2nd patch because
-putconsxy() calls hide_cursor(). I tried exactly that at first, however
-it breaks a single case: redraw_screen() changes vc_display_fg before it
-calls hide_cursor(old_vc). The old console already counts as hidden and
-its soft cursor will stay in the text.
+syzbot found the following issue on:
 
-Here's what the LLM says:
-How it shows with your diff: soft cursor on, and a VT_PROCESS program that
-prints before VT_RELDISP. Afterwards the highlighted cell stays on the old
-console, and its character overwrites one on the new console. Mainline
-handles this case correctly.
+HEAD commit:    f69035c81d74 Merge tag 'kgdb-7.5-rc1' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=178f585b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=c06bae6d9b981ade
+dashboard link: https://syzkaller.appspot.com/bug?extid=8f0eb7aef2f8c7fbd983
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Hiding the old cursor before the switch fixes it. Diff below.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-What was tested: in QEMU only, font change, /dev/vcsa, normal switch and
-VT_PROCESS switch. The LLM wrote the tests and helped with the analysis
-and this diff.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/50891d3d7887/disk-f69035c8.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/e2500f6fc826/vmlinux-f69035c8.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/0233757a9096/bzImage-f69035c8.xz
 
-Would you be fine with the moved call, as a single v2 patch?
-If so, I'll add you to the Suggested-by.
+AI-generated root cause summary:
+KMSAN reports an uninitialized byte read for `*cp` in `gsmld_receive_buf()`
+(`drivers/tty/n_gsm.c:3615`) whose origin still points to the slab allocation in
+`tty_buffer_alloc()` (`drivers/tty/tty_buffer.c:187`), with no intervening store
+origin chain. The underlying defect is in KMSAN's context tracking:
+`kmsan_get_context()` (`mm/kmsan/kmsan.h:81-84`) shares a single per-CPU
+`kmsan_percpu_ctx` between softirq and hardirq contexts (both have `in_task() ==
+false`), while `kmsan_enter_runtime()` does not disable hardirqs and
+`kmsan_in_runtime()` (`mm/kmsan/kmsan.h:100-107`) only special-cases nested
+hardirqs (`> 1`) and NMIs. When `serial8250_interrupt()` preempts a softirq
+currently inside `kmsan_enter_runtime()..kmsan_leave_runtime()`,
+`__tty_insert_flip_string_flags()` (`drivers/tty/tty_buffer.c:321`) calls
+`__msan_memcpy()` (`mm/kmsan/instrumentation.c:183-205`), which performs the
+real `__memcpy()` but returns early at line 195 without calling
+`kmsan_internal_memmove_metadata()`, leaving `tb->data[idx]`'s shadow poisoned.
+Later, `flush_to_ldisc()` reads that byte in task context and triggers a KMSAN
+false positive. (No producer mutual-exclusion bug or `port->lock`
+reinitialization was found in the inspected `serial_core.c`/`8250` paths, though
+without a reproducer trace the exact preemption timing cannot be definitively
+proven.)
 
-diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-index e949c84..1bc100c 100644
---- a/drivers/tty/vt/vt.c
-+++ b/drivers/tty/vt/vt.c
-@@ -997,8 +997,10 @@ static void hide_cursor(struct vc_data *vc)
- 	if (vc_is_sel(vc))
- 		clear_selection();
- 
--	vc->vc_sw->con_cursor(vc, false);
--	hide_softcursor(vc);
-+	if (con_is_visible(vc)) {
-+		vc->vc_sw->con_cursor(vc, false);
-+		hide_softcursor(vc);
-+	}
- }
- 
- static void set_cursor(struct vc_data *vc)
-@@ -1089,9 +1091,10 @@ void redraw_screen(struct vc_data *vc, int is_switch)
- 			return;
- 		if (!con_is_visible(vc))
- 			redraw = 1;
-+		/* hide_cursor() skips a console that is no longer visible. */
-+		hide_cursor(old_vc);
- 		*vc->vc_display_fg = vc;
- 		fg_console = vc->vc_num;
--		hide_cursor(old_vc);
- 		if (!con_is_visible(old_vc)) {
- 			save_screen(old_vc);
- 			set_origin(old_vc);
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=8f0eb7aef2f8c7fbd983
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+8f0eb7aef2f8c7fbd983@syzkaller.appspotmail.com
+
+=====================================================
+BUG: KMSAN: uninit-value in gsmld_receive_buf+0x56a/0x5f0 drivers/tty/n_gsm.c:3615
+ gsmld_receive_buf+0x56a/0x5f0 drivers/tty/n_gsm.c:3615
+ tty_ldisc_receive_buf+0x1f7/0x2c0 drivers/tty/tty_buffer.c:397
+ tty_port_default_receive_buf+0xd7/0x1a0 drivers/tty/tty_port.c:37
+ receive_buf drivers/tty/tty_buffer.c:451 [inline]
+ flush_to_ldisc+0x499/0xec0 drivers/tty/tty_buffer.c:501
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
+ worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Uninit was created at:
+ slab_post_alloc_hook mm/slub.c:4785 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ __do_kmalloc_node mm/slub.c:5600 [inline]
+ __kmalloc_noprof+0x71f/0x1510 mm/slub.c:5626
+ _kmalloc_noprof include/linux/slab.h:988 [inline]
+ tty_buffer_alloc drivers/tty/tty_buffer.c:187 [inline]
+ __tty_buffer_request_room+0x3d7/0x7a0 drivers/tty/tty_buffer.c:279
+ __tty_insert_flip_string_flags+0x14d/0x7a0 drivers/tty/tty_buffer.c:315
+ tty_insert_flip_char include/linux/tty_flip.h:77 [inline]
+ uart_insert_char+0x2fe/0x920 drivers/tty/serial/serial_core.c:3612
+ serial8250_read_char+0x1af/0x670 drivers/tty/serial/8250/8250_port.c:1657
+ serial8250_rx_chars drivers/tty/serial/8250/8250_port.c:1674 [inline]
+ serial8250_handle_irq_locked+0x8d0/0xc30 drivers/tty/serial/8250/8250_port.c:1851
+ serial8250_handle_irq+0x409/0x730 drivers/tty/serial/8250/8250_port.c:1872
+ serial8250_default_handle_irq+0xfe/0x2a0 drivers/tty/serial/8250/8250_port.c:1890
+ serial8250_interrupt+0xcb/0x3e0 drivers/tty/serial/8250/8250_core.c:88
+ __handle_irq_event_percpu+0x11e/0xf10 kernel/irq/handle.c:209
+ handle_irq_event_percpu kernel/irq/handle.c:246 [inline]
+ handle_irq_event+0xe0/0x2a0 kernel/irq/handle.c:263
+ handle_edge_irq+0x2aa/0xaf0 kernel/irq/chip.c:892
+ generic_handle_irq_desc include/linux/irqdesc.h:188 [inline]
+ handle_irq arch/x86/kernel/irq.c:209 [inline]
+ call_irq_handler arch/x86/kernel/irq.c:-1 [inline]
+ __common_interrupt+0x9d/0x180 arch/x86/kernel/irq.c:280
+ common_interrupt+0x94/0xb0 arch/x86/kernel/irq.c:273
+ asm_common_interrupt+0x2b/0x40 arch/x86/include/asm/idtentry.h:665
+
+CPU: 0 UID: 0 PID: 48 Comm: kworker/u8:2 Tainted: G             L       syzkaller #0 PREEMPT(lazy) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Workqueue: ttyS-serial_8250 flush_to_ldisc
+=====================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
