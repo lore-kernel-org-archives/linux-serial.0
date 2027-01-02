@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798883562;
-	b=kYzzpgoAebi29foGmKO5+HZTZd3waRvak+s6G2ue/hO9LhMAIrIXWW7kzXgVeQ/En25Z
-	 rPteldfUTh3BeqxhWq3EdGfqmbyHSc5tCOfZbVANoy4EUyKrXHgfOVLPUXyxrcTDrVQnX
-	 iK88zXtDatiYDTDYSK51MCbhplsRJNQaQ1oVgCjpE3wmy05S4WZ3yYisV7M4m3l1T8WO8
-	 qPvKY/VRDoE8p435hgDpfVkoc3tsOkGO9c0RuYg4tVqjBqqV6rdbkv4iPBh7mM9DpNA3X
-	 1WBkCXu9zmRm03iqXltorvyOyWsPOnmda63vdjunwYjQnI+q5oEEZK/4Aeq1LVuVsxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798883562;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rJEgrtRqytsh9S9qXiww/aA8qHwY4X5tlvBx21Upu0E=;
-	b=RXCcxChmlb/ogVy6YWcSADjq5MVFp6ebSbxNv6r6j8Tk5bIFZPlOvKizk5vxCeGAzj7W
-	 SWqbc7v+Bnb02MZzIG3hg7GAvusu+EQfv3xSEBKCJiVE7HSGBvg5EC46AC26x5sSbytt5
-	 7glauzEt9J+JnICS9Q6MxzpNmQJ/cyiazIV9/Wd5B7Qrowdn6+kNblH53VNOil92AmtVN
-	 4OtM6VUP3cYOT17MsuYf6emT7bjMwlE4RtIGYPcM/Suw10RVdaW/bvxU35aY/EBrke/vz
-	 18dUPZTwK4b4OhIUCobgq/B0kzxEA8iVvsmio4WZRtiWhttc/YzJIc/NQetQYvN/Vnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmL0GMiC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798884081;
+	b=XfC5+ONBucaZNXMauazc+aHdULCoUdzebO+Cy2lJPjlijIPJUgzSnANXemFDbc/c8akf
+	 LTrjRmGHas8ln1N5s2TRZFIxNxAiAK7D4X190toW+nCbhtduesqE1wpDUDSyRRyG77NaD
+	 t6wJZ50cM6yKSOFPl07P69Rx/vFdvsBkZE6U5hkt4CpfAYBfylqTx7myog/rIMwmyn3Jt
+	 yK8g8YAQxGkh3TiuGc0T/1x2/i2S7acA1iJTCmjasibksJgiV/wqILepxwS2oTJ2B7dlz
+	 XUCOLvQY7yyyHnnDKWmFTZO8cuFLOAhatividkqBHUlcbER2YpDV7KwMvbsLjuJLYNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884081;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Xa3yaVvccNtC0c2FLHpCCPHlYT57pwyXCVgugCOBlVo=;
+	b=NwTXBFkDm4PGdylf10H8n40ZvZev5m79Gq6If7LABEgXSYczQYxLLnzPfJhazJSO2NZD
+	 3bLh2j2Uh+6DDZXTS3etY+g1rhvkVE7bJgxAXclYVcneFswWboM4b3crNNmpgH3NN6MqY
+	 YcG5/pMfX7LYX36wrn3pMW0aLSZbZRZVL5sJE/pWSYAo7nQhOuknVsD7/XVXI2j13V3l9
+	 ww7Xf2FAI6bIPojeuFEf9iM/qLnZECuAil/dYlObkcl7SyebnlgLHBMFN5hy7T7hvIzzs
+	 HsnPyIJuDpejnx4KsUW/DR12qfp9uO7H7PB29ziydM/4XAfE7s4wcQQHGODUxmh0a8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpUCWbZ9;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814A1606A31F;
-	Sat,  2 Jan 2027 09:52:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26421606A31F;
+	Sat,  2 Jan 2027 10:01:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmL0GMiC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798883562;
-	b=OIXjiuuBwSN+occ7QN1+/FjItL0UfgDJKCHZs7rfSGbDFHaDHeeYZG5teNfLaQy9ssRQ
-	 4f+BiHKqaxNruwbiFNbHRDXPgoX24cg+uMOdnh0BkphGgY4fY9NZRs2SATGT7elNNlRh2
-	 tsOsFTA3/OXcXsFP66bqYveskcyiZ3kurbhSAz7HeS/IeaL/3VdmVa+T//dZG2q9Fi/Cm
-	 3Nslyg/Et8WiaXyWSvJqEguhx/YuDsho1iIaLA0yY7aZzCcIdGFb3g7LJv7v47n8ZIZ6o
-	 iajLaaRKAh6Vp6PQp0yeCskLw7HbiF+Y3RhJpEJKvsof3a0MBEt+CqDavpBk3Kj5gKA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798883562;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rJEgrtRqytsh9S9qXiww/aA8qHwY4X5tlvBx21Upu0E=;
-	b=T84J4172k/g3A6s4syiatv5F6CQyGRpM30OdA93pUoBjnWRTBtVuysgAk9BoQ4DjqIWV
-	 Pi7LVXLzK9MAzz2pKOAtE4+my/+XXqkhQuuNAGH6BqijNNcj+wNRMQmwqwypyiYW1n3cI
-	 4+xeh3n8RAaNH5niVH8PbFDPLZ5F3BNVLQdPxCd8NBloH4Hx3crI25m9eXEMV+sPVFGzS
-	 VYNse5Z4XFz74EwXF047JhIAI2CPWj1swVE2/uHECYmpQ1Q4VEY15KRPL8latMEhEtu+R
-	 4Lldfe3+SXhIEYIwJiaw5Art0L+82u5XRcBStmDxHRWjeYOtucPEXPk/h+6Dfn1jrhA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 897311F000C4;
-	Sat,  2 Jan 2027 09:52:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hpUCWbZ9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A85B1F000C4;
+	Sat,  2 Jan 2027 10:01:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883562;
-	bh=rJEgrtRqytsh9S9qXiww/aA8qHwY4X5tlvBx21Upu0E=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SmL0GMiC6SHiODyntEtUAs+KipOTLHvbRbunKykm/afmkWRxIwuPiidF74ltJz6FB
-	 xVDLmOgiC+I4p7hwWoqCCy+vQeq9CATw3XD+xqmkwy8GzwoKKMguH52R3BMFeQqIPd
-	 Vxo7lWgJuK4KOw9plQyatO72SLWaSZvdwLUbo02WS6l5EhHzLVl2DmRZDFHF5uiW2k
-	 9VQIzDHFzW9KaeKoROQqQnCfLKuTxJbbzcl8OiKaIHT/T9ePcumTOvb7xgTD60s2Xs
-	 OSVwuU2lPETwmMHNKg9VnuMu5vBHA06s0sgj3UuxnlhnKjRXfx0FDtdm3632Df48BR
-	 NYzLUggCa/YSA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1C4BC59515;
-	Sat,  2 Jan 2027 09:52:41 +0000 (UTC)
-From: Tyler Ross via B4 Relay <devnull+ardentsynapse.vinculumcloud.com@kernel.org>
-Date: Sat, 02 Jan 2027 03:52:30 -0600
-Subject: [PATCH v2] vt: don't draw the cursor of a hidden console
+	s=k20260515; t=1798884080;
+	bh=Xa3yaVvccNtC0c2FLHpCCPHlYT57pwyXCVgugCOBlVo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hpUCWbZ9er3HSQdBlCUqPrYgnxhk8eqepJ3rZSLrTkXDpEL9i46tDngstLY5BEC61
+	 LzVqlLRAUg8D9htZ1bzfsG2dBwUOZC1TFcvSKIxXJ/zlf7Cc/w0yyQcwdfzTe/V3Zn
+	 tTxlz9/yX+UBDN0fBB5lFg7LEuo/FSfpsnK45fc+kDY6JNtyCJR1Q8Za6NvgQ1xJD7
+	 wW+oW0bj7Yg7FbszCB9IOa/7nmWMvV7bSy8cUXDcDeBYzyO/lz92jwz3fMxOPr61iR
+	 7e0UTMvK+tuxDiYReM/cM+YnhXiyLtbRkoTRzk2pkMRTyJbw58LX3n7o48UV71wPXO
+	 4OJGsqr3laZ/w==
+Date: Sat, 2 Jan 2027 11:01:17 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+Cc: linux-serial@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring <robh@kernel.org>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	linux-mediatek@lists.infradead.org, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Matthias Brugger <matthias.bgg@gmail.com>
+Subject: Re: [PATCH 05/10] dt-bindings: serial: mediatek: Add MT6763 UART
+Message-ID: <20270102-neon-adamant-boobook-19d39c@quoll>
+References: <20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi>
+ <20261231-mt6763-initial-v1-5-5511d03af302@erikinkinen.fi>
 X-Mailing-List: linux-serial@vger.kernel.org
 List-Id: <linux-serial.vger.kernel.org>
 List-Post: <mailto:linux-serial@vger.kernel.org>
@@ -82,124 +61,26 @@ List-Unsubscribe: <mailto:linux-serial+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-serial+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-hidden-console-cursor-v2-1-3f93c3eb456d@vinculumcloud.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6tmZaTAiuvIdhQaeDjIHWtLTRk
- N5dwAO4fMn7768iUmCK4lqtIlDmyN5toE+VwLF3D5JsNxYadAMKlBzZWnISvYt+IokpRB9kX19
- 6QoBaq0Zs21eggd9H9979OCbzJFz22G6MHBcfPsdxVrv37yMrCdLWgK0xg2mgvWV2mKY04+STP
- aOfRVdK+QKZ6Q9E1AAAAA==
-X-Change-ID: 20270101-hidden-console-cursor-a34aec003217
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Helge Deller <deller@gmx.de>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Antonino Daplas <adaplas@pol.net>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>, linux-serial@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Tyler Ross <ardentsynapse@vinculumcloud.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883560; l=3467;
- i=ardentsynapse@vinculumcloud.com; s=20270101; h=from:subject:message-id;
- bh=EN0vAJ6Sh8W1HhKxGRRG4DH42zb+1vejQ/G3BKhX5is=;
- b=63T+uAkyMIfWo7ke9z5ZuZ0lApNw/hVNB5uy8uMa3wIoDcCvEqWxuxK3SNAybIcHMPipUnm//
- fyhjgGqboOVB78vCXOd+HAr+mIZQGXfFL4LmEvCGbhqYHkLVhydSd6v
-X-Developer-Key: i=ardentsynapse@vinculumcloud.com; a=ed25519;
- pk=T75MVYUwOiAsrzkIcb+Jj/hBrR1Prw3wsypChVg+tjE=
-X-Endpoint-Received: by B4 Relay for
- ardentsynapse@vinculumcloud.com/20270101 with auth_id=2088
-X-Original-From: Tyler Ross <ardentsynapse@vinculumcloud.com>
-Reply-To: ardentsynapse@vinculumcloud.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261231-mt6763-initial-v1-5-5511d03af302@erikinkinen.fi>
 
-From: Tyler Ross <ardentsynapse@vinculumcloud.com>
 
-Setting a font on a background console with KDFONTOP, or writing its
-cursor position through /dev/vcsaN, puts a stray character on the
-visible console. To reproduce: place the cursor of tty3 on a letter,
-switch to tty1 and set a font on tty3. The letter shows up on tty1, at
-the cursor position of tty3, and stays until that cell is redrawn.
+On Fri, 01 Jan 2027 01:45:57 +0200, Erik Inkinen wrote:
+> Document the MT6763 UART with the MT6577 fallback so the existing 8250
+> driver can handle its baud rate generator and register layout.
+> 
+> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+> ---
+>  Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-Both paths call hide_cursor() for a console that may not be visible. To
-hide the cursor, fbcon draws the character below it, without checking
-whether the console is on the screen. The soft cursor has a similar
-problem: its saved character is shared by all consoles, so it can end up
-in the text of the wrong one.
-
-Touch the cursor in hide_cursor() only if the console is visible. Still
-clear the selection in any case, as before.
-
-redraw_screen() relied on hiding the cursor of a console that is no
-longer visible: it changed vc_display_fg first and then called
-hide_cursor() for the old console. With the new check, the soft cursor
-would stay in the text of the old console. Hide the cursor before the
-switch instead.
-
-Found by LLM-written console tests in QEMU, which compare the screen
-with a full redraw.
-
-Fixes: 3c0ebc4c07ff ("vt: hide cursor prior to font changes to avoid out-of-bound reads")
-Fixes: 9477e260b7ca ("[PATCH] fbcon: Fix screen artifacts when moving cursor")
-Cc: stable@vger.kernel.org
-Suggested-by: Helge Deller <deller@gmx.de>
-Assisted-by: LLM
-Signed-off-by: Tyler Ross <ardentsynapse@vinculumcloud.com>
----
-Tested in QEMU only (bochs-drm, fbcon), with KASAN and lockdep: font
-changes and /dev/vcsa* on hidden consoles, normal and VT_PROCESS
-switches with the soft cursor, and random console operations. Not tested
-on real hardware or vgacon.
-
-An LLM wrote the tests and helped with the analysis, the code and the 
-messages. I tried a different fix first, and reviewed this one before 
-sending it.
----
-Changes in v2:
-- Check in hide_cursor() instead of in a new function (Helge Deller).
-- Hide the old cursor in redraw_screen() before the switch, so that the
-  soft cursor is still removed from the old console.
-- Now a single patch: the check also covers putconsxy(), which was
-  patch 2 in v1.
-- Link to v1: https://patch.msgid.link/20270101-hidden-console-cursor-v1-0-d30c9bbfb709@vinculumcloud.com
----
- drivers/tty/vt/vt.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
-index e949c8474137..1bc100cf34f5 100644
---- a/drivers/tty/vt/vt.c
-+++ b/drivers/tty/vt/vt.c
-@@ -997,8 +997,10 @@ static void hide_cursor(struct vc_data *vc)
- 	if (vc_is_sel(vc))
- 		clear_selection();
- 
--	vc->vc_sw->con_cursor(vc, false);
--	hide_softcursor(vc);
-+	if (con_is_visible(vc)) {
-+		vc->vc_sw->con_cursor(vc, false);
-+		hide_softcursor(vc);
-+	}
- }
- 
- static void set_cursor(struct vc_data *vc)
-@@ -1089,9 +1091,10 @@ void redraw_screen(struct vc_data *vc, int is_switch)
- 			return;
- 		if (!con_is_visible(vc))
- 			redraw = 1;
-+		/* hide_cursor() skips a console that is no longer visible. */
-+		hide_cursor(old_vc);
- 		*vc->vc_display_fg = vc;
- 		fg_console = vc->vc_num;
--		hide_cursor(old_vc);
- 		if (!con_is_visible(old_vc)) {
- 			save_screen(old_vc);
- 			set_origin(old_vc);
-
----
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270101-hidden-console-cursor-a34aec003217
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
---  
-Tyler Ross <ardentsynapse@vinculumcloud.com>
+Krzysztof
+
+
 
 
